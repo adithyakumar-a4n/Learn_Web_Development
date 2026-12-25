@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Describe one thing with several named values.">
+    <title>Objects | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html" aria-current="page">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../08-Arrays/index.html">← Previous: Arrays</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../10-Array-Methods/index.html">Next: Array Methods →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 9 of 79 · Language · Beginner</p>
+        <h1>Objects</h1>
+        <p class="lead">Describe one thing with several named values.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#create-an-object">Create an object</a></li>
+                <li><a href="#dot-or-brackets">Dot or brackets</a></li>
+                <li><a href="#change-add-and-remove">Change, add and remove</a></li>
+                <li><a href="#objects-inside-objects">Objects inside objects</a></li>
+                <li><a href="#when-something-may-be-missing">When something may be missing</a></li>
+                <li><a href="#a-list-of-objects">A list of objects</a></li>
+                <li><a href="#go-through-an-object">Go through an object</a></li>
+                <li><a href="#functions-in-an-object">Functions in an object</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Create an object and read its properties.</li>
+            <li>Change, add and remove properties.</li>
+            <li>Work with a list of objects.</li>
+            <li>Read values safely when a part may be missing.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="create-an-object">Create an object</h2>
+            <p>An array is a list. An <strong>object</strong> describes one thing, and every value has a name:</p>
+            <figure class="demo" data-run>
+                <figcaption>A film</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const film = {
+    title: "Night Market",
+    minutes: 112,
+    isNew: true,
+};
+
+console.log(film.title);
+console.log(film.minutes);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Night Market
+112</pre>
+                <p><a href="examples/01-first-object.html">Open this example</a></p>
+            </figure>
+            <p>Each pair is a <strong>property</strong>. The name before the colon is the <strong>key</strong>, and what follows is the <strong>value</strong>. Put a comma after each property.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Use an array when</th>
+            <th scope="col">Use an object when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>You have many things of one kind</td>
+            <td>You have several facts about one thing</td>
+            </tr>
+            <tr>
+            <td>The order matters</td>
+            <td>The names matter</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="dot-or-brackets">Dot or brackets</h2>
+            <figure class="demo" data-run>
+                <figcaption>Two ways to read</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const film = { title: "Night Market", "release year": 2026 };
+const key = "title";
+
+console.log(film.title);
+console.log(film["release year"]);
+console.log(film[key]);
+console.log(film.key);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Night Market
+2026
+Night Market
+undefined</pre>
+                <p><a href="examples/02-dot-or-brackets.html">Open this example</a></p>
+            </figure>
+            <p>Use a dot when you know the name. Use brackets when the name is in a variable, or when it contains spaces or signs. <code>film.key</code> looks for a property that is really called "key", so it is <code>undefined</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="change-add-and-remove">Change, add and remove</h2>
+            <figure class="demo" data-run>
+                <figcaption>Update a profile</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const profile = { name: "Adithya", city: "Hyderabad", points: 10 };
+
+profile.points += 5;
+profile.level = "Beginner";
+delete profile.city;
+
+console.log(profile);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">{ name: "Adithya", points: 15, level: "Beginner" }</pre>
+                <p><a href="examples/03-change-properties.html">Open this example</a></p>
+            </figure>
+            <p>Writing to a property that does not exist creates it. A spelling mistake therefore gives no error, only a new property.</p>
+        </section>
+
+        <section>
+            <h2 id="objects-inside-objects">Objects inside objects</h2>
+            <p>A value can be anything, including an array or another object:</p>
+            <figure class="demo" data-run>
+                <figcaption>A nested object</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const order = {
+    id: 42,
+    customer: { name: "Adithya", city: "Hyderabad" },
+    items: ["tea", "cake"],
+};
+
+console.log(order.customer.city);
+console.log(order.items[0]);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Hyderabad
+tea</pre>
+                <p><a href="examples/04-nested.html">Open this example</a></p>
+            </figure>
+            <p>Read the path from left to right: the order, its customer, the customer's city.</p>
+        </section>
+
+        <section>
+            <h2 id="when-something-may-be-missing">When something may be missing</h2>
+            <p>Reading a property of <code>undefined</code> is one of the most common errors:</p>
+            <figure class="demo" data-run>
+                <figcaption>The error</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const order = { id: 43 };
+console.log(order.customer);
+console.log(order.customer.city);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">undefined
+Uncaught TypeError: Cannot read properties of undefined (reading 'city') (line 3)</pre>
+            </figure>
+            <p><code>?.</code> stops and gives <code>undefined</code> when the part before it is <code>null</code> or <code>undefined</code>. Combine it with <code>??</code> for a fallback:</p>
+            <figure class="demo" data-run>
+                <figcaption>Read safely</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const order = { id: 43 };
+
+console.log(order.customer?.city);
+console.log(order.customer?.city ?? "No address yet");</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">undefined
+No address yet</pre>
+                <p><a href="examples/05-optional-chaining.html">Open this example</a></p>
+            </figure>
+            <p>Use <code>?.</code> only where a value really may be missing. If the customer must exist, the error is useful.</p>
+        </section>
+
+        <section>
+            <h2 id="a-list-of-objects">A list of objects</h2>
+            <p>Most real data looks like this:</p>
+            <figure class="demo" data-run>
+                <figcaption>A menu</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const menu = [
+    { name: "Tea", price: 20 },
+    { name: "Samosa", price: 15 },
+    { name: "Dosa", price: 80 },
+];
+
+console.log(menu[1].name);
+
+for (const dish of menu) {
+    console.log(`${dish.name}: ₹${dish.price}`);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Samosa
+Tea: ₹20
+Samosa: ₹15
+Dosa: ₹80</pre>
+                <p><a href="examples/06-list-of-objects.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="go-through-an-object">Go through an object</h2>
+            <p><code>for...of</code> does not work on a plain object. Turn it into a list first:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Object.keys(stock)</code></td>
+            <td><code>["tea", "milk"]</code></td>
+            </tr>
+            <tr>
+            <td><code>Object.values(stock)</code></td>
+            <td><code>[12, 0]</code></td>
+            </tr>
+            <tr>
+            <td><code>Object.entries(stock)</code></td>
+            <td><code>[["tea", 12], ["milk", 0]]</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo" data-run>
+                <figcaption>Check the stock</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const stock = { tea: 12, milk: 0 };
+
+for (const [name, amount] of Object.entries(stock)) {
+    console.log(`${name}: ${amount &gt; 0 ? amount : "sold out"}`);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">tea: 12
+milk: sold out</pre>
+                <p><a href="examples/07-entries.html">Open this example</a></p>
+            </figure>
+            <p><code>[name, amount]</code> takes each pair apart. <a href="../11-Copying-Destructuring-and-JSON/index.html#take-an-array-apart">Lesson 11</a> explains this way of writing.</p>
+        </section>
+
+        <section>
+            <h2 id="functions-in-an-object">Functions in an object</h2>
+            <p>A function stored in an object is called a <strong>method</strong>. You know many of them, such as <code>text.trim()</code>:</p>
+            <figure class="demo" data-run>
+                <figcaption>A counter with a method</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const counter = {
+    value: 0,
+    add() {
+        this.value++;
+    },
+};
+
+counter.add();
+counter.add();
+console.log(counter.value);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">2</pre>
+                <p><a href="examples/08-methods.html">Open this example</a></p>
+            </figure>
+            <p><code>this</code> means the object before the dot, here <code>counter</code>. <a href="../14-The-this-Keyword/index.html">Lesson 14</a> is about it.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>=</code> instead of <code>:</code>:</strong> inside the braces, write <code>title: "Night Market"</code>.</li>
+            <li><strong>A dot with a variable:</strong> <code>film.key</code> does not use the variable <code>key</code>. Write <code>film[key]</code>.</li>
+            <li><strong>A missing comma between properties:</strong> this is a syntax error.</li>
+            <li><strong>Comparing objects with <code>===</code>:</strong> two objects with the same content are not equal. Compare their properties.</li>
+            <li><strong>Copying with <code>=</code>:</strong> both names then point to the same object. <a href="../11-Copying-Destructuring-and-JSON/index.html">Lesson 11</a> shows how to copy.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Describe a book with a title, an author and a number of pages. Show one sentence about it.</li>
+            <li>Add a property <code>isRead</code> to it, and then change the number of pages.</li>
+            <li>From the menu above, show the names of all dishes that cost less than 50.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>const book = { title: "Learn JavaScript", author: "Adithya Kumar", pages: 200 };
+console.log(`${book.title} by ${book.author} has ${book.pages} pages.`);
+
+book.isRead = false;
+book.pages = 220;
+console.log(book);
+
+const menu = [
+    { name: "Tea", price: 20 },
+    { name: "Samosa", price: 15 },
+    { name: "Dosa", price: 80 },
+];
+for (const dish of menu) {
+    if (dish.price &lt; 50) {
+        console.log(dish.name);
+    }
+}</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">Learn JavaScript by Adithya Kumar has 200 pages.
+{ title: "Learn JavaScript", author: "Adithya Kumar", pages: 220, isRead: false }
+Tea
+Samosa</pre>
+                </figure>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>When do you need brackets instead of a dot?</summary>
+                <p>When the name is in a variable, or when it is not a valid variable name, such as <code>"release year"</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What do you get when you read a property that does not exist?</summary>
+                <p><code>undefined</code>, without an error.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does user?.address?.city do when address is missing?</summary>
+                <p>It gives <code>undefined</code> instead of an error.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you loop over the properties of an object?</summary>
+                <p>Loop over <code>Object.entries(object)</code>, <code>Object.keys(object)</code> or <code>Object.values(object)</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>An object groups named values that belong together. Read them with a dot, or with brackets when the name is in a variable. Use <code>?.</code> and <code>??</code> where data may be missing.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="shorter-ways-to-write-objects">Shorter ways to write objects</h3>
+            <figure class="demo" data-run>
+                <figcaption>Shorthand</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const name = "Tea";
+const price = 20;
+const field = "discount";
+
+const dish = { name, price, [field]: 5 };
+console.log(dish);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">{ name: "Tea", price: 20, discount: 5 }</pre>
+            </figure>
+            <p><code>{ name }</code> means <code>{ name: name }</code>. A name in square brackets is worked out first and is called a <strong>computed key</strong>.</p>
+            <h3 id="does-the-property-exist">Does the property exist?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            <th scope="col">Notes</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>"nickname" in user</code></td>
+            <td><code>true</code></td>
+            <td>The key exists, even though its value is <code>undefined</code></td>
+            </tr>
+            <tr>
+            <td><code>"age" in user</code></td>
+            <td><code>false</code></td>
+            <td>It does not exist</td>
+            </tr>
+            <tr>
+            <td><code>"toString" in user</code></td>
+            <td><code>true</code></td>
+            <td><code>in</code> also finds inherited properties</td>
+            </tr>
+            <tr>
+            <td><code>Object.hasOwn(user, "toString")</code></td>
+            <td><code>false</code></td>
+            <td>Only the object's own properties</td>
+            </tr>
+            <tr>
+            <td><code>user.nickname === undefined</code></td>
+            <td><code>true</code></td>
+            <td>Cannot tell a missing key from an <code>undefined</code> value</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="keys-are-text">Keys are text</h3>
+            <p>A key is a string or a symbol. Other values are converted, so objects cannot be used as separate keys:</p>
+            <figure class="demo" data-run>
+                <figcaption>Keys become text</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const scores = {};
+scores[1] = "one";
+scores["1"] = "also one";
+scores[{ id: 5 }] = "an object as key";
+
+console.log(Object.keys(scores));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">["1", "[object Object]"]</pre>
+            </figure>
+            <p>A <code>Map</code> accepts any value as a key. It also suits data where keys are added and removed often.</p>
+            <h3 id="the-order-of-keys">The order of keys</h3>
+            <p>Keys that look like whole numbers come first, in rising order. The other text keys follow in the order in which they were added.</p>
+            <figure class="demo" data-run>
+                <figcaption>Order</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>console.log(Object.keys({ b: 1, 2: 1, a: 1, 1: 1 }));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">["1", "2", "b", "a"]</pre>
+            </figure>
+            <h3 id="from-pairs-back-to-an-object">From pairs back to an object</h3>
+            <figure class="demo" data-run>
+                <figcaption>Change every value</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const prices = { tea: 20, dosa: 80 };
+const pairs = Object.entries(prices).map(([name, price]) =&gt; [name, price * 2]);
+
+console.log(Object.fromEntries(pairs));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">{ tea: 40, dosa: 160 }</pre>
+            </figure>
+            <p><a href="../10-Array-Methods/index.html">Lesson 10</a> explains <code>map</code>.</p>
+            <h3 id="stop-changes">Stop changes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Change values</th>
+            <th scope="col">Add keys</th>
+            <th scope="col">Delete keys</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Object.freeze(o)</code></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>Object.seal(o)</code></td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>Object.preventExtensions(o)</code></td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>Yes</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Freezing works for one level only. In normal scripts a forbidden change is ignored silently. In modules and with <code>"use strict"</code> it is an error.</p>
+            <h3 id="more-about">More about ?.</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>list?.[0]</code></td>
+            <td>An item of a list that may be missing</td>
+            </tr>
+            <tr>
+            <td><code>options.onSave?.()</code></td>
+            <td>Call the function only if it exists</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>?.</code> stops the whole path: in <code>a?.b.c</code>, nothing after <code>a</code> is read when <code>a</code> is missing. You cannot write to it, as in <code>a?.b = 1</code>.</p>
+            <h3 id="delete-or-undefined">delete or undefined</h3>
+            <p><code>delete user.age</code> removes the key. <code>user.age = undefined</code> keeps the key with an empty value, so it still appears in <code>Object.keys</code>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../08-Arrays/index.html">← Previous: Arrays</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../10-Array-Methods/index.html">Next: Array Methods →</a>
+        </nav>
+    </footer>
+</body>
+</html>
