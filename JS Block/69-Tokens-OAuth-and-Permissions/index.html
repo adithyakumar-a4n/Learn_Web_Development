@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Understand signed tokens, &quot;Sign in with…&quot; and rules about who may do what.">
+    <title>Tokens, OAuth and Permissions | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html" aria-current="page">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../68-Passwords-and-Sessions/index.html">← Previous: Passwords and Sessions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../70-Securing-a-Server/index.html">Next: Securing a Server →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 69 of 79 · Server · Advanced</p>
+        <h1>Tokens, OAuth and Permissions</h1>
+        <p class="lead">Understand signed tokens, "Sign in with…" and rules about who may do what.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#a-signed-token">A signed token</a></li>
+                <li><a href="#session-or-token">Session or token?</a></li>
+                <li><a href="#sign-in-with-another-service">Sign in with another service</a></li>
+                <li><a href="#who-may-do-what">Who may do what?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Read, create and check a JWT.</li>
+            <li>Choose between sessions and tokens.</li>
+            <li>Follow the steps of an OAuth login.</li>
+            <li>Check permissions on the server.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="a-signed-token">A signed token</h2>
+            <p>A session token is a random number, and the server must look up who it belongs to. A <strong>JWT</strong> (JSON Web Token) contains the information itself, together with a signature:</p>
+            <figure class="demo">
+                <figcaption>Create and check a token</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "jose": "^6.0.0" }
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { SignJWT, decodeJwt, jwtVerify } from "jose";
+
+const secret = crypto.getRandomValues(new Uint8Array(32));
+
+const token = await new SignJWT({ role: "cook" })
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject("user-7")
+    .setExpirationTime("10m")
+    .sign(secret);
+
+console.log(token.split(".").length, "parts");
+
+const { payload } = await jwtVerify(token, secret, { algorithms: ["HS256"] });
+console.log(payload.sub, payload.role);
+
+const [header, , signature] = token.split(".");
+const changed = btoa(JSON.stringify({ ...decodeJwt(token), role: "admin" })).replaceAll("=", "");
+
+try {
+    await jwtVerify(`${header}.${changed}.${signature}`, secret, { algorithms: ["HS256"] });
+} catch (error) {
+    console.log(error.code);
+}</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">3 parts
+user-7 cook
+ERR_JWS_SIGNATURE_VERIFICATION_FAILED</pre>
+                <p>The files are in <code>examples/01-jwt</code>.</p>
+            </figure>
+            <ul>
+            <li><strong>Everybody can read</strong> the content. It is only encoded, not encrypted. Put no secrets in it.</li>
+            <li><strong>Nobody can change</strong> it, because then the signature no longer fits.</li>
+            <li><code>decodeJwt</code> only reads. Only <code>jwtVerify</code> proves that the token is genuine.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="session-or-token">Session or token?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">Session</th>
+            <th scope="col">JWT</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Server needs to look it up</td>
+            <td>Yes</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td>End it immediately</td>
+            <td>Yes, delete it</td>
+            <td>No. It is valid until it expires</td>
+            </tr>
+            <tr>
+            <td>Suits</td>
+            <td>Websites with their own login</td>
+            <td>Several services that share one login, and short-lived access</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>For a normal website, <a href="../68-Passwords-and-Sessions/index.html">sessions</a> are simpler and safer. "JWT is more modern" is not a reason.</p>
+            <p>If you use tokens, work with two:</p>
+            <ol>
+            <li>An <strong>access token</strong> that lives for a few minutes and is checked without the database.</li>
+            <li>A <strong>refresh token</strong>, a random number in an <code>HttpOnly</code> cookie that is stored on the server. With it the browser gets a new access token.</li>
+            </ol>
+            <p>Give out a new refresh token with each use, and make the old one invalid. This is called <strong>rotation</strong>. If an old one appears again, somebody has stolen it: end all tokens of this login.</p>
+        </section>
+
+        <section>
+            <h2 id="sign-in-with-another-service">Sign in with another service</h2>
+            <p>With <strong>OAuth 2.0</strong>, a visitor allows your app something at another service. <strong>OpenID Connect</strong> adds who the visitor is. The steps, with Google as an example:</p>
+            <ol>
+            <li>Your server sends the visitor to Google, with your <code>client_id</code>, the desired rights (<code>scope</code>), and a random <code>state</code>.</li>
+            <li>The visitor logs in <strong>at Google</strong> and agrees. Your app never sees the password.</li>
+            <li>Google sends the visitor back to your address, with a short-lived <code>code</code>.</li>
+            <li>Your server checks <code>state</code>, and exchanges the <code>code</code> for tokens, directly with Google.</li>
+            <li>It checks the signature of the <code>id_token</code>, finds or creates the user, and starts its own <a href="../68-Passwords-and-Sessions/index.html">session</a>.</li>
+            </ol>
+            <pre><code>const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+url.search = new URLSearchParams({
+    client_id: process.env.GOOGLE_CLIENT_ID,
+    redirect_uri: "https://cafe.example/login/callback",
+    response_type: "code",
+    scope: "openid email",
+    state,
+    code_challenge: challenge,
+    code_challenge_method: "S256"
+});
+response.redirect(url.href);</code></pre>
+            <p><code>state</code> protects against forged answers. <code>code_challenge</code> (<strong>PKCE</strong>) makes a stolen code useless. Use a tested library for this, such as <code>openid-client</code>, or a complete solution for your framework.</p>
+            <p>Remember users by the combination of the service and its <code>sub</code> value, not by email. An address can change its owner.</p>
+        </section>
+
+        <section>
+            <h2 id="who-may-do-what">Who may do what?</h2>
+            <p>After the login comes the question of permission. The simplest form is <strong>roles</strong>:</p>
+            <figure class="demo">
+                <figcaption>Roles and owners</figcaption>
+                <p class="label">permissions.js</p>
+                <pre class="js"><code>const RIGHTS = {
+    guest: ["order:create"],
+    cook: ["order:create", "order:read-all", "order:update"],
+    admin: ["order:create", "order:read-all", "order:update", "order:delete"]
+};
+
+export const can = (user, right) =&gt; RIGHTS[user?.role]?.includes(right) ?? false;
+
+export const canRead = (user, order) =&gt;
+    can(user, "order:read-all") || (user !== undefined &amp;&amp; order.userId === user.id);</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { can, canRead } from "./permissions.js";
+
+const guest = { id: 1, role: "guest" };
+const cook = { id: 2, role: "cook" };
+const order = { id: 50, userId: 1 };
+
+console.log("guest deletes:", can(guest, "order:delete"));
+console.log("guest reads own order:", canRead(guest, order));
+console.log("other guest reads it:", canRead({ id: 3, role: "guest" }, order));
+console.log("cook reads it:", canRead(cook, order));
+console.log("not logged in:", canRead(undefined, order));</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">guest deletes: false
+guest reads own order: true
+other guest reads it: false
+cook reads it: true
+not logged in: false</pre>
+                <p>The files are in <code>examples/02-permissions</code>.</p>
+            </figure>
+            <p>Ask for a <strong>right</strong> in your code, <code>can(user, "order:delete")</code>, not for a role. If the rights of a role change later, you change one table.</p>
+            <p>The most frequent hole in web apps is the missing check of the <strong>owner</strong>. <code>GET /orders/50</code> finds the order, and nobody asks whether it belongs to the visitor. Put the owner into the query, then you cannot forget it:</p>
+            <pre><code>SELECT * FROM orders WHERE id = $1 AND user_id = $2</code></pre>
+            <p>Answer 404 for foreign things. A 403 would confirm that they exist.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Reading a token without checking it:</strong> <code>decodeJwt</code> is not a check.</li>
+            <li><strong>No fixed list of algorithms:</strong> always pass <code>algorithms</code>.</li>
+            <li><strong>Tokens that live for weeks:</strong> a stolen one works all that time.</li>
+            <li><strong>Reading the role from the request body or the browser:</strong> it comes from the session or a checked token.</li>
+            <li><strong>Permissions only in the page:</strong> <a href="../41-Browser-Security/index.html#hiding-is-not-protecting">hiding a button</a> protects nothing.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>An employee is dismissed. Their access token is valid for eight hours. What is the problem, and what would you change?</li>
+            <li>Write the middleware <code>requireRight("order:delete")</code>.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <p>Task 1: they can continue for up to eight hours. Use access tokens of a few minutes and delete the refresh token on the server. Or use sessions, which end immediately.</p>
+                <p>Task 2:</p>
+                <pre><code>const requireRight = (right) =&gt; (request, response, next) =&gt; {
+    if (!request.user) return response.status(401).json({ error: "Please log in" });
+    if (!can(request.user, right)) return response.status(403).json({ error: "Not allowed" });
+    next();
+};
+
+app.delete("/orders/:id", requireRight("order:delete"), deleteOrder);</code></pre>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Can the owner of a JWT read its content?</summary>
+                <p>Yes, anybody can. The signature only prevents changes.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does your app get from Google first: the password, a code or a token?</summary>
+                <p>A code, which your server exchanges for tokens. It never sees the password.</p>
+            </details>
+            <details class="quiz">
+                <summary>A visitor opens <code>/orders/51</code>, which belongs to somebody else. What should happen?</summary>
+                <p>The server answers 404, because the query also asks for the owner.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A JWT can be read by all and changed by none. Prefer sessions for websites. With OAuth, another service does the login. Check rights and owners on the server, in every request.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="one-key-or-two">One key or two?</h3>
+            <p><code>HS256</code> signs and checks with the same secret, so everybody who can check can also create tokens. <code>RS256</code>, <code>ES256</code> and <code>EdDSA</code> use a private key for signing and a public one for checking. The public keys are published at an address called <strong>JWKS</strong>. This suits several services.</p>
+            <h3 id="fields-of-a-token">Fields of a token</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Field</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>sub</code></td>
+            <td>Whom it describes</td>
+            </tr>
+            <tr>
+            <td><code>iss</code></td>
+            <td>Who issued it</td>
+            </tr>
+            <tr>
+            <td><code>aud</code></td>
+            <td>For whom it is meant. Check it, otherwise a token for another app works at yours</td>
+            </tr>
+            <tr>
+            <td><code>exp</code>, <code>iat</code></td>
+            <td>Expires, issued. In seconds, not in milliseconds</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="more-than-roles">More than roles</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Model</th>
+            <th scope="col">The decision depends on</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><strong>RBAC</strong></td>
+            <td>The role</td>
+            </tr>
+            <tr>
+            <td><strong>ABAC</strong></td>
+            <td>Properties: "only during working hours, only the own department"</td>
+            </tr>
+            <tr>
+            <td><strong>ReBAC</strong></td>
+            <td>Relations: "may read because the folder was shared"</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Start with roles and owners.</p>
+            <h3 id="keys-for-programs">Keys for programs</h3>
+            <p>Programs without a person use <strong>API keys</strong>. Create them at random, show them once, store only their hash, and give each one a name, few rights and an end date.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../68-Passwords-and-Sessions/index.html">← Previous: Passwords and Sessions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../70-Securing-a-Server/index.html">Next: Securing a Server →</a>
+        </nav>
+    </footer>
+</body>
+</html>
