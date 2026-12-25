@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Know document databases and libraries that write SQL for you.">
+    <title>NoSQL and ORMs | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html" aria-current="page">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../65-PostgreSQL-in-Practice/index.html">← Previous: PostgreSQL in Practice</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../67-Project-Structure/index.html">Next: Project Structure →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 66 of 79 · Server · Advanced</p>
+        <h1>NoSQL and ORMs</h1>
+        <p class="lead">Know document databases and libraries that write SQL for you.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#not-every-database-has-tables">Not every database has tables</a></li>
+                <li><a href="#the-same-data-in-two-ways">The same data in two ways</a></li>
+                <li><a href="#work-with-mongodb">Work with MongoDB</a></li>
+                <li><a href="#sql-without-writing-sql">SQL without writing SQL</a></li>
+                <li><a href="#what-should-you-choose">What should you choose?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Compare relational and document databases.</li>
+            <li>Use a query library with tables described in JavaScript.</li>
+            <li>Decide what your project needs.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="not-every-database-has-tables">Not every database has tables</h2>
+            <p><strong>NoSQL</strong> is a name for all databases that work differently:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Kind</th>
+            <th scope="col">Stores</th>
+            <th scope="col">Example</th>
+            <th scope="col">Typical use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Document</td>
+            <td>Objects similar to JSON</td>
+            <td>MongoDB</td>
+            <td>Content with changing forms</td>
+            </tr>
+            <tr>
+            <td>Key and value</td>
+            <td>One value for each name</td>
+            <td>Redis</td>
+            <td><a href="../74-Caching/index.html">Cache</a>, sessions</td>
+            </tr>
+            <tr>
+            <td>Search</td>
+            <td>Texts with an index of words</td>
+            <td>Elasticsearch, OpenSearch</td>
+            <td>Search fields</td>
+            </tr>
+            <tr>
+            <td>Graph</td>
+            <td>Points and connections</td>
+            <td>Neo4j</td>
+            <td>Networks, recommendations</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="the-same-data-in-two-ways">The same data in two ways</h2>
+            <p>In PostgreSQL, an order is spread over tables. In MongoDB, it is one document:</p>
+            <pre><code>{
+    _id: "665f…",
+    customer: { name: "Adithya", city: "Hyderabad" },
+    items: [
+        { dish: "Dosa", price: 60, amount: 2 },
+        { dish: "Tea", price: 20, amount: 1 }
+    ]
+}</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">Tables</th>
+            <th scope="col">Documents</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Reading a complete order</td>
+            <td>Several tables with <code>JOIN</code></td>
+            <td>One step</td>
+            </tr>
+            <tr>
+            <td>Changing the name of a dish everywhere</td>
+            <td>One row</td>
+            <td>Many documents</td>
+            </tr>
+            <tr>
+            <td>Structure</td>
+            <td>Checked by the database</td>
+            <td>Free. Your program must check it</td>
+            </tr>
+            <tr>
+            <td>Questions that nobody planned</td>
+            <td>Easy</td>
+            <td>Harder</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The rule for documents: put together what is read together, and what belongs to one owner. A list that grows without an end does not belong into a document. The limit is 16 MB.</p>
+        </section>
+
+        <section>
+            <h2 id="work-with-mongodb">Work with MongoDB</h2>
+            <pre><code>import { MongoClient } from "mongodb";
+
+const client = new MongoClient(process.env.MONGODB_URL);
+const orders = client.db("cafe").collection("orders");
+
+await orders.insertOne({ dish: "Dosa", amount: 2, open: true });
+
+const open = await orders.find({ open: true }).sort({ amount: -1 }).limit(10).toArray();
+await orders.updateOne({ dish: "Dosa" }, { $set: { open: false } });
+await orders.deleteMany({ open: false });
+
+await client.close();</code></pre>
+            <p>Injection exists here too. If <code>request.body.name</code> is the object <code>{ "$ne": null }</code>, then <code>find({ name: request.body.name })</code> matches everybody. <a href="../63-Validation-and-Errors/index.html">Check</a> that the value is a text.</p>
+            <p><strong>Mongoose</strong> is a popular library on top. It adds schemas, checks and relations between documents.</p>
+        </section>
+
+        <section>
+            <h2 id="sql-without-writing-sql">SQL without writing SQL</h2>
+            <p>An <strong>ORM</strong> (for relational databases) or <strong>ODM</strong> (for documents) translates between objects and rows. You describe the tables once and get functions, suggestions in the editor and safe placeholders. This example uses <strong>Drizzle</strong>, which stays close to SQL:</p>
+            <figure class="demo">
+                <figcaption>Tables described in JavaScript</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "drizzle-orm": "^0.45.0", "pg": "^8.0.0" }
+}</code></pre>
+                <p class="label">schema.js</p>
+                <pre class="js"><code>import { integer, pgTable, text } from "drizzle-orm/pg-core";
+
+export const drinks = pgTable("drinks", {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    name: text().notNull(),
+    price: integer().notNull()
+});</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { asc, lt } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import pg from "pg";
+import { drinks } from "./schema.js";
+
+const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const db = drizzle(pool);
+
+await pool.query(`
+    DROP TABLE IF EXISTS drinks;
+    CREATE TABLE drinks (
+        id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        name text NOT NULL,
+        price integer NOT NULL
+    );
+`);
+
+await db.insert(drinks).values([
+    { name: "Tea", price: 20 },
+    { name: "Lassi", price: 50 },
+    { name: "Coffee", price: 30 }
+]);
+
+const query = db.select().from(drinks).where(lt(drinks.price, 40)).orderBy(asc(drinks.name));
+
+console.log(query.toSQL().sql);
+console.log(await query);
+await pool.end();</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">Terminal: <code>node --env-file=.env main.js</code></p>
+                <pre class="output">select "id", "name", "price" from "drinks" where "drinks"."price" &lt; $1 order by "drinks"."name" asc
+[
+  { id: 3, name: 'Coffee', price: 30 },
+  { id: 1, name: 'Tea', price: 20 }
+]</pre>
+                <p>The files are in <code>examples/01-drizzle</code>.</p>
+            </figure>
+            <p>In a real project, the tool <code>drizzle-kit</code> creates the <a href="../65-PostgreSQL-in-Practice/index.html#change-the-structure">migrations</a> from <code>schema.js</code>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Library</th>
+            <th scope="col">Character</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><strong>Prisma</strong></td>
+            <td>A schema file of its own, very comfortable, creates the code for you</td>
+            </tr>
+            <tr>
+            <td><strong>Drizzle</strong></td>
+            <td>Tables in JavaScript or TypeScript, close to SQL</td>
+            </tr>
+            <tr>
+            <td><strong>Sequelize</strong></td>
+            <td>Older, classes and models, many existing projects</td>
+            </tr>
+            <tr>
+            <td><strong>Kysely</strong></td>
+            <td>Only builds queries, with exact types</td>
+            </tr>
+            <tr>
+            <td><strong>Mongoose</strong></td>
+            <td>For MongoDB</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="what-should-you-choose">What should you choose?</h2>
+            <ol>
+            <li>Start with a relational database, usually PostgreSQL. It fits most projects, and with the type <code>jsonb</code> it also stores free objects.</li>
+            <li>Learn SQL first. An ORM saves writing, but not understanding. When a query is slow, you must read what it really sends.</li>
+            <li>Choose another database when you can name the reason, not because it is modern.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>"NoSQL is faster":</strong> for what? Measure your own queries.</li>
+            <li><strong>Documents that refer to each other everywhere:</strong> you then rebuild a relational database by hand.</li>
+            <li><strong>Queries in a loop:</strong> ORMs hide the <a href="../65-PostgreSQL-in-Practice/index.html#in-depth">N+1 problem</a> well. Turn on the log of all queries while you develop.</li>
+            <li><strong>Raw SQL inside an ORM with template literals:</strong> the danger of <a href="../64-SQL-Basics/index.html#never-build-sql-from-text">injection</a> is back.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>Which kind of database fits, and why?</p>
+            <ol>
+            <li>A bank with accounts and transfers</li>
+            <li>Product descriptions, where shoes have sizes and books have authors</li>
+            <li>How often each page was visited in the last minute</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <ol>
+                <li>Relational. Transactions and strict rules are the most important thing.</li>
+                <li>Documents fit, and PostgreSQL with a <code>jsonb</code> column fits as well, next to normal columns for name and price.</li>
+                <li>Key and value, such as Redis: small numbers that change very often and may disappear.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What belongs together in one document?</summary>
+                <p>What is read together and has one owner.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does an ORM do?</summary>
+                <p>It translates between objects in your program and rows in the database.</p>
+            </details>
+            <details class="quiz">
+                <summary>Does an ORM replace knowledge of SQL?</summary>
+                <p>No. You need it to find slow or wrong queries.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Relational databases fit most projects. Document databases suit data that is read as a whole. ORMs save work, as long as you know what they send.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="jsonb-in-postgresql">jsonb in PostgreSQL</h3>
+            <p><code>data-&gt;&gt;'size'</code> reads a field as text, <code>data @&gt; '{"color": "gold"}'</code> searches, and a <code>GIN</code> index makes this fast. That often makes a second database unnecessary.</p>
+            <h3 id="consistency">Consistency</h3>
+            <p>A database on several computers must choose when their connection breaks: refuse answers, or give perhaps old ones. This is the core of the <strong>CAP theorem</strong>. Many NoSQL systems let you choose for each query. "Eventually consistent" means: all copies will agree, but not immediately.</p>
+            <h3 id="transactions-in-mongodb">Transactions in MongoDB</h3>
+            <p>A change of one document is always complete or not done at all. For several documents, MongoDB has transactions too. If you need them all the time, your data is probably relational.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../65-PostgreSQL-in-Practice/index.html">← Previous: PostgreSQL in Practice</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../67-Project-Structure/index.html">Next: Project Structure →</a>
+        </nav>
+    </footer>
+</body>
+</html>
