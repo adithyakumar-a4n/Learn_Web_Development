@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accept only good data, and answer mistakes in a helpful way.">
+    <title>Validation and Errors | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html" aria-current="page">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../62-REST-API-Design/index.html">← Previous: REST API Design</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../64-SQL-Basics/index.html">Next: SQL Basics →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 63 of 79 · Server · Intermediate</p>
+        <h1>Validation and Errors</h1>
+        <p class="lead">Accept only good data, and answer mistakes in a helpful way.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#check-at-the-border">Check at the border</a></li>
+                <li><a href="#describe-data-with-a-schema">Describe data with a schema</a></li>
+                <li><a href="#values-from-the-address">Values from the address</a></li>
+                <li><a href="#two-kinds-of-errors">Two kinds of errors</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Check all input at the border of your program.</li>
+            <li>Describe data with a schema.</li>
+            <li>Separate expected errors from bugs.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="check-at-the-border">Check at the border</h2>
+            <p>Everything from outside is unknown: the body, the address, headers, answers of other APIs, files. Check it <strong>once</strong>, where it enters. After that, the rest of your program can rely on it.</p>
+            <p>A check in the browser is not enough. It is comfortable for the visitor, but anybody can send requests without your page.</p>
+            <p>By hand it looks like this:</p>
+            <figure class="demo">
+                <figcaption>Checks by hand</figcaption>
+                <p class="label">check.js</p>
+                <pre class="js"><code>export function checkDish(input) {
+    const fields = {};
+    const name = typeof input?.name === "string" ? input.name.trim() : "";
+    const price = input?.price;
+
+    if (name === "" || name.length &gt; 60) fields.name = "1 to 60 characters";
+    if (!Number.isInteger(price) || price &lt;= 0) fields.price = "A whole number greater than 0";
+
+    if (Object.keys(fields).length &gt; 0) return { ok: false, fields };
+    return { ok: true, data: { name, price } };
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { checkDish } from "./check.js";
+
+console.log(checkDish({ name: " Dosa ", price: 60, isAdmin: true }));
+console.log(checkDish({ price: "60" }));
+console.log(checkDish(null));</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">{ ok: true, data: { name: 'Dosa', price: 60 } }
+{
+  ok: false,
+  fields: {
+    name: '1 to 60 characters',
+    price: 'A whole number greater than 0'
+  }
+}
+{
+  ok: false,
+  fields: {
+    name: '1 to 60 characters',
+    price: 'A whole number greater than 0'
+  }
+}</pre>
+                <p>The files are in <code>examples/01-by-hand</code>.</p>
+            </figure>
+            <p>Three details matter:</p>
+            <ul>
+            <li>It reports <strong>all</strong> mistakes at once, not only the first.</li>
+            <li>It returns a <strong>new</strong> object with only the known fields. <code>isAdmin</code> is gone.</li>
+            <li>It survives <code>null</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="describe-data-with-a-schema">Describe data with a schema</h2>
+            <p>For larger data, a library is shorter and safer. <strong>Zod</strong> is popular: you describe what is right, and <code>safeParse</code> checks it.</p>
+            <figure class="demo">
+                <figcaption>A schema with Zod</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "zod": "^4.0.0" }
+}</code></pre>
+                <p class="label">schema.js</p>
+                <pre class="js"><code>import { z } from "zod";
+
+export const Dish = z.object({
+    name: z.string().trim().min(1, "The name is missing").max(60),
+    price: z.int().positive("The price must be greater than 0"),
+    tags: z.array(z.string()).max(5).default([])
+});</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { z } from "zod";
+import { Dish } from "./schema.js";
+
+const good = Dish.safeParse({ name: " Dosa ", price: 60, isAdmin: true });
+console.log(good.data);
+
+const bad = Dish.safeParse({ name: "", price: -5 });
+console.log(z.flattenError(bad.error).fieldErrors);</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">{ name: 'Dosa', price: 60, tags: [] }
+{
+  name: [ 'The name is missing' ],
+  price: [ 'The price must be greater than 0' ]
+}</pre>
+                <p>The files are in <code>examples/02-zod</code>.</p>
+            </figure>
+            <p>Unknown fields are removed. Missing ones get their default.</p>
+        </section>
+
+        <section>
+            <h2 id="values-from-the-address">Values from the address</h2>
+            <p>Parameters and queries are always text. Convert and check them in one step:</p>
+            <pre><code>const Query = z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20)
+});</code></pre>
+        </section>
+
+        <section>
+            <h2 id="two-kinds-of-errors">Two kinds of errors</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">Expected</th>
+            <th scope="col">A bug</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Example</td>
+            <td>Wrong input, not found, no permission</td>
+            <td>A misspelt name, no database</td>
+            </tr>
+            <tr>
+            <td>Whose turn?</td>
+            <td>The visitor can change something</td>
+            <td>You must repair something</td>
+            </tr>
+            <tr>
+            <td>Status</td>
+            <td>4xx</td>
+            <td>5xx</td>
+            </tr>
+            <tr>
+            <td>Answer</td>
+            <td>Say exactly what is wrong</td>
+            <td>Say only that something went wrong</td>
+            </tr>
+            <tr>
+            <td>Log</td>
+            <td>Usually not needed</td>
+            <td>With all details</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A class of your own marks the expected ones:</p>
+            <figure class="demo">
+                <figcaption>A complete example</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "express": "^5.0.0", "zod": "^4.0.0" }
+}</code></pre>
+                <p class="label">errors.js</p>
+                <pre class="js"><code>export class HttpError extends Error {
+    constructor(status, message, fields) {
+        super(message);
+        this.status = status;
+        this.fields = fields;
+    }
+}</code></pre>
+                <p class="label">validate.js</p>
+                <pre class="js"><code>import { z } from "zod";
+import { HttpError } from "./errors.js";
+
+export const validate = (schema) =&gt; (request, response, next) =&gt; {
+    const result = schema.safeParse(request.body);
+    if (!result.success) {
+        const { fieldErrors } = z.flattenError(result.error);
+        throw new HttpError(422, "Please check the fields.", fieldErrors);
+    }
+    request.body = result.data;
+    next();
+};</code></pre>
+                <p class="label">server.js</p>
+                <pre class="js"><code>import express from "express";
+import { z } from "zod";
+import { HttpError } from "./errors.js";
+import { validate } from "./validate.js";
+
+const Dish = z.object({ name: z.string().min(1), price: z.int().positive() });
+const dishes = new Map();
+const app = express();
+app.use(express.json());
+
+app.post("/dishes", validate(Dish), (request, response) =&gt; {
+    const { name } = request.body;
+    if (dishes.has(name)) throw new HttpError(409, `${name} already exists.`);
+    dishes.set(name, request.body);
+    response.status(201).json(request.body);
+});
+
+app.use((error, request, response, next) =&gt; {
+    const expected = error.status &gt;= 400 &amp;&amp; error.status &lt; 500;
+    if (!expected) console.error(error);
+    response.status(expected ? error.status : 500).json({
+        error: expected ? error.message : "Something went wrong.",
+        fields: error.fields
+    });
+});
+
+app.listen(4000, () =&gt; console.log("Ready"));</code></pre>
+                <p class="label">ask.js</p>
+                <pre class="js"><code>async function send(body) {
+    const response = await fetch("http://localhost:4000/dishes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body
+    });
+    console.log(response.status, await response.json());
+}
+
+await send(`{ "name": "Dosa", "price": 60 }`);
+await send(`{ "name": "Dosa", "price": 70 }`);
+await send(`{ "name": "Vada", "price": "cheap" }`);
+await send(`{ oops`);</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">First terminal: <code>node server.js</code></p>
+                <pre class="output">Ready</pre>
+                <p class="label">Second terminal: <code>node ask.js</code></p>
+                <pre class="output">201 { name: 'Dosa', price: 60 }
+409 { error: 'Dosa already exists.' }
+422 {
+  error: 'Please check the fields.',
+  fields: { price: [ 'Invalid input: expected number, received string' ] }
+}
+400 {
+  error: "Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+}</pre>
+                <p>The files are in <code>examples/03-complete</code>.</p>
+            </figure>
+            <p>The routes contain no error handling at all. They only <code>throw</code>, and one place answers.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>Object.assign(user, request.body)</code>:</strong> the visitor can set any field, such as <code>role</code>. This is called <strong>mass assignment</strong>. Take only checked fields.</li>
+            <li><strong>Repairing wrong input quietly:</strong> <code>Number(value) || 0</code> turns "ten" into 0. Refuse it.</li>
+            <li><strong>Sending <code>error.message</code> for every error:</strong> it can reveal tables, paths or passwords.</li>
+            <li><strong>Catching an error and doing nothing:</strong> the problem disappears from view, not from the program.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>Write a schema for a table booking: a name, 1 to 12 guests, a date in the form 2026-12-31, and an optional note of at most 200 characters.</p>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <figure class="demo">
+                    <figcaption>Practice answer</figcaption>
+                    <p class="label">package.json</p>
+                    <pre><code>{
+    "type": "module",
+    "dependencies": { "zod": "^4.0.0" }
+}</code></pre>
+                    <p class="label">main.js</p>
+                    <pre class="js"><code>import { z } from "zod";
+
+const Booking = z.object({
+    name: z.string().trim().min(1),
+    guests: z.int().min(1).max(12),
+    date: z.iso.date(),
+    note: z.string().max(200).optional()
+});
+
+const good = { name: "Adithya", guests: 4, date: "2026-12-31" };
+
+console.log(Booking.safeParse(good).success);
+console.log(Booking.safeParse({ ...good, date: "2026-02-31" }).success);</code></pre>
+                    <p class="label">Terminal: <code>npm install</code></p>
+                    <p class="label">Terminal: <code>node main.js</code></p>
+                    <pre class="output">true
+false</pre>
+                    <p>The files are in <code>examples/04-practice</code>.</p>
+                </figure>
+                <p>31 February does not exist, and <code>z.iso.date()</code> notices it. Whether the date lies in the future and the restaurant is open is a rule of your business. Check it separately.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Where should input be checked?</summary>
+                <p>At the border, once, before the rest of the program uses it.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why return a new object with only the known fields?</summary>
+                <p>So that a visitor cannot slip in fields such as <code>isAdmin</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the visitor learn about a bug?</summary>
+                <p>Only that something went wrong. The details go to the log.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Check everything at the border, with a schema. Take only known fields. Throw expected errors with a status, answer them in one place, and keep the details of bugs to yourself.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="check-again-in-the-database">Check again in the database</h3>
+            <p>Rules such as <code>NOT NULL</code>, <code>UNIQUE</code> and <code>CHECK</code> are the last border. Only the database can prevent two requests at the same moment from creating the same name. Turn its error into a 409.</p>
+            <h3 id="clean-or-refuse">Clean or refuse?</h3>
+            <p><strong>Validation</strong> refuses bad data. <strong>Sanitizing</strong> changes it, for example by removing spaces. Do not remove <code>&lt;</code> and <code>&gt;</code> when you save. Store what was written, and make it safe where it is <a href="../41-Browser-Security/index.html#cross-site-scripting">shown</a>.</p>
+            <h3 id="errors-that-nobody-caught">Errors that nobody caught</h3>
+            <pre><code>process.on("uncaughtException", (error) =&gt; {
+    console.error(error);
+    process.exit(1);
+});</code></pre>
+            <p>After such an error, nobody knows the state of the program. Write it down, stop, and let the <a href="../78-Deployment/index.html">process manager</a> start it again. Node.js also stops after an unhandled rejected promise.</p>
+            <h3 id="patterns-that-freeze-a-server">Patterns that freeze a server</h3>
+            <p>A careless <a href="../18-Regular-Expressions/index.html">regular expression</a> can take minutes for a certain text. Since one thread serves everybody, all visitors wait. Limit the length first, and prefer simple checks.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../62-REST-API-Design/index.html">← Previous: REST API Design</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../64-SQL-Basics/index.html">Next: SQL Basics →</a>
+        </nav>
+    </footer>
+</body>
+</html>
