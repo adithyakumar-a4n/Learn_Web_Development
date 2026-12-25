@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How HTML loads scripts and other files, in which order, and what to show when scripts do not run.">
+    <title>Scripts and HTML Resources | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html" aria-current="page">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../13-Embedded-Content-and-SVG/index.html">← Previous: Embedded Content and SVG</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../15-Accessibility/index.html">Next: Accessibility →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 14 of 16 · Advanced</p>
+        <h1>Scripts and HTML Resources</h1>
+        <p class="lead">How HTML loads scripts and other files, in which order, and what to show when scripts do not run.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#what-is-html-and-what-is-javascript">What is HTML and what is JavaScript?</a></li>
+                <li><a href="#external-scripts">External scripts</a></li>
+                <li><a href="#defer-and-async">defer and async</a></li>
+                <li><a href="#module-scripts">Module scripts</a></li>
+                <li><a href="#noscript">noscript</a></li>
+                <li><a href="#template">template</a></li>
+                <li><a href="#choosing-a-loading-strategy">Choosing a loading strategy</a></li>
+                <li><a href="#tell-the-browser-what-comes-next">Tell the browser what comes next</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Identify the HTML script elements and attributes separately from JavaScript implementation code.</li>
+        <li>Choose defer, async, and module loading based on script dependencies.</li>
+        <li>Use noscript and template for progressive enhancement and reusable markup.</li>
+        <li>Explain custom elements and Shadow DOM without assuming they provide accessibility automatically.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;p&gt;This paragraph is plain HTML.&lt;/p&gt;
+&lt;noscript&gt;
+    &lt;p&gt;You see this only when JavaScript is off.&lt;/p&gt;
+&lt;/noscript&gt;
+&lt;template&gt;
+    &lt;p&gt;You never see this until a script copies it.&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="70" srcdoc="&lt;p&gt;This paragraph is plain HTML.&lt;/p&gt;&#10;&lt;noscript&gt;&#10;    &lt;p&gt;You see this only when JavaScript is off.&lt;/p&gt;&#10;&lt;/noscript&gt;&#10;&lt;template&gt;&#10;    &lt;p&gt;You never see this until a script copies it.&lt;/p&gt;&#10;&lt;/template&gt;"></iframe>
+            <p><strong>Try it:</strong> Move the paragraph out of the <code>&lt;template&gt;</code>. Now it appears. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="what-is-html-and-what-is-javascript">What is HTML and what is JavaScript?</h2>
+            <p>This topic teaches the HTML elements and attributes that connect a document to scripts or reusable markup. Some of the behaviour is supplied by the browser, and some requires JavaScript. Keep those responsibilities separate:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Concept</th>
+            <th scope="col">What belongs in the HTML lesson</th>
+            <th scope="col">Where the behaviour comes from</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>script</code></td>
+            <td>The HTML element and attributes such as <code>src</code>, <code>type</code>, <code>async</code>, and <code>defer</code>.</td>
+            <td>The browser fetches and runs the referenced script.</td>
+            </tr>
+            <tr>
+            <td><code>async</code></td>
+            <td>An HTML boolean attribute on an external classic or module script.</td>
+            <td>The browser executes the script or module graph when it is ready; execution order relative to other async scripts is not guaranteed.</td>
+            </tr>
+            <tr>
+            <td><code>defer</code></td>
+            <td>An HTML boolean attribute for an external classic script.</td>
+            <td>The browser executes it after parsing, in document order, before <code>DOMContentLoaded</code>. Module scripts are deferred by default; <code>defer</code> does not change their behaviour.</td>
+            </tr>
+            <tr>
+            <td><code>type="module"</code></td>
+            <td>The script element's module configuration.</td>
+            <td>JavaScript module semantics, including imports and exports; modules are deferred by default.</td>
+            </tr>
+            <tr>
+            <td><code>noscript</code></td>
+            <td>An HTML element for fallback content when scripting is unavailable or disabled.</td>
+            <td>The browser decides when its contents are relevant.</td>
+            </tr>
+            <tr>
+            <td><code>template</code></td>
+            <td>An HTML element whose contents are inert in the document.</td>
+            <td>JavaScript clones and inserts the template content when needed.</td>
+            </tr>
+            <tr>
+            <td>Custom elements</td>
+            <td>Recognize the custom-element naming convention and where an element appears in markup.</td>
+            <td>JavaScript defines and registers the element and its lifecycle behaviour.</td>
+            </tr>
+            <tr>
+            <td>Shadow DOM</td>
+            <td>Recognize that a component may have an encapsulated shadow tree.</td>
+            <td>Usually JavaScript, with <code>attachShadow()</code>. HTML can also declare one with <code>&lt;template shadowrootmode="open"&gt;</code>. This is an advanced Web Components topic.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Learning boundary:</strong> Be able to read and write the HTML markup and explain what each attribute requests. Treat JavaScript syntax, module code, custom-element classes, DOM manipulation, and Shadow DOM APIs as related implementation knowledge. You do not need to master those APIs to understand the HTML elements and attributes in this topic.</p>
+            <h3>Expected depth</h3>
+            <ul>
+            <li><strong>Learn as HTML:</strong> the <code>script</code> element and its <code>src</code>, <code>async</code>, <code>defer</code>, and <code>type="module"</code> attributes; <code>noscript</code>; and the inert <code>template</code> element.</li>
+            <li><strong>Understand browser behaviour:</strong> how <code>async</code> and <code>defer</code> affect fetching and execution, and why module scripts are deferred by default.</li>
+            <li><strong>Recognize as related JavaScript/Web Components knowledge:</strong> imports and exports, cloning template content, custom-element registration, lifecycle callbacks, and Shadow DOM.</li>
+            <li><strong>Treat as advanced:</strong> implementing custom elements and managing a shadow tree with JavaScript. These APIs extend the HTML platform; they are not extra HTML tags or prerequisites for the core script-loading concepts.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="external-scripts">External scripts</h2>
+            <p>Keep substantial JavaScript in separate files and load it with <code>src</code>.</p>
+            <pre><code>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</code></pre>
+            <p>A classic script without loading attributes can pause HTML parsing while it is fetched and executed. Place it near the end of body only when that loading behaviour is intended; prefer an explicit loading strategy for larger pages.</p>
+        </section>
+
+        <section>
+            <h2 id="defer-and-async">defer and async</h2>
+            <pre><code>&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;analytics.js&quot; async&gt;&lt;/script&gt;</code></pre>
+            <ul>
+            <li><code>defer</code>: fetches in parallel and executes after HTML parsing, before <code>DOMContentLoaded</code>; deferred classic scripts preserve document order.</li>
+            <li><code>async</code>: fetches in parallel and executes as soon as available; execution order is not guaranteed. Use it for independent scripts.</li>
+            <li>Both attributes have no effect on inline classic scripts without <code>src</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="module-scripts">Module scripts</h2>
+            <pre><code>&lt;script type=&quot;module&quot; src=&quot;main.js&quot;&gt;&lt;/script&gt;</code></pre>
+            <p>Module scripts are deferred by default, use strict mode, have their own scope, and support <code>import</code> and <code>export</code>. They are subject to module/CORS rules; use a local development server rather than relying on opening module pages directly with <code>file://</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="noscript">noscript</h2>
+            <p><code>noscript</code> provides fallback content when scripting is disabled or unavailable in the relevant context.</p>
+            <pre><code>&lt;noscript&gt;
+  &lt;p&gt;This page's interactive features require JavaScript.&lt;/p&gt;
+&lt;/noscript&gt;</code></pre>
+            <p>Do not hide essential content behind JavaScript if it can be delivered as ordinary HTML. Progressive enhancement keeps the core experience useful.</p>
+        </section>
+
+        <section>
+            <h2 id="template">template</h2>
+            <p>The content of <code>template</code> is inert until JavaScript clones and inserts it into the document.</p>
+            <pre><code>&lt;template id=&quot;card-template&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;h2&gt;&lt;/h2&gt;
+    &lt;p&gt;&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/template&gt;
+
+&lt;div id=&quot;cards&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  const template = document.querySelector(&quot;#card-template&quot;);
+  const fragment = template.content.cloneNode(true);
+  fragment.querySelector(&quot;h2&quot;).textContent = &quot;HTML&quot;;
+  fragment.querySelector(&quot;p&quot;).textContent = &quot;Reusable content created from a template.&quot;;
+  document.querySelector(&quot;#cards&quot;).append(fragment);
+&lt;/script&gt;</code></pre>
+            <p>Use <code>textContent</code> for untrusted text rather than inserting it as HTML.</p>
+        </section>
+
+        <details class="optional">
+            <summary>Optional, for after you learn JavaScript: Custom elements and Shadow DOM</summary>
+            <p><strong>Recognition is sufficient for the core HTML lesson.</strong> Custom elements and Shadow DOM are part of the broader Web Components platform; their implementation is JavaScript, not additional HTML syntax. Read the short overview to understand what the markup represents. Treat the code below as an optional JavaScript extension.</p>
+            <p>Custom elements let developers define reusable HTML elements using JavaScript. Names must contain a hyphen.</p>
+            <pre><code>&lt;user-badge&gt;&lt;/user-badge&gt;
+&lt;script type=&quot;module&quot;&gt;
+  class UserBadge extends HTMLElement {
+    connectedCallback() {
+      this.textContent = &quot;Learning HTML&quot;;
+    }
+  }
+  customElements.define(&quot;user-badge&quot;, UserBadge);
+&lt;/script&gt;</code></pre>
+            <p>Shadow DOM provides an encapsulated DOM subtree for a component. A script can create it, or HTML can declare it by placing <code>&lt;template shadowrootmode="open"&gt;</code> inside the element. It can help isolate internal markup and styles, but it does not automatically make a component accessible. Custom controls still need correct semantics, keyboard support, focus behaviour and accessible names.</p>
+        </details>
+
+        <section>
+            <h2 id="choosing-a-loading-strategy">Choosing a loading strategy</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Need</th>
+            <th scope="col">Typical choice</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Script depends on parsed DOM and order matters</td>
+            <td><code>defer</code></td>
+            </tr>
+            <tr>
+            <td>Independent analytics or measurement script</td>
+            <td><code>async</code></td>
+            </tr>
+            <tr>
+            <td>Modern application with imports</td>
+            <td><code>type="module"</code></td>
+            </tr>
+            <tr>
+            <td>Tiny script that must run at a precise parser position</td>
+            <td>Carefully placed classic script</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="tell-the-browser-what-comes-next">Tell the browser what comes next</h2>
+            <p>The browser finds most files by itself as it reads the HTML. A <strong>resource hint</strong> tells it about a file or a website earlier.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Means</th>
+            <th scope="col">Use it for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>rel="preload"</code></td>
+            <td>Download this file now, because <strong>this</strong> page needs it soon</td>
+            <td>A font or main image that only the CSS mentions</td>
+            </tr>
+            <tr>
+            <td><code>rel="modulepreload"</code></td>
+            <td>The same, for a JavaScript module</td>
+            <td>Modules that other modules import</td>
+            </tr>
+            <tr>
+            <td><code>rel="preconnect"</code></td>
+            <td>Get ready to talk to this website</td>
+            <td>One or two other websites that you surely need, such as a font service</td>
+            </tr>
+            <tr>
+            <td><code>rel="dns-prefetch"</code></td>
+            <td>Only look up the address of this website</td>
+            <td>Other websites that you may need. Costs almost nothing</td>
+            </tr>
+            <tr>
+            <td><code>rel="prefetch"</code></td>
+            <td>Download this file when there is time, for the <strong>next</strong> page</td>
+            <td>The page most people open next. Safari does not support it</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <pre><code>&lt;link rel="preconnect" href="https://fonts.example.com" crossorigin&gt;
+&lt;link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin&gt;
+&lt;link rel="prefetch" href="checkout.html"&gt;</code></pre>
+            <p><code>preload</code> needs <code>as</code>, which says what kind of file it is. Without the correct <code>as</code>, the browser may download the file twice. Fonts also need <code>crossorigin</code>, even from your own website.</p>
+            <h3 id="what-each-hint-costs">What each hint costs</h3>
+            <p>A hint does not make the connection faster. It only changes the order, so when one file comes earlier, others come later.</p>
+            <ul>
+            <li>Measure first, in the Network panel of the developer tools. Add a hint only when you see a file that starts too late.</li>
+            <li>If you preload everything, nothing has priority.</li>
+            <li>Chrome shows a warning in the console when a preloaded file is not used soon.</li>
+            <li>A prefetched page that nobody opens wastes data.</li>
+            </ul>
+            <h3 id="say-what-is-important">Say what is important</h3>
+            <p><code>fetchpriority</code> raises or lowers the priority of one file:</p>
+            <pre><code>&lt;img src="hero.jpg" alt="Bread in the oven" width="1200" height="600" fetchpriority="high"&gt;
+&lt;script src="chat.js" defer fetchpriority="low"&gt;&lt;/script&gt;</code></pre>
+            <p>Use <code>high</code> for at most one or two files on a page. Usually that is the large image at the top.</p>
+            <h3 id="what-delays-the-page">What delays the page?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">In the HTML</th>
+            <th scope="col">While it loads</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;link rel="stylesheet"&gt;</code> in the head</td>
+            <td>Nothing is shown, so that people never see an unstyled page</td>
+            </tr>
+            <tr>
+            <td><code>&lt;link rel="stylesheet" media="print"&gt;</code></td>
+            <td>The page is shown. The file has a low priority</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script src&gt;</code></td>
+            <td>The browser stops reading the HTML until the script has run</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script src defer&gt;</code></td>
+            <td>Nothing waits. The script runs after the HTML has been read</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script src async&gt;</code></td>
+            <td>Nothing waits for the download, but reading stops while the script runs</td>
+            </tr>
+            <tr>
+            <td><code>&lt;img&gt;</code></td>
+            <td>Nothing waits. Without <code>width</code> and <code>height</code>, the page jumps when the image arrives</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="check-a-file-from-another-website">Check a file from another website</h3>
+            <p>If a script or stylesheet comes from another website, <code>integrity</code> makes sure that nobody has changed it. The browser refuses a file whose content does not match:</p>
+            <pre><code>&lt;script src="https://cdn.example.com/library.js"
+        integrity="sha384-..."
+        crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-script-loading-demo.html">Scripts and Templates — Browser Demo</a></li>
+                <li><a href="examples/02-module-script-demo.html">Module Script Demo</a></li>
+                <li><a href="examples/03-custom-element-demo.html">Custom Element and Shadow DOM Demo</a></li>
+                <li><a href="examples/04-loading-order-demo.html">Loading Order Demo</a></li>
+            </ol>
+            <p>The module example needs a local server. See <a href="../00-Getting-Started/index.html#local-server">how to run one</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Assuming <code>async</code> preserves order:</strong> it does not. Use <code>defer</code> or modules when execution depends on document order or parsed markup.</li>
+            <li><strong>Adding <code>defer</code> to an inline classic script:</strong> it has no effect without <code>src</code>.</li>
+            <li><strong>Opening module demos with <code>file://</code>:</strong> module loading is subject to browser security and CORS rules; use a local development server.</li>
+            <li><strong>Injecting untrusted strings as HTML:</strong> use <code>textContent</code> for plain text to avoid creating an injection vulnerability.</li>
+            <li><strong>Treating Shadow DOM as an accessibility solution:</strong> custom components still need semantics, names, keyboard behaviour, and focus management.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Modify <code>01-script-loading-demo.html</code> so the deferred script updates a status message only after the document has been parsed.</li>
+            <li>Add a <code>noscript</code> explanation while keeping the main article readable when JavaScript is disabled.</li>
+            <li>Extend the template example to create three cards from an array. Use <code>textContent</code> for plain text values.</li>
+            <li>Change the module example to export a second function and import it into <code>main.js</code>.</li>
+            <li><strong>Optional extension:</strong> add a second custom element with a meaningful heading and paragraph. Explain which parts are scoped by Shadow DOM and which accessibility responsibilities remain with the author. This is not required to demonstrate understanding of HTML script attributes.</li>
+            <li>Explain why <code>async</code> can be unsafe when one script depends on another, and describe a case where it is appropriate.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>When does a deferred classic script execute?</summary>
+                <p>After the HTML has been parsed, in the order the scripts appear, and before <code>DOMContentLoaded</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can async scripts execute in a different order?</summary>
+                <p>Each one runs as soon as it finishes downloading, so the fastest goes first.</p>
+            </details>
+            <details class="quiz">
+                <summary>What makes module scripts different from classic scripts?</summary>
+                <p>They are deferred by default, use strict mode, have their own scope and can import and export.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is template content rendered immediately?</summary>
+                <p>No. It stays inactive until a script copies it into the page.</p>
+            </details>
+            <details class="quiz">
+                <summary>Does Shadow DOM automatically guarantee accessibility?</summary>
+                <p>No. The author still has to provide names, keyboard support and focus handling.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>preload</code> and <code>prefetch</code>?</summary>
+                <p><code>preload</code> is for a file this page needs soon. <code>prefetch</code> is for a page that people will probably open next.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is it a bad idea to preload every file?</summary>
+                <p>A hint only changes the order. If everything comes first, nothing does.</p>
+            </details>
+            <details class="quiz">
+                <summary>When is <code>dns-prefetch</code> a better choice than <code>preconnect</code>?</summary>
+                <p>When you may need the other website but are not sure. It costs much less.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Use the simplest loading strategy that fits script dependencies. Keep core content in HTML, use templates for inert reusable markup, and treat custom elements as components that still require accessibility and testing.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../13-Embedded-Content-and-SVG/index.html">← Previous: Embedded Content and SVG</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../15-Accessibility/index.html">Next: Accessibility →</a>
+        </nav>
+    </footer>
+</body>
+</html>
