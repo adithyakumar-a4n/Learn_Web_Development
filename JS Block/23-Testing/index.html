@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Let the computer check that your code still works after every change.">
+    <title>Testing | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html" aria-current="page">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../22-npm-and-Code-Quality/index.html">← Previous: npm and Code Quality</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../24-Select-and-Change/index.html">Next: Select and Change →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 23 of 79 · Language · Intermediate</p>
+        <h1>Testing</h1>
+        <p class="lead">Let the computer check that your code still works after every change.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#why-write-tests">Why write tests?</a></li>
+                <li><a href="#your-first-test">Your first test</a></li>
+                <li><a href="#when-a-test-fails">When a test fails</a></li>
+                <li><a href="#three-steps">Three steps</a></li>
+                <li><a href="#what-should-i-test">What should I test?</a></li>
+                <li><a href="#repair-a-mistake-with-a-test">Repair a mistake with a test</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Write a test and run it.</li>
+            <li>Arrange a test in three clear steps.</li>
+            <li>Choose which cases are worth testing.</li>
+            <li>Repair a mistake with a test first.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="why-write-tests">Why write tests?</h2>
+            <p>So far you have checked your code by looking at the console. That works once. After the next change you would have to look at everything again. A <strong>test</strong> is a small program that checks another one, as often as you like, in a second.</p>
+        </section>
+
+        <section>
+            <h2 id="your-first-test">Your first test</h2>
+            <p>Node.js has a test tool built in, so there is nothing to install. Tests import the code, call it, and compare the result with what you expect:</p>
+            <figure class="demo">
+                <figcaption>A price and its test</figcaption>
+                <p class="label">price.js</p>
+                <pre class="js"><code>export function priceAfterDiscount(price, percent) {
+    return price - (price * percent) / 100;
+}</code></pre>
+                <p class="label">price.test.js</p>
+                <pre class="js"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { priceAfterDiscount } from "./price.js";
+
+test("takes 20 percent off", () =&gt; {
+    assert.equal(priceAfterDiscount(500, 20), 400);
+});
+
+test("changes nothing for 0 percent", () =&gt; {
+    assert.equal(priceAfterDiscount(500, 0), 500);
+});</code></pre>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ takes 20 percent off
+✔ changes nothing for 0 percent
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/01-first-test</code>.</p>
+            </figure>
+            <ul>
+            <li><code>test</code> gets a description and a function.</li>
+            <li><code>assert.equal(actual, expected)</code> fails when the two values differ.</li>
+            <li><code>node --test</code> finds all files that end in <code>.test.js</code> and runs them. The output in this lesson is slightly shortened.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="when-a-test-fails">When a test fails</h2>
+            <p>Here the function forgets to divide by 100:</p>
+            <figure class="demo">
+                <figcaption>A failing test</figcaption>
+                <p class="label">price.js</p>
+                <pre class="js"><code>export function priceAfterDiscount(price, percent) {
+    return price - price * percent;
+}</code></pre>
+                <p class="label">price.test.js</p>
+                <pre class="js"><code>import assert from "node:assert/strict";
+import { priceAfterDiscount } from "./price.js";
+
+try {
+    assert.equal(priceAfterDiscount(500, 20), 400);
+} catch (error) {
+    console.log(error.message);
+}</code></pre>
+                <p class="label">Terminal: <code>node price.test.js</code></p>
+                <pre class="output">Expected values to be strictly equal:
+
+-9500 !== 400</pre>
+                <p>The files are in <code>examples/02-failing-test</code>.</p>
+            </figure>
+            <p>The message shows both values: what the function gave, and what you expected. That is usually enough to find the mistake. In a real test you do not need <code>try</code>. It only keeps this output short.</p>
+        </section>
+
+        <section>
+            <h2 id="three-steps">Three steps</h2>
+            <p>A clear test has three parts: <strong>arrange</strong> the data, <strong>act</strong>, and <strong>assert</strong>:</p>
+            <figure class="demo">
+                <figcaption>Arrange, act, assert</figcaption>
+                <p class="label">cart.js</p>
+                <pre class="js"><code>export function addItem(cart, item) {
+    return [...cart, item];
+}</code></pre>
+                <p class="label">cart.test.js</p>
+                <pre class="js"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { addItem } from "./cart.js";
+
+test("adds an item without changing the old cart", () =&gt; {
+    const cart = ["tea"];
+
+    const result = addItem(cart, "cake");
+
+    assert.deepEqual(result, ["tea", "cake"]);
+    assert.deepEqual(cart, ["tea"]);
+});</code></pre>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ adds an item without changing the old cart
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/03-three-steps</code>.</p>
+            </figure>
+            <p>Use <code>deepEqual</code> for arrays and objects. It compares their content, while <code>equal</code> works like <code>===</code>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Write</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Same value</td>
+            <td><code>assert.equal(a, b)</code></td>
+            </tr>
+            <tr>
+            <td>Same content</td>
+            <td><code>assert.deepEqual(a, b)</code></td>
+            </tr>
+            <tr>
+            <td>Something is true</td>
+            <td><code>assert.ok(value)</code></td>
+            </tr>
+            <tr>
+            <td>A function throws an error</td>
+            <td><code>assert.throws(() =&gt; divide(1, 0))</code></td>
+            </tr>
+            <tr>
+            <td>A text fits a pattern</td>
+            <td><code>assert.match(text, /tea/)</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="what-should-i-test">What should I test?</h2>
+            <p>Think of the places where mistakes hide:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Case</th>
+            <th scope="col">For a list of prices</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>The normal case</td>
+            <td><code>[10, 20]</code></td>
+            </tr>
+            <tr>
+            <td>Nothing</td>
+            <td><code>[]</code></td>
+            </tr>
+            <tr>
+            <td>One</td>
+            <td><code>[10]</code></td>
+            </tr>
+            <tr>
+            <td>The limits</td>
+            <td>0, the largest allowed number</td>
+            </tr>
+            <tr>
+            <td>Wrong input</td>
+            <td>Text instead of a number</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Test <strong>what</strong> a function does, not how it does it. Then you can rewrite the inside, and the tests tell you whether it still works.</p>
+            <p>Functions that receive everything through parameters and return a result are easy to test. Functions that read the page, the clock or the network are hard. Keep the two apart.</p>
+        </section>
+
+        <section>
+            <h2 id="repair-a-mistake-with-a-test">Repair a mistake with a test</h2>
+            <ol>
+            <li>Write a test that shows the mistake. It must fail.</li>
+            <li>Repair the code until the test passes.</li>
+            <li>Keep the test. The mistake can never come back unnoticed.</li>
+            </ol>
+            <p>Writing the test <strong>before</strong> the code works for new features as well. This is called <strong>test-driven development</strong>: a failing test, the simplest code that passes, then tidying up.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>A test that cannot fail:</strong> break the code on purpose once, and see the test turn red.</li>
+            <li><strong><code>equal</code> for objects:</strong> two objects with the same content are not equal. Use <code>deepEqual</code>.</li>
+            <li><strong>Tests that need each other:</strong> every test must work alone and in any order.</li>
+            <li><strong>Too much in one test:</strong> when it fails, you do not know why.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Write <code>isLeapYear(year)</code> and tests for 2024, 2025, 1900 and 2000.</li>
+            <li>Write a test for a function that throws an error for a negative price.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <p>A leap year can be divided by 4, but not by 100, unless it can be divided by 400.</p>
+                <figure class="demo">
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">year.js</p>
+                    <pre class="js"><code>export function isLeapYear(year) {
+    return (year % 4 === 0 &amp;&amp; year % 100 !== 0) || year % 400 === 0;
+}
+
+export function checkPrice(price) {
+    if (price &lt; 0) throw new RangeError("The price cannot be negative.");
+    return price;
+}</code></pre>
+                    <p class="label">year.test.js</p>
+                    <pre class="js"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { isLeapYear, checkPrice } from "./year.js";
+
+for (const [year, expected] of [[2024, true], [2025, false], [1900, false], [2000, true]]) {
+    test(`${year} is ${expected ? "" : "not "}a leap year`, () =&gt; {
+        assert.equal(isLeapYear(year), expected);
+    });
+}
+
+test("refuses a negative price", () =&gt; {
+    assert.throws(() =&gt; checkPrice(-1), RangeError);
+});</code></pre>
+                    <p class="label">Terminal: <code>node --test</code></p>
+                    <pre class="output">✔ 2024 is a leap year
+✔ 2025 is not a leap year
+✔ 1900 is not a leap year
+✔ 2000 is a leap year
+✔ refuses a negative price
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0</pre>
+                    <p>The files are in <code>examples/04-practice</code>.</p>
+                </figure>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What are the three steps of a test?</summary>
+                <p>Arrange, act and assert.</p>
+            </details>
+            <details class="quiz">
+                <summary>When do you need deepEqual?</summary>
+                <p>For arrays and objects, to compare their content.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should you see a new test fail once?</summary>
+                <p>Otherwise you do not know whether it checks anything.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A test calls your code and compares the result with your expectation. Cover the normal case, empty input, limits and wrong input. For every mistake, write a failing test first. Then repair the code.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="asynchronous-code">Asynchronous code</h3>
+            <p>Make the test function <code>async</code>, and use <code>assert.rejects</code> for promises that should fail:</p>
+            <figure class="demo">
+                <figcaption>Test a promise</figcaption>
+                <p class="label">load.js</p>
+                <pre class="js"><code>export async function loadUser(id, getData) {
+    const user = await getData(id);
+    if (!user) throw new Error("Not found");
+    return user.name;
+}</code></pre>
+                <p class="label">load.test.js</p>
+                <pre class="js"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { loadUser } from "./load.js";
+
+test("returns the name", async () =&gt; {
+    const getData = async () =&gt; ({ name: "Adithya" });
+    assert.equal(await loadUser(1, getData), "Adithya");
+});
+
+test("fails for an unknown user", async () =&gt; {
+    await assert.rejects(loadUser(2, async () =&gt; undefined), /Not found/);
+});</code></pre>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ returns the name
+✔ fails for an unknown user
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/05-async-test</code>.</p>
+            </figure>
+            <p>Here <code>getData</code> is a parameter, so the test can pass a simple replacement instead of a real server.</p>
+            <h3 id="replacements-for-real-things">Replacements for real things</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Stub</td>
+            <td>Gives fixed answers</td>
+            </tr>
+            <tr>
+            <td>Mock or spy</td>
+            <td>Also records how it was called</td>
+            </tr>
+            <tr>
+            <td>Fake</td>
+            <td>A simple version that works, such as a list instead of a database</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>mock.fn()</code> from <code>node:test</code> records calls, and <code>mock.timers</code> controls the clock. Replace only what is slow, random or outside your program. A test full of mocks checks mostly the mocks.</p>
+            <h3 id="kinds-of-tests">Kinds of tests</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Kind</th>
+            <th scope="col">Checks</th>
+            <th scope="col">Speed</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Unit test</td>
+            <td>One function or class</td>
+            <td>Very fast</td>
+            </tr>
+            <tr>
+            <td>Integration test</td>
+            <td>Several parts together, such as code and database</td>
+            <td>Slower</td>
+            </tr>
+            <tr>
+            <td>End-to-end test</td>
+            <td>The whole program, as a person uses it</td>
+            <td>Slowest</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Write many fast tests and a few slow ones for the most important paths.</p>
+            <h3 id="useful-options">Useful options</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Command</th>
+            <th scope="col">What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>node --test --watch</code></td>
+            <td>Runs again after every change</td>
+            </tr>
+            <tr>
+            <td><code>node --test --test-name-pattern="discount"</code></td>
+            <td>Runs only some tests</td>
+            </tr>
+            <tr>
+            <td><code>node --test --experimental-test-coverage</code></td>
+            <td>Shows which lines were never run</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Coverage</strong> finds code without tests. It does not say whether the tests are good: a line can run without anyone checking its result.</p>
+            <h3 id="group-and-prepare">Group and prepare</h3>
+            <p><code>describe</code> groups tests, and <code>beforeEach</code> runs before every one of them, for example to create fresh data. Prepare only what each test really needs.</p>
+            <h3 id="random-input">Random input</h3>
+            <p><strong>Property-based tests</strong> check a rule for many random values, such as "sorting twice gives the same as sorting once". They find cases that nobody thought of. The package fast-check does this. <strong>Fuzzing</strong> sends random data to a program to see whether it crashes.</p>
+            <h3 id="other-tools">Other tools</h3>
+            <p>Vitest and Jest use the same ideas, with <code>expect(result).toBe(400)</code>. The lesson Browser Testing uses Vitest for code that needs a page.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../22-npm-and-Code-Quality/index.html">← Previous: npm and Code Quality</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../24-Select-and-Change/index.html">Next: Select and Change →</a>
+        </nav>
+    </footer>
+</body>
+</html>
