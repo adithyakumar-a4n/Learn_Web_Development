@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Move elements out of their usual place, and control what sits on top.">
+    <title>Positioning and Stacking | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html" aria-current="page">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../12-Grid/index.html">← Previous: Grid</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../14-Responsive-Design/index.html">Next: Responsive Design →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 13 of 29 · Intermediate</p>
+        <h1>Positioning and Stacking</h1>
+        <p class="lead">Move elements out of their usual place, and control what sits on top.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#five-kinds-of-position">Five kinds of position</a></li>
+                <li><a href="#relative-and-absolute-together">Relative and absolute together</a></li>
+                <li><a href="#sticky">Sticky</a></li>
+                <li><a href="#fixed">Fixed</a></li>
+                <li><a href="#what-sits-on-top">What sits on top</a></li>
+                <li><a href="#when-z-index-does-not-work">When <code>z-index</code> does not work</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Choose between the five kinds of position.</li>
+            <li>Attach a badge or label to a box.</li>
+            <li>Fix <code>z-index</code> when it seems not to work.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="five-kinds-of-position">Five kinds of position</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Keeps its space?</th>
+            <th scope="col">Placed relative to</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>static</code></td>
+            <td>Yes</td>
+            <td>Normal flow. This is the default</td>
+            </tr>
+            <tr>
+            <td><code>relative</code></td>
+            <td>Yes</td>
+            <td>Its own normal place</td>
+            </tr>
+            <tr>
+            <td><code>absolute</code></td>
+            <td>No</td>
+            <td>The nearest positioned ancestor</td>
+            </tr>
+            <tr>
+            <td><code>fixed</code></td>
+            <td>No</td>
+            <td>The browser window</td>
+            </tr>
+            <tr>
+            <td><code>sticky</code></td>
+            <td>Yes</td>
+            <td>Normal flow, until it reaches an edge while scrolling</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Move the element with <code>top</code>, <code>right</code>, <code>bottom</code> and <code>left</code>. They do nothing on <code>static</code> elements. <code>inset: 0</code> sets all four to zero.</p>
+            <p>Use flexbox or grid for layouts. Use position for things that overlap or stay in view.</p>
+        </section>
+
+        <section>
+            <h2 id="relative-and-absolute-together">Relative and absolute together</h2>
+            <p>This is the most common pattern. The parent gets <code>position: relative</code> so that the child is placed inside it.</p>
+            <figure class="demo">
+                <figcaption>A badge on a card</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;article class="card"&gt;
+    &lt;span class="badge"&gt;New&lt;/span&gt;
+    &lt;h2&gt;Night tour&lt;/h2&gt;
+    &lt;p&gt;See the city after dark.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.card {
+    position: relative; /* the badge is placed inside this box */
+    padding: 20px;
+    border: 1px solid #ddb5ba;
+}
+
+.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 12px;
+    background-color: #b3202e;
+    color: white;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A badge on a card: without this css" height="200" loading="lazy" srcdoc="&lt;article class=&quot;card&quot;&gt;&#10;    &lt;span class=&quot;badge&quot;&gt;New&lt;/span&gt;&#10;    &lt;h2&gt;Night tour&lt;/h2&gt;&#10;    &lt;p&gt;See the city after dark.&lt;/p&gt;&#10;&lt;/article&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A badge on a card: with this css" height="200" loading="lazy" srcdoc="&lt;style&gt;.card {&#10;    position: relative; /* the badge is placed inside this box */&#10;    padding: 20px;&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.badge {&#10;    position: absolute;&#10;    top: 0;&#10;    right: 0;&#10;    padding: 4px 12px;&#10;    background-color: #b3202e;&#10;    color: white;&#10;}&lt;/style&gt;&lt;article class=&quot;card&quot;&gt;&#10;    &lt;span class=&quot;badge&quot;&gt;New&lt;/span&gt;&#10;    &lt;h2&gt;Night tour&lt;/h2&gt;&#10;    &lt;p&gt;See the city after dark.&lt;/p&gt;&#10;&lt;/article&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-badge.html">Open this example</a></p>
+            </figure>
+            <p>Without <code>position: relative</code> on the card, the badge would move to the corner of the page.</p>
+        </section>
+
+        <section>
+            <h2 id="sticky">Sticky</h2>
+            <p>A sticky element scrolls normally, then stops at the distance you set.</p>
+            <figure class="demo">
+                <figcaption>A heading that stays</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="list" tabindex="0" role="region" aria-label="CSS terms"&gt;
+    &lt;h2&gt;A&lt;/h2&gt;
+    &lt;p&gt;Animation&lt;/p&gt;
+    &lt;p&gt;Attribute&lt;/p&gt;
+    &lt;p&gt;Axis&lt;/p&gt;
+    &lt;h2&gt;B&lt;/h2&gt;
+    &lt;p&gt;Block&lt;/p&gt;
+    &lt;p&gt;Border&lt;/p&gt;
+    &lt;p&gt;Breakpoint&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.list {
+    height: 180px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.list h2 {
+    position: sticky;
+    top: 0; /* required */
+    margin: 0;
+    padding: 8px;
+    background-color: #8b1e2d;
+    color: white;
+}
+
+.list p {
+    padding: 8px;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A heading that stays: without this css" height="220" loading="lazy" srcdoc="&lt;div class=&quot;list&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;CSS terms&quot;&gt;&#10;    &lt;h2&gt;A&lt;/h2&gt;&#10;    &lt;p&gt;Animation&lt;/p&gt;&#10;    &lt;p&gt;Attribute&lt;/p&gt;&#10;    &lt;p&gt;Axis&lt;/p&gt;&#10;    &lt;h2&gt;B&lt;/h2&gt;&#10;    &lt;p&gt;Block&lt;/p&gt;&#10;    &lt;p&gt;Border&lt;/p&gt;&#10;    &lt;p&gt;Breakpoint&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A heading that stays: with this css" height="220" loading="lazy" srcdoc="&lt;style&gt;.list {&#10;    height: 180px;&#10;    overflow: auto;&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.list h2 {&#10;    position: sticky;&#10;    top: 0; /* required */&#10;    margin: 0;&#10;    padding: 8px;&#10;    background-color: #8b1e2d;&#10;    color: white;&#10;}&#10;&#10;.list p {&#10;    padding: 8px;&#10;}&lt;/style&gt;&lt;div class=&quot;list&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;CSS terms&quot;&gt;&#10;    &lt;h2&gt;A&lt;/h2&gt;&#10;    &lt;p&gt;Animation&lt;/p&gt;&#10;    &lt;p&gt;Attribute&lt;/p&gt;&#10;    &lt;p&gt;Axis&lt;/p&gt;&#10;    &lt;h2&gt;B&lt;/h2&gt;&#10;    &lt;p&gt;Block&lt;/p&gt;&#10;    &lt;p&gt;Border&lt;/p&gt;&#10;    &lt;p&gt;Breakpoint&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-sticky.html">Open this example</a></p>
+            </figure>
+            <p>Scroll inside the box to see it.</p>
+        </section>
+
+        <section>
+            <h2 id="fixed">Fixed</h2>
+            <p>A fixed element stays in the same place while the page scrolls.</p>
+            <figure class="demo">
+                <figcaption>A button that stays</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p&gt;The button stays in the corner.&lt;/p&gt;
+&lt;p&gt;Scroll down.&lt;/p&gt;
+&lt;p&gt;Keep going.&lt;/p&gt;
+&lt;p&gt;It is still there.&lt;/p&gt;
+&lt;p&gt;So is this text.&lt;/p&gt;
+&lt;p&gt;This is the end.&lt;/p&gt;
+&lt;a class="top-link" href="#"&gt;Back to top&lt;/a&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.top-link {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    background-color: #1b1114;
+    color: white;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A button that stays: without this css" height="210" loading="lazy" srcdoc="&lt;p&gt;The button stays in the corner.&lt;/p&gt;&#10;&lt;p&gt;Scroll down.&lt;/p&gt;&#10;&lt;p&gt;Keep going.&lt;/p&gt;&#10;&lt;p&gt;It is still there.&lt;/p&gt;&#10;&lt;p&gt;So is this text.&lt;/p&gt;&#10;&lt;p&gt;This is the end.&lt;/p&gt;&#10;&lt;a class=&quot;top-link&quot; href=&quot;about:srcdoc#&quot;&gt;Back to top&lt;/a&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A button that stays: with this css" height="210" loading="lazy" srcdoc="&lt;style&gt;.top-link {&#10;    position: fixed;&#10;    right: 12px;&#10;    bottom: 12px;&#10;    padding: 10px 14px;&#10;    background-color: #1b1114;&#10;    color: white;&#10;}&lt;/style&gt;&lt;p&gt;The button stays in the corner.&lt;/p&gt;&#10;&lt;p&gt;Scroll down.&lt;/p&gt;&#10;&lt;p&gt;Keep going.&lt;/p&gt;&#10;&lt;p&gt;It is still there.&lt;/p&gt;&#10;&lt;p&gt;So is this text.&lt;/p&gt;&#10;&lt;p&gt;This is the end.&lt;/p&gt;&#10;&lt;a class=&quot;top-link&quot; href=&quot;about:srcdoc#&quot;&gt;Back to top&lt;/a&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-fixed.html">Open this example</a></p>
+            </figure>
+            <p>Fixed bars cover content. They take a lot of room on a small screen or when someone zooms in, so keep them short.</p>
+        </section>
+
+        <section>
+            <h2 id="what-sits-on-top">What sits on top</h2>
+            <p>Later elements cover earlier ones, and positioned elements cover ordinary ones. Change the order with <code>z-index</code>. A higher number is closer to you.</p>
+            <figure class="demo">
+                <figcaption>Change the order</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="stack"&gt;
+    &lt;div class="box one"&gt;One&lt;/div&gt;
+    &lt;div class="box two"&gt;Two&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.stack {
+    position: relative;
+    height: 150px;
+}
+
+.box {
+    position: absolute;
+    width: 110px;
+    height: 80px;
+    padding: 10px;
+    color: white;
+}
+
+.one {
+    top: 0;
+    left: 0;
+    background-color: #b3202e;
+    z-index: 2; /* above the second box */
+}
+
+.two {
+    top: 40px;
+    left: 60px;
+    background-color: #1b1114;
+    z-index: 1;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Change the order: without this css" height="190" loading="lazy" srcdoc="&lt;div class=&quot;stack&quot;&gt;&#10;    &lt;div class=&quot;box one&quot;&gt;One&lt;/div&gt;&#10;    &lt;div class=&quot;box two&quot;&gt;Two&lt;/div&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Change the order: with this css" height="190" loading="lazy" srcdoc="&lt;style&gt;.stack {&#10;    position: relative;&#10;    height: 150px;&#10;}&#10;&#10;.box {&#10;    position: absolute;&#10;    width: 110px;&#10;    height: 80px;&#10;    padding: 10px;&#10;    color: white;&#10;}&#10;&#10;.one {&#10;    top: 0;&#10;    left: 0;&#10;    background-color: #b3202e;&#10;    z-index: 2; /* above the second box */&#10;}&#10;&#10;.two {&#10;    top: 40px;&#10;    left: 60px;&#10;    background-color: #1b1114;&#10;    z-index: 1;&#10;}&lt;/style&gt;&lt;div class=&quot;stack&quot;&gt;&#10;    &lt;div class=&quot;box one&quot;&gt;One&lt;/div&gt;&#10;    &lt;div class=&quot;box two&quot;&gt;Two&lt;/div&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-z-index.html">Open this example</a></p>
+            </figure>
+            <p><code>z-index</code> works on positioned elements, and on the children of a flex or grid container.</p>
+        </section>
+
+        <section>
+            <h2 id="when-z-index-does-not-work">When <code>z-index</code> does not work</h2>
+            <p>Some elements create a <strong>stacking context</strong>: a closed group. Children can change places inside the group but cannot leave it. <code>z-index: 9999</code> in a group at level 1 still sits below another group at level 2.</p>
+            <p>These create a group:</p>
+            <ul>
+            <li>A positioned element with a <code>z-index</code> number</li>
+            <li><code>position: fixed</code> or <code>sticky</code></li>
+            <li><code>opacity</code> below 1</li>
+            <li><code>transform</code>, <code>filter</code> or <code>isolation: isolate</code></li>
+            </ul>
+            <p>To fix the order, change the <code>z-index</code> of the <strong>groups</strong>, not the child.</p>
+            <details class="more">
+                <summary>Going deeper: Containing blocks</summary>
+                <p>The box that an absolute element is placed in is its <strong>containing block</strong>. Besides positioned ancestors, an ancestor with <code>transform</code> or <code>filter</code> also becomes one. It captures <code>fixed</code> elements too, which then scroll with the page.</p>
+                <p><code>isolation: isolate</code> creates a stacking context with no other effect. It is a clean way to stop a component's <code>z-index</code> numbers from affecting the rest of the page.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>The parent is not positioned:</strong> the absolute child goes to the wrong place.</li>
+            <li><strong><code>sticky</code> does nothing:</strong> set <code>top</code>, and look for an ancestor with <code>overflow: hidden</code> or <code>auto</code>.</li>
+            <li><strong>Building whole layouts with <code>absolute</code>:</strong> text overlaps when its size changes.</li>
+            <li><strong>Huge <code>z-index</code> numbers:</strong> use small steps, such as 1, 2 and 3.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Place a caption at the bottom of a photo.</li>
+            <li>Make a page header sticky.</li>
+            <li>The label appears in the corner of the page, not the photo. Fix it.</li>
+            </ol>
+            <pre><code>.photo {
+    width: 300px;
+}
+
+.photo .label {
+    position: absolute;
+    bottom: 0;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>Add <code>position: relative;</code> to <code>.photo</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is an absolute element placed relative to?</summary>
+                <p>Its nearest positioned ancestor. If there is none, the page.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>fixed</code> and <code>sticky</code>?</summary>
+                <p><code>fixed</code> always stays in the window. <code>sticky</code> scrolls normally until it reaches its limit.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can <code>z-index: 9999</code> still be below something?</summary>
+                <p>It may be inside a stacking context that is itself lower.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Use <code>relative</code> on the parent and <code>absolute</code> on the child to attach things. Use <code>sticky</code> for headings. When <code>z-index</code> fails, look for a stacking context.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="which-box-is-an-element-placed-in">Which box is an element placed in?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Position</th>
+            <th scope="col">Containing block</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>static</code>, <code>relative</code></td>
+            <td>The nearest block that contains it</td>
+            </tr>
+            <tr>
+            <td><code>sticky</code></td>
+            <td>The same, and it sticks inside the nearest scroll container</td>
+            </tr>
+            <tr>
+            <td><code>absolute</code></td>
+            <td>The <strong>padding box</strong> of the nearest positioned ancestor</td>
+            </tr>
+            <tr>
+            <td><code>fixed</code></td>
+            <td>The window</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>For <code>absolute</code> and <code>fixed</code>, an ancestor with <code>transform</code>, <code>filter</code>, <code>perspective</code>, <code>contain: paint</code> or a matching <code>will-change</code> takes over.</p>
+            <h3 id="size-and-center-with-inset">Size and center with inset</h3>
+            <p>An absolute element with <code>inset: 0</code> and no width fills its container. Give it a size and automatic margins, and it is centered:</p>
+            <pre><code>.modal {
+    position: absolute;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+}</code></pre>
+            <h3 id="everything-that-creates-a-stacking-context">Everything that creates a stacking context</h3>
+            <ul>
+            <li>the <code>&lt;html&gt;</code> element</li>
+            <li><code>position: fixed</code> or <code>sticky</code>, or another position with a <code>z-index</code> number</li>
+            <li>a flex or grid item with a <code>z-index</code> number</li>
+            <li><code>opacity</code> below 1</li>
+            <li><code>transform</code>, <code>filter</code>, <code>backdrop-filter</code>, <code>perspective</code>, <code>clip-path</code> or <code>mask</code></li>
+            <li><code>mix-blend-mode</code> other than <code>normal</code></li>
+            <li><code>isolation: isolate</code>, <code>contain: layout</code> or <code>paint</code>, and size containers</li>
+            <li><code>will-change</code> that names one of these</li>
+            </ul>
+            <h3 id="the-order-inside-one-stacking-context">The order inside one stacking context</h3>
+            <p>From back to front:</p>
+            <ol>
+            <li>The background and border of the element itself</li>
+            <li>Children with a negative <code>z-index</code></li>
+            <li>Blocks in normal flow</li>
+            <li>Floats</li>
+            <li>Inline content, such as text</li>
+            <li>Positioned children with <code>z-index: auto</code> or <code>0</code></li>
+            <li>Children with a positive <code>z-index</code></li>
+            </ol>
+            <h3 id="the-top-layer">The top layer</h3>
+            <p>A <code>&lt;dialog&gt;</code> opened as a modal, an open popover and a full-screen element are in the <strong>top layer</strong>, above everything else. No <code>z-index</code> can cover them, and no <code>overflow</code> can cut them off. Use them for menus and dialogs, and most <code>z-index</code> problems disappear. <a href="../28-Anchor-Positioning/index.html">Lesson 28</a> uses popovers.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../12-Grid/index.html">← Previous: Grid</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../14-Responsive-Design/index.html">Next: Responsive Design →</a>
+        </nav>
+    </footer>
+</body>
+</html>
