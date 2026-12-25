@@ -1,0 +1,33 @@
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.card {
+    padding: 12px;
+    border: 1px solid #ddb5ba;
+}
+
+.card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* only cards that contain an image */
+.card:has(img) {
+    background-color: #1b1114;
+    color: white;
+}
+
+.choice {
+    display: block;
+    margin-top: 12px;
+    padding: 10px;
+}
+
+/* the label, while its checkbox is ticked */
+.choice:has(:checked) {
+    background-color: #fbe3e5;
+}

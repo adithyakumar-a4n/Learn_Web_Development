@@ -1,0 +1,4 @@
+a[href$=".pdf"] {
+    color: #a3192b;
+    font-weight: bold;
+}
