@@ -1,0 +1,21 @@
+.status {
+    padding-inline-start: 12px;
+    border-inline-start: 6px solid;
+}
+
+.ok {
+    color: #1c6b3a;
+}
+
+.ok::before {
+    content: "✓ " / "";
+}
+
+.problem {
+    color: #a3192b;
+    border-inline-start-style: double;
+}
+
+.problem::before {
+    content: "! " / "";
+}
