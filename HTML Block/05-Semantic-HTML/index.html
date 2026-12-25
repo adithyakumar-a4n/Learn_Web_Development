@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Choose elements that describe what each part of a page is for.">
+    <title>Semantic HTML | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html" aria-current="page">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../04-Links-and-Navigation/index.html">← Previous: Links and Navigation</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../06-Images-and-Media/index.html">Next: Images and Media →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 5 of 16 · Beginner</p>
+        <h1>Semantic HTML</h1>
+        <p class="lead">Choose elements that describe what each part of a page is for.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#semantic-vs-non-semantic-elements">Semantic vs non-semantic elements</a></li>
+                <li><a href="#the-header-element">The &lt;header&gt; element</a></li>
+                <li><a href="#the-nav-element">The &lt;nav&gt; element</a></li>
+                <li><a href="#the-search-element">The &lt;search&gt; element</a></li>
+                <li><a href="#the-main-element">The &lt;main&gt; element</a></li>
+                <li><a href="#the-section-element">The &lt;section&gt; element</a></li>
+                <li><a href="#the-article-element">The &lt;article&gt; element</a></li>
+                <li><a href="#the-aside-element">The &lt;aside&gt; element</a></li>
+                <li><a href="#the-footer-element">The &lt;footer&gt; element</a></li>
+                <li><a href="#the-figure-and-figcaption-elements">The &lt;figure&gt; and &lt;figcaption&gt; elements</a></li>
+                <li><a href="#the-time-element">The &lt;time&gt; element</a></li>
+                <li><a href="#the-address-element">The &lt;address&gt; element</a></li>
+                <li><a href="#the-details-and-summary-elements">The &lt;details&gt; and &lt;summary&gt; elements</a></li>
+                <li><a href="#the-mark-element">The &lt;mark&gt; element</a></li>
+                <li><a href="#understanding-page-layout">Understanding page layout</a></li>
+                <li><a href="#semantic-html-and-accessibility">Semantic HTML and accessibility</a></li>
+                <li><a href="#semantic-elements-vs-div">Semantic elements vs div</a></li>
+                <li><a href="#dialogs-and-popovers">Dialogs and popovers</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Choose semantic landmarks and content elements based on purpose.</li>
+        <li>Use native disclosure and dialog patterns when appropriate.</li>
+        <li>Explain how semantic HTML improves structure and assistive-technology navigation.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;My Blog&lt;/h1&gt;
+&lt;/header&gt;
+&lt;main&gt;
+    &lt;p&gt;Welcome to my first post.&lt;/p&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+    &lt;p&gt;Written by me&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="190" srcdoc="&lt;header&gt;&#10;    &lt;h1&gt;My Blog&lt;/h1&gt;&#10;&lt;/header&gt;&#10;&lt;main&gt;&#10;    &lt;p&gt;Welcome to my first post.&lt;/p&gt;&#10;&lt;/main&gt;&#10;&lt;footer&gt;&#10;    &lt;p&gt;Written by me&lt;/p&gt;&#10;&lt;/footer&gt;"></iframe>
+            <p><strong>Try it:</strong> Add a <code>&lt;nav&gt;</code> with two links between the header and the main content. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>Semantic HTML means using HTML elements according to the meaning of their content.</p>
+            <p>Consider these two examples:</p>
+            <p><strong>Non-semantic approach:</strong></p>
+            <pre><code>&lt;div&gt;
+    &lt;div&gt;My Website&lt;/div&gt;
+    &lt;div&gt;Home | About | Contact&lt;/div&gt;
+    &lt;div&gt;Welcome to my website.&lt;/div&gt;
+    &lt;div&gt;Copyright 2026&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            <p><strong>Semantic approach:</strong></p>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
+    &lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+    &lt;p&gt;Welcome to my website.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p>Both can be styled to look similar, but the second communicates the purpose of each region.</p>
+            <h3>Why semantic HTML matters</h3>
+            <ol>
+            <li><strong>Accessibility:</strong> Assistive technologies can identify meaningful page regions.</li>
+            <li><strong>Maintainability:</strong> Developers can understand the document structure more easily.</li>
+            <li><strong>SEO:</strong> Search engines can better interpret page content, although semantic markup alone does not guarantee rankings.</li>
+            <li><strong>Consistency:</strong> Teams can follow predictable document structures.</li>
+            <li><strong>Readability:</strong> HTML becomes easier to understand and debug.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="semantic-vs-non-semantic-elements">Semantic vs non-semantic elements</h2>
+            <h3>Semantic elements</h3>
+            <p>Elements whose names communicate the meaning or purpose of their content.</p>
+            <p>Examples:</p>
+            <ul>
+            <li><code>&lt;header&gt;</code></li>
+            <li><code>&lt;nav&gt;</code></li>
+            <li><code>&lt;main&gt;</code></li>
+            <li><code>&lt;section&gt;</code></li>
+            <li><code>&lt;article&gt;</code></li>
+            <li><code>&lt;aside&gt;</code></li>
+            <li><code>&lt;footer&gt;</code></li>
+            <li><code>&lt;figure&gt;</code></li>
+            <li><code>&lt;figcaption&gt;</code></li>
+            <li><code>&lt;search&gt;</code></li>
+            <li><code>&lt;time&gt;</code></li>
+            <li><code>&lt;address&gt;</code></li>
+            <li><code>&lt;details&gt;</code></li>
+            <li><code>&lt;summary&gt;</code></li>
+            <li><code>&lt;mark&gt;</code></li>
+            </ul>
+            <h3>Non-semantic elements</h3>
+            <p>Elements that do not describe the meaning of their content by themselves.</p>
+            <p>Examples:</p>
+            <ul>
+            <li><code>&lt;div&gt;</code></li>
+            <li><code>&lt;span&gt;</code></li>
+            </ul>
+            <p>Non-semantic elements are still useful. Use them when there is no more appropriate semantic element.</p>
+        </section>
+
+        <section>
+            <h2 id="the-header-element">The <code>&lt;header&gt;</code> element</h2>
+            <p>The <code>&lt;header&gt;</code> element represents introductory content for a page or a section.</p>
+            <p>It commonly contains:</p>
+            <ul>
+            <li>Website title or logo</li>
+            <li>Introductory text</li>
+            <li>Heading</li>
+            <li>Navigation-related introductory content</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;header&gt;
+    &lt;h1&gt;My Learning Website&lt;/h1&gt;
+    &lt;p&gt;Learn web development step by step.&lt;/p&gt;
+&lt;/header&gt;</code></pre>
+            <p>A page can have more than one header when individual sections or articles need their own introductory content.</p>
+            <p>A header does not necessarily mean the topmost region of the entire page.</p>
+        </section>
+
+        <section>
+            <h2 id="the-nav-element">The <code>&lt;nav&gt;</code> element</h2>
+            <p>The <code>&lt;nav&gt;</code> element represents a major navigation section.</p>
+            <p>Example:</p>
+            <pre><code>&lt;nav aria-label=&quot;Main navigation&quot;&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;courses.html&quot;&gt;Courses&lt;/a&gt;
+    &lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+            <p>Use <code>&lt;nav&gt;</code> for important groups of navigation links.</p>
+            <p>Not every collection of links needs to be wrapped in <code>&lt;nav&gt;</code>.</p>
+            <p>The <code>aria-label</code> attribute helps distinguish navigation landmarks when a page has multiple navigation regions.</p>
+        </section>
+
+        <section>
+            <h2 id="the-search-element">The <code>&lt;search&gt;</code> element</h2>
+            <p>The <code>&lt;search&gt;</code> element wraps the controls used to search or filter content.</p>
+            <pre><code>&lt;search&gt;
+    &lt;form action=&quot;results.html&quot;&gt;
+        &lt;label for=&quot;site-search&quot;&gt;Search this site&lt;/label&gt;
+        &lt;input type=&quot;search&quot; id=&quot;site-search&quot; name=&quot;q&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/search&gt;</code></pre>
+            <p>You will learn about the form elements inside it in the Forms lesson.</p>
+        </section>
+
+        <section>
+            <h2 id="the-main-element">The <code>&lt;main&gt;</code> element</h2>
+            <p>The <code>&lt;main&gt;</code> element represents the dominant content of the document.</p>
+            <p>Example:</p>
+            <pre><code>&lt;main&gt;
+    &lt;h1&gt;Welcome to Web Development&lt;/h1&gt;
+
+    &lt;p&gt;Explore HTML, CSS, and JavaScript.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+            <p>Important rules:</p>
+            <ul>
+            <li>A document should generally have one visible <code>&lt;main&gt;</code> element.</li>
+            <li>It should contain the primary content.</li>
+            <li>It should not be used for repeated content such as a common website header or footer.</li>
+            <li>It helps assistive technology users navigate directly to the main content.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-section-element">The <code>&lt;section&gt;</code> element</h2>
+            <p>The <code>&lt;section&gt;</code> element represents a thematic grouping of content.</p>
+            <p>It is commonly used when content forms a distinct topic or part of a page.</p>
+            <p>Example:</p>
+            <pre><code>&lt;section&gt;
+    &lt;h2&gt;HTML Fundamentals&lt;/h2&gt;
+
+    &lt;p&gt;Learn the basic structure of HTML documents.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+            <p>A section should generally have a heading that describes its topic.</p>
+            <p>Do not use <code>&lt;section&gt;</code> simply because you need a container for CSS. Use <code>&lt;div&gt;</code> when there is no meaningful thematic grouping.</p>
+        </section>
+
+        <section>
+            <h2 id="the-article-element">The <code>&lt;article&gt;</code> element</h2>
+            <p>The <code>&lt;article&gt;</code> element represents independent, self-contained content that could make sense on its own.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Blog posts</li>
+            <li>News articles</li>
+            <li>Forum posts</li>
+            <li>Product reviews</li>
+            <li>Independent tutorials</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;article&gt;
+    &lt;h2&gt;Introduction to HTML&lt;/h2&gt;
+
+    &lt;p&gt;HTML is used to structure content on the web.&lt;/p&gt;
+
+    &lt;p&gt;Published on 22 December 2026.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+            <p>An article can contain its own header, footer, sections, and other semantic elements.</p>
+        </section>
+
+        <section>
+            <h2 id="the-aside-element">The <code>&lt;aside&gt;</code> element</h2>
+            <p>The <code>&lt;aside&gt;</code> element represents content that is indirectly related to the surrounding content.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Related articles</li>
+            <li>Additional resources</li>
+            <li>Author information</li>
+            <li>Supplementary tips</li>
+            <li>Sidebar information</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;aside&gt;
+    &lt;h2&gt;Related Resources&lt;/h2&gt;
+
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;html.html&quot;&gt;HTML Guide&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;css.html&quot;&gt;CSS Guide&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/aside&gt;</code></pre>
+            <p>An aside is not necessarily displayed on the side of the screen. CSS determines its visual position.</p>
+            <p>Its semantic meaning comes from its relationship with the surrounding content.</p>
+        </section>
+
+        <section>
+            <h2 id="the-footer-element">The <code>&lt;footer&gt;</code> element</h2>
+            <p>The <code>&lt;footer&gt;</code> element represents footer information for a page or section.</p>
+            <p>It may contain:</p>
+            <ul>
+            <li>Copyright information</li>
+            <li>Author details</li>
+            <li>Related links</li>
+            <li>Contact information</li>
+            <li>Additional navigation</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My Learning Website&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p>A page can contain a footer for the entire document and separate footers for individual articles.</p>
+        </section>
+
+        <section>
+            <h2 id="the-figure-and-figcaption-elements">The <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> elements</h2>
+            <p><code>&lt;figure&gt;</code> represents self-contained content such as an illustration, diagram, photograph, or code example.</p>
+            <p><code>&lt;figcaption&gt;</code> provides its caption.</p>
+            <p>Example:</p>
+            <pre><code>&lt;figure&gt;
+    &lt;img src=&quot;images/html-structure.png&quot;
+         alt=&quot;Diagram showing the structure of an HTML document&quot;&gt;
+
+    &lt;figcaption&gt;
+        Basic structure of an HTML document.
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            <p>The caption is associated with the figure.</p>
+            <p>A figure does not have to contain an image. It can also contain code, a chart, or another independent illustration.</p>
+        </section>
+
+        <section>
+            <h2 id="the-time-element">The <code>&lt;time&gt;</code> element</h2>
+            <p>The <code>&lt;time&gt;</code> element represents a date, time, or duration.</p>
+            <p>The <code>datetime</code> attribute provides a machine-readable value.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p&gt;
+    Published on
+    &lt;time datetime=&quot;2026-12-22&quot;&gt;22 December 2026&lt;/time&gt;
+&lt;/p&gt;</code></pre>
+            <p>The visible text is intended for people. The <code>datetime</code> value provides a standardized representation.</p>
+        </section>
+
+        <section>
+            <h2 id="the-address-element">The <code>&lt;address&gt;</code> element</h2>
+            <p>The <code>&lt;address&gt;</code> element represents contact information for the nearest article or the document.</p>
+            <p>Example:</p>
+            <pre><code>&lt;address&gt;
+    Contact the author:
+    &lt;a href=&quot;mailto:author@example.com&quot;&gt;
+        author@example.com
+    &lt;/a&gt;
+&lt;/address&gt;</code></pre>
+            <p>It is not intended to represent every physical postal address. Use it for relevant contact information.</p>
+        </section>
+
+        <section>
+            <h2 id="the-details-and-summary-elements">The <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements</h2>
+            <p>These elements create a native expandable disclosure component.</p>
+            <p>Example:</p>
+            <pre><code>&lt;details&gt;
+    &lt;summary&gt;What is HTML?&lt;/summary&gt;
+
+    &lt;p&gt;HTML is the standard markup language used to structure web content.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+            <ul>
+            <li><code>&lt;details&gt;</code> contains the expandable content.</li>
+            <li><code>&lt;summary&gt;</code> provides the visible control.</li>
+            <li>Adding <code>open</code> displays the content initially.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;details open&gt;
+    &lt;summary&gt;HTML Information&lt;/summary&gt;
+    &lt;p&gt;HTML defines the structure of web pages.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+            <p>This functionality works without JavaScript.</p>
+        </section>
+
+        <section>
+            <h2 id="the-mark-element">The <code>&lt;mark&gt;</code> element</h2>
+            <p>The <code>&lt;mark&gt;</code> element identifies text that is highlighted because it is relevant in the current context.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p&gt;
+    HTML is important for web development.
+    &lt;mark&gt;Semantic HTML&lt;/mark&gt; improves document meaning.
+&lt;/p&gt;</code></pre>
+            <p>It is not simply a replacement for CSS background highlighting. Its semantic purpose is contextual relevance.</p>
+        </section>
+
+        <section>
+            <h2 id="understanding-page-layout">Understanding page layout</h2>
+            <p>A common semantic page structure is:</p>
+            <pre><code>&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;Website Title&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;!-- Navigation links --&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h2&gt;Section Heading&lt;/h2&gt;
+
+            &lt;article&gt;
+                &lt;h3&gt;Article Heading&lt;/h3&gt;
+                &lt;p&gt;Article content.&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+        &lt;aside&gt;
+            &lt;h2&gt;Related Content&lt;/h2&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Copyright information&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;</code></pre>
+            <p>This is a structural example, not a rule that every website must follow exactly.</p>
+            <p>The correct structure depends on the meaning and relationships of the content. For a practical example, imagine a learning portal: the site title and introduction belong in the page <code>header</code>; the primary course links belong in <code>nav</code>; the lessons and learning updates belong in <code>main</code>; each independently useful lesson summary can be an <code>article</code>; supplementary study links can be an <code>aside</code>; and site-wide ownership/contact details belong in the page <code>footer</code>. The CSS may place the aside beside the articles, but its semantic purpose comes from being supplementary content—not from being visually on the side.</p>
+            <h3>Learning portal example: choose by purpose</h3>
+            <pre><code>&lt;header&gt;
+  &lt;h1&gt;Web Development Learning Portal&lt;/h1&gt;
+  &lt;p&gt;Structured lessons and guided practice for web developers.&lt;/p&gt;
+&lt;/header&gt;
+&lt;nav aria-label=&quot;Primary navigation&quot;&gt;
+  &lt;a href=&quot;#lessons&quot;&gt;Lessons&lt;/a&gt;
+  &lt;a href=&quot;#study-guides&quot;&gt;Study guides&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section id=&quot;lessons&quot; aria-labelledby=&quot;lessons-title&quot;&gt;
+    &lt;h2 id=&quot;lessons-title&quot;&gt;Featured lessons&lt;/h2&gt;
+    &lt;article&gt;
+      &lt;h3&gt;HTML document structure&lt;/h3&gt;
+      &lt;p&gt;Learn how elements form a meaningful document.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+  &lt;aside id=&quot;study-guides&quot; aria-labelledby=&quot;guides-title&quot;&gt;
+    &lt;h2 id=&quot;guides-title&quot;&gt;Study guides&lt;/h2&gt;
+    &lt;p&gt;Supplementary checklists and reference material.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;p&gt;Learning Portal — lesson resources and contact information.&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+            <p>Read the example from the outside in: identify the page-wide landmarks first, then the thematic section, then the self-contained article. The aside contains useful but supplementary material. Do not add a semantic element just to obtain a visual layout.</p>
+        </section>
+
+        <section>
+            <h2 id="semantic-html-and-accessibility">Semantic HTML and accessibility</h2>
+            <p>Semantic HTML provides useful structural information to assistive technologies.</p>
+            <p>Important practices:</p>
+            <ol>
+            <li>Use headings in a logical hierarchy.</li>
+            <li>Use <code>&lt;main&gt;</code> for primary page content.</li>
+            <li>Use <code>&lt;nav&gt;</code> for major navigation.</li>
+            <li>Use descriptive link text.</li>
+            <li>Provide meaningful image alternative text.</li>
+            <li>Use labels for form controls.</li>
+            <li>Use semantic buttons for actions.</li>
+            <li>Use links for navigation.</li>
+            <li>Do not choose elements only because of their default appearance.</li>
+            <li>Use ARIA only when native HTML semantics are insufficient.</li>
+            </ol>
+            <h3>Heading hierarchy</h3>
+            <p>A good structure:</p>
+            <pre><code>&lt;h1&gt;Web Development&lt;/h1&gt;
+
+&lt;section&gt;
+    &lt;h2&gt;HTML&lt;/h2&gt;
+
+    &lt;section&gt;
+        &lt;h3&gt;Semantic Elements&lt;/h3&gt;
+    &lt;/section&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+    &lt;h2&gt;CSS&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+            <p>Heading levels should communicate the document hierarchy. Do not choose heading levels only to obtain a particular font size.</p>
+        </section>
+
+        <section>
+            <h2 id="semantic-elements-vs-div">Semantic elements vs div</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Requirement</th>
+            <th scope="col">Appropriate element</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Website introduction</td>
+            <td><code>&lt;header&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Major navigation</td>
+            <td><code>&lt;nav&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Main document content</td>
+            <td><code>&lt;main&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Thematic content grouping</td>
+            <td><code>&lt;section&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Independent content</td>
+            <td><code>&lt;article&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Supplementary content</td>
+            <td><code>&lt;aside&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Footer information</td>
+            <td><code>&lt;footer&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Image or illustration with caption</td>
+            <td><code>&lt;figure&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Contact information</td>
+            <td><code>&lt;address&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Generic layout container</td>
+            <td><code>&lt;div&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Generic inline container</td>
+            <td><code>&lt;span&gt;</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The goal is not to eliminate <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>. The goal is to use semantic elements where they communicate useful meaning.</p>
+        </section>
+
+        <section>
+            <h2 id="dialogs-and-popovers">Dialogs and popovers</h2>
+            <h3><code>&lt;dialog&gt;</code></h3>
+            <p>The dialog element represents a dialog box. A button with <code>command="show-modal"</code> opens it as a modal dialog, with no JavaScript needed in current browsers. Older browsers need JavaScript's <code>showModal()</code>. A modal dialog places the rest of the page in an inert state while open. Provide a clear title, a close mechanism, and test focus placement and return.</p>
+            <pre><code>&lt;button type=&quot;button&quot; commandfor=&quot;notice&quot; command=&quot;show-modal&quot;&gt;Read notice&lt;/button&gt;
+&lt;dialog id=&quot;notice&quot; aria-labelledby=&quot;notice-title&quot;&gt;
+  &lt;h2 id=&quot;notice-title&quot;&gt;Important notice&lt;/h2&gt;
+  &lt;p&gt;This is a native dialog.&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button&gt;Close&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+            <h3>Popover API</h3>
+            <p>The popover attribute can create a browser-managed popover that is shown and hidden with built-in light-dismiss behaviour. A popover is not automatically a modal dialog; choose the correct interaction model.</p>
+            <pre><code>&lt;button type=&quot;button&quot; popovertarget=&quot;help-popover&quot;&gt;Help&lt;/button&gt;
+&lt;div id=&quot;help-popover&quot; popover&gt;
+  &lt;p&gt;Helpful contextual information.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p>Test keyboard behaviour, focus, labels, and browser support for the features you use. Prefer native HTML behaviour before building custom widgets.</p>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-non-semantic-vs-semantic.html">Semantic vs Non-semantic</a></li>
+                <li><a href="examples/02-header-and-footer.html">Header and Footer</a></li>
+                <li><a href="examples/03-navigation.html">HTML Navigation</a></li>
+                <li><a href="examples/04-main-and-section.html">Main and Section</a></li>
+                <li><a href="examples/05-article.html">HTML Article Element</a></li>
+                <li><a href="examples/06-aside.html">HTML Aside Element</a></li>
+                <li><a href="examples/07-figure-and-figcaption.html">Figure and Figcaption</a></li>
+                <li><a href="examples/08-complete-page-layout.html">Complete Semantic Learning Portal</a></li>
+                <li><a href="examples/09-accessibility-and-heading-structure.html">Accessibility and Heading Structure</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mistake</th>
+            <th scope="col">Better approach</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Using div for every page region</td>
+            <td>Use meaningful semantic elements where appropriate</td>
+            </tr>
+            <tr>
+            <td>Using section for every container</td>
+            <td>Use div for purely visual grouping</td>
+            </tr>
+            <tr>
+            <td>Putting all links inside nav</td>
+            <td>Reserve nav for major navigation groups</td>
+            </tr>
+            <tr>
+            <td>Using multiple main elements as independent page regions</td>
+            <td>Use one primary main element</td>
+            </tr>
+            <tr>
+            <td>Choosing heading levels for appearance</td>
+            <td>Maintain a meaningful heading hierarchy</td>
+            </tr>
+            <tr>
+            <td>Assuming aside must appear on the right</td>
+            <td>Remember that CSS controls placement</td>
+            </tr>
+            <tr>
+            <td>Treating article as any paragraph</td>
+            <td>Use it for self-contained content</td>
+            </tr>
+            <tr>
+            <td>Using address for any street address</td>
+            <td>Use it for relevant contact information</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Beginner</h3>
+            <ol>
+            <li>Create a page using header, main, and footer.</li>
+            <li>Add a navigation menu using nav.</li>
+            <li>Create two sections with meaningful headings.</li>
+            <li>Add an article containing a title and paragraphs.</li>
+            <li>Add an aside containing related resources.</li>
+            </ol>
+            <h3>Intermediate</h3>
+            <ol>
+            <li>Create a blog page with three independent article elements.</li>
+            <li>Add figure and figcaption to an article.</li>
+            <li>Add a publication date using time.</li>
+            <li>Create an expandable FAQ using details and summary.</li>
+            <li>Create a logical heading hierarchy.</li>
+            </ol>
+            <h3>Challenge</h3>
+            <p>Build a complete semantic learning website homepage containing:</p>
+            <ul>
+            <li>Website header and navigation</li>
+            <li>Main content</li>
+            <li>At least two thematic sections</li>
+            <li>Independent article cards</li>
+            <li>A supplementary aside</li>
+            <li>A figure with caption</li>
+            <li>A footer containing relevant contact or copyright information</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What does semantic HTML mean?</summary>
+                <p>Choosing elements for the meaning of the content, not for how they look.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between section and article?</summary>
+                <p>A <code>&lt;section&gt;</code> groups related content on one topic. An <code>&lt;article&gt;</code> makes sense on its own, such as a blog post.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is main important?</summary>
+                <p>It marks the page's main content, so assistive technology can jump straight to it.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should nav be used?</summary>
+                <p>For major groups of navigation links, not for every link.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of aside?</summary>
+                <p>Content related to the main content but not essential to it.</p>
+            </details>
+            <details class="quiz">
+                <summary>Can an article contain its own header and footer?</summary>
+                <p>Yes.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of figcaption?</summary>
+                <p>It gives a <code>&lt;figure&gt;</code> its caption.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the datetime attribute do?</summary>
+                <p>It gives the date or time in a format that computers can read.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should you use div?</summary>
+                <p>When you need a container and no semantic element fits.</p>
+            </details>
+            <details class="quiz">
+                <summary>How does semantic HTML support accessibility?</summary>
+                <p>It gives screen readers real structure, such as landmarks and headings, to announce and navigate.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <ul>
+            <li>Semantic elements describe the meaning of content.</li>
+            <li>Header represents introductory content.</li>
+            <li>Nav represents major navigation.</li>
+            <li>Main identifies the primary document content.</li>
+            <li>Section groups related thematic content.</li>
+            <li>Article represents independent content.</li>
+            <li>Aside represents supplementary content.</li>
+            <li>Footer represents footer information.</li>
+            <li>Figure and figcaption associate content with a caption.</li>
+            <li>Time represents date or time information.</li>
+            <li>Address represents relevant contact information.</li>
+            <li>Details and summary create expandable disclosures.</li>
+            <li>Mark identifies contextually relevant highlighted text.</li>
+            <li>Div and span remain useful for generic grouping.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../04-Links-and-Navigation/index.html">← Previous: Links and Navigation</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../06-Images-and-Media/index.html">Next: Images and Media →</a>
+        </nav>
+    </footer>
+</body>
+</html>
