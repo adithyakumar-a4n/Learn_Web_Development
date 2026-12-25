@@ -1,0 +1,7 @@
+.notice {
+    color: crimson; /* one class: wins */
+}
+
+p {
+    color: gray; /* one element: loses, even though it is later */
+}

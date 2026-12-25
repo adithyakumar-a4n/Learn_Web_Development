@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn which rule wins when several rules style the same element.">
+    <title>Cascade and Inheritance | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html" aria-current="page">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../02-Basic-Selectors/index.html">← Previous: Basic Selectors</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../04-Colours/index.html">Next: Colours →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 3 of 29 · Beginner</p>
+        <h1>Cascade and Inheritance</h1>
+        <p class="lead">Learn which rule wins when several rules style the same element.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#when-rules-disagree">When rules disagree</a></li>
+                <li><a href="#specificity">Specificity</a></li>
+                <li><a href="#inheritance">Inheritance</a></li>
+                <li><a href="#avoid-important">Avoid <code>!important</code></a></li>
+                <li><a href="#find-the-winner-in-the-developer-tools">Find the winner in the developer tools</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Predict which of two rules the browser uses.</li>
+            <li>Compare selectors by specificity.</li>
+            <li>Know which styles pass from parent to child.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="when-rules-disagree">When rules disagree</h2>
+            <p>Several rules can match the same element. For each property, the browser picks one winner by asking these questions in order:</p>
+            <ol>
+            <li><strong>Is one marked <code>!important</code>?</strong> It wins.</li>
+            <li><strong>Which selector is more specific?</strong> The more specific one wins.</li>
+            <li><strong>Which comes last?</strong> The later rule wins.</li>
+            </ol>
+            <p>It stops at the first question that gives an answer. A <code>style</code> attribute beats any selector.</p>
+            <figure class="demo">
+                <figcaption>The later rule wins</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p&gt;What colour am I?&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>p {
+    color: gray;
+}
+
+p {
+    color: crimson; /* same selector, later: wins */
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="The later rule wins: without this css" height="90" loading="lazy" srcdoc="&lt;p&gt;What colour am I?&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="The later rule wins: with this css" height="90" loading="lazy" srcdoc="&lt;style&gt;p {&#10;    color: gray;&#10;}&#10;&#10;p {&#10;    color: crimson; /* same selector, later: wins */&#10;}&lt;/style&gt;&lt;p&gt;What colour am I?&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-source-order.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="specificity">Specificity</h2>
+            <p>Specificity is how exact a selector is. Count three things:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Selector</th>
+            <th scope="col">IDs</th>
+            <th scope="col">Classes and pseudo-classes</th>
+            <th scope="col">Elements</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>p</code></td>
+            <td>0</td>
+            <td>0</td>
+            <td>1</td>
+            </tr>
+            <tr>
+            <td><code>.notice</code></td>
+            <td>0</td>
+            <td>1</td>
+            <td>0</td>
+            </tr>
+            <tr>
+            <td><code>p.notice</code></td>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            </tr>
+            <tr>
+            <td><code>nav a:hover</code></td>
+            <td>0</td>
+            <td>1</td>
+            <td>2</td>
+            </tr>
+            <tr>
+            <td><code>#title</code></td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Compare from left to right. One ID beats any number of classes, and one class beats any number of elements.</p>
+            <figure class="demo">
+                <figcaption>The more specific rule wins</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="notice"&gt;What colour am I?&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.notice {
+    color: crimson; /* one class: wins */
+}
+
+p {
+    color: gray; /* one element: loses, even though it is later */
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="The more specific rule wins: without this css" height="90" loading="lazy" srcdoc="&lt;p class=&quot;notice&quot;&gt;What colour am I?&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="The more specific rule wins: with this css" height="90" loading="lazy" srcdoc="&lt;style&gt;.notice {&#10;    color: crimson; /* one class: wins */&#10;}&#10;&#10;p {&#10;    color: gray; /* one element: loses, even though it is later */&#10;}&lt;/style&gt;&lt;p class=&quot;notice&quot;&gt;What colour am I?&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-specificity.html">Open this example</a></p>
+            </figure>
+            <p>The losing rule is not thrown away. Only the properties that disagree are lost.</p>
+            <figure class="demo">
+                <figcaption>Rules combine</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="notice"&gt;I use both rules.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>p {
+    color: gray;
+    font-size: 24px; /* nothing disagrees, so this is kept */
+}
+
+.notice {
+    color: crimson;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Rules combine: without this css" height="100" loading="lazy" srcdoc="&lt;p class=&quot;notice&quot;&gt;I use both rules.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Rules combine: with this css" height="100" loading="lazy" srcdoc="&lt;style&gt;p {&#10;    color: gray;&#10;    font-size: 24px; /* nothing disagrees, so this is kept */&#10;}&#10;&#10;.notice {&#10;    color: crimson;&#10;}&lt;/style&gt;&lt;p class=&quot;notice&quot;&gt;I use both rules.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-rules-combine.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="inheritance">Inheritance</h2>
+            <p>Some properties pass from a parent to everything inside it. This is why you can set a font once on <code>body</code>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Inherited</th>
+            <th scope="col">Not inherited</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>color</code></td>
+            <td><code>margin</code> and <code>padding</code></td>
+            </tr>
+            <tr>
+            <td><code>font-family</code>, <code>font-size</code></td>
+            <td><code>border</code></td>
+            </tr>
+            <tr>
+            <td><code>line-height</code>, <code>text-align</code></td>
+            <td><code>background-color</code></td>
+            </tr>
+            <tr>
+            <td><code>list-style</code></td>
+            <td><code>width</code> and <code>height</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>In general, text styles are inherited and box styles are not.</p>
+            <figure class="demo">
+                <figcaption>Inheritance</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="card"&gt;
+    &lt;h2&gt;Parent and child&lt;/h2&gt;
+    &lt;p&gt;The colour is inherited. The border is not.&lt;/p&gt;
+    &lt;a href="#"&gt;Links have their own colour&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.card {
+    color: crimson;
+    border: 2px solid crimson;
+    padding: 12px;
+}
+
+.card a {
+    color: inherit; /* use the parent's colour */
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Inheritance: without this css" height="170" loading="lazy" srcdoc="&lt;div class=&quot;card&quot;&gt;&#10;    &lt;h2&gt;Parent and child&lt;/h2&gt;&#10;    &lt;p&gt;The colour is inherited. The border is not.&lt;/p&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Links have their own colour&lt;/a&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Inheritance: with this css" height="170" loading="lazy" srcdoc="&lt;style&gt;.card {&#10;    color: crimson;&#10;    border: 2px solid crimson;&#10;    padding: 12px;&#10;}&#10;&#10;.card a {&#10;    color: inherit; /* use the parent&#x27;s colour */&#10;}&lt;/style&gt;&lt;div class=&quot;card&quot;&gt;&#10;    &lt;h2&gt;Parent and child&lt;/h2&gt;&#10;    &lt;p&gt;The colour is inherited. The border is not.&lt;/p&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Links have their own colour&lt;/a&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-inheritance.html">Open this example</a></p>
+            </figure>
+            <p>A rule that selects an element directly always beats an inherited value.</p>
+        </section>
+
+        <section>
+            <h2 id="avoid-important">Avoid <code>!important</code></h2>
+            <p><code>!important</code> beats specificity, so the only way to override it is another <code>!important</code>. Fix the selector instead. Use it only when you must override code you cannot change.</p>
+        </section>
+
+        <section>
+            <h2 id="find-the-winner-in-the-developer-tools">Find the winner in the developer tools</h2>
+            <p>Inspect an element and look at the Styles panel. Winning rules are at the top, and losing declarations are crossed out. The <strong>Computed</strong> panel shows the final value of every property.</p>
+            <details class="more">
+                <summary>Going deeper: Browser styles and special keywords</summary>
+                <p>Browsers have their own stylesheet. That is why headings are bold before you write any CSS. Your styles beat the browser's.</p>
+                <p>These keywords work on every property:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Keyword</th>
+                <th scope="col">Meaning</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>inherit</code></td>
+                <td>Use the parent's value</td>
+                </tr>
+                <tr>
+                <td><code>initial</code></td>
+                <td>Use the value from the CSS standard</td>
+                </tr>
+                <tr>
+                <td><code>unset</code></td>
+                <td>Inherit if the property normally does, otherwise use <code>initial</code></td>
+                </tr>
+                <tr>
+                <td><code>revert</code></td>
+                <td>Go back to the browser's own style</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Cascade layers (<code>@layer</code>) give you more control over which rules win. <a href="../21-Organising-CSS/index.html">Lesson 21</a> covers them.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Adding more and more selectors to win:</strong> <code>body main div .card p</code> is hard to change later. One class is usually enough.</li>
+            <li><strong>Using <code>!important</code> as a first fix:</strong> find out why the rule loses.</li>
+            <li><strong>Expecting borders or spacing to be inherited:</strong> they are not.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Write two rules that disagree on the colour of a paragraph. Predict the winner, then check.</li>
+            <li>Set a font on <code>body</code> and find an element that does not use it. Buttons and inputs are a good place to look.</li>
+            <li>What colour is <code>&lt;p id="a" class="b"&gt;</code>?</li>
+            </ol>
+            <pre><code>#a { color: green; }
+p.b { color: red; }
+.b { color: blue; }</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>Green. An ID beats any number of classes and elements, and order only matters in a tie.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Two rules have the same specificity. Which wins?</summary>
+                <p>The one that comes later.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which is more specific, <code>.menu</code> or <code>nav ul li a</code>?</summary>
+                <p><code>.menu</code>. One class beats any number of elements.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is <code>padding</code> inherited?</summary>
+                <p>No. Box styles are not inherited.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>The browser checks <code>!important</code>, then specificity, then order. Text styles are inherited; box styles are not. Simple class selectors avoid most conflicts.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="the-complete-order-of-the-cascade">The complete order of the cascade</h3>
+            <p>Lesson 3 begins with three questions. This is the full list. The browser stops at the first one that gives an answer.</p>
+            <ol>
+            <li><strong>Origin and importance:</strong> see the next table.</li>
+            <li><strong>Context:</strong> for normal rules, the page beats a web component's own <code>:host</code> styles.</li>
+            <li><strong>Style attribute:</strong> it beats rules in stylesheets.</li>
+            <li><strong>Layers:</strong> a later <code>@layer</code> wins, and rules outside layers beat all of them.</li>
+            <li><strong>Specificity.</strong></li>
+            <li><strong>Scope proximity:</strong> with <code>@scope</code>, the nearer scope root wins.</li>
+            <li><strong>Order:</strong> the last one wins.</li>
+            </ol>
+            <p>Origins, from strongest to weakest:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <td></td>
+            <th scope="col">Origin</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>1</td>
+            <td>Running transitions</td>
+            </tr>
+            <tr>
+            <td>2</td>
+            <td><code>!important</code> in browser styles</td>
+            </tr>
+            <tr>
+            <td>3</td>
+            <td><code>!important</code> in the person's own styles</td>
+            </tr>
+            <tr>
+            <td>4</td>
+            <td><code>!important</code> in your styles</td>
+            </tr>
+            <tr>
+            <td>5</td>
+            <td>Running animations</td>
+            </tr>
+            <tr>
+            <td>6</td>
+            <td>Your normal styles</td>
+            </tr>
+            <tr>
+            <td>7</td>
+            <td>The person's normal styles</td>
+            </tr>
+            <tr>
+            <td>8</td>
+            <td>Browser styles</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>!important</code> turns the order around, so that people can always override a page. It also reverses layers: an important rule in the <strong>first</strong> layer beats one in the last.</p>
+            <h3 id="the-keywords-compared">The keywords compared</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Keyword</th>
+            <th scope="col">Goes back to</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>inherit</code></td>
+            <td>The parent's value</td>
+            </tr>
+            <tr>
+            <td><code>initial</code></td>
+            <td>The value in the CSS standard. For <code>display</code> that is <code>inline</code>, even on a <code>&lt;div&gt;</code></td>
+            </tr>
+            <tr>
+            <td><code>unset</code></td>
+            <td><code>inherit</code> for inherited properties, <code>initial</code> for the others</td>
+            </tr>
+            <tr>
+            <td><code>revert</code></td>
+            <td>What the page would have without your styles</td>
+            </tr>
+            <tr>
+            <td><code>revert-layer</code></td>
+            <td>What the element would have without the current layer</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>all: unset</code> changes every property at once, apart from <code>direction</code>, <code>unicode-bidi</code> and custom properties. It also removes the focus outline, so add one again.</p>
+            <h3 id="special-cases-of-specificity">Special cases of specificity</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Selector</th>
+            <th scope="col">Counts as</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>*</code>, <code>:where(...)</code>, and the signs <code>&gt;</code>, <code>+</code> and <code>~</code></td>
+            <td>Nothing</td>
+            </tr>
+            <tr>
+            <td><code>::before</code> and other pseudo-elements</td>
+            <td>One element</td>
+            </tr>
+            <tr>
+            <td><code>[type="text"]</code>, <code>:hover</code></td>
+            <td>One class</td>
+            </tr>
+            <tr>
+            <td><code>:is()</code>, <code>:not()</code>, <code>:has()</code></td>
+            <td>Their strongest argument</td>
+            </tr>
+            <tr>
+            <td><code>.a.a</code></td>
+            <td>Two classes. A trick for old code, not a habit</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="from-the-value-you-write-to-the-pixel-you-see">From the value you write to the pixel you see</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Example for <code>width: 50%</code> or <code>font-size: 2em</code></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><strong>Specified:</strong> the winning value</td>
+            <td><code>50%</code>, <code>2em</code></td>
+            </tr>
+            <tr>
+            <td><strong>Computed:</strong> worked out as far as possible without layout</td>
+            <td><code>50%</code>, <code>32px</code></td>
+            </tr>
+            <tr>
+            <td><strong>Used:</strong> after layout</td>
+            <td><code>300px</code>, <code>32px</code></td>
+            </tr>
+            <tr>
+            <td><strong>Actual:</strong> after rounding for the screen</td>
+            <td><code>300px</code>, <code>32px</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Children inherit the <strong>computed</strong> value. This is why <code>line-height: 1.5em</code> causes trouble: the parent's 24px is passed on, even to large headings. <code>line-height: 1.5</code> passes on the number.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../02-Basic-Selectors/index.html">← Previous: Basic Selectors</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../04-Colours/index.html">Next: Colours →</a>
+        </nav>
+    </footer>
+</body>
+</html>
