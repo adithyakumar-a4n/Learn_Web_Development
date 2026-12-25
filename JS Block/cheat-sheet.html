@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The JavaScript you will use most, on one page, for quick revision.">
+    <title>JavaScript Cheat Sheet | Learn JavaScript</title>
+    <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="index.html">Learn JavaScript</a>
+            <a href="index.html#playground">Playground</a>
+            <a href="cheat-sheet.html" aria-current="page">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>JavaScript Cheat Sheet</h1>
+        <p class="lead">The JavaScript you will use most, on one page, for quick revision.</p>
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#start-a-script">Start a script</a></li>
+                <li><a href="#variables">Variables</a></li>
+                <li><a href="#types">Types</a></li>
+                <li><a href="#calculate">Calculate</a></li>
+                <li><a href="#round-and-convert-numbers">Round and convert numbers</a></li>
+                <li><a href="#text">Text</a></li>
+                <li><a href="#compare">Compare</a></li>
+                <li><a href="#decide">Decide</a></li>
+                <li><a href="#repeat">Repeat</a></li>
+                <li><a href="#functions">Functions</a></li>
+                <li><a href="#arrays">Arrays</a></li>
+                <li><a href="#array-methods">Array methods</a></li>
+                <li><a href="#objects">Objects</a></li>
+                <li><a href="#copy-and-take-apart">Copy and take apart</a></li>
+                <li><a href="#scope">Scope</a></li>
+                <li><a href="#errors">Errors</a></li>
+                <li><a href="#this-and-classes">this and classes</a></li>
+                <li><a href="#sets-and-maps">Sets and maps</a></li>
+                <li><a href="#dates-and-formats">Dates and formats</a></li>
+                <li><a href="#patterns">Patterns</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#results-that-arrive-later">Results that arrive later</a></li>
+                <li><a href="#projects-and-tests">Projects and tests</a></li>
+                <li><a href="#find-and-change-elements">Find and change elements</a></li>
+                <li><a href="#create-and-remove-elements">Create and remove elements</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#forms-and-storage">Forms and storage</a></li>
+                <li><a href="#requests-and-addresses">Requests and addresses</a></li>
+                <li><a href="#movement-workers-and-components">Movement, workers and components</a></li>
+                <li><a href="#inside-the-language">Inside the language</a></li>
+                <li><a href="#node-js">Node.js</a></li>
+                <li><a href="#servers-with-express">Servers with Express</a></li>
+                <li><a href="#sql">SQL</a></li>
+                <li><a href="#status-codes-for-an-api">Status codes for an API</a></li>
+            </ul>
+        </nav>
+        <p>This page grows with the course. It covers the lessons that are ready.</p>
+
+        <section>
+            <h2 id="start-a-script">Start a script</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></td>
+            <td>Connect a file, inside <code>&lt;head&gt;</code></td>
+            </tr>
+            <tr>
+            <td><code>console.log(value);</code></td>
+            <td>Show a value in the console</td>
+            </tr>
+            <tr>
+            <td><code>// note</code></td>
+            <td>A comment on one line</td>
+            </tr>
+            <tr>
+            <td><code>/* note */</code></td>
+            <td>A comment on several lines</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="00-Getting-Started/index.html">Lesson 0: Getting Started</a></p>
+        </section>
+
+        <section>
+            <h2 id="variables">Variables</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>const name = "Adithya";</code></td>
+            <td>A name that keeps its value. The default choice</td>
+            </tr>
+            <tr>
+            <td><code>let score = 0;</code></td>
+            <td>A name that can get a new value</td>
+            </tr>
+            <tr>
+            <td><code>score = 10;</code></td>
+            <td>A new value, without <code>let</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="01-Values-and-Variables/index.html">Lesson 1: Values and Variables</a></p>
+        </section>
+
+        <section>
+            <h2 id="types">Types</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>typeof "text"</code></td>
+            <td><code>"string"</code></td>
+            </tr>
+            <tr>
+            <td><code>typeof 42</code></td>
+            <td><code>"number"</code></td>
+            </tr>
+            <tr>
+            <td><code>typeof true</code></td>
+            <td><code>"boolean"</code></td>
+            </tr>
+            <tr>
+            <td><code>typeof undefined</code></td>
+            <td><code>"undefined"</code></td>
+            </tr>
+            <tr>
+            <td><code>typeof null</code></td>
+            <td><code>"object"</code></td>
+            </tr>
+            <tr>
+            <td><code>typeof []</code></td>
+            <td><code>"object"</code></td>
+            </tr>
+            <tr>
+            <td><code>Array.isArray([])</code></td>
+            <td><code>true</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="01-Values-and-Variables/index.html#all-the-types">Lesson 1: All the types</a></p>
+        </section>
+
+        <section>
+            <h2 id="calculate">Calculate</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>7 + 2</code></td>
+            <td><code>9</code></td>
+            </tr>
+            <tr>
+            <td><code>7 / 2</code></td>
+            <td><code>3.5</code></td>
+            </tr>
+            <tr>
+            <td><code>7 % 2</code></td>
+            <td><code>1</code></td>
+            </tr>
+            <tr>
+            <td><code>7 ** 2</code></td>
+            <td><code>49</code></td>
+            </tr>
+            <tr>
+            <td><code>(2 + 3) * 4</code></td>
+            <td><code>20</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>score += 5</code> adds to a variable, and <code>score++</code> adds 1.</p>
+            <p><a href="02-Numbers/index.html">Lesson 2: Numbers</a></p>
+        </section>
+
+        <section>
+            <h2 id="round-and-convert-numbers">Round and convert numbers</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Math.round(4.6)</code></td>
+            <td><code>5</code></td>
+            </tr>
+            <tr>
+            <td><code>Math.floor(4.6)</code></td>
+            <td><code>4</code></td>
+            </tr>
+            <tr>
+            <td><code>Math.ceil(4.2)</code></td>
+            <td><code>5</code></td>
+            </tr>
+            <tr>
+            <td><code>Math.max(3, 9, 5)</code></td>
+            <td><code>9</code></td>
+            </tr>
+            <tr>
+            <td><code>(3.14159).toFixed(2)</code></td>
+            <td><code>"3.14"</code></td>
+            </tr>
+            <tr>
+            <td><code>Number("25")</code></td>
+            <td><code>25</code></td>
+            </tr>
+            <tr>
+            <td><code>Number("25 kg")</code></td>
+            <td><code>NaN</code></td>
+            </tr>
+            <tr>
+            <td><code>parseInt("42px", 10)</code></td>
+            <td><code>42</code></td>
+            </tr>
+            <tr>
+            <td><code>Number.isNaN(NaN)</code></td>
+            <td><code>true</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>Math.floor(Math.random() * 6) + 1</code> makes a random whole number from 1 to 6.</p>
+            <p><a href="02-Numbers/index.html#round-numbers">Lesson 2: Round numbers</a></p>
+        </section>
+
+        <section>
+            <h2 id="text">Text</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>`Total: ${2 * 40}`</code></td>
+            <td><code>"Total: 80"</code></td>
+            </tr>
+            <tr>
+            <td><code>"Tea".length</code></td>
+            <td><code>3</code></td>
+            </tr>
+            <tr>
+            <td><code>"Tea"[0]</code></td>
+            <td><code>"T"</code></td>
+            </tr>
+            <tr>
+            <td><code>"Tea".at(-1)</code></td>
+            <td><code>"a"</code></td>
+            </tr>
+            <tr>
+            <td><code>"Tea".toUpperCase()</code></td>
+            <td><code>"TEA"</code></td>
+            </tr>
+            <tr>
+            <td><code>"  Tea ".trim()</code></td>
+            <td><code>"Tea"</code></td>
+            </tr>
+            <tr>
+            <td><code>"Green tea".includes("tea")</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>"Green tea".slice(0, 5)</code></td>
+            <td><code>"Green"</code></td>
+            </tr>
+            <tr>
+            <td><code>"Green tea".slice(-3)</code></td>
+            <td><code>"tea"</code></td>
+            </tr>
+            <tr>
+            <td><code>"a-b-c".replaceAll("-", " ")</code></td>
+            <td><code>"a b c"</code></td>
+            </tr>
+            <tr>
+            <td><code>"red,green".split(",")</code></td>
+            <td><code>["red", "green"]</code></td>
+            </tr>
+            <tr>
+            <td><code>"7".padStart(3, "0")</code></td>
+            <td><code>"007"</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>String methods return a new string. The original stays the same.</p>
+            <p><a href="03-Strings/index.html">Lesson 3: Strings</a></p>
+        </section>
+
+        <section>
+            <h2 id="compare">Compare</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>5 === 5</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>"5" === 5</code></td>
+            <td><code>false</code></td>
+            </tr>
+            <tr>
+            <td><code>5 !== 6</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>7 &gt;= 7</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>NaN === NaN</code></td>
+            <td><code>false</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Falsy values: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>. Almost everything else is truthy.</p>
+            <p><a href="04-Comparing-and-Converting/index.html">Lesson 4: Comparing and Converting</a></p>
+        </section>
+
+        <section>
+            <h2 id="decide">Decide</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>if (a) { } else if (b) { } else { }</code></td>
+            <td>Run the first block whose condition is true</td>
+            </tr>
+            <tr>
+            <td><code>a &amp;&amp; b</code></td>
+            <td>Both</td>
+            </tr>
+            <tr>
+            <td><code>a || b</code></td>
+            <td>At least one</td>
+            </tr>
+            <tr>
+            <td><code>!a</code></td>
+            <td>Not</td>
+            </tr>
+            <tr>
+            <td><code>a ? b : c</code></td>
+            <td><code>b</code> when <code>a</code> is true, otherwise <code>c</code></td>
+            </tr>
+            <tr>
+            <td><code>a ?? b</code></td>
+            <td><code>b</code> when <code>a</code> is <code>null</code> or <code>undefined</code></td>
+            </tr>
+            <tr>
+            <td><code>switch (x) { case 1: …; break; default: … }</code></td>
+            <td>Compare one value with many</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="05-Making-Decisions/index.html">Lesson 5: Making Decisions</a></p>
+        </section>
+
+        <section>
+            <h2 id="repeat">Repeat</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>for (let i = 0; i &lt; 5; i++) { }</code></td>
+            <td>Five rounds, from 0 to 4</td>
+            </tr>
+            <tr>
+            <td><code>for (const item of list) { }</code></td>
+            <td>Every item or character</td>
+            </tr>
+            <tr>
+            <td><code>while (condition) { }</code></td>
+            <td>As long as the condition is true</td>
+            </tr>
+            <tr>
+            <td><code>break;</code></td>
+            <td>End the loop</td>
+            </tr>
+            <tr>
+            <td><code>continue;</code></td>
+            <td>Go to the next round</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="06-Loops/index.html">Lesson 6: Loops</a></p>
+        </section>
+
+        <section>
+            <h2 id="functions">Functions</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>function add(a, b) { return a + b; }</code></td>
+            <td>Create a function</td>
+            </tr>
+            <tr>
+            <td><code>add(2, 3)</code></td>
+            <td>Call it</td>
+            </tr>
+            <tr>
+            <td><code>(a, b) =&gt; a + b</code></td>
+            <td>An arrow function</td>
+            </tr>
+            <tr>
+            <td><code>(a, b = 1) =&gt; a + b</code></td>
+            <td>A default value</td>
+            </tr>
+            <tr>
+            <td><code>(...numbers) =&gt; numbers.length</code></td>
+            <td>Any number of arguments, as an array</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="07-Functions/index.html">Lesson 7: Functions</a></p>
+        </section>
+
+        <section>
+            <h2 id="arrays">Arrays</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>list.length</code></td>
+            <td><code>3</code></td>
+            </tr>
+            <tr>
+            <td><code>list[0]</code></td>
+            <td><code>"a"</code></td>
+            </tr>
+            <tr>
+            <td><code>list.at(-1)</code></td>
+            <td><code>"c"</code></td>
+            </tr>
+            <tr>
+            <td><code>list.includes("b")</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>list.indexOf("z")</code></td>
+            <td><code>-1</code></td>
+            </tr>
+            <tr>
+            <td><code>list.slice(0, 2)</code></td>
+            <td><code>["a", "b"]</code></td>
+            </tr>
+            <tr>
+            <td><code>list.join("-")</code></td>
+            <td><code>"a-b-c"</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>These change the array: <code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code>, <code>splice</code>, <code>sort</code> and <code>reverse</code>.</p>
+            <p><a href="08-Arrays/index.html">Lesson 8: Arrays</a></p>
+        </section>
+
+        <section>
+            <h2 id="array-methods">Array methods</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>numbers.map((n) =&gt; n * 2)</code></td>
+            <td><code>[10, 24, 16]</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.filter((n) =&gt; n &gt; 6)</code></td>
+            <td><code>[12, 8]</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.find((n) =&gt; n &gt; 6)</code></td>
+            <td><code>12</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.some((n) =&gt; n &gt; 10)</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.every((n) =&gt; n &gt; 10)</code></td>
+            <td><code>false</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.toSorted((a, b) =&gt; a - b)</code></td>
+            <td><code>[5, 8, 12]</code></td>
+            </tr>
+            <tr>
+            <td><code>numbers.reduce((sum, n) =&gt; sum + n, 0)</code></td>
+            <td><code>25</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="10-Array-Methods/index.html">Lesson 10: Array Methods</a></p>
+        </section>
+
+        <section>
+            <h2 id="objects">Objects</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>user.name</code></td>
+            <td><code>"Adithya"</code></td>
+            </tr>
+            <tr>
+            <td><code>user["city"]</code></td>
+            <td><code>"Hyderabad"</code></td>
+            </tr>
+            <tr>
+            <td><code>user.address?.street</code></td>
+            <td><code>undefined</code></td>
+            </tr>
+            <tr>
+            <td><code>"name" in user</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>Object.keys(user)</code></td>
+            <td><code>["name", "city"]</code></td>
+            </tr>
+            <tr>
+            <td><code>Object.entries(user)</code></td>
+            <td><code>[["name", "Adithya"], ["city", "Hyderabad"]]</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="09-Objects/index.html">Lesson 9: Objects</a></p>
+        </section>
+
+        <section>
+            <h2 id="copy-and-take-apart">Copy and take apart</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>[...list, item]</code></td>
+            <td>A new array with one more item</td>
+            </tr>
+            <tr>
+            <td><code>{ ...user, city: "Chennai" }</code></td>
+            <td>A new object with one change</td>
+            </tr>
+            <tr>
+            <td><code>const { name, age = 0 } = user;</code></td>
+            <td>Variables from properties, with a default</td>
+            </tr>
+            <tr>
+            <td><code>const [first, ...others] = list;</code></td>
+            <td>Variables from positions</td>
+            </tr>
+            <tr>
+            <td><code>structuredClone(data)</code></td>
+            <td>A copy of every level</td>
+            </tr>
+            <tr>
+            <td><code>JSON.stringify(data)</code></td>
+            <td>Data to text</td>
+            </tr>
+            <tr>
+            <td><code>JSON.parse(text)</code></td>
+            <td>Text to data</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="11-Copying-Destructuring-and-JSON/index.html">Lesson 11: Copying, Destructuring and JSON</a></p>
+        </section>
+
+        <section>
+            <h2 id="scope">Scope</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Created with</th>
+            <th scope="col">Exists in</th>
+            <th scope="col">Before its line</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>const</code>, <code>let</code></td>
+            <td>The block</td>
+            <td>Error</td>
+            </tr>
+            <tr>
+            <td><code>function</code></td>
+            <td>The function or block</td>
+            <td>Works</td>
+            </tr>
+            <tr>
+            <td><code>var</code></td>
+            <td>The function</td>
+            <td><code>undefined</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="12-Scope-and-Closures/index.html">Lesson 12: Scope and Closures</a></p>
+        </section>
+
+        <section>
+            <h2 id="errors">Errors</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>try { } catch (error) { }</code></td>
+            <td>Handle an error</td>
+            </tr>
+            <tr>
+            <td><code>finally { }</code></td>
+            <td>Runs in both cases</td>
+            </tr>
+            <tr>
+            <td><code>throw new Error("text")</code></td>
+            <td>Report a problem</td>
+            </tr>
+            <tr>
+            <td><code>error.name</code>, <code>error.message</code></td>
+            <td>The kind and the explanation</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="13-Errors-and-Debugging/index.html">Lesson 13: Errors and Debugging</a></p>
+        </section>
+
+        <section>
+            <h2 id="this-and-classes">this and classes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>object.method()</code></td>
+            <td><code>this</code> is the object</td>
+            </tr>
+            <tr>
+            <td><code>() =&gt; object.method()</code></td>
+            <td>Pass a method on without losing the object</td>
+            </tr>
+            <tr>
+            <td><code>class Film { constructor(title) { this.title = title; } }</code></td>
+            <td>A plan for objects</td>
+            </tr>
+            <tr>
+            <td><code>new Film("Blue Hour")</code></td>
+            <td>Create an object</td>
+            </tr>
+            <tr>
+            <td><code>#balance = 0;</code></td>
+            <td>A private field</td>
+            </tr>
+            <tr>
+            <td><code>get area() { return …; }</code></td>
+            <td>Read like a property</td>
+            </tr>
+            <tr>
+            <td><code>class A extends B { constructor() { super(); } }</code></td>
+            <td>Build on another class</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="14-The-this-Keyword/index.html">Lesson 14: The this Keyword</a> and <a href="15-Classes/index.html">lesson 15: Classes</a></p>
+        </section>
+
+        <section>
+            <h2 id="sets-and-maps">Sets and maps</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>[...new Set(list)]</code></td>
+            <td>Remove duplicates</td>
+            </tr>
+            <tr>
+            <td><code>set.add(x)</code>, <code>set.has(x)</code>, <code>set.delete(x)</code></td>
+            <td>Work with a set</td>
+            </tr>
+            <tr>
+            <td><code>map.set(key, value)</code>, <code>map.get(key)</code>, <code>map.has(key)</code></td>
+            <td>Work with a map</td>
+            </tr>
+            <tr>
+            <td><code>for (const [key, value] of map) { }</code></td>
+            <td>Every pair</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="16-Maps-and-Sets/index.html">Lesson 16: Maps and Sets</a></p>
+        </section>
+
+        <section>
+            <h2 id="dates-and-formats">Dates and formats</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>new Date(2026, 0, 15)</code></td>
+            <td>15 January 2026. Months start at 0</td>
+            </tr>
+            <tr>
+            <td><code>date.setDate(date.getDate() + 10)</code></td>
+            <td>Ten days later</td>
+            </tr>
+            <tr>
+            <td><code>new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(date)</code></td>
+            <td>A date for people</td>
+            </tr>
+            <tr>
+            <td><code>new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(20)</code></td>
+            <td>A price</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="17-Dates-and-Intl/index.html">Lesson 17: Dates and Intl</a></p>
+        </section>
+
+        <section>
+            <h2 id="patterns">Patterns</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>/^\d{6}$/.test("500001")</code></td>
+            <td><code>true</code></td>
+            </tr>
+            <tr>
+            <td><code>"Tea 20, Milk 30".match(/\d+/g)</code></td>
+            <td><code>["20", "30"]</code></td>
+            </tr>
+            <tr>
+            <td><code>"a  b   c".replace(/\s+/g, " ")</code></td>
+            <td><code>"a b c"</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="18-Regular-Expressions/index.html">Lesson 18: Regular Expressions</a></p>
+        </section>
+
+        <section>
+            <h2 id="modules">Modules</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>export function add() { }</code></td>
+            <td>Share with other files</td>
+            </tr>
+            <tr>
+            <td><code>import { add } from "./math.js";</code></td>
+            <td>Use it there</td>
+            </tr>
+            <tr>
+            <td><code>export default class Cart { }</code> and <code>import Cart from "./cart.js";</code></td>
+            <td>One main export</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></td>
+            <td>Load modules in a page</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="19-Modules/index.html">Lesson 19: Modules</a></p>
+        </section>
+
+        <section>
+            <h2 id="results-that-arrive-later">Results that arrive later</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>setTimeout(callback, 500)</code></td>
+            <td>Run once, after 500 ms</td>
+            </tr>
+            <tr>
+            <td><code>promise.then(…).catch(…).finally(…)</code></td>
+            <td>Value, error, both</td>
+            </tr>
+            <tr>
+            <td><code>const value = await promise;</code></td>
+            <td>Wait, in an <code>async</code> function</td>
+            </tr>
+            <tr>
+            <td><code>await Promise.all([a, b])</code></td>
+            <td>Several at once. All must succeed</td>
+            </tr>
+            <tr>
+            <td><code>await Promise.allSettled([a, b])</code></td>
+            <td>Several at once. Some may fail</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="20-Promises/index.html">Lesson 20: Promises</a> and <a href="21-Async-and-Await/index.html">lesson 21: Async and Await</a></p>
+        </section>
+
+        <section>
+            <h2 id="projects-and-tests">Projects and tests</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>npm init -y</code></td>
+            <td>Start a project</td>
+            </tr>
+            <tr>
+            <td><code>npm install name</code></td>
+            <td>Add a package</td>
+            </tr>
+            <tr>
+            <td><code>npm run build</code></td>
+            <td>Run a script from <code>package.json</code></td>
+            </tr>
+            <tr>
+            <td><code>node --test</code></td>
+            <td>Run all tests</td>
+            </tr>
+            <tr>
+            <td><code>assert.equal(a, b)</code>, <code>assert.deepEqual(a, b)</code></td>
+            <td>Same value, same content</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="22-npm-and-Code-Quality/index.html">Lesson 22: npm and Code Quality</a> and <a href="23-Testing/index.html">lesson 23: Testing</a></p>
+        </section>
+
+        <section>
+            <h2 id="find-and-change-elements">Find and change elements</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>document.querySelector(".note")</code></td>
+            <td>The first match, or <code>null</code></td>
+            </tr>
+            <tr>
+            <td><code>document.querySelectorAll("li")</code></td>
+            <td>All matches</td>
+            </tr>
+            <tr>
+            <td><code>element.textContent = "Hello"</code></td>
+            <td>Change the text. Safe for any data</td>
+            </tr>
+            <tr>
+            <td><code>element.classList.toggle("open", condition)</code></td>
+            <td>Add or remove a class</td>
+            </tr>
+            <tr>
+            <td><code>element.dataset.id</code></td>
+            <td>Read <code>data-id</code>. Always text</td>
+            </tr>
+            <tr>
+            <td><code>element.closest(".card")</code></td>
+            <td>The nearest match going outwards</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="24-Select-and-Change/index.html">Lesson 24: Select and Change</a></p>
+        </section>
+
+        <section>
+            <h2 id="create-and-remove-elements">Create and remove elements</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>document.createElement("li")</code></td>
+            <td>A new element</td>
+            </tr>
+            <tr>
+            <td><code>list.append(item)</code></td>
+            <td>Add at the end</td>
+            </tr>
+            <tr>
+            <td><code>list.replaceChildren(...items)</code></td>
+            <td>Replace the whole content</td>
+            </tr>
+            <tr>
+            <td><code>item.remove()</code></td>
+            <td>Remove</td>
+            </tr>
+            <tr>
+            <td><code>template.content.cloneNode(true)</code></td>
+            <td>Copy a template</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="25-Create-and-Remove/index.html">Lesson 25: Create and Remove</a></p>
+        </section>
+
+        <section>
+            <h2 id="events">Events</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>button.addEventListener("click", save)</code></td>
+            <td>Run <code>save</code> on each click</td>
+            </tr>
+            <tr>
+            <td><code>event.preventDefault()</code></td>
+            <td>Stop the browser's own reaction</td>
+            </tr>
+            <tr>
+            <td><code>event.target.closest("button")</code></td>
+            <td>Which button inside a list?</td>
+            </tr>
+            <tr>
+            <td><code>event.key === "Escape"</code></td>
+            <td>Which key?</td>
+            </tr>
+            <tr>
+            <td><code>new CustomEvent("change", { detail: value })</code></td>
+            <td>Your own event</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="26-Events/index.html">Lesson 26: Events</a> and <a href="27-Bubbling-and-Delegation/index.html">lesson 27: Bubbling and Delegation</a></p>
+        </section>
+
+        <section>
+            <h2 id="forms-and-storage">Forms and storage</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Object.fromEntries(new FormData(form))</code></td>
+            <td>All fields as an object</td>
+            </tr>
+            <tr>
+            <td><code>field.setCustomValidity("text")</code></td>
+            <td>Mark a field as wrong. <code>""</code> clears it</td>
+            </tr>
+            <tr>
+            <td><code>localStorage.setItem(key, JSON.stringify(data))</code></td>
+            <td>Save</td>
+            </tr>
+            <tr>
+            <td><code>JSON.parse(localStorage.getItem(key)) ?? []</code></td>
+            <td>Load, inside <code>try</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="28-Forms-and-Validation/index.html">Lesson 28: Forms and Validation</a> and <a href="29-Storing-Data/index.html">lesson 29: Storing Data</a></p>
+        </section>
+
+        <section>
+            <h2 id="requests-and-addresses">Requests and addresses</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>const response = await fetch(url)</code></td>
+            <td>Send a request</td>
+            </tr>
+            <tr>
+            <td><code>if (!response.ok) throw new Error(…)</code></td>
+            <td>A 404 is not an error by itself</td>
+            </tr>
+            <tr>
+            <td><code>await response.json()</code></td>
+            <td>Read JSON</td>
+            </tr>
+            <tr>
+            <td><code>AbortSignal.timeout(8000)</code></td>
+            <td>A time limit, as <code>signal</code></td>
+            </tr>
+            <tr>
+            <td><code>new URL(location.href).searchParams.get("q")</code></td>
+            <td>A value from the address</td>
+            </tr>
+            <tr>
+            <td><code>history.pushState(null, "", url)</code></td>
+            <td>Change the address without loading</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="31-HTTP-and-Fetch/index.html">Lesson 31: HTTP and Fetch</a>, <a href="32-Reliable-Requests/index.html">lesson 32: Reliable Requests</a> and <a href="33-URLs-and-History/index.html">lesson 33: URLs and History</a></p>
+        </section>
+
+        <section>
+            <h2 id="movement-workers-and-components">Movement, workers and components</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>requestAnimationFrame(step)</code></td>
+            <td>Run before the next picture</td>
+            </tr>
+            <tr>
+            <td><code>new IntersectionObserver(callback)</code></td>
+            <td>Notice when something becomes visible</td>
+            </tr>
+            <tr>
+            <td><code>element.animate(steps, options)</code></td>
+            <td>An animation with controls</td>
+            </tr>
+            <tr>
+            <td><code>new Worker("worker.js")</code></td>
+            <td>Work in the background</td>
+            </tr>
+            <tr>
+            <td><code>customElements.define("my-card", MyCard)</code></td>
+            <td>Your own element</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="36-Observers-and-Smooth-Updates/index.html">Lesson 36: Observers and Smooth Updates</a> to <a href="40-Workers-and-Tabs/index.html">lesson 40: Workers and Tabs</a></p>
+        </section>
+
+        <section>
+            <h2 id="inside-the-language">Inside the language</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Object.freeze(object)</code></td>
+            <td>No changes on the first level</td>
+            </tr>
+            <tr>
+            <td><code>Object.defineProperty(object, "id", { value: 7 })</code></td>
+            <td>A read-only, hidden property</td>
+            </tr>
+            <tr>
+            <td><code>Symbol("id")</code></td>
+            <td>A unique key</td>
+            </tr>
+            <tr>
+            <td><code>Object.create(prototype)</code></td>
+            <td>A new object that is linked to another one</td>
+            </tr>
+            <tr>
+            <td><code>Object.hasOwn(object, key)</code></td>
+            <td>Own property, not inherited</td>
+            </tr>
+            <tr>
+            <td><code>function* () { yield value; }</code></td>
+            <td>Hand out values one at a time</td>
+            </tr>
+            <tr>
+            <td><code>[Symbol.iterator]</code></td>
+            <td>Makes an object usable in <code>for...of</code></td>
+            </tr>
+            <tr>
+            <td><code>new Proxy(object, { get, set })</code></td>
+            <td>Step in when an object is used</td>
+            </tr>
+            <tr>
+            <td><code>new TextEncoder().encode(text)</code></td>
+            <td>Text as bytes</td>
+            </tr>
+            <tr>
+            <td><code>using file = open();</code></td>
+            <td>Close automatically at the end of the block</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="48-Objects-Up-Close/index.html">Lesson 48: Objects Up Close</a> to <a href="54-Memory-and-Engines/index.html">lesson 54: Memory and Engines</a></p>
+        </section>
+
+        <section>
+            <h2 id="node-js">Node.js</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>process.argv.slice(2)</code></td>
+            <td>The words after the file name</td>
+            </tr>
+            <tr>
+            <td><code>process.env.PORT</code></td>
+            <td>A setting from outside. Always text</td>
+            </tr>
+            <tr>
+            <td><code>node --env-file=.env main.js</code></td>
+            <td>Load settings from a file</td>
+            </tr>
+            <tr>
+            <td><code>node --watch main.js</code></td>
+            <td>Start again after each change</td>
+            </tr>
+            <tr>
+            <td><code>await readFile("a.txt", "utf8")</code></td>
+            <td>Read a text file, from <code>node:fs/promises</code></td>
+            </tr>
+            <tr>
+            <td><code>path.join("data", "a.txt")</code></td>
+            <td>Build a path</td>
+            </tr>
+            <tr>
+            <td><code>import.meta.dirname</code></td>
+            <td>The folder of this file</td>
+            </tr>
+            <tr>
+            <td><code>await pipeline(from, change, to)</code></td>
+            <td>Connect streams</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="56-Node-Basics/index.html">Lesson 56: Node Basics</a> to <a href="59-Streams-and-Buffers/index.html">lesson 59: Streams and Buffers</a></p>
+        </section>
+
+        <section>
+            <h2 id="servers-with-express">Servers with Express</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>app.get("/dishes/:id", handler)</code></td>
+            <td>A route with a parameter</td>
+            </tr>
+            <tr>
+            <td><code>request.params.id</code>, <code>request.query.page</code></td>
+            <td>Parts of the address, as text</td>
+            </tr>
+            <tr>
+            <td><code>app.use(express.json({ limit: "10kb" }))</code></td>
+            <td>Read JSON bodies</td>
+            </tr>
+            <tr>
+            <td><code>response.status(201).json(data)</code></td>
+            <td>Answer</td>
+            </tr>
+            <tr>
+            <td><code>(error, request, response, next) =&gt; { }</code></td>
+            <td>The error handler, at the end</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="61-Express/index.html">Lesson 61: Express</a></p>
+        </section>
+
+        <section>
+            <h2 id="sql">SQL</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>SELECT name FROM dishes WHERE price &lt; $1 ORDER BY name LIMIT 20</code></td>
+            <td>Read</td>
+            </tr>
+            <tr>
+            <td><code>INSERT INTO dishes (name, price) VALUES ($1, $2) RETURNING id</code></td>
+            <td>Add</td>
+            </tr>
+            <tr>
+            <td><code>UPDATE dishes SET price = $1 WHERE id = $2</code></td>
+            <td>Change. Never forget <code>WHERE</code></td>
+            </tr>
+            <tr>
+            <td><code>DELETE FROM dishes WHERE id = $1</code></td>
+            <td>Remove</td>
+            </tr>
+            <tr>
+            <td><code>JOIN dishes ON dishes.id = orders.dish_id</code></td>
+            <td>Connect tables</td>
+            </tr>
+            <tr>
+            <td><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code></td>
+            <td>All or nothing</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>SQLite uses <code>?</code> instead of <code>$1</code>. <a href="64-SQL-Basics/index.html">Lesson 64: SQL Basics</a> and <a href="65-PostgreSQL-in-Practice/index.html">lesson 65: PostgreSQL in Practice</a></p>
+        </section>
+
+        <section>
+            <h2 id="status-codes-for-an-api">Status codes for an API</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Status</th>
+            <th scope="col">When</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>200, 201, 204</td>
+            <td>Worked, created, worked without content</td>
+            </tr>
+            <tr>
+            <td>400, 422</td>
+            <td>Not readable, values break a rule</td>
+            </tr>
+            <tr>
+            <td>401, 403</td>
+            <td>Not logged in, not allowed</td>
+            </tr>
+            <tr>
+            <td>404, 409</td>
+            <td>Does not exist, collides with the present state</td>
+            </tr>
+            <tr>
+            <td>429, 500</td>
+            <td>Too many requests, mistake in the server</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="62-REST-API-Design/index.html">Lesson 62: REST API Design</a></p>
+        </section>
+    </main>
+</body>
+</html>
