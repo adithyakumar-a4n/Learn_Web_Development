@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Close the typical holes of a web server.">
+    <title>Securing a Server | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html" aria-current="page">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../69-Tokens-OAuth-and-Permissions/index.html">← Previous: Tokens, OAuth and Permissions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../71-Uploads-and-Outside-Services/index.html">Next: Uploads and Outside Services →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 70 of 79 · Server · Advanced</p>
+        <h1>Securing a Server</h1>
+        <p class="lead">Close the typical holes of a web server.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#the-usual-holes">The usual holes</a></li>
+                <li><a href="#limit-the-attempts">Limit the attempts</a></li>
+                <li><a href="#protective-headers">Protective headers</a></li>
+                <li><a href="#forged-requests">Forged requests</a></li>
+                <li><a href="#cors-on-the-server">CORS on the server</a></li>
+                <li><a href="#requests-that-your-server-sends">Requests that your server sends</a></li>
+                <li><a href="#secrets">Secrets</a></li>
+                <li><a href="#foreign-packages">Foreign packages</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Know the most frequent weaknesses.</li>
+            <li>Limit how often somebody may ask.</li>
+            <li>Set protective headers.</li>
+            <li>Handle secrets and packages with care.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-usual-holes">The usual holes</h2>
+            <p>The organisation OWASP publishes a list of the most important risks, the <strong>OWASP Top 10</strong>. Most of them you already know:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Risk</th>
+            <th scope="col">Protection</th>
+            <th scope="col">Lesson</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Missing permission checks</td>
+            <td>Check right and owner in each request</td>
+            <td><a href="../69-Tokens-OAuth-and-Permissions/index.html">69</a></td>
+            </tr>
+            <tr>
+            <td>Injection</td>
+            <td>Placeholders, never glue commands together</td>
+            <td><a href="../64-SQL-Basics/index.html#never-build-sql-from-text">64</a></td>
+            </tr>
+            <tr>
+            <td>Weak handling of passwords and keys</td>
+            <td>scrypt or Argon2, HTTPS</td>
+            <td><a href="../68-Passwords-and-Sessions/index.html">68</a></td>
+            </tr>
+            <tr>
+            <td>Wrong settings</td>
+            <td>Safe headers, no test pages online</td>
+            <td>Here</td>
+            </tr>
+            <tr>
+            <td>Old or manipulated packages</td>
+            <td><code>npm audit</code>, few packages, lock file</td>
+            <td>Here</td>
+            </tr>
+            <tr>
+            <td>Weak login</td>
+            <td>Limit attempts, second factor</td>
+            <td>Here</td>
+            </tr>
+            <tr>
+            <td>Nobody notices an attack</td>
+            <td>Logs and alarms</td>
+            <td><a href="../77-Logging-and-Monitoring/index.html">77</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="limit-the-attempts">Limit the attempts</h2>
+            <p>Without a limit, a program can try thousands of passwords or start expensive searches all day. <strong>Rate limiting</strong> counts requests:</p>
+            <figure class="demo">
+                <figcaption>Five attempts per minute</figcaption>
+                <p class="label">limiter.js</p>
+                <pre class="js"><code>export function createLimiter({ limit, windowMs, now = Date.now }) {
+    const counters = new Map();
+
+    return function allow(key) {
+        const time = now();
+        const counter = counters.get(key);
+
+        if (!counter || time &gt;= counter.resetAt) {
+            for (const [name, { resetAt }] of counters) {
+                if (time &gt;= resetAt) counters.delete(name);
+            }
+            counters.set(key, { count: 1, resetAt: time + windowMs });
+            return true;
+        }
+
+        counter.count++;
+        return counter.count &lt;= limit;
+    };
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { createLimiter } from "./limiter.js";
+
+let time = 0;
+const allow = createLimiter({ limit: 3, windowMs: 60_000, now: () =&gt; time });
+
+const attempts = [1, 2, 3, 4].map(() =&gt; allow("203.0.113.5"));
+console.log(attempts);
+console.log("someone else:", allow("203.0.113.9"));
+
+time = 60_000;
+console.log("one minute later:", allow("203.0.113.5"));</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">[ true, true, true, false ]
+someone else: true
+one minute later: true</pre>
+                <p>The files are in <code>examples/01-rate-limit</code>.</p>
+            </figure>
+            <p>In Express, the package <code>express-rate-limit</code> does this. Answer with 429 and the header <code>Retry-After</code>.</p>
+            <p>For a login, count twice: for each address (IP) and for each account. An attacker with a thousand addresses is then stopped as well. Do not block an account completely, or anybody could lock out others.</p>
+            <p>If your app runs on several servers, the counters belong in a shared store such as <a href="../74-Caching/index.html">Redis</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="protective-headers">Protective headers</h2>
+            <p>Some headers tell the browser to be stricter. The package <strong>Helmet</strong> sets sensible values:</p>
+            <figure class="demo">
+                <figcaption>Headers with Helmet</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "express": "^5.0.0", "helmet": "^9.0.0" }
+}</code></pre>
+                <p class="label">server.js</p>
+                <pre class="js"><code>import express from "express";
+import helmet from "helmet";
+
+const app = express();
+app.disable("x-powered-by");
+app.use(helmet());
+
+app.get("/", (request, response) =&gt; response.send("Hello"));
+app.listen(4000, () =&gt; console.log("Ready"));</code></pre>
+                <p class="label">ask.js</p>
+                <pre class="js"><code>const { headers } = await fetch("http://localhost:4000");
+
+for (const name of ["strict-transport-security", "x-content-type-options", "x-frame-options", "referrer-policy"]) {
+    console.log(`${name}: ${headers.get(name)}`);
+}
+console.log(headers.get("content-security-policy").split(";")[0]);</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">First terminal: <code>node server.js</code></p>
+                <pre class="output">Ready</pre>
+                <p class="label">Second terminal: <code>node ask.js</code></p>
+                <pre class="output">strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+referrer-policy: no-referrer
+default-src 'self'</pre>
+                <p>The files are in <code>examples/02-helmet</code>.</p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Header</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Strict-Transport-Security</code></td>
+            <td>Always use HTTPS from now on</td>
+            </tr>
+            <tr>
+            <td><code>Content-Security-Policy</code></td>
+            <td><a href="../41-Browser-Security/index.html#a-second-line-of-defence">Only allowed code runs</a></td>
+            </tr>
+            <tr>
+            <td><code>X-Content-Type-Options: nosniff</code></td>
+            <td>Do not guess file types</td>
+            </tr>
+            <tr>
+            <td><code>X-Frame-Options</code></td>
+            <td>Do not show this page in a foreign frame</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="forged-requests">Forged requests</h2>
+            <p>If your login uses cookies, protect every request that changes something. <code>SameSite=Lax</code> stops most forged requests. In addition, compare the origin that the browser reports:</p>
+            <pre><code>app.use((request, response, next) =&gt; {
+    const safe = ["GET", "HEAD", "OPTIONS"].includes(request.method);
+    const origin = request.get("Origin");
+    if (safe || origin === undefined || origin === config.APP_ORIGIN) return next();
+    response.status(403).json({ error: "Not allowed" });
+});</code></pre>
+            <p>A page cannot fake the <code>Origin</code> header. Requests without it come from programs, not from pages, and those carry no visitor's cookie.</p>
+        </section>
+
+        <section>
+            <h2 id="cors-on-the-server">CORS on the server</h2>
+            <p>If another website, such as your front end on its own address, may use the API, allow exactly that one:</p>
+            <pre><code>import cors from "cors";
+app.use(cors({ origin: "https://cafe.example", credentials: true }));</code></pre>
+            <p>Never return whatever origin asks, together with <code>credentials</code>. That would allow every website everything. And remember: CORS protects visitors in browsers. It does not stop a program such as <code>curl</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="requests-that-your-server-sends">Requests that your server sends</h2>
+            <p>If visitors can enter an address that your server loads, for example for a preview picture, they can enter <code>http://localhost:5432</code> or an internal address of your cloud. This is called <strong>SSRF</strong>. Allow only known hosts. If all must be possible, resolve the name first, refuse private addresses, connect to exactly the address that you checked, and do not follow redirects unchecked.</p>
+        </section>
+
+        <section>
+            <h2 id="secrets">Secrets</h2>
+            <ul>
+            <li>Keep them in environment variables or in the secret store of your host, never in Git.</li>
+            <li>If one was ever pushed, it is lost. Deleting the line does not help. Create a new one.</li>
+            <li>Different ones for testing and for real operation.</li>
+            <li>Exchange them now and then. During the change, your program should accept the old and the new one.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="foreign-packages">Foreign packages</h2>
+            <p>Each package runs with all rights of your program.</p>
+            <ul>
+            <li>Before installing: is it really needed? Is the name right? Is it maintained?</li>
+            <li>Commit <code>package-lock.json</code>, and install on servers with <code>npm ci</code>.</li>
+            <li>Run <code>npm audit</code> regularly, and let a tool such as Dependabot suggest updates.</li>
+            <li><code>npm ci --ignore-scripts</code> prevents code from running during the installation. Some packages need theirs.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Security at the end:</strong> it is part of each feature.</li>
+            <li><strong>Detailed error pages online:</strong> set <code>NODE_ENV=production</code>.</li>
+            <li><strong>Inventing your own encryption:</strong> use <code>node:crypto</code> and tested libraries.</li>
+            <li><strong>Trusting internal requests blindly:</strong> check them too.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>What is wrong here? Find four problems.</p>
+            <pre><code>app.get("/search", async (request, response) =&gt; {
+    const sql = `SELECT * FROM users WHERE name LIKE '%${request.query.q}%'`;
+    try {
+        response.json((await pool.query(sql)).rows);
+    } catch (error) {
+        response.status(500).json({ error: error.message, sql });
+    }
+});</code></pre>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <ol>
+                <li>SQL injection. Use <code>$1</code> and pass <code>%${q}%</code> as a value.</li>
+                <li><code>SELECT *</code> returns all columns, including the password hashes. Name the columns.</li>
+                <li>The error message and the SQL reveal the structure of the database.</li>
+                <li>No login, no permission check, no limit for the number of rows or requests, and <code>q</code> is not checked.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which status says "too many requests"?</summary>
+                <p>429.</p>
+            </details>
+            <details class="quiz">
+                <summary>A password was pushed to GitHub and deleted at once. Is everything fine?</summary>
+                <p>No. It must be replaced. Copies may already exist.</p>
+            </details>
+            <details class="quiz">
+                <summary>Does CORS protect your API from programs?</summary>
+                <p>No. Only browsers follow it. Login and permissions protect the API.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Check rights, use placeholders, limit attempts, set headers, check the origin, keep secrets out of Git, and use few, current packages.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="four-ways-to-count">Four ways to count</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Method</th>
+            <th scope="col">How</th>
+            <th scope="col">Character</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Fixed window</td>
+            <td>A counter for each minute</td>
+            <td>Simple. At the border, twice as many can get through</td>
+            </tr>
+            <tr>
+            <td>Sliding window</td>
+            <td>Weighs the last minute exactly or roughly</td>
+            <td>Fairer</td>
+            </tr>
+            <tr>
+            <td>Token bucket</td>
+            <td>A bucket fills steadily, and each request takes one</td>
+            <td>Allows short bursts</td>
+            </tr>
+            <tr>
+            <td>Leaky bucket</td>
+            <td>Requests flow out at a steady pace</td>
+            <td>Even load</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="limit-the-program-itself">Limit the program itself</h3>
+            <p>Node.js can restrict what a program may do:</p>
+            <figure class="demo">
+                <figcaption>The permission model</figcaption>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { readFileSync } from "node:fs";
+
+try {
+    readFileSync("/etc/passwd");
+} catch (error) {
+    console.log(error.code);
+}</code></pre>
+                <p class="label">Terminal: <code>node --permission main.js</code></p>
+                <pre class="output">ERR_ACCESS_DENIED</pre>
+                <p>The files are in <code>examples/03-permission</code>.</p>
+            </figure>
+            <p>The program may not touch files, start other programs or load native code unless you allow it, for example with <code>--allow-fs-read=./data</code>. It is an additional belt, not a prison for hostile code.</p>
+            <h3 id="dangerous-functions">Dangerous functions</h3>
+            <p><code>exec("convert " + name)</code> runs a command line, and <code>name</code> can contain <code>; rm -rf /</code>. Use <code>execFile("convert", [name])</code>, which passes values separately. Avoid <code>eval</code>, <code>new Function</code> and <code>vm</code> for foreign code.</p>
+            <h3 id="keep-keys-safe">Keep keys safe</h3>
+            <p>Large systems use a <strong>key management service</strong>. The key never leaves it. Your program sends data and gets it back signed or decrypted.</p>
+            <h3 id="test-your-own-server">Test your own server</h3>
+            <p>Look at it like an attacker: change ids, leave out the login, send too much, send the wrong type. Tools such as OWASP ZAP search automatically. Test only systems that belong to you, or for which you have written permission.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../69-Tokens-OAuth-and-Permissions/index.html">← Previous: Tokens, OAuth and Permissions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../71-Uploads-and-Outside-Services/index.html">Next: Uploads and Outside Services →</a>
+        </nav>
+    </footer>
+</body>
+</html>
