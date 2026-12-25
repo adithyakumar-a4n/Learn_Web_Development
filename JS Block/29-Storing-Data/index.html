@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Remember data after the page is closed.">
+    <title>Storing Data | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html" aria-current="page">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../28-Forms-and-Validation/index.html">← Previous: Forms and Validation</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../30-State-and-Rendering/index.html">Next: State and Rendering →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 29 of 79 · Browser · Intermediate</p>
+        <h1>Storing Data</h1>
+        <p class="lead">Remember data after the page is closed.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#save-one-value">Save one value</a></li>
+                <li><a href="#save-lists-and-objects">Save lists and objects</a></li>
+                <li><a href="#until-the-tab-closes">Until the tab closes</a></li>
+                <li><a href="#cookies">Cookies</a></li>
+                <li><a href="#which-one">Which one?</a></li>
+                <li><a href="#what-not-to-save">What not to save</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Save settings and lists in the browser.</li>
+            <li>Load them safely the next time.</li>
+            <li>Choose between the kinds of browser storage.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="save-one-value">Save one value</h2>
+            <p><code>localStorage</code> keeps pairs of names and texts. They are still there tomorrow, for the same website in the same browser. Open this example, type a name and reload the page:</p>
+            <figure class="demo">
+                <figcaption>Remember a name</figcaption>
+                <p class="label">index.html</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Remember a name&lt;/title&gt;
+    &lt;script src="main.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;label&gt;Your name &lt;input id="name"&gt;&lt;/label&gt;
+    &lt;button type="button"&gt;Forget me&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>const input = document.querySelector("#name");
+input.value = localStorage.getItem("name") ?? "";
+
+input.addEventListener("input", () =&gt; {
+    localStorage.setItem("name", input.value);
+});
+
+document.querySelector("button").addEventListener("click", () =&gt; {
+    localStorage.removeItem("name");
+    input.value = "";
+});</code></pre>
+                <p><a href="examples/01-remember-name/index.html">Open this example</a> through the local server. The files are in <code>examples/01-remember-name</code>.</p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>localStorage.setItem("name", "Adithya")</code></td>
+            <td>Save</td>
+            </tr>
+            <tr>
+            <td><code>localStorage.getItem("name")</code></td>
+            <td>Read. <code>null</code> if there is nothing</td>
+            </tr>
+            <tr>
+            <td><code>localStorage.removeItem("name")</code></td>
+            <td>Remove one</td>
+            </tr>
+            <tr>
+            <td><code>localStorage.clear()</code></td>
+            <td>Remove everything of this website</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The examples inside these lessons run in a protected frame without storage. That is why this one is a page of its own.</p>
+        </section>
+
+        <section>
+            <h2 id="save-lists-and-objects">Save lists and objects</h2>
+            <p>Storage holds only text. Turn your data into JSON when you save it, and back when you load it:</p>
+            <figure class="demo">
+                <figcaption>A shopping list that stays</figcaption>
+                <p class="label">index.html</p>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Shopping list&lt;/title&gt;
+    &lt;script src="main.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;form&gt;
+        &lt;label&gt;Item &lt;input name="product" required&gt;&lt;/label&gt;
+        &lt;button&gt;Add&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul&gt;&lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>const KEY = "shopping-list";
+const form = document.querySelector("form");
+const items = load();
+
+function load() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(KEY));
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+function save() {
+    localStorage.setItem(KEY, JSON.stringify(items));
+}
+
+function show() {
+    const rows = items.map((text) =&gt; {
+        const row = document.createElement("li");
+        row.textContent = text;
+        return row;
+    });
+    document.querySelector("ul").replaceChildren(...rows);
+}
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    items.push(form.elements.product.value);
+    form.reset();
+    save();
+    show();
+});
+
+show();</code></pre>
+                <p><a href="examples/02-list/index.html">Open this example</a> through the local server. The files are in <code>examples/02-list</code>.</p>
+            </figure>
+            <p><code>load()</code> expects trouble. The first time there is nothing, and later the text could be damaged or from an old version of your page. In each case the program starts with an empty list.</p>
+        </section>
+
+        <section>
+            <h2 id="until-the-tab-closes">Until the tab closes</h2>
+            <p><code>sessionStorage</code> works the same way, but only for one tab, and only until it is closed. Use it for something temporary, such as the text of a half-finished form.</p>
+        </section>
+
+        <section>
+            <h2 id="cookies">Cookies</h2>
+            <p>A <strong>cookie</strong> is a small text that the browser sends to the server with each request. Servers use cookies to recognise a visitor who has logged in. A login cookie should be marked <code>HttpOnly</code>, so that JavaScript cannot read it. You will create such cookies in <a href="../68-Passwords-and-Sessions/index.html">lesson 68</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="which-one">Which one?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You want to keep</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>A setting, a small list</td>
+            <td><code>localStorage</code></td>
+            </tr>
+            <tr>
+            <td>Something for this tab only</td>
+            <td><code>sessionStorage</code></td>
+            </tr>
+            <tr>
+            <td>A login</td>
+            <td>A cookie, set by the server</td>
+            </tr>
+            <tr>
+            <td>Many records, files or images</td>
+            <td>IndexedDB, in <a href="../39-Offline-Apps/index.html">lesson 39</a></td>
+            </tr>
+            <tr>
+            <td>A copy of pages for offline use</td>
+            <td>Cache Storage, in <a href="../39-Offline-Apps/index.html">lesson 39</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="what-not-to-save">What not to save</h2>
+            <p>Everybody who uses the browser can read and change <code>localStorage</code>, and so can every script on your page. Never keep passwords there. Do not trust a value such as <code>isAdmin</code> or a price.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Saving an object directly:</strong> you get the text <code>"[object Object]"</code>. Use <code>JSON.stringify</code>.</li>
+            <li><strong><code>if (localStorage.getItem("dark"))</code>:</strong> the text <code>"false"</code> is truthy. Compare it: <code>=== "true"</code>.</li>
+            <li><strong><code>JSON.parse</code> without <code>try</code>:</strong> one damaged value stops your whole page.</li>
+            <li><strong>Expecting the data on another device:</strong> storage belongs to one browser. For more devices you need a server.</li>
+            <li><strong>Names such as <code>data</code>:</strong> all pages of a website share the storage. Choose a clear name, such as <code>shopping-list</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Save whether the visitor wants a dark page, and use it on the next visit.</li>
+            <li>Write <code>load(key, fallback)</code>, which returns the fallback when nothing usable is saved.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo">
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">index.html</p>
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Dark page&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;script src="main.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;label&gt;&lt;input type="checkbox"&gt; Dark page&lt;/label&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <p class="label">style.css</p>
+                    <pre><code>.dark { background: #1c1a12; color: white; }</code></pre>
+                    <p class="label">main.js</p>
+                    <pre class="js"><code>function load(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+const box = document.querySelector("input");
+box.checked = load("dark", false);
+document.body.classList.toggle("dark", box.checked);
+
+box.addEventListener("change", () =&gt; {
+    localStorage.setItem("dark", JSON.stringify(box.checked));
+    document.body.classList.toggle("dark", box.checked);
+});</code></pre>
+                    <p><a href="examples/03-practice/index.html">Open this example</a> through the local server. The files are in <code>examples/03-practice</code>.</p>
+                </figure>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What can <code>localStorage</code> store?</summary>
+                <p>Only text. Use JSON for lists and objects.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>getItem</code> return for an unknown name?</summary>
+                <p><code>null</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should a login token not be in <code>localStorage</code>?</summary>
+                <p>Every script on the page can read it, including one that an attacker managed to insert.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p><code>localStorage</code> keeps text between visits. Save with <code>JSON.stringify</code>, load with <code>JSON.parse</code> inside <code>try</code>, and never keep secrets there.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="limits">Limits</h3>
+            <p><code>localStorage</code> holds about 5 MB for each website. <code>setItem</code> throws a <code>QuotaExceededError</code> when it is full. It also works <strong>synchronously</strong>: the page waits while it reads and writes, so large data makes it slow.</p>
+            <h3 id="how-long-data-stays">How long data stays</h3>
+            <p>The browser may delete IndexedDB and cached files when the disk is nearly full. <code>await navigator.storage.persist()</code> asks it not to. <code>navigator.storage.estimate()</code> shows how much you use. Safari removes script-made storage of a website that was not used for seven days, unless it is on the home screen.</p>
+            <h3 id="react-to-other-tabs">React to other tabs</h3>
+            <p>When one tab changes <code>localStorage</code>, all <strong>other</strong> tabs of the website receive a <code>storage</code> event:</p>
+            <pre><code>addEventListener("storage", (event) =&gt; {
+    if (event.key === "dark") location.reload();
+});</code></pre>
+            <h3 id="data-from-an-old-version">Data from an old version</h3>
+            <p>Your data format will change one day. Save a version number with it, <code>{ version: 2, items: […] }</code>, and convert old data when you load it.</p>
+            <h3 id="cookies-in-detail">Cookies in detail</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>HttpOnly</code></td>
+            <td>JavaScript cannot read it</td>
+            </tr>
+            <tr>
+            <td><code>Secure</code></td>
+            <td>Sent only over HTTPS</td>
+            </tr>
+            <tr>
+            <td><code>SameSite=Lax</code></td>
+            <td>Not sent with most requests from other websites. <code>Strict</code> is tighter, <code>None</code> allows all and needs <code>Secure</code></td>
+            </tr>
+            <tr>
+            <td><code>Max-Age=86400</code></td>
+            <td>Lives for this many seconds. Without it, until the browser closes</td>
+            </tr>
+            <tr>
+            <td><code>Path=/</code>, <code>Domain</code></td>
+            <td>Which addresses receive it</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A cookie is limited to about 4 KB. JavaScript can set a simple one: <code>document.cookie = "theme=dark; Max-Age=86400; SameSite=Lax"</code>. This adds one cookie and does not replace the others.</p>
+            <h3 id="what-the-same-website-means">What "the same website" means</h3>
+            <p>Storage belongs to an <strong>origin</strong>: scheme, host and port together. <code>http://localhost:3000</code> and <code>http://localhost:4000</code> have separate storages. Other websites can never read yours.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../28-Forms-and-Validation/index.html">← Previous: Forms and Validation</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../30-State-and-Rendering/index.html">Next: State and Rendering →</a>
+        </nav>
+    </footer>
+</body>
+</html>
