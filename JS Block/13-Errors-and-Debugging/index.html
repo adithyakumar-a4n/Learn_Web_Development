@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find mistakes quickly, and keep your program working when something goes wrong.">
+    <title>Errors and Debugging | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html" aria-current="page">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../12-Scope-and-Closures/index.html">← Previous: Scope and Closures</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../14-The-this-Keyword/index.html">Next: The this Keyword →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 13 of 79 · Language · Intermediate</p>
+        <h1>Errors and Debugging</h1>
+        <p class="lead">Find mistakes quickly, and keep your program working when something goes wrong.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#three-kinds-of-mistakes">Three kinds of mistakes</a></li>
+                <li><a href="#read-the-message">Read the message</a></li>
+                <li><a href="#handle-an-error">Handle an error</a></li>
+                <li><a href="#create-your-own-error">Create your own error</a></li>
+                <li><a href="#clean-up-with-finally">Clean up with finally</a></li>
+                <li><a href="#when-to-use-try">When to use try</a></li>
+                <li><a href="#find-a-wrong-result">Find a wrong result</a></li>
+                <li><a href="#pause-the-program">Pause the program</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Read an error message and find the line that caused it.</li>
+            <li>Handle an error with <code>try</code> and <code>catch</code>.</li>
+            <li>Create your own errors with <code>throw</code>.</li>
+            <li>Pause a program and look inside it with the debugger.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="three-kinds-of-mistakes">Three kinds of mistakes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Kind</th>
+            <th scope="col">What happens</th>
+            <th scope="col">Example</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Syntax error</td>
+            <td>The script does not start</td>
+            <td>A missing bracket</td>
+            </tr>
+            <tr>
+            <td>Runtime error</td>
+            <td>The script stops at one line</td>
+            <td>Reading a property of <code>undefined</code></td>
+            </tr>
+            <tr>
+            <td>Wrong result</td>
+            <td>No message at all</td>
+            <td><code>+</code> joined two texts instead of adding</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The third kind is the hardest to find, because only you know what the right result is.</p>
+        </section>
+
+        <section>
+            <h2 id="read-the-message">Read the message</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Message starts with</th>
+            <th scope="col">Usual cause</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>SyntaxError</code></td>
+            <td>A typing mistake: a bracket, comma or quotation mark</td>
+            </tr>
+            <tr>
+            <td><code>ReferenceError</code></td>
+            <td>A name that does not exist here</td>
+            </tr>
+            <tr>
+            <td><code>TypeError</code></td>
+            <td>A value of the wrong kind, such as calling something that is not a function</td>
+            </tr>
+            <tr>
+            <td><code>RangeError</code></td>
+            <td>A number outside the allowed range, or a function that never stops calling itself</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Under the message, the console shows the <strong>stack trace</strong>: the function where the error happened, then the function that called it, and so on. Start with the first line that belongs to your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="handle-an-error">Handle an error</h2>
+            <p>Some things can fail even when your code is right. Text from a file may not be valid JSON, for example. Put such code in <code>try</code>. If it fails, <code>catch</code> runs:</p>
+            <figure class="demo" data-run>
+                <figcaption>Broken JSON</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const text = "{ name: Adithya }";
+
+try {
+    const user = JSON.parse(text);
+    console.log(user.name);
+} catch (error) {
+    console.log("The data could not be read.");
+    console.log(error.name);
+}
+
+console.log("The program continues.");</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">The data could not be read.
+SyntaxError
+The program continues.</pre>
+                <p><a href="examples/01-try-catch.html">Open this example</a></p>
+            </figure>
+            <ul>
+            <li>The rest of <code>try</code> is skipped as soon as a line fails.</li>
+            <li><code>error.name</code> is the kind of error, and <code>error.message</code> is the explanation.</li>
+            <li>Code after <code>catch</code> runs as usual.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="create-your-own-error">Create your own error</h2>
+            <p><code>throw</code> stops the function and reports a problem. Use it when a function cannot do its job:</p>
+            <figure class="demo" data-run>
+                <figcaption>Check the input</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function divide(total, people) {
+    if (people === 0) {
+        throw new Error("Cannot share between 0 people.");
+    }
+    return total / people;
+}
+
+try {
+    console.log(divide(900, 3));
+    console.log(divide(900, 0));
+} catch (error) {
+    console.log(error.message);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">300
+Cannot share between 0 people.</pre>
+                <p><a href="examples/02-throw.html">Open this example</a></p>
+            </figure>
+            <p>An error travels up through the functions that are running until a <code>catch</code> takes it. If nothing does, the program stops with the message in the console.</p>
+        </section>
+
+        <section>
+            <h2 id="clean-up-with-finally">Clean up with finally</h2>
+            <p><code>finally</code> runs in both cases, with or without an error:</p>
+            <figure class="demo" data-run>
+                <figcaption>Always hide the loading message</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function load(text) {
+    console.log("Loading…");
+    try {
+        return JSON.parse(text);
+    } catch {
+        return null;
+    } finally {
+        console.log("Loading message hidden");
+    }
+}
+
+console.log(load("[1, 2]"));
+console.log(load("oops"));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Loading…
+Loading message hidden
+[1, 2]
+Loading…
+Loading message hidden
+null</pre>
+                <p><a href="examples/03-finally.html">Open this example</a></p>
+            </figure>
+            <p>You may leave out <code>(error)</code> when you do not use it.</p>
+        </section>
+
+        <section>
+            <h2 id="when-to-use-try">When to use try</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">What to do</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Data from outside: JSON, files, servers, storage</td>
+            <td><code>try</code> and <code>catch</code></td>
+            </tr>
+            <tr>
+            <td>Something a person typed</td>
+            <td>Check it with <code>if</code>, and show a helpful message</td>
+            </tr>
+            <tr>
+            <td>A mistake in your own code</td>
+            <td>Let it fail, read the message and fix the code</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Do not wrap everything in <code>try</code>. An empty <code>catch { }</code> hides mistakes, and you will search for them much longer.</p>
+        </section>
+
+        <section>
+            <h2 id="find-a-wrong-result">Find a wrong result</h2>
+            <ol>
+            <li><strong>Repeat it.</strong> Find the smallest input that gives the wrong result.</li>
+            <li><strong>Say what you expect</strong> at each step.</li>
+            <li><strong>Look at the values</strong> where the result first differs. That is where the mistake is.</li>
+            <li><strong>Change one thing</strong> and test again.</li>
+            </ol>
+            <p>Give your messages a label, and use an object to show names and values together:</p>
+            <figure class="demo" data-run>
+                <figcaption>Labels in the console</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const price = "20";
+const quantity = 3;
+
+console.log({ price, quantity });
+console.log("total:", price + quantity);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">{ price: "20", quantity: 3 }
+total: 203</pre>
+                <p><a href="examples/04-labels.html">Open this example</a></p>
+            </figure>
+            <p>The first line shows at once that the price is text.</p>
+        </section>
+
+        <section>
+            <h2 id="pause-the-program">Pause the program</h2>
+            <p>With the debugger, you can stop at a line and look at every variable:</p>
+            <ol>
+            <li>Open the developer tools and choose <strong>Sources</strong>. In Firefox it is called <strong>Debugger</strong>.</li>
+            <li>Open your file and click a line number. This sets a <strong>breakpoint</strong>.</li>
+            <li>Refresh the page. The program stops before that line.</li>
+            <li>Hold the mouse over a variable to see its value.</li>
+            </ol>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Button</th>
+            <th scope="col">What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Resume</td>
+            <td>Runs to the next breakpoint</td>
+            </tr>
+            <tr>
+            <td>Step over</td>
+            <td>Runs one line</td>
+            </tr>
+            <tr>
+            <td>Step into</td>
+            <td>Goes inside the function on this line</td>
+            </tr>
+            <tr>
+            <td>Step out</td>
+            <td>Finishes this function</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The statement <code>debugger;</code> in your code does the same as a breakpoint. Remove it when you have finished.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>An empty <code>catch</code>:</strong> at least write the error to the console with <code>console.error(error)</code>.</li>
+            <li><strong><code>throw "message"</code>:</strong> text has no stack trace. Throw an <code>Error</code> object.</li>
+            <li><strong>Too much code in <code>try</code>:</strong> you cannot tell which line failed. Keep it short.</li>
+            <li><strong>Reading only the red colour:</strong> the message and the line number usually contain the answer.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Write <code>readAge(text)</code>. It returns a number, and throws an error when the text is not a number or is negative.</li>
+            <li>Call it with <code>"20"</code> and <code>"old"</code>, and show a friendly message for the error.</li>
+            <li>Find the mistake in this code by looking at the values:</li>
+            </ol>
+            <pre><code>const prices = ["10", "20"];
+let total = 0;
+for (const price of prices) {
+    total += price;
+}
+console.log(total);</code></pre>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>function readAge(text) {
+    const age = Number(text);
+    if (text.trim() === "" || Number.isNaN(age) || age &lt; 0) {
+        throw new Error(`"${text}" is not a valid age.`);
+    }
+    return age;
+}
+
+for (const text of ["20", "old"]) {
+    try {
+        console.log(readAge(text));
+    } catch (error) {
+        console.log(error.message);
+    }
+}</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">20
+"old" is not a valid age.</pre>
+                </figure>
+                <p>In task 3 the prices are text, so the result is <code>"01020"</code>. Use <code>total += Number(price)</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>A line inside try fails. What happens to the lines after it in the same block?</summary>
+                <p>They are skipped. JavaScript goes to <code>catch</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>When does finally run?</summary>
+                <p>Always, after <code>try</code> and <code>catch</code>, with or without an error.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which error do you get for a misspelled variable name?</summary>
+                <p>A <code>ReferenceError</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is throw new Error("…") better than throw "…"?</summary>
+                <p>The <code>Error</code> object has a name, a message and a stack trace.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Read the message, the kind and the line. Use <code>try</code> and <code>catch</code> for things that can fail from outside, and <code>throw</code> when a function cannot do its job. For wrong results, compare the values with what you expect, step by step.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="your-own-kinds-of-errors">Your own kinds of errors</h3>
+            <p>A class of your own lets the caller tell errors apart. <a href="../15-Classes/index.html">Lesson 15</a> explains classes:</p>
+            <figure class="demo" data-run>
+                <figcaption>A validation error</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>class ValidationError extends Error {
+    constructor(field, message) {
+        super(message);
+        this.name = "ValidationError";
+        this.field = field;
+    }
+}
+
+try {
+    throw new ValidationError("email", "The email address needs an @.");
+} catch (error) {
+    if (error instanceof ValidationError) {
+        console.log(`${error.field}: ${error.message}`);
+    } else {
+        throw error;
+    }
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">email: The email address needs an @.</pre>
+            </figure>
+            <p><strong>Throw an error again</strong> when it is not one that you can handle. Otherwise you hide it.</p>
+            <h3 id="keep-the-original-cause">Keep the original cause</h3>
+            <p>Add context without losing the first error:</p>
+            <figure class="demo" data-run>
+                <figcaption>cause</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function loadSettings(text) {
+    try {
+        return JSON.parse(text);
+    } catch (error) {
+        throw new Error("The settings are damaged.", { cause: error });
+    }
+}
+
+try {
+    loadSettings("{");
+} catch (error) {
+    console.log(error.message);
+    console.log(error.cause.name);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">The settings are damaged.
+SyntaxError</pre>
+            </figure>
+            <h3 id="finally-and-return">finally and return</h3>
+            <p>A <code>return</code> inside <code>finally</code> replaces the result and even swallows an error. Use <code>finally</code> only to clean up.</p>
+            <h3 id="try-does-not-catch-later-errors">try does not catch later errors</h3>
+            <p><code>try</code> covers only code that runs now. A callback that runs later is outside of it:</p>
+            <figure class="demo" data-run>
+                <figcaption>Too late to catch</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>try {
+    setTimeout(() =&gt; {
+        throw new Error("Too late");
+    }, 10);
+} catch {
+    console.log("Never reached");
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Uncaught Error: Too late (line 3)</pre>
+            </figure>
+            <p>Put the <code>try</code> inside the callback. <a href="../21-Async-and-Await/index.html">Lesson 21</a> shows how <code>await</code> makes this easier.</p>
+            <h3 id="more-console-tools">More console tools</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>console.table(list)</code></td>
+            <td>Shows a list of objects as a table</td>
+            </tr>
+            <tr>
+            <td><code>console.warn()</code>, <code>console.error()</code></td>
+            <td>Stand out, and can be filtered</td>
+            </tr>
+            <tr>
+            <td><code>console.assert(test, "text")</code></td>
+            <td>Writes only when the test is false</td>
+            </tr>
+            <tr>
+            <td><code>console.trace()</code></td>
+            <td>Shows which functions led here</td>
+            </tr>
+            <tr>
+            <td><code>console.time("a")</code>, <code>console.timeEnd("a")</code></td>
+            <td>Measures time</td>
+            </tr>
+            <tr>
+            <td><code>console.group()</code>, <code>console.groupEnd()</code></td>
+            <td>Indents what is between them</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The console of a browser may show an object as it is <strong>when you open it</strong>, not when it was logged. Log <code>structuredClone(object)</code> to keep the state of that moment.</p>
+            <h3 id="better-breakpoints">Better breakpoints</h3>
+            <p>Right-click a line number for a <strong>conditional breakpoint</strong>, which stops only when an expression is true. A <strong>logpoint</strong> writes a message without changing your file. The Sources panel can also pause on every uncaught error.</p>
+            <h3 id="several-errors-in-one">Several errors in one</h3>
+            <p><code>AggregateError</code> holds a list of errors in its <code>errors</code> property. <code>Promise.any</code> uses it, as <a href="../21-Async-and-Await/index.html">lesson 21</a> shows.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../12-Scope-and-Closures/index.html">← Previous: Scope and Closures</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../14-The-this-Keyword/index.html">Next: The this Keyword →</a>
+        </nav>
+    </footer>
+</body>
+</html>
