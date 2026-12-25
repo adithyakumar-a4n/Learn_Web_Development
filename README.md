@@ -2,6 +2,8 @@
 
 Three free courses that take you from your first web page to complete websites, apps and servers. They are for complete beginners and for anyone revising.
 
+**[Open the live site](https://adithyakumar-a4n.github.io/Learn_Web_Development/)**
+
 ![The home pages of the HTML, CSS and JavaScript courses in orange, blue and yellow. Each has a heading that you can edit, starting points and a list of lessons.](assets/home-pages.png)
 
 | Course | What you learn | Content | Start |
