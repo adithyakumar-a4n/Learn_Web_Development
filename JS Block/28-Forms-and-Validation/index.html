@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read what visitors enter, check it, and explain mistakes clearly.">
+    <title>Forms and Validation | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html" aria-current="page">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../27-Bubbling-and-Delegation/index.html">← Previous: Bubbling and Delegation</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../29-Storing-Data/index.html">Next: Storing Data →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 28 of 79 · Browser · Intermediate</p>
+        <h1>Forms and Validation</h1>
+        <p class="lead">Read what visitors enter, check it, and explain mistakes clearly.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#read-a-form">Read a form</a></li>
+                <li><a href="#different-kinds-of-fields">Different kinds of fields</a></li>
+                <li><a href="#let-the-browser-check-first">Let the browser check first</a></li>
+                <li><a href="#your-own-rule">Your own rule</a></li>
+                <li><a href="#show-your-own-messages">Show your own messages</a></li>
+                <li><a href="#the-browser-is-not-enough">The browser is not enough</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Read all values of a form at once.</li>
+            <li>Let the browser check the simple rules.</li>
+            <li>Add rules and messages of your own.</li>
+            <li>Show errors that everyone can notice.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="read-a-form">Read a form</h2>
+            <p>Listen for <code>submit</code> on the form, not for <code>click</code> on the button. Then Enter works too. <code>FormData</code> collects every field that has a <code>name</code>:</p>
+            <figure class="demo live" data-run>
+                <figcaption>Read all fields</figcaption>
+                <p class="label">HTML</p>
+                <pre class="html"><code>&lt;form&gt;
+    &lt;p&gt;&lt;label&gt;Name &lt;input name="name" value="Adithya"&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Guests &lt;input name="guests" type="number" value="4"&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;button&gt;Book&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const form = document.querySelector("form");
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    const booking = Object.fromEntries(new FormData(form));
+    console.log(booking);
+    console.log(Number(booking.guests) + 1);
+});</code></pre>
+                <p class="label">Result</p>
+                <iframe title="Read all fields: result" height="150" loading="lazy" sandbox="allow-scripts allow-forms allow-modals" srcdoc="&lt;form&gt;&#10;    &lt;p&gt;&lt;label&gt;Name &lt;input name=&quot;name&quot; value=&quot;Adithya&quot;&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;p&gt;&lt;label&gt;Guests &lt;input name=&quot;guests&quot; type=&quot;number&quot; value=&quot;4&quot;&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;button&gt;Book&lt;/button&gt;&#10;&lt;/form&gt;&#10;&lt;script&gt;const form = document.querySelector(&quot;form&quot;);&#10;&#10;form.addEventListener(&quot;submit&quot;, (event) =&gt; {&#10;    event.preventDefault();&#10;    const booking = Object.fromEntries(new FormData(form));&#10;    console.log(booking);&#10;    console.log(Number(booking.guests) + 1);&#10;});&lt;/script&gt;"></iframe>
+                <p class="label">Console</p>
+                <pre class="output"></pre>
+                <p><a href="examples/01-form-data.html">Open this example</a></p>
+            </figure>
+            <p>Every value is text, even from a number field. Convert it before you calculate.</p>
+        </section>
+
+        <section>
+            <h2 id="different-kinds-of-fields">Different kinds of fields</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Field</th>
+            <th scope="col">Read</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Text, number, select</td>
+            <td><code>field.value</code></td>
+            </tr>
+            <tr>
+            <td>A number as a number</td>
+            <td><code>field.valueAsNumber</code></td>
+            </tr>
+            <tr>
+            <td>One checkbox</td>
+            <td><code>field.checked</code></td>
+            </tr>
+            <tr>
+            <td>Several checkboxes with one name</td>
+            <td><code>new FormData(form).getAll("spice")</code></td>
+            </tr>
+            <tr>
+            <td>Radio buttons</td>
+            <td><code>form.elements.size.value</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>form.elements.name</code> finds a field by its name. A checkbox that is not ticked does not appear in <code>FormData</code> at all.</p>
+        </section>
+
+        <section>
+            <h2 id="let-the-browser-check-first">Let the browser check first</h2>
+            <p>HTML attributes check most rules without any JavaScript:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Rule</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>required</code></td>
+            <td>Must not be empty</td>
+            </tr>
+            <tr>
+            <td><code>type="email"</code></td>
+            <td>Must look like an email address</td>
+            </tr>
+            <tr>
+            <td><code>min</code>, <code>max</code>, <code>step</code></td>
+            <td>Limits for numbers and dates</td>
+            </tr>
+            <tr>
+            <td><code>minlength</code>, <code>maxlength</code></td>
+            <td>Limits for the length</td>
+            </tr>
+            <tr>
+            <td><code>pattern="[0-9]{6}"</code></td>
+            <td>Must match a <a href="../18-Regular-Expressions/index.html">regular expression</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>If a rule is broken, the browser shows a message, and <code>submit</code> does not fire.</p>
+        </section>
+
+        <section>
+            <h2 id="your-own-rule">Your own rule</h2>
+            <p><code>setCustomValidity()</code> adds a rule that HTML does not know. A text means "wrong", an empty text means "fine":</p>
+            <figure class="demo live" data-run>
+                <figcaption>Two equal passwords</figcaption>
+                <p class="label">HTML</p>
+                <pre class="html"><code>&lt;form&gt;
+    &lt;p&gt;&lt;label&gt;Password &lt;input type="password" name="password" required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Repeat it &lt;input type="password" name="repeat" required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;button&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="message"&gt;&lt;/p&gt;</code></pre>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const form = document.querySelector("form");
+const { password, repeat } = form.elements;
+
+form.addEventListener("input", () =&gt; {
+    const same = password.value === repeat.value;
+    repeat.setCustomValidity(same ? "" : "The passwords are different.");
+});
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    document.querySelector("#message").textContent = "Saved";
+});</code></pre>
+                <p class="label">Result</p>
+                <iframe title="Two equal passwords: result" height="170" loading="lazy" sandbox="allow-scripts allow-forms allow-modals" srcdoc="&lt;form&gt;&#10;    &lt;p&gt;&lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;p&gt;&lt;label&gt;Repeat it &lt;input type=&quot;password&quot; name=&quot;repeat&quot; required&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;button&gt;Save&lt;/button&gt;&#10;&lt;/form&gt;&#10;&lt;p id=&quot;message&quot;&gt;&lt;/p&gt;&#10;&lt;script&gt;const form = document.querySelector(&quot;form&quot;);&#10;const { password, repeat } = form.elements;&#10;&#10;form.addEventListener(&quot;input&quot;, () =&gt; {&#10;    const same = password.value === repeat.value;&#10;    repeat.setCustomValidity(same ? &quot;&quot; : &quot;The passwords are different.&quot;);&#10;});&#10;&#10;form.addEventListener(&quot;submit&quot;, (event) =&gt; {&#10;    event.preventDefault();&#10;    document.querySelector(&quot;#message&quot;).textContent = &quot;Saved&quot;;&#10;});&lt;/script&gt;"></iframe>
+                <p class="label">Console</p>
+                <pre class="output"></pre>
+                <p><a href="examples/02-custom-rule.html">Open this example</a></p>
+            </figure>
+            <p>Remember to set it back to an empty text. Otherwise the field stays wrong for ever.</p>
+        </section>
+
+        <section>
+            <h2 id="show-your-own-messages">Show your own messages</h2>
+            <p>The browser's bubbles disappear quickly, and you cannot design them. Turn them off with <code>novalidate</code>, and show the message beside the field:</p>
+            <figure class="demo live" data-run>
+                <figcaption>Messages beside the fields</figcaption>
+                <p class="label">HTML</p>
+                <pre class="html"><code>&lt;form novalidate&gt;
+    &lt;p&gt;
+        &lt;label for="email"&gt;Email&lt;/label&gt;
+        &lt;input id="email" name="email" type="email" required aria-describedby="email-error"&gt;
+        &lt;span id="email-error" class="error"&gt;&lt;/span&gt;
+    &lt;/p&gt;
+    &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="status" role="status"&gt;&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.error { color: #b91c1c; }
+[aria-invalid="true"] { border: 2px solid #b91c1c; }</code></pre>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const form = document.querySelector("form");
+const email = form.elements.email;
+const error = document.querySelector("#email-error");
+
+function check() {
+    let message = "";
+    if (email.validity.valueMissing) message = "Enter your email address.";
+    else if (email.validity.typeMismatch) message = "Write it like name@example.com.";
+
+    error.textContent = message;
+    email.setAttribute("aria-invalid", message !== "");
+    return message === "";
+}
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+
+    if (!check()) {
+        email.focus();
+        return;
+    }
+
+    document.querySelector("#status").textContent = "Thank you!";
+});
+
+email.addEventListener("change", check);</code></pre>
+                <p class="label">Result</p>
+                <iframe title="Messages beside the fields: result" height="190" loading="lazy" sandbox="allow-scripts allow-forms allow-modals" srcdoc="&lt;style&gt;.error { color: #b91c1c; }&#10;[aria-invalid=&quot;true&quot;] { border: 2px solid #b91c1c; }&lt;/style&gt;&lt;form novalidate&gt;&#10;    &lt;p&gt;&#10;        &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;&#10;        &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required aria-describedby=&quot;email-error&quot;&gt;&#10;        &lt;span id=&quot;email-error&quot; class=&quot;error&quot;&gt;&lt;/span&gt;&#10;    &lt;/p&gt;&#10;    &lt;button&gt;Send&lt;/button&gt;&#10;&lt;/form&gt;&#10;&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&#10;&lt;script&gt;const form = document.querySelector(&quot;form&quot;);&#10;const email = form.elements.email;&#10;const error = document.querySelector(&quot;#email-error&quot;);&#10;&#10;function check() {&#10;    let message = &quot;&quot;;&#10;    if (email.validity.valueMissing) message = &quot;Enter your email address.&quot;;&#10;    else if (email.validity.typeMismatch) message = &quot;Write it like name@example.com.&quot;;&#10;&#10;    error.textContent = message;&#10;    email.setAttribute(&quot;aria-invalid&quot;, message !== &quot;&quot;);&#10;    return message === &quot;&quot;;&#10;}&#10;&#10;form.addEventListener(&quot;submit&quot;, (event) =&gt; {&#10;    event.preventDefault();&#10;&#10;    if (!check()) {&#10;        email.focus();&#10;        return;&#10;    }&#10;&#10;    document.querySelector(&quot;#status&quot;).textContent = &quot;Thank you!&quot;;&#10;});&#10;&#10;email.addEventListener(&quot;change&quot;, check);&lt;/script&gt;"></iframe>
+                <p class="label">Console</p>
+                <pre class="output"></pre>
+                <p><a href="examples/03-messages.html">Open this example</a></p>
+            </figure>
+            <p>What makes this form pleasant to use:</p>
+            <ul>
+            <li>The message says how to fix the problem.</li>
+            <li><code>aria-describedby</code> connects the message to the field, so a screen reader reads it.</li>
+            <li>After a failed attempt, the focus moves to the field with the mistake.</li>
+            <li>The check runs when the visitor leaves the field, not with every letter.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-browser-is-not-enough">The browser is not enough</h2>
+            <p>Anyone can switch off JavaScript or send data without your page. Checks in the browser help the visitor. The server must check everything again. <a href="../63-Validation-and-Errors/index.html">Lesson 63</a> does this.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>No <code>name</code> attribute:</strong> the field is missing from <code>FormData</code>.</li>
+            <li><strong>A field called <code>item</code> or <code>length</code>:</strong> <code>form.elements</code> already uses these names. Choose others, such as <code>product</code>.</li>
+            <li><strong>Listening for <code>click</code> on the button:</strong> use <code>submit</code> on the form.</li>
+            <li><strong><code>if (checkbox.value)</code>:</strong> the value is <code>"on"</code> even when it is not ticked. Use <code>checked</code>.</li>
+            <li><strong>Calculating with text:</strong> <code>"4" + 1</code> is <code>"41"</code>.</li>
+            <li><strong>Only a red border:</strong> some people cannot see the colour. Add a text.</li>
+            <li><strong>Clearing the form after a mistake:</strong> keep what the visitor wrote.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make a form with a dish (a select) and an amount (1 to 10). On submit, show "2 × Dosa".</li>
+            <li>Do not accept more than 5 portions of "Biryani". Show your own message.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo live" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">HTML</p>
+                    <pre class="html"><code>&lt;form&gt;
+    &lt;p&gt;&lt;label&gt;Dish &lt;select name="dish"&gt;&lt;option&gt;Dosa&lt;/option&gt;&lt;option&gt;Biryani&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Amount &lt;input name="amount" type="number" min="1" max="10" value="2" required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;button&gt;Order&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="order"&gt;&lt;/p&gt;</code></pre>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>const form = document.querySelector("form");
+const { dish, amount } = form.elements;
+
+form.addEventListener("input", () =&gt; {
+    const tooMany = dish.value === "Biryani" &amp;&amp; amount.valueAsNumber &gt; 5;
+    amount.setCustomValidity(tooMany ? "We have only 5 portions of biryani." : "");
+});
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault();
+    document.querySelector("#order").textContent = `${amount.value} × ${dish.value}`;
+});</code></pre>
+                    <p class="label">Result</p>
+                    <iframe title="Practice answers: result" height="190" loading="lazy" sandbox="allow-scripts allow-forms allow-modals" srcdoc="&lt;form&gt;&#10;    &lt;p&gt;&lt;label&gt;Dish &lt;select name=&quot;dish&quot;&gt;&lt;option&gt;Dosa&lt;/option&gt;&lt;option&gt;Biryani&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;p&gt;&lt;label&gt;Amount &lt;input name=&quot;amount&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;2&quot; required&gt;&lt;/label&gt;&lt;/p&gt;&#10;    &lt;button&gt;Order&lt;/button&gt;&#10;&lt;/form&gt;&#10;&lt;p id=&quot;order&quot;&gt;&lt;/p&gt;&#10;&lt;script&gt;const form = document.querySelector(&quot;form&quot;);&#10;const { dish, amount } = form.elements;&#10;&#10;form.addEventListener(&quot;input&quot;, () =&gt; {&#10;    const tooMany = dish.value === &quot;Biryani&quot; &amp;&amp; amount.valueAsNumber &gt; 5;&#10;    amount.setCustomValidity(tooMany ? &quot;We have only 5 portions of biryani.&quot; : &quot;&quot;);&#10;});&#10;&#10;form.addEventListener(&quot;submit&quot;, (event) =&gt; {&#10;    event.preventDefault();&#10;    document.querySelector(&quot;#order&quot;).textContent = `${amount.value} × ${dish.value}`;&#10;});&lt;/script&gt;"></iframe>
+                    <p class="label">Console</p>
+                    <pre class="output"></pre>
+                    <p><a href="examples/04-practice.html">Open this example</a></p>
+                </figure>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which fields does <code>FormData</code> contain?</summary>
+                <p>Fields with a <code>name</code>. Checkboxes and radio buttons only when they are chosen.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you say "this field is fine" with <code>setCustomValidity</code>?</summary>
+                <p>With an empty text.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is a check in the browser enough?</summary>
+                <p>No. It helps the visitor, but the server must check again.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Listen for <code>submit</code>, call <code>preventDefault()</code>, and read with <code>FormData</code>. Use HTML rules first, then <code>setCustomValidity</code>. Put clear messages beside the field.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="all-the-checks-of-a-field">All the checks of a field</h3>
+            <p><code>field.validity</code> contains <code>valueMissing</code>, <code>typeMismatch</code>, <code>patternMismatch</code>, <code>tooShort</code>, <code>tooLong</code>, <code>rangeUnderflow</code>, <code>rangeOverflow</code>, <code>stepMismatch</code>, <code>badInput</code>, <code>customError</code> and <code>valid</code>. <code>field.validationMessage</code> is the browser's own text, in the visitor's language.</p>
+            <p><code>tooShort</code> and <code>tooLong</code> react only to values that a visitor typed, not to values set by code.</p>
+            <h3 id="check-and-submit-in-code">Check and submit in code</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>form.checkValidity()</code></td>
+            <td><code>true</code> or <code>false</code>, without messages</td>
+            </tr>
+            <tr>
+            <td><code>form.reportValidity()</code></td>
+            <td>The same, and shows the messages</td>
+            </tr>
+            <tr>
+            <td><code>form.requestSubmit()</code></td>
+            <td>Like a click on the button, with checks and the <code>submit</code> event</td>
+            </tr>
+            <tr>
+            <td><code>form.submit()</code></td>
+            <td>Sends immediately, without checks or event</td>
+            </tr>
+            <tr>
+            <td><code>form.reset()</code></td>
+            <td>Back to the start values</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="which-button-was-pressed">Which button was pressed?</h3>
+            <p><code>event.submitter</code> is the button that sent the form. <code>new FormData(form, event.submitter)</code> includes its name and value.</p>
+            <h3 id="stop-double-sending">Stop double sending</h3>
+            <p>Disable the button while the data is on its way, and enable it again in <code>finally</code>. The server should still survive a repeated request. <a href="../62-REST-API-Design/index.html">Lesson 62</a> shows how.</p>
+            <h3 id="style-after-the-first-attempt">Style after the first attempt</h3>
+            <p>The CSS class <code>:user-invalid</code> matches a wrong field only after the visitor has used it. <code>:invalid</code> matches from the start, so an empty form would be red at once.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../27-Bubbling-and-Delegation/index.html">← Previous: Bubbling and Delegation</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../29-Storing-Data/index.html">Next: Storing Data →</a>
+        </nav>
+    </footer>
+</body>
+</html>

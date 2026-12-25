@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Understand both module systems of Node.js and how packages are found.">
+    <title>CommonJS and ES Modules | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html" aria-current="page">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../57-Files-and-Paths/index.html">← Previous: Files and Paths</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../59-Streams-and-Buffers/index.html">Next: Streams and Buffers →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 58 of 79 · Server · Intermediate</p>
+        <h1>CommonJS and ES Modules</h1>
+        <p class="lead">Understand both module systems of Node.js and how packages are found.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#two-systems">Two systems</a></li>
+                <li><a href="#which-system-does-a-file-use">Which system does a file use?</a></li>
+                <li><a href="#use-both-together">Use both together</a></li>
+                <li><a href="#each-module-runs-once">Each module runs once</a></li>
+                <li><a href="#how-a-module-is-found">How a module is found</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Read code that uses <code>require</code>.</li>
+            <li>Know which system a file uses.</li>
+            <li>Follow how Node.js finds a module.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="two-systems">Two systems</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">ES modules</th>
+            <th scope="col">CommonJS</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Import</td>
+            <td><code>import { add } from "./math.js"</code></td>
+            <td><code>const { add } = require("./math")</code></td>
+            </tr>
+            <tr>
+            <td>Export</td>
+            <td><code>export const add = …</code></td>
+            <td><code>module.exports = { add }</code></td>
+            </tr>
+            <tr>
+            <td>Since</td>
+            <td>2015, standard in browsers too</td>
+            <td>2009, only Node.js</td>
+            </tr>
+            <tr>
+            <td>Loading</td>
+            <td>Can wait with <code>await</code></td>
+            <td>Immediately, one after another</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Write new code with ES modules. You know them from <a href="../19-Modules/index.html">lesson 19</a>. You must be able to read CommonJS, because many packages, configuration files and tutorials still use it.</p>
+            <figure class="demo">
+                <figcaption>CommonJS</figcaption>
+                <p class="label">math.cjs</p>
+                <pre><code>const add = (a, b) =&gt; a + b;
+
+module.exports = { add };</code></pre>
+                <p class="label">main.cjs</p>
+                <pre><code>const path = require("node:path");
+const { add } = require("./math.cjs");
+
+console.log(add(2, 3));
+console.log(path.basename(__filename));</code></pre>
+                <p class="label">Terminal: <code>node main.cjs</code></p>
+                <pre class="output">5
+main.cjs</pre>
+                <p>The files are in <code>examples/01-commonjs</code>.</p>
+            </figure>
+            <p><code>require</code> is an ordinary function that returns whatever the other file has put into <code>module.exports</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="which-system-does-a-file-use">Which system does a file use?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">File</th>
+            <th scope="col">System</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>.mjs</code></td>
+            <td>Always ES modules</td>
+            </tr>
+            <tr>
+            <td><code>.cjs</code></td>
+            <td>Always CommonJS</td>
+            </tr>
+            <tr>
+            <td><code>.js</code> with <code>"type": "module"</code> in the next <code>package.json</code></td>
+            <td>ES modules</td>
+            </tr>
+            <tr>
+            <td><code>.js</code> with <code>"type": "commonjs"</code></td>
+            <td>CommonJS</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Without <code>"type"</code>, current versions look at the code: a file with <code>import</code> or <code>export</code> is treated as an ES module. Do not rely on it. Write it down:</p>
+            <pre><code>{
+    "name": "chai-shop",
+    "private": true,
+    "type": "module"
+}</code></pre>
+        </section>
+
+        <section>
+            <h2 id="use-both-together">Use both together</h2>
+            <p>An ES module can import a CommonJS file. The whole <code>module.exports</code> is the default import:</p>
+            <figure class="demo">
+                <figcaption>Import CommonJS</figcaption>
+                <p class="label">prices.cjs</p>
+                <pre><code>module.exports = { tea: 20, coffee: 30 };</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import prices from "./prices.cjs";
+
+console.log(prices.tea);</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">20</pre>
+                <p>The files are in <code>examples/02-mixed</code>.</p>
+            </figure>
+            <p>In the other direction, <code>require()</code> can load an ES module in current versions, if that module does not use <code>await</code> at the top level. In older versions you need <code>await import("./file.js")</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="each-module-runs-once">Each module runs once</h2>
+            <p>Node.js keeps a loaded module. The next import gets the same object:</p>
+            <figure class="demo">
+                <figcaption>Loaded once</figcaption>
+                <p class="label">counter.js</p>
+                <pre class="js"><code>console.log("counter.js runs");
+export const state = { count: 0 };</code></pre>
+                <p class="label">a.js</p>
+                <pre class="js"><code>import { state } from "./counter.js";
+state.count++;</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import "./a.js";
+import { state } from "./counter.js";
+
+console.log(state.count);</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">counter.js runs
+1</pre>
+                <p>The files are in <code>examples/03-cache</code>.</p>
+            </figure>
+            <p>This is useful: a module that opens a database gives the same connection to every file. It is also a trap: tests that change such a shared state influence each other.</p>
+        </section>
+
+        <section>
+            <h2 id="how-a-module-is-found">How a module is found</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You write</th>
+            <th scope="col">Node.js looks for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>"./math.js"</code>, <code>"../shop.js"</code></td>
+            <td>This file, starting from the current one</td>
+            </tr>
+            <tr>
+            <td><code>"node:fs"</code></td>
+            <td>A built-in module</td>
+            </tr>
+            <tr>
+            <td><code>"express"</code></td>
+            <td>The folder <code>node_modules/express</code> here, then in each folder above</td>
+            </tr>
+            <tr>
+            <td><code>"#db"</code></td>
+            <td>An entry under <code>"imports"</code> in your <code>package.json</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A package says in its own <code>package.json</code>, under <code>"exports"</code>, which files others may import.</p>
+            <p>With <code>"imports"</code> you avoid long chains such as <code>../../../db.js</code>:</p>
+            <figure class="demo">
+                <figcaption>Short names for your own files</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "imports": { "#db": "./src/shared/db.js" }
+}</code></pre>
+                <p class="label">src/shared/db.js</p>
+                <pre class="js"><code>export const db = "database";</code></pre>
+                <p class="label">src/orders/list.js</p>
+                <pre class="js"><code>import { db } from "#db";
+
+console.log(`orders use the ${db}`);</code></pre>
+                <p class="label">Terminal: <code>node src/orders/list.js</code></p>
+                <pre class="output">orders use the database</pre>
+                <p>The files are in <code>examples/04-subpath</code>.</p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>"require is not defined":</strong> the file is an ES module. Use <code>import</code>.</li>
+            <li><strong>"Cannot use import statement outside a module":</strong> add <code>"type": "module"</code>.</li>
+            <li><strong><code>__dirname</code> in an ES module:</strong> it does not exist. Use <code>import.meta.dirname</code>.</li>
+            <li><strong>Missing <code>.js</code>:</strong> <code>import "./math"</code> fails. Only <code>require</code> guesses the ending.</li>
+            <li><strong><code>exports = { add }</code>:</strong> this only changes a local name. Write <code>module.exports = { add }</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>Rewrite this file as an ES module:</p>
+            <pre><code>const fs = require("node:fs/promises");
+const path = require("node:path");
+
+async function load(name) {
+    return fs.readFile(path.join(__dirname, name), "utf8");
+}
+
+module.exports = { load };</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <pre><code>import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+export async function load(name) {
+    return readFile(path.join(import.meta.dirname, name), "utf8");
+}</code></pre>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which entry makes all <code>.js</code> files ES modules?</summary>
+                <p><code>"type": "module"</code> in <code>package.json</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>How often does a module run when five files import it?</summary>
+                <p>Once. All five get the same result.</p>
+            </details>
+            <details class="quiz">
+                <summary>Where does Node.js look for <code>"express"</code>?</summary>
+                <p>In <code>node_modules</code> of the current folder, then in the folders above.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Write ES modules, and read CommonJS. Set <code>"type": "module"</code>. A module runs once, and packages are found in <code>node_modules</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="circles">Circles</h3>
+            <p>Two files that import each other work only if neither needs the other while it is loading. In CommonJS, you get an unfinished <code>module.exports</code> without a warning:</p>
+            <figure class="demo">
+                <figcaption>A circle in CommonJS</figcaption>
+                <p class="label">a.cjs</p>
+                <pre><code>exports.ready = false;
+const b = require("./b.cjs");
+exports.ready = true;
+console.log("a: b.ready =", b.ready);</code></pre>
+                <p class="label">b.cjs</p>
+                <pre><code>const a = require("./a.cjs");
+console.log("b: a.ready =", a.ready);
+exports.ready = true;</code></pre>
+                <p class="label">Terminal: <code>node a.cjs</code></p>
+                <pre class="output">b: a.ready = false
+a: b.ready = true</pre>
+                <p>The files are in <code>examples/05-circle</code>.</p>
+            </figure>
+            <p>Solve it by moving what both need into a third file. <a href="../19-Modules/index.html#in-depth">Lesson 19</a> shows the same for ES modules.</p>
+            <h3 id="the-cache-by-address">The cache by address</h3>
+            <p>The address decides whether a module is new. <code>import("./config.js?v=2")</code> loads the file again. In CommonJS, the store is <code>require.cache</code>.</p>
+            <h3 id="publish-a-package">Publish a package</h3>
+            <p><code>"exports"</code> can offer different files for different users:</p>
+            <pre><code>{
+    "exports": {
+        ".": { "import": "./index.js", "require": "./index.cjs" },
+        "./format": "./src/format.js"
+    }
+}</code></pre>
+            <p>Files that are not listed cannot be imported from outside. With <code>npm pack --dry-run</code> you see what would be published.</p>
+            <h3 id="require-in-an-es-module">require in an ES module</h3>
+            <p>Rarely needed: <code>import { createRequire } from "node:module"</code> and <code>const require = createRequire(import.meta.url)</code>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../57-Files-and-Paths/index.html">← Previous: Files and Paths</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../59-Streams-and-Buffers/index.html">Next: Streams and Buffers →</a>
+        </nav>
+    </footer>
+</body>
+</html>

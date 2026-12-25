@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read and write raw bytes: images, sound, files and network data.">
+    <title>Binary Data | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html" aria-current="page">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../52-Proxy-and-Reflect/index.html">← Previous: Proxy and Reflect</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../54-Memory-and-Engines/index.html">Next: Memory and Engines →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 53 of 79 · Language in depth · Advanced</p>
+        <h1>Binary Data</h1>
+        <p class="lead">Read and write raw bytes: images, sound, files and network data.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#bytes">Bytes</a></li>
+                <li><a href="#typed-arrays">Typed arrays</a></li>
+                <li><a href="#text-and-bytes">Text and bytes</a></li>
+                <li><a href="#example-brighten-a-picture">Example: brighten a picture</a></li>
+                <li><a href="#example-which-file-is-this">Example: which file is this?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Understand bytes and buffers.</li>
+            <li>Work with typed arrays.</li>
+            <li>Turn text into bytes and back.</li>
+            <li>Read a file format.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="bytes">Bytes</h2>
+            <p>Every file is a row of <strong>bytes</strong>. A byte is a number from 0 to 255. Text, pictures and sound are only different agreements about what these numbers mean.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Object</th>
+            <th scope="col">Is</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>ArrayBuffer</code></td>
+            <td>The memory: a fixed number of bytes. You cannot read it directly</td>
+            </tr>
+            <tr>
+            <td><code>Uint8Array</code> and others</td>
+            <td>A view that reads the memory as a list of numbers</td>
+            </tr>
+            <tr>
+            <td><code>DataView</code></td>
+            <td>A view that reads single numbers of any kind at any place</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo" data-run>
+                <figcaption>Memory and view</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const buffer = new ArrayBuffer(4);
+const bytes = new Uint8Array(buffer);
+
+bytes[0] = 72;
+bytes[1] = 105;
+
+console.log(buffer.byteLength);
+console.log([...bytes]);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">4
+[72, 105, 0, 0]</pre>
+                <p><a href="examples/01-buffer.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="typed-arrays">Typed arrays</h2>
+            <p>A <strong>typed array</strong> has a fixed length and only one kind of number:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Bytes each</th>
+            <th scope="col">Numbers</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Uint8Array</code></td>
+            <td>1</td>
+            <td>0 to 255</td>
+            </tr>
+            <tr>
+            <td><code>Uint8ClampedArray</code></td>
+            <td>1</td>
+            <td>0 to 255, for pictures</td>
+            </tr>
+            <tr>
+            <td><code>Int16Array</code></td>
+            <td>2</td>
+            <td>−32,768 to 32,767, for sound</td>
+            </tr>
+            <tr>
+            <td><code>Uint32Array</code></td>
+            <td>4</td>
+            <td>0 to about 4.3 billion</td>
+            </tr>
+            <tr>
+            <td><code>Float32Array</code>, <code>Float64Array</code></td>
+            <td>4 or 8</td>
+            <td>Numbers with decimals</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Values that do not fit are cut off without a warning:</p>
+            <figure class="demo" data-run>
+                <figcaption>Too large for one byte</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const bytes = new Uint8Array([250]);
+bytes[0] += 10;
+console.log(bytes[0]);
+
+const picture = new Uint8ClampedArray([250]);
+picture[0] += 10;
+console.log(picture[0]);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">4
+255</pre>
+                <p><a href="examples/02-overflow.html">Open this example</a></p>
+            </figure>
+            <p>Most array methods work, such as <code>map</code>, <code>slice</code> and <code>for...of</code>. There is no <code>push</code>, because the length is fixed.</p>
+        </section>
+
+        <section>
+            <h2 id="text-and-bytes">Text and bytes</h2>
+            <p>Text is stored as bytes in the format <strong>UTF-8</strong>. English letters need one byte, others two to four:</p>
+            <figure class="demo" data-run>
+                <figcaption>Encode and decode</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const bytes = new TextEncoder().encode("Hi ₹");
+
+console.log([...bytes]);
+console.log(new TextDecoder().decode(bytes));
+console.log("Hi ₹".length, bytes.length);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">[72, 105, 32, 226, 130, 185]
+Hi ₹
+4 6</pre>
+                <p><a href="examples/03-text.html">Open this example</a></p>
+            </figure>
+            <p>For file sizes and network limits, count the bytes, not the letters.</p>
+        </section>
+
+        <section>
+            <h2 id="example-brighten-a-picture">Example: brighten a picture</h2>
+            <p>A canvas gives you its pixels as bytes. Four belong together: red, green, blue and opacity.</p>
+            <figure class="demo live" data-run>
+                <figcaption>Change the pixels</figcaption>
+                <p class="label">HTML</p>
+                <pre class="html"><code>&lt;canvas width="200" height="100" role="img" aria-label="A colour gradient"&gt;&lt;/canvas&gt;
+&lt;p&gt;&lt;button&gt;Brighter&lt;/button&gt;&lt;/p&gt;</code></pre>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const canvas = document.querySelector("canvas");
+const context = canvas.getContext("2d");
+const gradient = context.createLinearGradient(0, 0, 200, 0);
+gradient.addColorStop(0, "black");
+gradient.addColorStop(1, "goldenrod");
+context.fillStyle = gradient;
+context.fillRect(0, 0, 200, 100);
+
+document.querySelector("button").addEventListener("click", () =&gt; {
+    const image = context.getImageData(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i &lt; image.data.length; i += 4) {
+        image.data[i] += 30;
+        image.data[i + 1] += 30;
+        image.data[i + 2] += 30;
+    }
+
+    context.putImageData(image, 0, 0);
+});</code></pre>
+                <p class="label">Result</p>
+                <iframe title="Change the pixels: result" height="170" loading="lazy" sandbox="allow-scripts allow-forms allow-modals" srcdoc="&lt;canvas width=&quot;200&quot; height=&quot;100&quot; role=&quot;img&quot; aria-label=&quot;A colour gradient&quot;&gt;&lt;/canvas&gt;&#10;&lt;p&gt;&lt;button&gt;Brighter&lt;/button&gt;&lt;/p&gt;&#10;&lt;script&gt;const canvas = document.querySelector(&quot;canvas&quot;);&#10;const context = canvas.getContext(&quot;2d&quot;);&#10;const gradient = context.createLinearGradient(0, 0, 200, 0);&#10;gradient.addColorStop(0, &quot;black&quot;);&#10;gradient.addColorStop(1, &quot;goldenrod&quot;);&#10;context.fillStyle = gradient;&#10;context.fillRect(0, 0, 200, 100);&#10;&#10;document.querySelector(&quot;button&quot;).addEventListener(&quot;click&quot;, () =&gt; {&#10;    const image = context.getImageData(0, 0, canvas.width, canvas.height);&#10;&#10;    for (let i = 0; i &lt; image.data.length; i += 4) {&#10;        image.data[i] += 30;&#10;        image.data[i + 1] += 30;&#10;        image.data[i + 2] += 30;&#10;    }&#10;&#10;    context.putImageData(image, 0, 0);&#10;});&lt;/script&gt;"></iframe>
+                <p class="label">Console</p>
+                <pre class="output"></pre>
+                <p><a href="examples/04-pixels.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="example-which-file-is-this">Example: which file is this?</h2>
+            <p>Many formats begin with a fixed sign. A PNG picture starts with the bytes 137, 80, 78, 71, and its width is written at position 16:</p>
+            <figure class="demo" data-run>
+                <figcaption>Read a file format</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const start = new Uint8Array([
+    137, 80, 78, 71, 13, 10, 26, 10,
+    0, 0, 0, 13, 73, 72, 68, 82,
+    0, 0, 1, 64, 0, 0, 0, 200
+]);
+
+const isPng = [137, 80, 78, 71].every((byte, i) =&gt; start[i] === byte);
+const view = new DataView(start.buffer);
+
+console.log(isPng);
+console.log(view.getUint32(16), "×", view.getUint32(20));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">true
+320 × 200</pre>
+                <p><a href="examples/05-png.html">Open this example</a></p>
+            </figure>
+            <p>With a <a href="../35-Files-and-Device-Features/index.html">chosen file</a>, you get the bytes from <code>await file.arrayBuffer()</code>. The name and <code>file.type</code> can lie, but these first bytes tell you more.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>buffer[0]</code>:</strong> an <code>ArrayBuffer</code> has no positions. Create a view.</li>
+            <li><strong><code>new Uint8Array(4)</code> and <code>new Uint8Array([4])</code>:</strong> the first has four zeros, the second has one byte with the value 4.</li>
+            <li><strong>Changing a view and wondering about another:</strong> two views of one buffer share the memory.</li>
+            <li><strong><code>String.fromCharCode</code> for UTF-8:</strong> use <code>TextDecoder</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>How many bytes does "నమస్తే" need, and how many units does <code>length</code> count?</li>
+            <li>Write <code>toHex(bytes)</code>, which turns <code>[255, 10]</code> into <code>"ff0a"</code>.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>const word = "నమస్తే";
+console.log(new TextEncoder().encode(word).length, word.length);
+
+const toHex = (bytes) =&gt; [...bytes].map((byte) =&gt; byte.toString(16).padStart(2, "0")).join("");
+console.log(toHex(new Uint8Array([255, 10])));</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">18 6
+ff0a</pre>
+                    <p><a href="examples/06-practice.html">Open this example</a></p>
+                </figure>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between an <code>ArrayBuffer</code> and a <code>Uint8Array</code>?</summary>
+                <p>The buffer is the memory. The typed array is a view that lets you read and write it.</p>
+            </details>
+            <details class="quiz">
+                <summary>What happens to 260 in a <code>Uint8Array</code>?</summary>
+                <p>Only the part that fits remains: 260 − 256 = 4.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you turn text into bytes?</summary>
+                <p>With <code>new TextEncoder().encode(text)</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>An <code>ArrayBuffer</code> is memory, and typed arrays are views of it. <code>TextEncoder</code> and <code>TextDecoder</code> translate text. <code>DataView</code> reads single numbers from file formats.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="the-order-of-bytes">The order of bytes</h3>
+            <p>A number of several bytes can start with the large part (<strong>big-endian</strong>) or with the small one (<strong>little-endian</strong>). <code>DataView</code> uses big-endian unless you pass <code>true</code> as the last value. Typed arrays use the order of the computer, which is little-endian almost everywhere.</p>
+            <h3 id="bytes-as-text">Bytes as text</h3>
+            <p>JSON cannot contain bytes. <strong>Base64</strong> writes them with 64 safe characters and makes them a third larger. Newer engines have <code>bytes.toBase64()</code> and <code>Uint8Array.fromBase64(text)</code>. <code>btoa</code> works only for characters up to 255.</p>
+            <h3 id="part-of-a-buffer">Part of a buffer</h3>
+            <p><code>bytes.subarray(0, 10)</code> is a view of the same memory. <code>bytes.slice(0, 10)</code> is a copy.</p>
+            <h3 id="shared-memory">Shared memory</h3>
+            <p>A <code>SharedArrayBuffer</code> can be used by several <a href="../40-Workers-and-Tabs/index.html">workers</a> at once, without copying. Two workers that write at the same time can destroy each other's results. <code>Atomics</code> provides steps that cannot be interrupted:</p>
+            <figure class="demo" data-run>
+                <figcaption>Safe steps on shared memory</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const shared = new Int32Array(new ArrayBuffer(4));
+
+Atomics.add(shared, 0, 5);
+Atomics.add(shared, 0, 2);
+console.log(Atomics.load(shared, 0));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">7</pre>
+                <p><a href="examples/07-atomics.html">Open this example</a></p>
+            </figure>
+            <p>Here it is an ordinary buffer, so that the example runs everywhere. In a browser, <code>SharedArrayBuffer</code> needs two special headers from the server (<code>Cross-Origin-Opener-Policy</code> and <code>Cross-Origin-Embedder-Policy</code>), because of attacks on the processor.</p>
+            <h3 id="node-js">Node.js</h3>
+            <p>Node.js has its own class <code>Buffer</code>. It is a <code>Uint8Array</code> with additional methods. <a href="../59-Streams-and-Buffers/index.html">Lesson 59</a> uses it.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../52-Proxy-and-Reflect/index.html">← Previous: Proxy and Reflect</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../54-Memory-and-Engines/index.html">Next: Memory and Engines →</a>
+        </nav>
+    </footer>
+</body>
+</html>

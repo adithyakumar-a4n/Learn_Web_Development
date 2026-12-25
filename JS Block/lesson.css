@@ -1,0 +1,94 @@
+/* One small stylesheet shared by every lesson page.
+   It only makes the notes comfortable to read. You do not need to understand it to follow the course. */
+
+body {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1rem;
+    font-family: system-ui, sans-serif;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #fff;
+}
+
+h1, h2, h3 { line-height: 1.25; color: #0f172a; }
+h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+a { color: #6b4e00; }
+img, video, iframe { max-width: 100%; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { position: static; }
+
+.course, .pager { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.pager { justify-content: space-between; margin: 1rem 0; }
+.menu ol { columns: 16rem 2; }
+.menu [aria-current] { font-weight: bold; color: inherit; text-decoration: none; }
+
+.meta, .label { margin-bottom: 0; color: #475569; font-size: 0.9rem; }
+.lead { font-size: 1.15rem; }
+
+code, pre { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #f1f5f9; }
+code { padding: 0.1em 0.3em; }
+p > code, li > code { overflow-wrap: anywhere; }
+pre { padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 4px solid #e0b800; }
+pre code { padding: 0; font-size: 1em; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: 0.4rem 0.7rem; border: 1px solid #cbd5e1; text-align: left; vertical-align: top; }
+
+/* Examples */
+.demo { margin: 1.5rem 0; }
+.demo figcaption { font-weight: bold; }
+.demo pre { margin: 0.25rem 0 0; }
+.demo pre:not(.js) { border-color: #94a3b8; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 1rem; }
+.results.wide { grid-template-columns: 1fr; }
+.results iframe, .preview { box-sizing: border-box; width: 100%; border: 1px solid #94a3b8; }
+
+/* Code that runs in the lesson. lesson.js adds the editor and the buttons. */
+.editor {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 1rem;
+    font: 0.92em/1.65 Consolas, Menlo, monospace;
+    color: inherit;
+    background: #fffbe3;
+    border: 1px solid #e6d58a;
+    border-left: 4px solid #e0b800;
+    field-sizing: content; /* grow with the code */
+    resize: vertical;
+}
+.editor:focus-visible, .run button:focus-visible { outline: 3px solid #6b4e00; outline-offset: 2px; }
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+.run button { padding: 0.45rem 1rem; font: inherit; color: #1c1a12; background: #fff; border: 1px solid #1c1a12; cursor: pointer; }
+.run button:first-child { font-weight: bold; background: #f7df1e; }
+.run span { color: #475569; font-size: 0.9rem; }
+.output { min-height: 1.65em; }
+.live .output:empty, .live .label:has(+ .output:empty) { display: none; }
+.live iframe { box-sizing: border-box; width: 100%; border: 1px solid #94a3b8; }
+.output .error { color: #a3192b; }
+.output .warning { color: #7a4b00; }
+
+details { margin: 0.6rem 0; }
+summary { cursor: pointer; }
+.more { padding: 0.75rem 1rem; background: #fffbe3; border: 1px solid #e6d58a; }
+
+/* Browser support notes, and the search on the Revise page */
+.support { padding-left: 0.75rem; border-left: 4px solid #94a3b8; color: #475569; }
+.search { padding: 1rem; background: #fffbe3; border: 1px solid #e6d58a; }
+.search label { display: block; font-weight: bold; }
+.search input { box-sizing: border-box; width: 100%; padding: 0.6rem; font: inherit; border: 1px solid #64748b; }
+.search p { margin: 0.5rem 0 0; }
+.search ul { margin: 0.5rem 0 0; padding: 0; list-style: none; background: #fff; border: 1px solid #e6d58a; }
+.search li + li { border-top: 1px solid #e6d58a; }
+.search li a { display: block; padding: 0.6rem 0.8rem; color: inherit; text-decoration: none; }
+.search li a:hover, .search li a:focus { background: #fffbe3; }
+.search li strong { text-decoration: underline; }
+.search li span, .search li small { display: block; }
+.search li small { color: #475569; }
+.index table { width: 100%; }
+.index th:first-child { width: 32%; }
+.index th:last-child { width: 7rem; }

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build complete programs, pages and servers, with starter files, tests and solutions.">
+    <title>Projects | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html" aria-current="page">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../79-Growing-Beyond-One-Server/index.html">← Previous: Growing Beyond One Server</a>
+            <a href="../index.html#lessons">All lessons</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Practice</p>
+        <h1>Projects</h1>
+        <p class="lead">Build complete programs, pages and servers, with starter files, tests and solutions.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#how-to-use-the-projects">How to use the projects</a></li>
+                <li><a href="#judge-your-own-work">Judge your own work</a></li>
+                <li><a href="#project-1-receipt-calculator">Project 1: receipt calculator</a></li>
+                <li><a href="#project-2-text-analyser">Project 2: text analyser</a></li>
+                <li><a href="#project-3-quiz-engine">Project 3: quiz engine</a></li>
+                <li><a href="#project-4-fix-the-program">Project 4: fix the program</a></li>
+                <li><a href="#project-5-calculator">Project 5: calculator</a></li>
+                <li><a href="#project-6-registration-form">Project 6: registration form</a></li>
+                <li><a href="#project-7-task-manager">Project 7: task manager</a></li>
+                <li><a href="#project-8-weather-dashboard">Project 8: weather dashboard</a></li>
+                <li><a href="#project-9-expense-tracker">Project 9: expense tracker</a></li>
+                <li><a href="#project-10-offline-task-manager">Project 10: offline task manager</a></li>
+                <li><a href="#project-11-build-it-yourself">Project 11: build it yourself</a></li>
+                <li><a href="#project-12-file-organiser">Project 12: file organiser</a></li>
+                <li><a href="#project-13-task-api">Project 13: task API</a></li>
+                <li><a href="#project-14-accounts-for-the-task-api">Project 14: accounts for the task API</a></li>
+                <li><a href="#project-15-live-chat">Project 15: live chat</a></li>
+                <li><a href="#project-16-url-shortener">Project 16: URL shortener</a></li>
+                <li><a href="#project-17-shop-backend">Project 17: shop backend</a></li>
+                <li><a href="#project-18-production-deployment">Project 18: production deployment</a></li>
+                <li><a href="#what-next">What next?</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="how-to-use-the-projects">How to use the projects</h2>
+            <ol>
+            <li>Read the brief and look at the finished page, if there is one.</li>
+            <li>Copy the project's <code>starter</code> folder to a place of your own.</li>
+            <li>Work through the steps. Run your program after each one.</li>
+            <li>Use the checklist, then compare your work with the <code>solution</code> folder.</li>
+            </ol>
+            <p>A solution is one good answer, not the only one. Try for at least half an hour before you open it.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You see</th>
+            <th scope="col">What to do</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>index.html</code> and no modules</td>
+            <td>Double-click <code>index.html</code></td>
+            </tr>
+            <tr>
+            <td><code>index.html</code> with modules</td>
+            <td>Start <code>node serve.js</code> in the course folder and open the page through <code>http://localhost:3000</code></td>
+            </tr>
+            <tr>
+            <td>A file that ends with <code>.test.js</code></td>
+            <td>Run <code>node --test</code> in the project folder. At the start, most tests fail. Each step repairs some of them</td>
+            </tr>
+            <tr>
+            <td>Dependencies in <code>package.json</code></td>
+            <td>Run <code>npm install</code> once in your copy</td>
+            </tr>
+            <tr>
+            <td><code>src/server.js</code></td>
+            <td>Run <code>npm run dev</code>. It starts again after each change</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Projects 7, 8, 9 and 10 use modules, so their previews below also need the local server. The projects from 12 on need Node.js 24 or newer.</p>
+        </section>
+
+        <section>
+            <h2 id="judge-your-own-work">Judge your own work</h2>
+            <p>Use this table with the checklist of any project. Aim for the last column.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Needs work</th>
+            <th scope="col">Good</th>
+            <th scope="col">Excellent</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><strong>It works</strong></td>
+            <td>Only with the values you tried</td>
+            <td>Also with empty and wrong input</td>
+            <td>You can say what happens in every case, and tests prove it</td>
+            </tr>
+            <tr>
+            <td><strong>Structure</strong></td>
+            <td>One long piece</td>
+            <td>Small functions with clear names</td>
+            <td>Calculations, page and storage are separate</td>
+            </tr>
+            <tr>
+            <td><strong>Failures</strong></td>
+            <td>The program stops, or nothing happens</td>
+            <td>A message appears</td>
+            <td>The message says what to do next, and nothing is lost</td>
+            </tr>
+            <tr>
+            <td><strong>Understanding</strong></td>
+            <td>Lines copied without knowing why</td>
+            <td>You can explain most lines</td>
+            <td>You can say why you chose this way and not another</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="project-1-receipt-calculator">Project 1: receipt calculator</h2>
+            <p><strong>After lesson 10.</strong> Print the receipt of a restaurant in the console, with a discount and tax.</p>
+            <p><a href="01-receipt-calculator/starter/index.html">Open the starter page</a> | <a href="01-receipt-calculator/solution/index.html">Open the solution</a> | Files: <code>80-Projects/01-receipt-calculator</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Prices:</strong> <code>formatPrice(4000)</code> returns <code>"₹40.00"</code>.</li>
+            <li><strong>Dishes:</strong> find a dish by its id.</li>
+            <li><strong>Lines:</strong> one object for each dish in the order.</li>
+            <li><strong>Totals:</strong> subtotal, a discount for large orders, tax and total.</li>
+            <li><strong>Print:</strong> names on the left, prices in a straight column.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Why are the prices in paise?</summary>
+                <p>Computers cannot store <code>0.1</code> exactly. Whole numbers stay exact, so calculate in paise and divide only for showing. <a href="../02-Numbers/index.html">Lesson 2</a></p>
+            </details>
+            <details class="hint">
+                <summary>How do I line up the prices?</summary>
+                <p><code>padEnd</code> fills a text on the right, <code>padStart</code> on the left. <a href="../03-Strings/index.html">Lesson 3</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>An order without dishes gives a total of ₹0.00.</li>
+            <li>An unknown dish gives a clear message, not <code>NaN</code>.</li>
+            <li>Each amount is rounded once, and the total matches the lines above it.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-2-text-analyser">Project 2: text analyser</h2>
+            <p><strong>After lesson 23.</strong> Count words, sentences and lines, and find the most frequent words.</p>
+            <p>Files: <code>80-Projects/02-text-analyser/starter</code> and <code>80-Projects/02-text-analyser/solution</code>. Begin with <code>analyse.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Words:</strong> find them, without punctuation and in lower case.</li>
+            <li><strong>Count:</strong> a <code>Map</code> with each word and its number.</li>
+            <li><strong>Analyse:</strong> put all results into one object.</li>
+            <li><strong>Try it:</strong> change the text in <code>main.js</code> and run <code>node main.js</code>.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I find words with accents?</summary>
+                <p><code>\p{L}</code> means any letter of any language. It needs the flag <code>u</code>. <a href="../18-Regular-Expressions/index.html">Lesson 18</a></p>
+            </details>
+            <details class="hint">
+                <summary>How do I sort by frequency?</summary>
+                <p>Turn the <code>Map</code> into an array of pairs with <code>[...map]</code>, then sort by the second value. <a href="../16-Maps-and-Sets/index.html">Lesson 16</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>An empty text gives zeros, not an error.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-3-quiz-engine">Project 3: quiz engine</h2>
+            <p><strong>After lesson 23.</strong> A quiz in the terminal. The class knows nothing about the terminal, so it could also run on a page.</p>
+            <p>Files: <code>80-Projects/03-quiz-engine/starter</code> and <code>80-Projects/03-quiz-engine/solution</code>. Begin with <code>quiz.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Error:</strong> a class of your own, so that callers can recognise wrong questions.</li>
+            <li><strong>Quiz:</strong> private fields for the questions, the position and the score.</li>
+            <li><strong>Answers:</strong> check the answer, count and move on.</li>
+            <li><strong>Play:</strong> run <code>node main.js</code>, then add questions to <code>questions.json</code>.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I keep the solution secret?</summary>
+                <p><code>current</code> returns a new object with the question and the choices only. <a href="../11-Copying-Destructuring-and-JSON/index.html">Lesson 11</a></p>
+            </details>
+            <details class="hint">
+                <summary>How do I make a field private?</summary>
+                <p>Write <code>#</code> before its name. <a href="../15-Classes/index.html">Lesson 15</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>Nobody can change the score from outside.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-4-fix-the-program">Project 4: fix the program</h2>
+            <p><strong>After lesson 23.</strong> A small library program with at least one mistake in every function. There is nothing to build, only to find.</p>
+            <p>Files: <code>80-Projects/04-fix-the-program/starter</code> and <code>80-Projects/04-fix-the-program/solution</code>. Begin with <code>library.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li>Run <code>node --test</code> and read the <strong>first</strong> failure completely.</li>
+            <li>Say in one sentence what is wrong, before you change anything.</li>
+            <li>Repair it, run the tests again and take the next one.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>The test says that my list has changed. Why?</summary>
+                <p>Some methods change the original array or object. Copy first. <a href="../11-Copying-Destructuring-and-JSON/index.html">Lesson 11</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why is the list of loaded books empty?</summary>
+                <p><code>forEach</code> does not wait for <code>await</code>. <a href="../21-Async-and-Await/index.html">Lesson 21</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass, and you did not change the test file.</li>
+            <li>You can explain each mistake to someone else.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-5-calculator">Project 5: calculator</h2>
+            <p><strong>After lesson 28.</strong> A calculator for the mouse and the keyboard.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: calculator" src="05-calculator/solution/index.html" height="520" loading="lazy"></iframe>
+            <p><a href="05-calculator/starter/index.html">Open the starter page</a> | <a href="05-calculator/solution/index.html">Open the solution</a> | Files: <code>80-Projects/05-calculator</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Digits:</strong> put them together, with one decimal point at most.</li>
+            <li><strong>Calculate:</strong> four operators, and a message for a division by zero.</li>
+            <li><strong>Continue:</strong> <code>7 × 6 − 2 =</code> works in one go.</li>
+            <li><strong>Clear</strong> everything, or remove the last digit.</li>
+            <li><strong>One listener</strong> for all keys.</li>
+            <li><strong>Keyboard:</strong> digits, operators, Enter, Backspace and Escape.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How does one listener know the key?</summary>
+                <p>Look at <code>event.target.closest("button")</code> and its <code>data-</code> attributes. <a href="../27-Bubbling-and-Delegation/index.html">Lesson 27</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why does 0.1 + 0.2 show so many digits?</summary>
+                <p>Round the result for the display, for example with <code>toPrecision(12)</code>. <a href="../02-Numbers/index.html">Lesson 2</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li><code>0.1 + 0.2</code> shows <code>0.3</code>.</li>
+            <li>After <code>8 ÷ 0</code>, the next digit starts a new calculation.</li>
+            <li>The code does not use <code>eval</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-6-registration-form">Project 6: registration form</h2>
+            <p><strong>After lesson 28.</strong> A form that explains mistakes in a friendly way.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: registration form" src="06-registration-form/solution/index.html" height="720" loading="lazy"></iframe>
+            <p><a href="06-registration-form/starter/index.html">Open the starter page</a> | <a href="06-registration-form/solution/index.html">Open the solution</a> | Files: <code>80-Projects/06-registration-form</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Messages:</strong> a helpful text for each kind of mistake.</li>
+            <li><strong>Show</strong> it next to the field.</li>
+            <li><strong>Your own rules:</strong> at least 16 years old, and two equal passwords.</li>
+            <li><strong>When?</strong> Check a field when the visitor leaves it, not at the first letter.</li>
+            <li><strong>Send:</strong> check everything and focus the first wrong field.</li>
+            <li><strong>Show password</strong> with a button.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I know what is wrong with a field?</summary>
+                <p><code>field.validity</code> has a property for each reason, such as <code>valueMissing</code>. <a href="../28-Forms-and-Validation/index.html">Lesson 28</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>Every message says how to repair the mistake.</li>
+            <li>Screen readers hear the message, because <code>aria-describedby</code> connects it with the field.</li>
+            <li>The form works with the keyboard alone.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-7-task-manager">Project 7: task manager</h2>
+            <p><strong>After lesson 34.</strong> Tasks that you can add, tick, filter and remove, and that are still there tomorrow.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: task manager" src="07-task-manager/solution/index.html" height="520" loading="lazy"></iframe>
+            <p><a href="07-task-manager/starter/index.html">Open the starter page</a> | <a href="07-task-manager/solution/index.html">Open the solution</a> | Files: <code>80-Projects/07-task-manager</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Tasks:</strong> complete the functions in <code>tasks.js</code>. They never change a list, they return a new one.</li>
+            <li><strong>Storage:</strong> complete <code>storage.js</code>, also for broken data.</li>
+            <li><strong>Render</strong> the page from the list.</li>
+            <li><strong>Update:</strong> one function that stores, saves and renders.</li>
+            <li><strong>Listeners</strong> for adding, ticking and removing.</li>
+            <li><strong>Filter</strong> in the address, so that the back button works.</li>
+            <li><strong>Undo,</strong> messages and the keyboard focus.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Where does the focus go after removing?</summary>
+                <p>The button with the focus disappears, so move the focus on purpose, for example to "Undo". <a href="../34-Accessible-Interfaces/index.html">Lesson 34</a></p>
+            </details>
+            <details class="hint">
+                <summary>How do two tabs stay equal?</summary>
+                <p>The <code>storage</code> event tells the other tabs. <a href="../29-Storing-Data/index.html">Lesson 29</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>A task with the text <code>&lt;b&gt;hello&lt;/b&gt;</code> shows exactly these letters.</li>
+            <li>After a reload, everything is as before.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-8-weather-dashboard">Project 8: weather dashboard</h2>
+            <p><strong>After lesson 34.</strong> The weather of any city, with real data from <a href="https://open-meteo.com/">Open-Meteo</a>. You need the internet, but no account.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: weather dashboard" src="08-weather-dashboard/solution/index.html" height="520" loading="lazy"></iframe>
+            <p><a href="08-weather-dashboard/starter/index.html">Open the starter page</a> | <a href="08-weather-dashboard/solution/index.html">Open the solution</a> | Files: <code>80-Projects/08-weather-dashboard</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Load</strong> JSON with a time limit, and check <code>response.ok</code>.</li>
+            <li><strong>Place:</strong> find the coordinates of a city.</li>
+            <li><strong>Weather:</strong> return only what the page needs.</li>
+            <li><strong>Show</strong> it.</li>
+            <li><strong>Search:</strong> handle loading, an unknown city and a failure.</li>
+            <li><strong>Cancel</strong> the previous search when a new one starts.</li>
+            <li><strong>Address:</strong> keep the city in it.</li>
+            <li><strong>Remember</strong> the last five cities.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Why does the wrong city appear sometimes?</summary>
+                <p>A slow answer can arrive after a newer one. Cancel the old request with an <code>AbortController</code>. <a href="../32-Reliable-Requests/index.html">Lesson 32</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>Without the internet, the page says what happened and offers another try.</li>
+            <li>Two fast searches always show the second city.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-9-expense-tracker">Project 9: expense tracker</h2>
+            <p><strong>After lesson 34.</strong> Expenses with a chart, a filter for the month and a download for Excel.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: expense tracker" src="09-expense-tracker/solution/index.html" height="720" loading="lazy"></iframe>
+            <p><a href="09-expense-tracker/starter/index.html">Open the starter page</a> | <a href="09-expense-tracker/solution/index.html">Open the solution</a> | Files: <code>80-Projects/09-expense-tracker</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Calculate:</strong> complete the functions in <code>expenses.js</code>, one test after another.</li>
+            <li><strong>Load and save</strong> the expenses.</li>
+            <li><strong>Render</strong> the total, the chart and the table.</li>
+            <li><strong>Add,</strong> with a clear message for a wrong amount.</li>
+            <li><strong>Remove,</strong> and choose another month.</li>
+            <li><strong>Download</strong> a CSV file.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I turn "120.50" into paise?</summary>
+                <p>Check the text first, then round: <code>Math.round(Number(text) * 100)</code>. <a href="../02-Numbers/index.html">Lesson 2</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why are some cells in the CSV file special?</summary>
+                <p>Commas and quotes need quotation marks. A text that begins with <code>=</code> could run as a formula in Excel, so put <code>'</code> before it.</p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>The chart is also understandable without colours.</li>
+            <li>The totals are exact, also with many small amounts.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-10-offline-task-manager">Project 10: offline task manager</h2>
+            <p><strong>After lesson 45.</strong> Your task manager as an app that can be installed and works without the internet. The starter is the solution of project 7.</p>
+            <p class="label">The finished page</p>
+            <iframe class="preview" title="The finished project: offline task manager" src="10-offline-task-manager/solution/index.html" height="560" loading="lazy"></iframe>
+            <p><a href="10-offline-task-manager/starter/index.html">Open the starter page</a> | <a href="10-offline-task-manager/solution/index.html">Open the solution</a> | Files: <code>80-Projects/10-offline-task-manager</code></p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Manifest:</strong> a name, colours and two icons.</li>
+            <li><strong>Service worker:</strong> save all files when it is installed.</li>
+            <li><strong>Answer</strong> from the cache, and delete old caches.</li>
+            <li><strong>Update:</strong> tell the visitor that a new version is ready.</li>
+            <li><strong>Test:</strong> load the page, stop the server and load it again.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Why do I still see the old version?</summary>
+                <p>The old service worker is still active. Change the name of the cache with each version, and use "Update on reload" in the developer tools. <a href="../45-Structure-and-Publishing/index.html">Lesson 45</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>The page opens without a server.</li>
+            <li>After an update, the old cache is gone.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-11-build-it-yourself">Project 11: build it yourself</h2>
+            <p><strong>After lesson 55.</strong> Write small versions of tools that you use every day: <code>map</code>, <code>debounce</code>, an event emitter and a promise.</p>
+            <p>Files: <code>80-Projects/11-build-it-yourself/starter</code> and <code>80-Projects/11-build-it-yourself/solution</code>. Begin with <code>map.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong><code>map</code></strong> without using <code>map</code>.</li>
+            <li><strong><code>debounce</code></strong> with a method <code>cancel</code>.</li>
+            <li><strong><code>Emitter</code></strong> with <code>on</code>, <code>once</code> and <code>emit</code>.</li>
+            <li><strong><code>SmallPromise</code></strong> with <code>then</code> and <code>catch</code>. Take one test at a time.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>What does then return?</summary>
+                <p>A new promise. It gets the result of the function that you passed. <a href="../47-Event-Loop/index.html">Lesson 47</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>You can explain why <code>then</code> never calls your function immediately.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-12-file-organiser">Project 12: file organiser</h2>
+            <p><strong>After lesson 57.</strong> A command that sorts the files of a folder into Pictures, Documents and more, and can undo it.</p>
+            <p>Files: <code>80-Projects/12-file-organiser/starter</code> and <code>80-Projects/12-file-organiser/solution</code>. Begin with <code>organise.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>List</strong> the files directly inside the folder. Leave folders and hidden files alone.</li>
+            <li><strong>Plan</strong> the moves without moving anything. This is the dry run.</li>
+            <li><strong>Names:</strong> never overwrite. <code>notes.txt</code> becomes <code>notes (1).txt</code>.</li>
+            <li><strong>Move,</strong> and write a journal of the moves first.</li>
+            <li><strong>Undo</strong> with the help of the journal.</li>
+            <li><strong>Command:</strong> read the arguments with <code>parseArgs</code>, and show how to use the program after a mistake.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I try it safely?</summary>
+                <p>Use the tests, then a folder with copies. Always begin with <code>--dry-run</code>.</p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>No file is ever lost, also if the program stops halfway.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-13-task-api">Project 13: task API</h2>
+            <p><strong>After lesson 72.</strong> The server for a task manager, with a database, checks and tests.</p>
+            <p>Files: <code>80-Projects/13-task-api/starter</code> and <code>80-Projects/13-task-api/solution</code>. Begin with <code>src/app.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Table:</strong> create it in <code>database.js</code>.</li>
+            <li><strong>Repository:</strong> the only file with SQL.</li>
+            <li><strong>App:</strong> read JSON and connect the routes.</li>
+            <li><strong>Routes:</strong> check every input with Zod.</li>
+            <li><strong>Errors:</strong> one place, one form for all of them.</li>
+            <li><strong>Try it</strong> with <code>curl</code> or a page of your own.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I change only the given fields?</summary>
+                <p><code>COALESCE(?, text)</code> keeps the old value if the new one is <code>NULL</code>. <a href="../64-SQL-Basics/index.html">Lesson 64</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>Every wrong request gets a status from 400 to 499, and never 500.</li>
+            <li>No SQL contains a value from the visitor.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-14-accounts-for-the-task-api">Project 14: accounts for the task API</h2>
+            <p><strong>After lesson 72.</strong> Every visitor has an account and sees only their own tasks. The starter is the solution of project 13. The old tests now log in first.</p>
+            <p>Files: <code>80-Projects/14-task-api-accounts/starter</code> and <code>80-Projects/14-task-api-accounts/solution</code>. Begin with <code>src/app.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Tables</strong> for users and sessions, and an owner for each task.</li>
+            <li><strong>Register:</strong> store a slow hash, never the password.</li>
+            <li><strong>Log in</strong> with a session cookie, and log out again.</li>
+            <li><strong>Protect</strong> the tasks.</li>
+            <li><strong>Owner:</strong> every query contains the user.</li>
+            <li><strong>Limit</strong> the attempts to log in.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Which status does the task of someone else get?</summary>
+                <p>404, like a task that does not exist. A 403 would tell that it exists. <a href="../69-Tokens-OAuth-and-Permissions/index.html">Lesson 69</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why check a password when the email is unknown?</summary>
+                <p>Otherwise the fast answer tells which emails have an account. <a href="../68-Passwords-and-Sessions/index.html">Lesson 68</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>After logging out, a copied cookie does not work any more.</li>
+            <li>The database contains no password and no session token.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-15-live-chat">Project 15: live chat</h2>
+            <p><strong>After lesson 73.</strong> A chat for several windows, with a history, a list of who is online and a new connection after a failure.</p>
+            <p>Files: <code>80-Projects/15-live-chat/starter</code> and <code>80-Projects/15-live-chat/solution</code>. Begin with <code>public/index.html</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>History</strong> in SQLite.</li>
+            <li><strong>Connect</strong> WebSockets on <code>/chat</code>. Check the name and the origin.</li>
+            <li><strong>Send</strong> each message to everybody.</li>
+            <li><strong>Limit</strong> the number of messages, and remove silent connections.</li>
+            <li><strong>Page:</strong> show the history, new messages and who is online.</li>
+            <li><strong>Connect again</strong> after a failure, and wait longer each time.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I test the new connection?</summary>
+                <p>Stop the server, look at the page, and start the server again.</p>
+            </details>
+            <details class="hint">
+                <summary>Why check the origin?</summary>
+                <p>CORS does not protect WebSockets. Without the check, any website could connect in the name of your visitor. <a href="../73-Real-Time/index.html">Lesson 73</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>Two windows see each other's messages.</li>
+            <li>A message with HTML shows only its letters.</li>
+            </ul>
+            <p>This chat has no accounts, so everybody can choose any name. Combine it with project 14 before you publish it.</p>
+        </section>
+
+        <section>
+            <h2 id="project-16-url-shortener">Project 16: URL shortener</h2>
+            <p><strong>After lesson 74.</strong> Short addresses that forward visitors and count the visits.</p>
+            <p>Files: <code>80-Projects/16-url-shortener/starter</code> and <code>80-Projects/16-url-shortener/solution</code>. Begin with <code>src/app.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Tables</strong> for links and for the visits of each day.</li>
+            <li><strong>Create</strong> a link with a random code or a chosen one.</li>
+            <li><strong>Forward</strong> the visitor.</li>
+            <li><strong>Count</strong> in memory, and save many visits together.</li>
+            <li><strong>Cache</strong> the popular links.</li>
+            <li><strong>Limit</strong> how many links one address creates.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Which status forwards a visitor?</summary>
+                <ol>
+                <li>Browsers remember a 301 for a long time, and then you count nothing. <a href="../61-Express/index.html">Lesson 61</a></li>
+                </ol>
+            </details>
+            <details class="hint">
+                <summary>How do I limit the size of the cache?</summary>
+                <p>A <code>Map</code> keeps the order of its keys. Delete the first one if there are too many. <a href="../74-Caching/index.html">Lesson 74</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li><code>javascript:</code> addresses are refused.</li>
+            <li>No personal data is stored.</li>
+            </ul>
+            <p>Public shorteners are used for spam and fraud. Before you publish one, ask for an account, and offer a way to report links.</p>
+        </section>
+
+        <section>
+            <h2 id="project-17-shop-backend">Project 17: shop backend</h2>
+            <p><strong>After lesson 76.</strong> The largest project: products, orders, payments, photos and a worker. It needs <a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL</a>.</p>
+            <p>Files: <code>80-Projects/17-shop-backend/starter</code> and <code>80-Projects/17-shop-backend/solution</code>. Begin with <code>src/app.js</code>.</p>
+            <p>Create an empty database <code>shop</code>, copy <code>.env.example</code> to <code>.env</code> and write your own values into it. The tests use a separate schema <code>shop_test</code> in this database and remove it at the end. No real money and no real emails are involved.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Tables</strong> for orders, their products, payments and jobs.</li>
+            <li><strong>Products</strong> and photos, which only the owner changes.</li>
+            <li><strong>Orders</strong> in one transaction. The last piece is sold only once.</li>
+            <li><strong>Same key, same order:</strong> a repeated request does not order twice.</li>
+            <li><strong>Queue:</strong> take a job, try again after a failure, and give up after five times.</li>
+            <li><strong>Payments:</strong> check the signature, confirm the order and send one email. Cancel orders that nobody pays.</li>
+            <li><strong>Two programs:</strong> <code>npm start</code> for the server and <code>npm run worker</code> for the jobs.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>How do I sell the last piece only once?</summary>
+                <p>Check and change in one step: <code>UPDATE … SET stock = stock - 1 WHERE stock &gt;= 1</code>. <a href="../65-PostgreSQL-in-Practice/index.html">Lesson 65</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why does my signature never match?</summary>
+                <p>It belongs to the exact bytes. Read the body with <code>express.raw</code>, before <code>express.json</code> changes it. <a href="../71-Uploads-and-Outside-Services/index.html">Lesson 71</a></p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>The price always comes from the database, never from the visitor.</li>
+            <li>You can stop the worker at any moment without losing a job.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="project-18-production-deployment">Project 18: production deployment</h2>
+            <p><strong>After lesson 78.</strong> Bring the task API to a real server. The starter is the solution of project 14.</p>
+            <p>Files: <code>80-Projects/18-production-deployment/starter</code> and <code>80-Projects/18-production-deployment/solution</code>. Begin with <code>src/server.js</code>.</p>
+            <h3>Steps</h3>
+            <ol>
+            <li><strong>Configuration:</strong> check all settings at the start.</li>
+            <li><strong>Logs:</strong> one JSON line for each request, with an id and without secrets.</li>
+            <li><strong>Health:</strong> <code>/health/live</code> and <code>/health/ready</code>.</li>
+            <li><strong>Stop properly:</strong> finish open requests, then close the database.</li>
+            <li><strong>Protect:</strong> headers with Helmet, and the correct number of trusted proxies.</li>
+            <li><strong>Backup</strong> while the server is running, and read the copy again.</li>
+            <li><strong>Container:</strong> a <code>Dockerfile</code> and a <code>.dockerignore</code>.</li>
+            <li><strong>Continuous integration:</strong> run the tests after each push.</li>
+            <li><strong>Publish</strong> it with a host of your choice.</li>
+            </ol>
+            <h3>Hints</h3>
+            <details class="hint">
+                <summary>Where does the database live?</summary>
+                <p>Outside the container, in a volume. Otherwise each release starts empty: <code>docker run -v tasks:/data -p 4000:4000 task-api</code>. <a href="../78-Deployment/index.html">Lesson 78</a></p>
+            </details>
+            <details class="hint">
+                <summary>Why does GitHub ignore my workflow?</summary>
+                <p>The folder <code>.github</code> must be at the top of your repository. Give this project its own repository.</p>
+            </details>
+            <h3>Checklist</h3>
+            <ul>
+            <li>All tests pass.</li>
+            <li>A wrong setting stops the program at the start, with a clear message.</li>
+            <li>You have restored a backup at least once.</li>
+            <li>You can go back to the previous release within minutes.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="what-next">What next?</h2>
+            <p>Choose something that you or someone near you really needs. Write down in one sentence what it does, then build the smallest version that is useful, publish it and show it to one person. Their questions are your next steps.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../79-Growing-Beyond-One-Server/index.html">← Previous: Growing Beyond One Server</a>
+            <a href="../index.html#lessons">All lessons</a>
+        </nav>
+    </footer>
+</body>
+</html>

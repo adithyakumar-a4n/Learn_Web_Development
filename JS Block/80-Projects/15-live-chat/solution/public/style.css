@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #1c1a12;
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+input, button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid #64748b;
+    font: inherit;
+}
+
+button { font-weight: 700; background: #f7df1e; cursor: pointer; }
+button:disabled { opacity: 0.5; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
+
+#messages {
+    height: 50vh;
+    margin: 0;
+    padding: 12px;
+    overflow-y: auto;
+    list-style: none;
+    background: #f1f5f9;
+}
+
+#messages li {
+    width: fit-content;
+    max-width: 85%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+#messages li.mine { margin-left: auto; background: #fef9c3; }
+#messages time { margin-left: 8px; font-size: 0.85rem; color: #475569; }
+#messages p { margin: 0; }

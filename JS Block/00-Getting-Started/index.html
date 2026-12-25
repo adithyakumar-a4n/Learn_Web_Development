@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connect your first script to a page, and make the page respond to a click.">
+    <title>Getting Started | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html" aria-current="page">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../01-Values-and-Variables/index.html">Next: Values and Variables →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 0 of 79 · Language · Beginner</p>
+        <h1>Getting Started</h1>
+        <p class="lead">Connect your first script to a page, and make the page respond to a click.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#before-you-start">Before you start</a></li>
+                <li><a href="#what-javascript-does">What JavaScript does</a></li>
+                <li><a href="#make-your-first-script">Make your first script</a></li>
+                <li><a href="#meet-the-console">Meet the console</a></li>
+                <li><a href="#read-an-error-message">Read an error message</a></li>
+                <li><a href="#how-the-examples-work">How the examples work</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Explain what JavaScript adds to HTML and CSS.</li>
+            <li>Connect a JavaScript file to an HTML page.</li>
+            <li>Write messages to the browser's console.</li>
+            <li>Run and change the examples in this course.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="before-you-start">Before you start</h2>
+            <p>You need basic HTML: elements, attributes and how to open a page in a browser. If that is new to you, start with the <a href="../../HTML%20Block/index.html">HTML course</a>. A little CSS helps, but you can begin without it.</p>
+            <p>You also need a text editor, such as <a href="https://code.visualstudio.com/">Visual Studio Code</a>, and any modern browser.</p>
+        </section>
+
+        <section>
+            <h2 id="what-javascript-does">What JavaScript does</h2>
+            <ul>
+            <li><strong>HTML</strong> says what things are: this is a heading, this is a button.</li>
+            <li><strong>CSS</strong> says how they look: the button is yellow.</li>
+            <li><strong>JavaScript</strong> says what happens: when someone presses the button, the heading changes.</li>
+            </ul>
+            <p>JavaScript is a <strong>programming language</strong>. You write instructions, and the computer follows them from top to bottom. A list of instructions is called a <strong>program</strong> or a <strong>script</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="make-your-first-script">Make your first script</h2>
+            <ol>
+            <li>Create a folder called <code>my-scripts</code>.</li>
+            <li>Create <code>index.html</code> inside it. Type a normal page with the HTML below in its <code>&lt;body&gt;</code>.</li>
+            <li>Create <code>script.js</code> in the same folder and type the JavaScript below.</li>
+            <li>Connect the two files with the line shown after the example.</li>
+            <li>Save both files, then double-click <code>index.html</code> and press the button.</li>
+            </ol>
+            <figure class="demo">
+                <figcaption>A button that works</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h1&gt;Hello!&lt;/h1&gt;
+&lt;button type="button"&gt;Press me&lt;/button&gt;</code></pre>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const heading = document.querySelector("h1");
+const button = document.querySelector("button");
+
+button.addEventListener("click", () =&gt; {
+    heading.textContent = "You ran some JavaScript!";
+});</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this script</p>
+                        <iframe title="A button that works: without this script" height="170" loading="lazy" sandbox="allow-scripts" srcdoc="&lt;h1&gt;Hello!&lt;/h1&gt;&#10;&lt;button type=&quot;button&quot;&gt;Press me&lt;/button&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this script</p>
+                        <iframe title="A button that works: with this script" height="170" loading="lazy" sandbox="allow-scripts" srcdoc="&lt;h1&gt;Hello!&lt;/h1&gt;&#10;&lt;button type=&quot;button&quot;&gt;Press me&lt;/button&gt;&#10;&lt;script&gt;const heading = document.querySelector(&quot;h1&quot;);&#10;const button = document.querySelector(&quot;button&quot;);&#10;&#10;button.addEventListener(&quot;click&quot;, () =&gt; {&#10;    heading.textContent = &quot;You ran some JavaScript!&quot;;&#10;});&lt;/script&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-first-script.html">Open this example</a></p>
+            </figure>
+            <p>This line inside <code>&lt;head&gt;</code> connects the two files:</p>
+            <pre><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+            <ul>
+            <li><code>src</code> is the path to the file, just like in an image.</li>
+            <li><code>defer</code> tells the browser to run the script after it has read the whole page. Without it, the script would run before the button exists.</li>
+            </ul>
+            <p>You do not need to understand every word of the script yet. Read it as three sentences: find the heading, find the button, and change the heading's text when the button is pressed.</p>
+        </section>
+
+        <section>
+            <h2 id="meet-the-console">Meet the console</h2>
+            <p>The <strong>console</strong> is where a script can write messages for you, the developer. Visitors do not see it. You will use it every day to check what your code is doing.</p>
+            <ol>
+            <li>Open your page and press <kbd>F12</kbd>, or <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd> on a Mac.</li>
+            <li>Choose the <strong>Console</strong> tab.</li>
+            <li>Add the line below to <code>script.js</code>, save and refresh the page.</li>
+            </ol>
+            <figure class="demo" data-run>
+                <figcaption>Your first message</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>console.log("Hello from my script!");</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Hello from my script!</pre>
+                <p><a href="examples/02-first-message.html">Open this example</a></p>
+            </figure>
+            <p>You can also type JavaScript straight into the console. Try <code>2 + 3</code> and press <kbd>Enter</kbd>. The console shows the answer at once.</p>
+        </section>
+
+        <section>
+            <h2 id="read-an-error-message">Read an error message</h2>
+            <p>Everyone makes mistakes in code, every day. The console tells you what went wrong and on which line. Here the word <code>log</code> is misspelled:</p>
+            <figure class="demo" data-run>
+                <figcaption>A mistake on line 2</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>console.log("This line works.");
+console.lgo("This line does not.");
+console.log("This line never runs.");</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">This line works.
+Uncaught TypeError: console.lgo is not a function (line 2)</pre>
+                <p><a href="examples/03-an-error.html">Open this example</a></p>
+            </figure>
+            <p>Read it in three parts: the kind of error, what happened, and the line number. JavaScript stops at the error, so the last line does not run. Fix the spelling above and press <strong>Run</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="how-the-examples-work">How the examples work</h2>
+            <p>You can change most examples inside the lesson. Edit the code, then press <strong>Run</strong>. <strong>Reset</strong> brings the original back, and you cannot break anything.</p>
+            <p>Many examples are also small files in the <code>examples</code> folder: one HTML file and one JavaScript file with the same name. Open the pair in your editor to practise with real files.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">What you see</th>
+            <th scope="col">What to check</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Nothing happens at all</td>
+            <td>Does <code>src</code> match the file name exactly? The console shows an error when the file is not found.</td>
+            </tr>
+            <tr>
+            <td><code>Cannot read properties of null</code></td>
+            <td>The script ran before the page was ready, or it looks for an element that is not there. Check <code>defer</code>.</td>
+            </tr>
+            <tr>
+            <td><code>… is not defined</code></td>
+            <td>Look for a misspelled name, or text without quotation marks.</td>
+            </tr>
+            <tr>
+            <td>Your change does not appear</td>
+            <td>Save the JavaScript file, then refresh the HTML page.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>JavaScript cares about capital letters. <code>console.log</code> works, <code>Console.Log</code> does not.</p>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Change the message that appears when the button is pressed.</li>
+            <li>Add a <code>console.log</code> line that writes your name.</li>
+            <li>Remove <code>defer</code> from the <code>&lt;script&gt;</code> line, refresh and read the error in the console. Then put it back.</li>
+            </ol>
+            <details class="answer">
+                <summary>In task 3, why does the button stop working?</summary>
+                <p>The browser runs the script as soon as it reaches it. The <code>&lt;body&gt;</code> has not been read yet, so there is no button to find. <code>defer</code> makes the script wait.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which HTML element connects a JavaScript file?</summary>
+                <p><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code>, placed inside <code>&lt;head&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is console.log for?</summary>
+                <p>It writes a message to the console, so that you can see what your code is doing.</p>
+            </details>
+            <details class="quiz">
+                <summary>An error appears on line 4. Do lines 5 and 6 run?</summary>
+                <p>No. The script stops at the error.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>HTML gives structure, CSS gives style and JavaScript gives behaviour. Connect a script with <code>&lt;script src="script.js" defer&gt;</code>, write messages with <code>console.log</code>, and read the console when something does not work.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="where-javascript-came-from">Where JavaScript came from</h3>
+            <p>Brendan Eich made the first version in 1995 for the Netscape browser. Other browsers soon copied it, so the language needed one description that everyone could follow. That standard is called <strong>ECMAScript</strong>, and its first edition appeared in 1997.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Name</th>
+            <th scope="col">What it is</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>JavaScript</td>
+            <td>The language you write</td>
+            </tr>
+            <tr>
+            <td>ECMAScript</td>
+            <td>The standard that defines the language. A new edition appears every year</td>
+            </tr>
+            <tr>
+            <td>ES6 or ES2015</td>
+            <td>The large 2015 edition, which added <code>let</code>, <code>const</code>, classes, promises and modules</td>
+            </tr>
+            <tr>
+            <td>TC39</td>
+            <td>The group that decides what is added to the standard</td>
+            </tr>
+            <tr>
+            <td>Java</td>
+            <td>A different language. Only the name is similar</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="where-javascript-runs">Where JavaScript runs</h3>
+            <p>A program called an <strong>engine</strong> reads and runs JavaScript. The place around the engine is the <strong>runtime</strong>. It adds tools that are not part of the language.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Runtime</th>
+            <th scope="col">Engine</th>
+            <th scope="col">What it adds</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Chrome and Edge</td>
+            <td>V8</td>
+            <td><code>document</code>, <code>fetch</code> and everything else for web pages</td>
+            </tr>
+            <tr>
+            <td>Firefox</td>
+            <td>SpiderMonkey</td>
+            <td>The same web page tools</td>
+            </tr>
+            <tr>
+            <td>Safari</td>
+            <td>JavaScriptCore</td>
+            <td>The same web page tools</td>
+            </tr>
+            <tr>
+            <td>Node.js</td>
+            <td>V8</td>
+            <td>Files, web servers and other tools for programs outside the browser</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>This is why <code>document</code> works on a page but not in Node.js, while numbers and text work the same everywhere.</p>
+            <h3 id="run-a-file-without-a-browser">Run a file without a browser</h3>
+            <p>If you install <a href="https://nodejs.org/">Node.js</a>, you can run a script in a terminal with <code>node script.js</code>. The first part of this course does not need it. Lessons 19 and later do.</p>
+            <h3 id="three-ways-to-load-a-script">Three ways to load a script</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Way</th>
+            <th scope="col">When it runs</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;script src="a.js" defer&gt;</code></td>
+            <td>After the page has been read, in order. The best default</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script src="a.js" async&gt;</code></td>
+            <td>As soon as it arrives, in any order. For independent scripts</td>
+            </tr>
+            <tr>
+            <td><code>&lt;script type="module" src="a.js"&gt;</code></td>
+            <td>Like <code>defer</code>, and it can import other files</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The HTML course explains them in <a href="../../HTML%20Block/14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../01-Values-and-Variables/index.html">Next: Values and Variables →</a>
+        </nav>
+    </footer>
+</body>
+</html>

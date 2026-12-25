@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Free HTML, CSS and JavaScript courses for beginners and for anyone revising: short lessons, code you can change, quizzes and projects."
+    />
+    <title>Learn Web Development</title>
+    <script>
+      // Use the layout with the 3D counter from the first moment, so that nothing jumps when it is ready.
+      if (window.WebGL2RenderingContext) {
+        document.documentElement.classList.add("live");
+        document.documentElement.dataset.part = 0;
+      }
+    </script>
+    <meta name="theme-color" content="#20140f" />
+    <link rel="stylesheet" href="assets/landing/landing.css" />
+    <script src="assets/gsap/gsap.min.js" defer></script>
+    <script src="assets/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="assets/three/three.min.js" defer></script>
+    <script src="assets/landing/beans.js" defer></script>
+    <script src="assets/landing/cafe.js" defer></script>
+    <script src="assets/landing/landing.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header class="site">
+      <a class="brand" href="#content">Learn Web Development</a>
+      <nav aria-label="Courses, short list">
+        <a href="HTML%20Block/index.html">HTML</a>
+        <a href="CSS%20Block/index.html">CSS</a>
+        <a href="JS%20Block/index.html">JavaScript</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <div class="story" id="story">
+        <!-- cafe.js draws the 3D counter here. The page also works without it. -->
+        <div class="track">
+          <div class="stage" id="stage" aria-hidden="true">
+            <canvas id="cafe"></canvas>
+            <div class="shade"></div>
+            <span class="tag" id="tag"></span>
+          </div>
+        </div>
+
+        <section class="hero" aria-labelledby="title">
+          <div class="text">
+            <h1 id="title">Learn web development over coffee</h1>
+            <p>
+              HTML is the cup, CSS is the glaze, and JavaScript makes the
+              coffee.
+              <span class="more"
+                >Learn all three in short, free lessons that start from
+                zero.</span
+              >
+            </p>
+            <p class="actions">
+              <a
+                class="button"
+                href="HTML%20Block/00-Getting-Started/index.html"
+                >Start the first lesson</a
+              >
+              <a href="#html">See how they work together</a>
+            </p>
+          </div>
+          <nav class="menu" aria-label="Courses">
+            <a class="html" href="HTML%20Block/index.html"
+              ><strong>HTML</strong> <span>Put things on the page</span>
+              <span data-course="learn-html-done">16 lessons</span></a
+            >
+            <a class="css" href="CSS%20Block/index.html"
+              ><strong>CSS</strong> <span>Choose how they look</span>
+              <span data-course="learn-css-lessons">30 lessons</span></a
+            >
+            <a class="js" href="JS%20Block/index.html"
+              ><strong>JavaScript</strong> <span>Make them respond</span>
+              <span data-course="learn-js-lessons">80 lessons</span></a
+            >
+          </nav>
+        </section>
+
+        <section class="step html" id="html" aria-labelledby="html-title">
+          <div class="text">
+            <h2 id="html-title">HTML puts the cup on the counter</h2>
+            <p>
+              Each <code>&lt;li&gt;</code> is one thing in this coffee order. It
+              all looks plain, because HTML only says what is there, not how it
+              looks.
+            </p>
+            <fieldset class="sheet" disabled>
+              <legend>index.html</legend>
+              <p class="live-only hint">
+                Press a line to remove it<span class="more">
+                  or bring it back</span
+                >.
+              </p>
+              <div class="line">&lt;<b>ul</b>&gt;</div>
+              <button
+                type="button"
+                class="line item"
+                data-item="cup"
+                aria-pressed="true"
+              >
+                &lt;<b>li</b>&gt;Cup&lt;/<b>li</b>&gt;
+              </button>
+              <button
+                type="button"
+                class="line item"
+                data-item="saucer"
+                aria-pressed="true"
+              >
+                &lt;<b>li</b>&gt;Saucer&lt;/<b>li</b>&gt;
+              </button>
+              <button
+                type="button"
+                class="line item"
+                data-item="spoon"
+                aria-pressed="true"
+              >
+                &lt;<b>li</b>&gt;Spoon&lt;/<b>li</b>&gt;
+              </button>
+              <button
+                type="button"
+                class="line item"
+                data-item="biscuit"
+                aria-pressed="true"
+              >
+                &lt;<b>li</b>&gt;Biscuit&lt;/<b>li</b>&gt;
+              </button>
+              <button
+                type="button"
+                class="line item"
+                data-item="sugar"
+                aria-pressed="true"
+              >
+                &lt;<b>li</b>&gt;Sugar&lt;/<b>li</b>&gt;
+              </button>
+              <div class="line">&lt;/<b>ul</b>&gt;</div>
+            </fieldset>
+            <p class="actions">
+              <a class="button" href="HTML%20Block/index.html"
+                >Open the HTML course</a
+              >
+              <span class="facts">16 lessons, 14 projects</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="step css" id="css" aria-labelledby="css-title">
+          <div class="text">
+            <h2 id="css-title">CSS gives it colour and shape</h2>
+            <p>
+              The order is the same. These rules choose the glaze and curve of
+              the cup, and the tiles behind it.
+            </p>
+            <fieldset class="sheet" disabled>
+              <legend>style.css</legend>
+              <p class="live-only hint">Pick a colour, or reshape the cup.</p>
+              <div class="line"><b>.cup</b> {</div>
+              <div class="line in">
+                <span
+                  >background: <output id="cup-color">#f3eee4</output>;</span
+                >
+                <span class="choices"
+                  ><input
+                    type="radio"
+                    name="cup"
+                    value="#f3eee4"
+                    aria-label="Porcelain"
+                    title="Porcelain"
+                    style="--swatch: #f3eee4"
+                    checked /><input
+                    type="radio"
+                    name="cup"
+                    value="#a3b5a0"
+                    aria-label="Sage"
+                    title="Sage"
+                    style="--swatch: #a3b5a0" /><input
+                    type="radio"
+                    name="cup"
+                    value="#8eabbd"
+                    aria-label="Pale blue"
+                    title="Pale blue"
+                    style="--swatch: #8eabbd" /><input
+                    type="radio"
+                    name="cup"
+                    value="#b0624a"
+                    aria-label="Clay"
+                    title="Clay"
+                    style="--swatch: #b0624a" /><input
+                    type="radio"
+                    name="cup"
+                    value="#34353a"
+                    aria-label="Charcoal"
+                    title="Charcoal"
+                    style="--swatch: #34353a"
+                /></span>
+              </div>
+              <div class="line in">
+                <span
+                  >border-radius:
+                  <output id="cup-round-code">80px</output>;</span
+                >
+                <span class="choices"
+                  ><input
+                    type="range"
+                    id="cup-round"
+                    min="0"
+                    max="100"
+                    value="80"
+                    aria-label="Cup roundness"
+                /></span>
+              </div>
+              <div class="line">}</div>
+              <div class="line"><b>.machine</b> {</div>
+              <div class="line in">
+                <span
+                  >background:
+                  <output id="machine-color">#c0c0c0</output>;</span
+                >
+                <span class="choices"
+                  ><input
+                    type="radio"
+                    name="machine"
+                    value="#c0c0c0"
+                    aria-label="Steel"
+                    title="Steel"
+                    style="--swatch: #c0c0c0"
+                    checked /><input
+                    type="radio"
+                    name="machine"
+                    value="#1d1d20"
+                    aria-label="Black"
+                    title="Black"
+                    style="--swatch: #1d1d20" /><input
+                    type="radio"
+                    name="machine"
+                    value="#ece0c8"
+                    aria-label="Cream"
+                    title="Cream"
+                    style="--swatch: #ece0c8" /><input
+                    type="radio"
+                    name="machine"
+                    value="#5c1a20"
+                    aria-label="Dark red"
+                    title="Dark red"
+                    style="--swatch: #5c1a20" /><input
+                    type="radio"
+                    name="machine"
+                    value="#47626f"
+                    aria-label="Slate blue"
+                    title="Slate blue"
+                    style="--swatch: #47626f"
+                /></span>
+              </div>
+              <div class="line">}</div>
+              <div class="line extra"><b>.wall</b> {</div>
+              <div class="line in extra">
+                <span
+                  >background: <output id="wall-color">#24504a</output>;</span
+                >
+                <span class="choices"
+                  ><input
+                    type="radio"
+                    name="wall"
+                    value="#24504a"
+                    aria-label="Bottle green"
+                    title="Bottle green"
+                    style="--swatch: #24504a"
+                    checked /><input
+                    type="radio"
+                    name="wall"
+                    value="#22395a"
+                    aria-label="Ink blue"
+                    title="Ink blue"
+                    style="--swatch: #22395a" /><input
+                    type="radio"
+                    name="wall"
+                    value="#5b262b"
+                    aria-label="Wine red"
+                    title="Wine red"
+                    style="--swatch: #5b262b" /><input
+                    type="radio"
+                    name="wall"
+                    value="#7a4c33"
+                    aria-label="Caramel"
+                    title="Caramel"
+                    style="--swatch: #7a4c33" /><input
+                    type="radio"
+                    name="wall"
+                    value="#45454a"
+                    aria-label="Graphite"
+                    title="Graphite"
+                    style="--swatch: #45454a"
+                /></span>
+              </div>
+              <div class="line extra">}</div>
+            </fieldset>
+            <p class="missing" hidden>
+              You removed the cup from the HTML, so the <code>.cup</code> rule
+              has nothing to style.
+              <button type="button">Put the cup back</button>
+            </p>
+            <p class="actions">
+              <a class="button" href="CSS%20Block/index.html"
+                >Open the CSS course</a
+              >
+              <span class="facts">30 lessons, 8 projects</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="step js" id="js" aria-labelledby="js-title">
+          <div class="text">
+            <h2 id="js-title">JavaScript makes the coffee</h2>
+            <p>
+              So far the machine only looks good. Press Run, and JavaScript
+              grinds the beans and pours your drink.
+            </p>
+            <fieldset class="sheet" disabled>
+              <legend>script.js</legend>
+              <p class="live-only hint">Choose a drink, then run the code.</p>
+              <label class="line"
+                ><b>const</b> drink =
+                <select id="drink" aria-label="Drink">
+                  <option>"latte"</option>
+                  <option>"cappuccino"</option>
+                  <option>"espresso"</option>
+                  <option>"filter coffee"</option></select
+                >;</label
+              >
+              <div class="line">machine.brew(drink);</div>
+              <button type="button" class="run" id="brew">Run</button>
+              <pre class="console" id="console" role="status">
+No coffee yet. Press Run.</pre
+              >
+            </fieldset>
+            <p class="missing" hidden>
+              You removed the cup from the HTML, so the code cannot find it.
+              <button type="button">Put the cup back</button>
+            </p>
+            <p class="actions">
+              <a class="button" href="JS%20Block/index.html"
+                >Open the JavaScript course</a
+              >
+              <span class="facts">80 lessons, 18 projects</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="step begin" id="begin" aria-labelledby="begin-title">
+          <div class="text">
+            <h2 id="begin-title">Which cup is yours?</h2>
+            <dl>
+              <div>
+                <dt>First cup: I have never written code</dt>
+                <dd>
+                  Start with
+                  <a href="HTML%20Block/00-Getting-Started/index.html"
+                    >HTML lesson 0</a
+                  >.
+                  <span class="more"
+                    >It helps you set up your computer. Take CSS next, then
+                    JavaScript.</span
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Second cup: I know some HTML</dt>
+                <dd>
+                  Go to
+                  <a href="CSS%20Block/00-Getting-Started/index.html"
+                    >CSS lesson 0</a
+                  ><span class="more"
+                    >, and keep the
+                    <a href="HTML%20Block/cheat-sheet.html">HTML cheat sheet</a>
+                    open beside it</span
+                  >.
+                </dd>
+              </div>
+              <div>
+                <dt>Refill: I am revising</dt>
+                <dd>
+                  <span class="more">Search the topics and test yourself:</span>
+                  <a href="HTML%20Block/revise.html">HTML</a>,
+                  <a href="CSS%20Block/revise.html">CSS</a>,
+                  <a href="JS%20Block/revise.html">JavaScript</a>.
+                </dd>
+              </div>
+            </dl>
+            <p class="live-only pour">
+              <span class="more">Still thinking?</span> Hold and drag across the
+              cup to pour milk.
+              <button type="button" id="again">Pour a fresh cup</button>
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <section class="maker" aria-labelledby="maker-title">
+        <img
+          src="assets/landing/adithya-kumar-coffee.webp"
+          alt="Portrait of Adithya Kumar"
+          width="718"
+          height="612"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="about">
+          <h2 id="maker-title">Adithya Kumar</h2>
+          <p>
+            I’m the one behind this counter, and I made these courses. I study
+            Computer Science Engineering, specialising in AI and Machine
+            Learning, and I enjoy turning ideas into practical solutions.
+          </p>
+          <p>
+            Away from the coursework, I’m interested in data analysis, ai
+            engineering and software development and 3D animation.
+          </p>
+          <ul class="find">
+            <li>
+              <a href="https://github.com/adithyakumar-a4n"
+                ><svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  /></svg
+                ><span><strong>GitHub</strong> adithyakumar-a4n</span></a
+              >
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/adithyakumar07/"
+                ><svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
+                  /></svg
+                ><span><strong>LinkedIn</strong> adithyakumar07</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+      <div class="base">
+        <p>These courses are free to use, change and share.</p>
+        <p>
+          <a
+            href="https://github.com/adithyakumar-a4n/Learn_Web_Development/issues"
+            >Report a mistake</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

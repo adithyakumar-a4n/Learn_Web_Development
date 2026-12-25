@@ -1,0 +1,4 @@
+{
+    "type": "module",
+    "dependencies": { "drizzle-orm": "^0.45.0", "pg": "^8.0.0" }
+}

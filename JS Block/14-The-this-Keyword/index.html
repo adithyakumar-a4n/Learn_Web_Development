@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Let one function work with many objects, and avoid losing the object on the way.">
+    <title>The this Keyword | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html" aria-current="page">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../13-Errors-and-Debugging/index.html">← Previous: Errors and Debugging</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../15-Classes/index.html">Next: Classes →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 14 of 79 · Language · Intermediate</p>
+        <h1>The this Keyword</h1>
+        <p class="lead">Let one function work with many objects, and avoid losing the object on the way.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#this-is-the-object-before-the-dot">this is the object before the dot</a></li>
+                <li><a href="#one-function-many-objects">One function, many objects</a></li>
+                <li><a href="#losing-this">Losing this</a></li>
+                <li><a href="#keep-this">Keep this</a></li>
+                <li><a href="#arrow-functions-have-no-this-of-their-own">Arrow functions have no this of their own</a></li>
+                <li><a href="#which-one-should-i-write">Which one should I write?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Explain what <code>this</code> means in a method.</li>
+            <li>Predict the value of <code>this</code> from the way a function is called.</li>
+            <li>Keep <code>this</code> when you pass a method on.</li>
+            <li>Choose between a method and an arrow function.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="this-is-the-object-before-the-dot">this is the object before the dot</h2>
+            <p>A method often needs the object that it belongs to. <code>this</code> gives access to it:</p>
+            <figure class="demo" data-run>
+                <figcaption>A method uses its object</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const film = {
+    title: "Night Market",
+    minutes: 112,
+    describe() {
+        return `${this.title} lasts ${this.minutes} minutes.`;
+    },
+};
+
+console.log(film.describe());</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Night Market lasts 112 minutes.</pre>
+                <p><a href="examples/01-object-before-the-dot.html">Open this example</a></p>
+            </figure>
+            <p>In <code>film.describe()</code>, the object before the dot is <code>film</code>. So <code>this.title</code> means <code>film.title</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="one-function-many-objects">One function, many objects</h2>
+            <p><code>this</code> is not fixed when you write the function. It is decided <strong>every time the function is called</strong>:</p>
+            <figure class="demo" data-run>
+                <figcaption>The same function twice</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function describe() {
+    return `${this.name} costs ₹${this.price}`;
+}
+
+const tea = { name: "Tea", price: 20, describe };
+const dosa = { name: "Dosa", price: 80, describe };
+
+console.log(tea.describe());
+console.log(dosa.describe());</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Tea costs ₹20
+Dosa costs ₹80</pre>
+                <p><a href="examples/02-one-function.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="losing-this">Losing this</h2>
+            <p>When you take a method out of its object, there is no object before the dot any more:</p>
+            <figure class="demo" data-run>
+                <figcaption>A method without its object</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>"use strict";
+
+const counter = {
+    count: 5,
+    show() {
+        console.log(this.count);
+    },
+};
+
+counter.show();
+
+const show = counter.show;
+show();</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">5
+Uncaught TypeError: Cannot read properties of undefined (reading 'count') (line 6)</pre>
+                <p><a href="examples/03-losing-this.html">Open this example</a></p>
+            </figure>
+            <p>The same happens when you pass a method to another function, as in <code>setTimeout(counter.show, 1000)</code> or <code>button.addEventListener("click", counter.show)</code>. You hand over the function, but not the object.</p>
+        </section>
+
+        <section>
+            <h2 id="keep-this">Keep this</h2>
+            <p>Wrap the call in an arrow function, so that the object is before the dot again:</p>
+            <figure class="demo" data-run>
+                <figcaption>Wrap the call</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const counter = {
+    count: 5,
+    show() {
+        console.log(this.count);
+    },
+};
+
+function runLater(task) {
+    task();
+}
+
+runLater(() =&gt; counter.show());</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">5</pre>
+                <p><a href="examples/04-keep-this.html">Open this example</a></p>
+            </figure>
+            <p><code>bind</code> is another way. It makes a new function whose <code>this</code> is fixed:</p>
+            <figure class="demo" data-run>
+                <figcaption>bind</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const counter = {
+    count: 5,
+    show() {
+        console.log(this.count);
+    },
+};
+
+const show = counter.show.bind(counter);
+show();</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">5</pre>
+                <p><a href="examples/05-bind.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="arrow-functions-have-no-this-of-their-own">Arrow functions have no this of their own</h2>
+            <p>An arrow function uses the <code>this</code> of the code around it. This helps inside a method:</p>
+            <figure class="demo" data-run>
+                <figcaption>An arrow inside a method</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const cart = {
+    discount: 10,
+    prices: [100, 50],
+    getTotals() {
+        return this.prices.map((price) =&gt; price - this.discount);
+    },
+};
+
+console.log(cart.getTotals());</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">[90, 40]</pre>
+                <p><a href="examples/06-arrow-inside.html">Open this example</a></p>
+            </figure>
+            <p>A normal function inside <code>map</code> would have its own <code>this</code>, and <code>this.discount</code> would fail.</p>
+            <p>For the same reason, an arrow function is a bad choice for the method itself:</p>
+            <figure class="demo" data-run>
+                <figcaption>An arrow as a method</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const film = {
+    title: "Night Market",
+    getTitle: () =&gt; typeof this?.title,
+};
+
+console.log(film.getTitle());</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">undefined</pre>
+                <p><a href="examples/07-arrow-as-method.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-one-should-i-write">Which one should I write?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Write</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>A method in an object or class</td>
+            <td><code>name() { }</code></td>
+            </tr>
+            <tr>
+            <td>A callback inside a method</td>
+            <td><code>() =&gt; { }</code></td>
+            </tr>
+            <tr>
+            <td>A function that does not use <code>this</code></td>
+            <td>Either</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Forgetting <code>this.</code>:</strong> inside a method, <code>title</code> looks for a variable. Write <code>this.title</code>.</li>
+            <li><strong>Passing <code>object.method</code>:</strong> the object is lost. Pass <code>() =&gt; object.method()</code>.</li>
+            <li><strong>An arrow function as a method:</strong> <code>this</code> is not the object.</li>
+            <li><strong>A <code>function</code> callback inside a method:</strong> it has its own <code>this</code>. Use an arrow function.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Create an object <code>account</code> with a <code>balance</code> and a method <code>deposit(amount)</code> that changes it.</li>
+            <li>Why does this show <code>undefined</code> or an error, and how do you fix it?</li>
+            </ol>
+            <pre><code>const user = { name: "Adithya", greet() { console.log(this.name); } };
+setTimeout(user.greet, 100);</code></pre>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>const account = {
+    balance: 100,
+    deposit(amount) {
+        this.balance += amount;
+    },
+};
+account.deposit(50);
+console.log(account.balance);
+
+const user = {
+    name: "Adithya",
+    greet() {
+        console.log(this.name);
+    },
+};
+setTimeout(() =&gt; user.greet(), 100);</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">150
+Adithya</pre>
+                </figure>
+                <p>In task 2, only the function was passed. The arrow function calls it with <code>user</code> before the dot.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What decides the value of this in a normal function?</summary>
+                <p>The way the function is called, not the place where it was written.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is this in an arrow function?</summary>
+                <p>The <code>this</code> of the code around it. The way it is called makes no difference.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does bind return?</summary>
+                <p>A new function with a fixed <code>this</code>. It does not call the function.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>In <code>object.method()</code>, <code>this</code> is the object. Without the object, <code>this</code> is lost. Use the method form for methods and arrow functions for callbacks inside them.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="all-the-rules-strongest-first">All the rules, strongest first</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Call</th>
+            <th scope="col"><code>this</code> is</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>An arrow function</td>
+            <td>The <code>this</code> around it. The other rules do not apply</td>
+            </tr>
+            <tr>
+            <td><code>new Film()</code></td>
+            <td>The new object</td>
+            </tr>
+            <tr>
+            <td><code>f.call(x)</code>, <code>f.apply(x)</code>, or a function from <code>bind(x)</code></td>
+            <td><code>x</code></td>
+            </tr>
+            <tr>
+            <td><code>object.f()</code></td>
+            <td><code>object</code></td>
+            </tr>
+            <tr>
+            <td><code>f()</code> in strict mode</td>
+            <td><code>undefined</code></td>
+            </tr>
+            <tr>
+            <td><code>f()</code> in a normal script</td>
+            <td>The global object, <code>window</code> in a browser</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The last row explains why a lost <code>this</code> sometimes gives <code>undefined</code> instead of an error: <code>window.count</code> simply does not exist.</p>
+            <h3 id="call-and-apply">call and apply</h3>
+            <p>Both call a function at once with a chosen <code>this</code>. <code>call</code> takes the arguments one by one, <code>apply</code> takes them in an array:</p>
+            <figure class="demo" data-run>
+                <figcaption>Borrow a function</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function introduce(greeting, sign) {
+    return `${greeting}, I am ${this.name}${sign}`;
+}
+
+const user = { name: "Adithya" };
+console.log(introduce.call(user, "Hello", "!"));
+console.log(introduce.apply(user, ["Namaste", "."]));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Hello, I am Adithya!
+Namaste, I am Adithya.</pre>
+            </figure>
+            <h3 id="bind-can-also-fix-arguments">bind can also fix arguments</h3>
+            <figure class="demo" data-run>
+                <figcaption>Partly applied</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function multiply(a, b) {
+    return a * b;
+}
+
+const double = multiply.bind(null, 2);
+console.log(double(21));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">42</pre>
+            </figure>
+            <p>A function can be bound only once. A second <code>bind</code> does not change <code>this</code> again.</p>
+            <h3 id="this-in-event-listeners">this in event listeners</h3>
+            <p>In a listener written with <code>function</code>, <code>this</code> is the element that has the listener, the same as <code>event.currentTarget</code>. In an arrow function it is not, so use <code>event.currentTarget</code> there. It works in both.</p>
+            <h3 id="this-outside-of-functions">this outside of functions</h3>
+            <p>At the top of a normal script, <code>this</code> is <code>window</code>. In a module it is <code>undefined</code>. In a CommonJS file in Node.js it is <code>module.exports</code>. Use <code>globalThis</code> when you need the global object.</p>
+            <h3 id="methods-that-return-this">Methods that return this</h3>
+            <p>When a method returns <code>this</code>, calls can be chained:</p>
+            <figure class="demo" data-run>
+                <figcaption>Chained calls</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const order = {
+    items: [],
+    add(item) {
+        this.items.push(item);
+        return this;
+    },
+};
+
+console.log(order.add("tea").add("cake").items);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">["tea", "cake"]</pre>
+            </figure>
+            <h3 id="shorter-is-not-the-same">Shorter is not the same</h3>
+            <p><code>title: function () { }</code> and <code>title() { }</code> behave alike for <code>this</code>. Only the second form can use <code>super</code>, and it cannot be used with <code>new</code>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../13-Errors-and-Debugging/index.html">← Previous: Errors and Debugging</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../15-Classes/index.html">Next: Classes →</a>
+        </nav>
+    </footer>
+</body>
+</html>

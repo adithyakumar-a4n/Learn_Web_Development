@@ -1,0 +1,282 @@
+/* Styles for the page where visitors choose a course. */
+
+@font-face {
+    font-family: "Young Serif";
+    src: url("../fonts/young-serif.woff2") format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --ink: #1a1512;
+    --night: #20140f;
+    --paper: #fff;
+    --quiet: #655c56;
+    --html: #a8320d;
+    --css: #1572b6;
+    --js: #6b5a00;
+    --edge: max(1.25rem, 50% - 38rem);
+    --menu: 7rem; /* height of the three courses on the first screen */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--night); }
+
+body {
+    margin: 0;
+    font: 1.1rem/1.55 "Segoe UI", system-ui, sans-serif;
+    color: #fff;
+    background: var(--night);
+}
+
+h1, h2, p, dl, dd, pre { margin: 0; }
+h1, h2, .menu strong { font-family: "Young Serif", Georgia, serif; font-weight: 400; line-height: 1.04; text-wrap: balance; }
+code, .sheet { font-family: Consolas, Menlo, monospace; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { font: inherit; }
+button, select, [type="radio"], [type="range"] { cursor: pointer; }
+:focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 0.5rem; z-index: 9; padding: 0.5rem 1.25rem; background: var(--night); }
+
+.site { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem var(--edge); font-size: 1rem; }
+.site nav { display: flex; gap: 1.6rem; }
+.site a { text-decoration: none; }
+.site a:hover { text-decoration: underline; }
+.brand { font-weight: 600; }
+
+/* The page without the 3D counter */
+
+.stage, .live-only { display: none; }
+.hero h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); max-width: 12ch; }
+.hero .text { padding: 8rem var(--edge) 4rem; }
+.text > * + * { margin-top: 1.25rem; }
+.text > p { max-width: 30rem; }
+
+.step { padding: 4.5rem var(--edge); }
+.step.html { color: var(--ink); background: #d9d6d1; }
+.step.css { background: #24504a; }
+.step.js { background: #3d271a; }
+.step h2 { font-size: clamp(2.1rem, 3.9vw, 3.6rem); }
+.step .text { max-width: 31rem; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.button { display: inline-block; padding: 0.75rem 1.3rem; font-weight: 600; text-decoration: none; color: var(--ink); background: #fff; border-radius: 4px; }
+.button:hover { text-decoration: underline; }
+.html .button { color: #fff; background: var(--ink); }
+.facts { font-size: 1rem; }
+
+/* The three courses, always one press away */
+
+.menu { display: grid; grid-template-columns: repeat(3, 1fr); padding-inline: var(--edge); background: var(--night); }
+.menu a { display: grid; grid-template-columns: auto 1fr; align-content: center; column-gap: 0.9rem; min-height: var(--menu); padding: 0.75rem 1.5rem 0.75rem 0; text-decoration: none; }
+.menu strong { font-size: 1.7rem; grid-column: 1 / -1; margin-bottom: 0.35rem; }
+.menu span { font-size: 1rem; }
+.menu [data-course] { color: #cdbfb4; }
+.menu .html strong { color: #ff8a5c; }
+.menu .css strong { color: #33a9dc; }
+.menu .js strong { color: #f7df1e; }
+.menu a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.menu a:focus-visible { outline-offset: -6px; }
+
+/* The sheet of code on the counter */
+
+.sheet { min-width: 0; width: 100%; margin-inline: 0; padding: 1rem 1.2rem 1.1rem; font-size: 1rem; line-height: 1.75; color: var(--ink); background: var(--paper); border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgb(20 10 5 / 30%), 0 18px 40px -12px rgb(20 10 5 / 45%); }
+.sheet legend { float: left; width: 100%; padding: 0; font: 600 1rem "Segoe UI", system-ui, sans-serif; }
+.sheet legend + * { clear: both; }
+.sheet .hint { margin-bottom: 0.5rem; font: 1rem/1.4 "Segoe UI", system-ui, sans-serif; color: var(--quiet); }
+.sheet b { font-weight: 400; }
+.html .sheet b { color: var(--html); }
+.css .sheet b, .sheet output { color: var(--css); }
+.js .sheet b { color: var(--js); }
+
+.line { display: block; width: 100%; }
+.in { display: flex; justify-content: space-between; align-items: center; gap: 1ch; padding-left: 2ch; }
+.item { padding: 0 0.5ch 0 2ch; color: inherit; text-align: left; background: none; border: 0; border-radius: 3px; }
+.item:hover:enabled { background: #f8e3d9; }
+.item:focus-visible { outline-offset: -2px; outline-color: var(--html); }
+.item[aria-pressed="false"], .item[aria-pressed="false"] b { color: #756b64; }
+.item[aria-pressed="false"]::before { content: "<!-- "; }
+.item[aria-pressed="false"]::after { content: " -->"; }
+.item:disabled { cursor: auto; }
+
+.choices { display: flex; gap: 0.45rem; align-items: center; }
+[type="radio"] { appearance: none; width: 1.55rem; height: 1.55rem; margin: 0; background: var(--swatch); border: 1px solid #8d857f; border-radius: 50%; }
+[type="radio"]:checked { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--css); }
+.sheet :is([type="radio"], [type="range"]):focus-visible { outline-color: var(--ink); outline-offset: 5px; }
+[type="range"] { width: 7.4rem; margin: 0; accent-color: var(--css); }
+.sheet select { padding: 0.15rem 0.4rem; color: inherit; background: #fbf4c4; border: 1px solid #8d857f; border-radius: 3px; }
+.sheet:disabled .choices { display: none; }
+.sheet:disabled select { padding: 0; background: none; border: 0; appearance: none; field-sizing: content; opacity: 1; }
+.sheet:disabled .run, .sheet:disabled .console { display: none; }
+.run { margin-top: 0.6rem; padding: 0.4rem 1.7rem; font: 600 1rem "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #f7df1e; border: 0; border-radius: 4px; }
+.run:hover { background: #ffe93f; }
+.run:active { background: #dcc500; }
+.console { min-height: 5.4em; margin-top: 0.9rem; padding: 0.6rem 0.8rem; font: inherit; line-height: 1.5; white-space: pre-wrap; background: #f1efec; border-radius: 3px; }
+.console.error { color: #a3101a; background: #fdebe9; }
+
+.missing { padding: 0.7rem 1rem; color: var(--ink); background: #fff; border-radius: 4px; }
+.missing button, #again { padding: 0.3rem 0.9rem; font-weight: 600; color: #fff; background: var(--ink); border: 0; border-radius: 4px; }
+#again { color: var(--ink); background: #fff; }
+
+.begin dl { display: grid; gap: 1.2rem; }
+.begin dt { font-size: 1.25rem; font-weight: 600; }
+
+/* Who made this. The counter is the last line of the page. */
+
+.site-footer { position: relative; z-index: 1; background: #4a2d1c; }
+.maker { display: grid; grid-template-columns: 24rem minmax(0, 36rem); align-items: center; gap: clamp(2.5rem, 7vw, 6rem); padding: 5rem var(--edge); }
+.maker img { display: block; width: 100%; height: auto; }
+.about > * + * { margin-top: 1rem; }
+.about h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+.find { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.find a { display: flex; align-items: center; gap: 0.85rem; padding-block: 0.35rem; text-decoration: none; }
+.find svg { width: 1.9rem; height: 1.9rem; fill: currentcolor; }
+.find span { font-size: 1rem; line-height: 1.35; color: #cdbfb4; }
+.find strong { display: block; font-weight: 600; color: #fff; }
+.find a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.base { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 2rem; padding: 1.4rem var(--edge) 1.6rem; font-size: 1rem; background: var(--night); border-top: 6px solid #75492c; }
+
+@media (max-width: 55rem) {
+    .maker { grid-template-columns: 17rem minmax(0, 1fr); }
+}
+
+@media (max-width: 44rem) {
+    .maker { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 3.5rem; }
+    .maker img { width: min(18rem, 100%); }
+    .find { gap: 0.75rem 2rem; }
+}
+
+/* The page with the counter. The scene stays in view while the text scrolls past.
+   landing.js uses the same heights: 100 for the first screen, then 185 for each step. */
+
+.live .live-only { display: block; }
+.live .story { position: relative; overflow-x: clip; }
+.live .track { position: absolute; inset: 0; }
+.live .stage { position: sticky; top: 0; display: block; height: 100vh; overflow: hidden; }
+.stage canvas, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { touch-action: pan-y; opacity: 0; transition: opacity 0.7s; }
+.ready .stage canvas { opacity: 1; }
+
+/* Makes the side with the text a little darker (or lighter), so that it is easy to read. */
+.shade { pointer-events: none; opacity: var(--shade, 1); background: linear-gradient(90deg, rgb(14 10 8 / 62%), rgb(14 10 8 / 34%) 38%, transparent 58%); transition: opacity 0.4s; }
+[data-part="1"] .shade { background: linear-gradient(90deg, rgb(238 240 242 / 80%), rgb(238 240 242 / 60%) 34%, transparent 56%); }
+[data-part="2"] .shade, [data-part="4"] .shade { transform: scaleX(-1); }
+
+.live .site { position: fixed; padding-block: 0.9rem; transition: color 0.3s, background 0.3s; }
+.live:not([data-part="0"]) .site { background: var(--night); }
+.live[data-part="1"] .site { color: var(--ink); background: #fff; }
+.live .site nav { transition: opacity 0.3s, visibility 0.3s; }
+.live[data-part="0"] .site nav { opacity: 0; visibility: hidden; }
+
+.live .hero, .live .step { position: relative; z-index: 1; background: none; pointer-events: none; }
+.live .text > *, .live .menu { pointer-events: auto; }
+.live .hero { display: flex; flex-direction: column; height: 100vh; min-height: 30rem; }
+.live .hero .text { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 4.5rem 1.5rem; }
+.live .hero h1 { font-size: min(5.6vw, 11vh, 5.4rem); }
+.live .hero .text p:not(.actions) { max-width: 27rem; }
+.live .step { height: 185vh; padding-block: 60vh 0; scroll-margin-top: -60vh; }
+.live .step .text { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 100vh; padding-block: 4rem 1.5rem; }
+.live .css .text, .live .begin .text { margin-left: auto; }
+
+.tag { position: absolute; top: 0; left: 0; padding: 0.25rem 0.7rem; font-size: 1rem; color: var(--ink); background: #fff; border-radius: 4px; opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity 0.25s; }
+.tag.code { font-family: Consolas, Menlo, monospace; }
+
+/* Narrow windows: the heading is at the top, the sheet of code is at the bottom, near the thumb,
+   and the coffee has the space between them. landing.js uses the same condition.
+   svh is the height that is left when the address bar of the phone is visible. */
+@media (max-width: 55rem) and (max-aspect-ratio: 23/20) {
+    :root { --menu: 5.4rem; }
+    .live .more, .live .facts, .live .hero .actions a + a { display: none; }
+    .shade, [data-part="2"] .shade, [data-part="4"] .shade { transform: none; background: linear-gradient(rgb(20 14 10 / 94%), rgb(20 14 10 / 86%) 24%, transparent 46%); }
+    [data-part="2"] .shade, [data-part="3"] .shade { background: linear-gradient(rgb(20 14 10 / 90%), rgb(20 14 10 / 72%) 13%, transparent 30%); }
+    [data-part="1"] .shade { background: linear-gradient(rgb(238 240 242 / 95%), rgb(238 240 242 / 75%) 13%, transparent 30%); }
+    [data-part="4"] .shade { background: linear-gradient(rgb(20 14 10 / 85%), transparent 26%, transparent calc(100% - 19rem), rgb(20 14 10 / 88%) calc(100% - 15.5rem)); }
+    .live .site { padding-block: 0.9rem; }
+    .menu a { grid-template-columns: 1fr; padding: 0.5rem 0.5rem 0.5rem 0; }
+    .menu strong { font-size: 1.2rem; margin-bottom: 0.1rem; }
+    .menu span:not([data-course]) { display: none; }
+    .live .hero { height: 100svh; margin-bottom: calc(100vh - 100svh); }
+    .live .hero .text { justify-content: flex-start; padding-block: 4.4rem 0; }
+    .live .hero h1 { max-width: 14ch; font-size: clamp(2.1rem, 9.6vw, 4.6rem); }
+    .live .step .text { justify-content: flex-start; min-height: 100svh; margin-inline: auto; padding-block: 4rem 0.9rem; }
+    .live .text > * + * { margin-top: 0.8rem; }
+    .live .step .text > h2 + *, .live .step .text > h2 + p + .sheet { margin-top: auto; }
+    .live .hero .text p, .begin dd { line-height: 1.4; }
+    .live .step h2 { max-width: 16ch; font-size: clamp(1.65rem, 7vw, 3.2rem); }
+    .live .step:not(.begin) .text > p:not(.actions, .missing) { display: none; }
+    .live .sheet { padding: 0.6rem 0.8rem 0.7rem; font-size: 0.9rem; line-height: 1.6; }
+    .live .sheet legend { width: auto; margin-right: 0.8rem; line-height: 1.6; }
+    .live .sheet .hint { clear: none; margin-bottom: 0.2rem; font-size: 0.9rem; line-height: 1.6rem; }
+    .live .item { line-height: 1.75; }
+    .live .css .sheet { line-height: 1.45; }
+    .choices { gap: 0.3rem; }
+    [type="radio"] { width: 1.4rem; height: 1.4rem; }
+    [type="radio"]:checked { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--css); }
+    .live .sheet [type="range"] { width: 6.4rem; }
+    .live .console { min-height: 4em; margin-top: 0.5rem; padding: 0.35rem 0.6rem; }
+    .live .run { margin-top: 0.3rem; padding-block: 0.3rem; }
+    .live .button { padding: 0.6rem 1.1rem; }
+    .live .begin dl { gap: 0.7rem; }
+    .begin dt { font-size: 1.1rem; }
+}
+
+/* Small phones: one rule fewer leaves room for the cup. */
+@media (max-width: 55rem) and (max-aspect-ratio: 23/20) and (max-height: 45rem) {
+    .live .extra, .live .css .hint { display: none; }
+    .live .css .sheet legend { width: 100%; }
+}
+
+@media (max-width: 26rem) {
+    .live .site nav { display: none; }
+    .live .choices { gap: 0.2rem; }
+    .live [type="radio"] { width: 1.2rem; height: 1.2rem; }
+}
+
+/* Lower windows, such as a small laptop */
+@media (max-height: 46rem) and (min-aspect-ratio: 23/20) {
+    :root { --menu: 5.2rem; }
+    .live .hero .text { padding-block: 3.6rem 0.6rem; }
+    .live .step h2 { font-size: min(3.6vw, 6vh); }
+    .live .text > * + * { margin-top: 0.9rem; }
+    .live .text > p { line-height: 1.4; }
+    .live .sheet { padding-block: 0.7rem 0.8rem; font-size: 0.95rem; line-height: 1.5; }
+    .live .step .text { padding-block: 3.4rem 0.8rem; }
+    .live .begin dl { gap: 0.8rem; }
+}
+
+/* Short windows, such as a phone on its side */
+@media (max-height: 36rem) and (min-aspect-ratio: 23/20) {
+    :root { --menu: 3.4rem; }
+    .site { padding-block: 0.6rem; }
+    .live .site nav { display: none; }
+    .menu a { grid-template-columns: auto 1fr; align-items: baseline; padding-block: 0.4rem; }
+    .menu strong { grid-column: auto; margin: 0; font-size: 1.2rem; }
+    .menu span:not([data-course]) { display: none; }
+    .live .hero { min-height: 0; }
+    .live .hero .text { padding-block: 2.6rem 0.4rem; }
+    .live .hero h1 { width: 46vw; max-width: none; font-size: clamp(1.6rem, 9vh, 3rem); }
+    .live .step .text { max-width: 48vw; padding-block: 2.4rem 0.4rem; }
+    .live .text > * + * { margin-top: 0.5rem; }
+    .live .text p, .begin dd { max-width: 46vw; font-size: 0.95rem; line-height: 1.35; }
+    .live .step h2 { font-size: clamp(1.4rem, 7vh, 2.6rem); }
+    .live .step:not(.begin) .text > p:not(.actions, .missing), .live .sheet .hint, .live .facts, .live .more, .live .extra, .live .hero .actions a + a { display: none; }
+    .live .sheet { padding: 0.4rem 0.8rem; font-size: 0.85rem; line-height: 1.35; }
+    [type="radio"] { width: 1.15rem; height: 1.15rem; }
+    .live .console { min-height: 3.6em; margin-top: 0.3rem; padding: 0.2rem 0.5rem; }
+    .live .run { margin-top: 0.2rem; padding-block: 0.15rem; }
+    .live .button { padding: 0.4rem 1rem; }
+    .live .begin dl { gap: 0.35rem; }
+    .begin dt { font-size: 1rem; }
+}
+
+/* Move smoothly between the pages, where the browser can */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .site, .site nav, .stage canvas, .shade, .tag { transition: none !important; }
+    @view-transition { navigation: none; }
+}

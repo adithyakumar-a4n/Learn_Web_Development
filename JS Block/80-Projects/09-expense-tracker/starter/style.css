@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: #1c1a12;
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+input, select, button {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid #64748b;
+    font: inherit;
+}
+
+button { background: #fff; cursor: pointer; }
+button.main { font-weight: 700; background: #f7df1e; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 16px; }
+form label { display: block; }
+form input, form select { display: block; width: 100%; }
+#chart { padding: 0; list-style: none; }
+#chart li { display: grid; grid-template-columns: 70px 1fr 100px; gap: 10px; align-items: center; margin: 6px 0; }
+#chart .bar { height: 20px; background: #f7df1e; border-left: 3px solid #1c1a12; }
+#chart .amount { text-align: right; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px; border-bottom: 1px solid #cbd5e1; text-align: left; }

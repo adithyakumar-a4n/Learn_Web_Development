@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Weather</h1>
+        <form>
+            <label for="city">City</label>
+            <div class="row">
+                <input id="city" name="city" type="search" required maxlength="80" autocomplete="off">
+                <button class="main">Show</button>
+            </div>
+        </form>
+        <div id="recent" role="group" aria-label="Recent cities"></div>
+        <p id="status" role="status"></p>
+        <section id="weather" hidden>
+            <h2 id="place"></h2>
+            <p id="now"><strong id="temperature"></strong> <span id="description"></span></p>
+            <p id="details"></p>
+            <ol id="days"></ol>
+        </section>
+        <footer><p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</p></footer>
+    </main>
+</body>
+</html>
