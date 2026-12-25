@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create movement with several steps that can start and repeat by itself.">
+    <title>Animations | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html" aria-current="page">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../18-Transforms-and-Transitions/index.html">← Previous: Transforms and Transitions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../20-Modern-CSS/index.html">Next: Modern CSS →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 19 of 29 · Advanced</p>
+        <h1>Animations</h1>
+        <p class="lead">Create movement with several steps that can start and repeat by itself.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#transition-or-animation">Transition or animation?</a></li>
+                <li><a href="#keyframes">Keyframes</a></li>
+                <li><a href="#the-animation-properties">The <code>animation</code> properties</a></li>
+                <li><a href="#one-after-another">One after another</a></li>
+                <li><a href="#movement-that-people-can-stop">Movement that people can stop</a></li>
+                <li><a href="#does-it-help">Does it help?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Write keyframes and apply them.</li>
+            <li>Control time, repetition and direction.</li>
+            <li>Decide when movement helps and when it distracts.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="transition-or-animation">Transition or animation?</h2>
+            <ul>
+            <li>A <strong>transition</strong> goes from one state to another when something changes, such as a hover.</li>
+            <li>An <strong>animation</strong> can have many steps, start by itself and repeat.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="keyframes">Keyframes</h2>
+            <p>Describe the steps with <code>@keyframes</code>, then use the name in <code>animation</code>.</p>
+            <figure class="demo">
+                <figcaption>A message that slides in</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="message"&gt;Saved successfully&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message {
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+    animation: slide-in 0.5s ease-out;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A message that slides in: without this css" height="110" loading="lazy" srcdoc="&lt;p class=&quot;message&quot;&gt;Saved successfully&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A message that slides in: with this css" height="110" loading="lazy" srcdoc="&lt;style&gt;@keyframes slide-in {&#10;    from {&#10;        opacity: 0;&#10;        transform: translateX(-30px);&#10;    }&#10;&#10;    to {&#10;        opacity: 1;&#10;        transform: translateX(0);&#10;    }&#10;}&#10;&#10;.message {&#10;    padding: 12px;&#10;    background-color: #8b1e2d;&#10;    color: white;&#10;    animation: slide-in 0.5s ease-out;&#10;}&lt;/style&gt;&lt;p class=&quot;message&quot;&gt;Saved successfully&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-keyframes.html">Open this example</a></p>
+            </figure>
+            <p>Reload the page to see it again. Use percentages for more steps: <code>0%</code>, <code>50%</code>, <code>100%</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="the-animation-properties">The <code>animation</code> properties</h2>
+            <p><code>animation: slide-in 0.5s ease-out 1s 2 alternate both;</code></p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">In this example</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>animation-name</code></td>
+            <td><code>slide-in</code></td>
+            <td>Which keyframes</td>
+            </tr>
+            <tr>
+            <td><code>animation-duration</code></td>
+            <td><code>0.5s</code></td>
+            <td>Time for one run. Required</td>
+            </tr>
+            <tr>
+            <td><code>animation-timing-function</code></td>
+            <td><code>ease-out</code></td>
+            <td>How the speed changes</td>
+            </tr>
+            <tr>
+            <td><code>animation-delay</code></td>
+            <td><code>1s</code></td>
+            <td>Wait before starting</td>
+            </tr>
+            <tr>
+            <td><code>animation-iteration-count</code></td>
+            <td><code>2</code></td>
+            <td>A number, or <code>infinite</code></td>
+            </tr>
+            <tr>
+            <td><code>animation-direction</code></td>
+            <td><code>alternate</code></td>
+            <td>Run forwards, then backwards</td>
+            </tr>
+            <tr>
+            <td><code>animation-fill-mode</code></td>
+            <td><code>both</code></td>
+            <td>Use the first step before it starts, and keep the last step after it ends</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>The first time value is the duration and the second is the delay.</p>
+            <figure class="demo">
+                <figcaption>A loading indicator</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="loader" role="status"&gt;&lt;span&gt;Loading&lt;/span&gt;&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.loader::before {
+    content: "";
+    width: 32px;
+    height: 32px;
+    border: 4px solid #f0c4c9;
+    border-top-color: #b3202e;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A loading indicator: without this css" height="110" loading="lazy" srcdoc="&lt;div class=&quot;loader&quot; role=&quot;status&quot;&gt;&lt;span&gt;Loading&lt;/span&gt;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A loading indicator: with this css" height="110" loading="lazy" srcdoc="&lt;style&gt;@keyframes spin {&#10;    to {&#10;        transform: rotate(360deg);&#10;    }&#10;}&#10;&#10;.loader {&#10;    display: flex;&#10;    align-items: center;&#10;    gap: 12px;&#10;}&#10;&#10;.loader::before {&#10;    content: &quot;&quot;;&#10;    width: 32px;&#10;    height: 32px;&#10;    border: 4px solid #f0c4c9;&#10;    border-top-color: #b3202e;&#10;    border-radius: 50%;&#10;    animation: spin 1s linear infinite;&#10;}&lt;/style&gt;&lt;div class=&quot;loader&quot; role=&quot;status&quot;&gt;&lt;span&gt;Loading&lt;/span&gt;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-loader.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="one-after-another">One after another</h2>
+            <p>Give each item its own delay. <code>both</code> keeps items hidden until their turn.</p>
+            <figure class="demo">
+                <figcaption>Items that arrive in turn</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;ul class="list"&gt;
+    &lt;li&gt;Pack your bag&lt;/li&gt;
+    &lt;li&gt;Charge your phone&lt;/li&gt;
+    &lt;li&gt;Check the weather&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+.list {
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    margin-bottom: 8px;
+    padding: 10px;
+    background-color: #fbe3e5;
+    animation: rise 0.4s ease-out both;
+}
+
+.list li:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.list li:nth-child(3) {
+    animation-delay: 0.3s;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Items that arrive in turn: without this css" height="210" loading="lazy" srcdoc="&lt;ul class=&quot;list&quot;&gt;&#10;    &lt;li&gt;Pack your bag&lt;/li&gt;&#10;    &lt;li&gt;Charge your phone&lt;/li&gt;&#10;    &lt;li&gt;Check the weather&lt;/li&gt;&#10;&lt;/ul&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Items that arrive in turn: with this css" height="210" loading="lazy" srcdoc="&lt;style&gt;@keyframes rise {&#10;    from {&#10;        opacity: 0;&#10;        transform: translateY(16px);&#10;    }&#10;}&#10;&#10;.list {&#10;    padding: 0;&#10;    list-style: none;&#10;}&#10;&#10;.list li {&#10;    margin-bottom: 8px;&#10;    padding: 10px;&#10;    background-color: #fbe3e5;&#10;    animation: rise 0.4s ease-out both;&#10;}&#10;&#10;.list li:nth-child(2) {&#10;    animation-delay: 0.15s;&#10;}&#10;&#10;.list li:nth-child(3) {&#10;    animation-delay: 0.3s;&#10;}&lt;/style&gt;&lt;ul class=&quot;list&quot;&gt;&#10;    &lt;li&gt;Pack your bag&lt;/li&gt;&#10;    &lt;li&gt;Charge your phone&lt;/li&gt;&#10;    &lt;li&gt;Check the weather&lt;/li&gt;&#10;&lt;/ul&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-stagger.html">Open this example</a></p>
+            </figure>
+            <p>If you leave out <code>from</code> or <code>to</code>, the browser uses the element's normal style.</p>
+        </section>
+
+        <section>
+            <h2 id="movement-that-people-can-stop">Movement that people can stop</h2>
+            <ul>
+            <li>Anything that moves for more than five seconds beside other content needs a way to pause it.</li>
+            <li>Nothing should flash more than three times in a second. It can cause seizures.</li>
+            <li>Turn off or replace movement for people who ask for less:</li>
+            </ul>
+            <figure class="demo">
+                <figcaption>Pause, and respect the setting</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="pulse"&gt;Live now&lt;/div&gt;
+&lt;p&gt;Hover over the label to pause it.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>@keyframes pulse {
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.pulse {
+    display: inline-block;
+    margin: 12px;
+    padding: 8px 16px;
+    background-color: #b3202e;
+    color: white;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.pulse:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pulse {
+        animation: none;
+    }
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Pause, and respect the setting: without this css" height="150" loading="lazy" srcdoc="&lt;div class=&quot;pulse&quot;&gt;Live now&lt;/div&gt;&#10;&lt;p&gt;Hover over the label to pause it.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Pause, and respect the setting: with this css" height="150" loading="lazy" srcdoc="&lt;style&gt;@keyframes pulse {&#10;    50% {&#10;        transform: scale(1.08);&#10;    }&#10;}&#10;&#10;.pulse {&#10;    display: inline-block;&#10;    margin: 12px;&#10;    padding: 8px 16px;&#10;    background-color: #b3202e;&#10;    color: white;&#10;    animation: pulse 1.5s ease-in-out infinite;&#10;}&#10;&#10;.pulse:hover {&#10;    animation-play-state: paused;&#10;}&#10;&#10;@media (prefers-reduced-motion: reduce) {&#10;    .pulse {&#10;        animation: none;&#10;    }&#10;}&lt;/style&gt;&lt;div class=&quot;pulse&quot;&gt;Live now&lt;/div&gt;&#10;&lt;p&gt;Hover over the label to pause it.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-reduced-motion.html">Open this example</a></p>
+            </figure>
+            <p>Hovering is not enough on a real page, because touch and keyboard users cannot do it. Stop the animation after a few seconds, or add a pause button.</p>
+        </section>
+
+        <section>
+            <h2 id="does-it-help">Does it help?</h2>
+            <p>Good movement <strong>explains</strong> something: this opened, this is loading, this was added. If it only decorates, use it once or leave it out.</p>
+            <details class="more">
+                <summary>Going deeper: Scroll-driven animations</summary>
+                <p>An animation can follow scrolling instead of time. This shows a reading progress bar:</p>
+                <pre><code>@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+        .bar {
+            transform-origin: left;
+            animation: grow linear;
+            animation-timeline: scroll();
+        }
+    }
+}
+
+@keyframes grow {
+    from { transform: scaleX(0); }
+}</code></pre>
+                <p><code>animation-timeline: view()</code> follows an element as it enters the screen. All major browsers have supported these since October 2026, so older versions still need a page that works without them.</p>
+                <p>Use CSS for effects that always run the same way. Use JavaScript when the movement depends on data, dragging or several events.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>No duration:</strong> the default is <code>0s</code>, so nothing is visible.</li>
+            <li><strong>The element jumps back at the end:</strong> add <code>both</code> or <code>forwards</code>.</li>
+            <li><strong>Endless animations everywhere:</strong> they distract, and they use battery.</li>
+            <li><strong>Hiding content until an animation runs:</strong> if the animation fails, the content is lost.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make a heading fade in once.</li>
+            <li>Make a box change through three colours with <code>0%</code>, <code>50%</code> and <code>100%</code>.</li>
+            <li>This animation never appears. Why?</li>
+            </ol>
+            <pre><code>.box {
+    animation: slide 2 ease-out;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><code>2</code> without a unit is the number of repeats, so the duration is still <code>0s</code>. Write <code>slide 2s ease-out</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>When do you need an animation instead of a transition?</summary>
+                <p>When you need more than two steps, repetition, or movement that starts by itself.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>infinite</code> set?</summary>
+                <p>The number of times the animation runs: without end.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you keep the last step after an animation ends?</summary>
+                <p><code>animation-fill-mode: forwards</code>, or <code>both</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Write steps with <code>@keyframes</code> and run them with <code>animation</code>. Use movement to explain, keep it short, and respect reduced motion.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="the-properties-that-cause-questions">The properties that cause questions</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Remember</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>animation-fill-mode</code></td>
+            <td><code>forwards</code> keeps the last frame, <code>backwards</code> uses the first frame during the delay, <code>both</code> does both</td>
+            </tr>
+            <tr>
+            <td><code>animation-direction</code></td>
+            <td><code>alternate</code> goes there and back</td>
+            </tr>
+            <tr>
+            <td><code>animation-delay</code></td>
+            <td>A negative delay starts in the middle</td>
+            </tr>
+            <tr>
+            <td><code>animation-timing-function</code></td>
+            <td>Applies between <strong>each pair</strong> of keyframes, not to the whole animation</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A running animation beats your normal rules, whatever their specificity. This is why a hover style can seem to do nothing on an animated property.</p>
+            <h3 id="several-animations-at-once">Several animations at once</h3>
+            <p>Separate them with commas. If two change the same property, the last one wins. <code>animation-composition</code> lets them work together:</p>
+            <pre><code>.icon {
+    transform: rotate(10deg);
+    animation: hop 1s infinite;
+    animation-composition: add; /* hop is added to the rotation */
+}</code></pre>
+            <h3 id="animate-along-a-path">Animate along a path</h3>
+            <p><code>offset-path</code> draws an invisible line and <code>offset-distance</code> moves the element along it:</p>
+            <pre><code>.plane {
+    offset-path: path("M 0 80 Q 150 0 300 80");
+    animation: fly 4s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+    from { offset-distance: 0%; }
+    to   { offset-distance: 100%; }
+}</code></pre>
+            <p><code>offset-rotate: 0deg</code> stops the element from turning with the line.</p>
+            <h3 id="animate-with-the-scroll-position">Animate with the scroll position</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Follows</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>animation-timeline: scroll()</code></td>
+            <td>How far the nearest scroll container has moved</td>
+            </tr>
+            <tr>
+            <td><code>animation-timeline: view()</code></td>
+            <td>The element itself, from entering to leaving the screen</td>
+            </tr>
+            <tr>
+            <td><code>animation-range: entry 0% cover 30%</code></td>
+            <td>Only a part of that journey</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Scroll inside the box</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="reader" tabindex="0" role="region" aria-label="Story"&gt;
+    &lt;div class="bar"&gt;&lt;/div&gt;
+    &lt;p&gt;The night train leaves at ten. The lights of the city become small, and then there is only the dark window and the sound of the wheels.&lt;/p&gt;
+    &lt;p&gt;At midnight the train stops at a station without a name. Nobody gets on. A clock shows the wrong time.&lt;/p&gt;
+    &lt;p&gt;In the morning there is snow on the fields, and coffee, and a new country outside.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.reader {
+    height: 180px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.reader p { padding: 0 16px; font-size: 1.3rem; }
+
+.bar {
+    position: sticky;
+    top: 0;
+    height: 8px;
+    background-color: #b3202e;
+    transform-origin: left;
+    animation: grow linear;
+    animation-timeline: scroll(nearest);
+}
+
+@keyframes grow {
+    from { transform: scaleX(0); }
+}</code></pre>
+                <div class="results wide">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Scroll inside the box: without this css" height="260" loading="lazy" srcdoc="&lt;div class=&quot;reader&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Story&quot;&gt;&#10;    &lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&#10;    &lt;p&gt;The night train leaves at ten. The lights of the city become small, and then there is only the dark window and the sound of the wheels.&lt;/p&gt;&#10;    &lt;p&gt;At midnight the train stops at a station without a name. Nobody gets on. A clock shows the wrong time.&lt;/p&gt;&#10;    &lt;p&gt;In the morning there is snow on the fields, and coffee, and a new country outside.&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Scroll inside the box: with this css" height="260" loading="lazy" srcdoc="&lt;style&gt;.reader {&#10;    height: 180px;&#10;    overflow: auto;&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.reader p { padding: 0 16px; font-size: 1.3rem; }&#10;&#10;.bar {&#10;    position: sticky;&#10;    top: 0;&#10;    height: 8px;&#10;    background-color: #b3202e;&#10;    transform-origin: left;&#10;    animation: grow linear;&#10;    animation-timeline: scroll(nearest);&#10;}&#10;&#10;@keyframes grow {&#10;    from { transform: scaleX(0); }&#10;}&lt;/style&gt;&lt;div class=&quot;reader&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Story&quot;&gt;&#10;    &lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&#10;    &lt;p&gt;The night train leaves at ten. The lights of the city become small, and then there is only the dark window and the sound of the wheels.&lt;/p&gt;&#10;    &lt;p&gt;At midnight the train stops at a station without a name. Nobody gets on. A clock shows the wrong time.&lt;/p&gt;&#10;    &lt;p&gt;In the morning there is snow on the fields, and coffee, and a new country outside.&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/05-scroll-progress.html">Open this example</a></p>
+            </figure>
+            <p>Write <code>animation-timeline</code> after the <code>animation</code> shorthand, because the shorthand resets it.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since October 2026. Older versions need a fallback.</p>
+            <h3 id="delay-by-position">Delay by position</h3>
+            <p><code>sibling-index()</code> is the element's number among its siblings, so you no longer need one rule per item:</p>
+            <pre><code>li { animation-delay: calc(sibling-index() * 80ms); }</code></pre>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since August 2026. Older versions need a fallback.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../18-Transforms-and-Transitions/index.html">← Previous: Transforms and Transitions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../20-Modern-CSS/index.html">Next: Modern CSS →</a>
+        </nav>
+    </footer>
+</body>
+</html>
