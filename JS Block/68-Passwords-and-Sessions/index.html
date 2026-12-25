@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Let visitors register and log in safely.">
+    <title>Passwords and Sessions | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html" aria-current="page">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../67-Project-Structure/index.html">← Previous: Project Structure</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../69-Tokens-OAuth-and-Permissions/index.html">Next: Tokens, OAuth and Permissions →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 68 of 79 · Server · Advanced</p>
+        <h1>Passwords and Sessions</h1>
+        <p class="lead">Let visitors register and log in safely.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#do-you-need-your-own-login">Do you need your own login?</a></li>
+                <li><a href="#never-store-passwords">Never store passwords</a></li>
+                <li><a href="#remember-who-is-logged-in">Remember who is logged in</a></li>
+                <li><a href="#what-to-notice">What to notice</a></li>
+                <li><a href="#good-rules-for-passwords">Good rules for passwords</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Store passwords so that a thief cannot use them.</li>
+            <li>Recognise a visitor with a session.</li>
+            <li>Set cookies correctly.</li>
+            <li>Avoid the typical mistakes of a login.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="do-you-need-your-own-login">Do you need your own login?</h2>
+            <p>A login is responsibility. If a service such as "Sign in with Google" or a provider for logins fits your project, it saves much work. <a href="../69-Tokens-OAuth-and-Permissions/index.html">Lesson 69</a> shows how that works. If you build it yourself, follow this lesson closely and invent nothing.</p>
+            <p>Two words that are often confused:</p>
+            <ul>
+            <li><strong>Authentication:</strong> who are you?</li>
+            <li><strong>Authorization:</strong> what may you do?</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="never-store-passwords">Never store passwords</h2>
+            <p>One day, somebody may copy your database. So it must not contain the passwords. Store a <strong>hash</strong>: a value that is easy to calculate, but cannot be calculated back.</p>
+            <p>Three things make it safe:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Against</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>A slow function made for passwords</td>
+            <td>Trying billions of passwords per second</td>
+            </tr>
+            <tr>
+            <td>A <strong>salt</strong>: random bytes for each user</td>
+            <td>Finding two equal passwords, and using prepared lists</td>
+            </tr>
+            <tr>
+            <td>A comparison in constant time</td>
+            <td>Measuring how many characters were right</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Node.js contains such a function, <strong>scrypt</strong>:</p>
+            <figure class="demo">
+                <figcaption>Hash and check a password</figcaption>
+                <p class="label">password.js</p>
+                <pre class="js"><code>import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+
+const derive = promisify(scrypt);
+const OPTIONS = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 };
+
+export async function hashPassword(password) {
+    const salt = randomBytes(16);
+    const key = await derive(password, salt, 64, OPTIONS);
+    return `${salt.toString("base64")}:${key.toString("base64")}`;
+}
+
+export async function checkPassword(password, stored) {
+    const [salt, key] = stored.split(":").map((part) =&gt; Buffer.from(part, "base64"));
+    const candidate = await derive(password, salt, key.length, OPTIONS);
+    return timingSafeEqual(candidate, key);
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { hashPassword, checkPassword } from "./password.js";
+
+const first = await hashPassword("monsoon-in-july");
+const second = await hashPassword("monsoon-in-july");
+
+console.log("same password, same hash:", first === second);
+console.log(await checkPassword("monsoon-in-july", first));
+console.log(await checkPassword("Monsoon-in-july", first));</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">same password, same hash: false
+true
+false</pre>
+                <p>The files are in <code>examples/01-password</code>.</p>
+            </figure>
+            <p>The package <code>argon2</code> is an equally good and even more modern choice. Never use SHA-256 or MD5 for passwords: they are much too fast.</p>
+        </section>
+
+        <section>
+            <h2 id="remember-who-is-logged-in">Remember who is logged in</h2>
+            <p>HTTP forgets everything after each request. After the login, the server gives the visitor a <strong>session</strong>:</p>
+            <ol>
+            <li>The visitor sends the name and password.</li>
+            <li>The server checks them and creates a long random number, the session token.</li>
+            <li>It stores the token together with the user, and sends it as a cookie.</li>
+            <li>The browser returns the cookie with every request. The server looks up who it is.</li>
+            </ol>
+            <figure class="demo">
+                <figcaption>Register, log in, log out</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "express": "^5.0.0" }
+}</code></pre>
+                <p class="label">password.js</p>
+                <pre class="js"><code>import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+
+const derive = promisify(scrypt);
+const OPTIONS = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 };
+
+export async function hashPassword(password) {
+    const salt = randomBytes(16);
+    const key = await derive(password, salt, 64, OPTIONS);
+    return `${salt.toString("base64")}:${key.toString("base64")}`;
+}
+
+export async function checkPassword(password, stored) {
+    const [salt, key] = stored.split(":").map((part) =&gt; Buffer.from(part, "base64"));
+    const candidate = await derive(password, salt, key.length, OPTIONS);
+    return timingSafeEqual(candidate, key);
+}</code></pre>
+                <p class="label">sessions.js</p>
+                <pre class="js"><code>import { createHash, randomBytes } from "node:crypto";
+
+const LIFETIME = 7 * 24 * 60 * 60 * 1000;
+const sessions = new Map();
+const hash = (token) =&gt; createHash("sha256").update(token).digest("hex");
+
+export function createSession(userId) {
+    const token = randomBytes(32).toString("base64url");
+    sessions.set(hash(token), { userId, expires: Date.now() + LIFETIME });
+    return { token, maxAge: LIFETIME };
+}
+
+export function findSession(token) {
+    const session = sessions.get(hash(token));
+    if (!session || session.expires &lt; Date.now()) return undefined;
+    return session;
+}
+
+export function deleteSession(token) {
+    sessions.delete(hash(token));
+}</code></pre>
+                <p class="label">server.js</p>
+                <pre class="js"><code>import express from "express";
+import { checkPassword, hashPassword } from "./password.js";
+import { createSession, deleteSession, findSession } from "./sessions.js";
+
+const users = new Map();
+const COOKIE = { httpOnly: true, secure: true, sameSite: "lax", path: "/" };
+const dummyHash = await hashPassword("nobody has this password");
+
+const app = express();
+app.use(express.json({ limit: "10kb" }));
+
+app.use((request, response, next) =&gt; {
+    const pair = (request.headers.cookie ?? "").split("; ").find((part) =&gt; part.startsWith("session="));
+    request.token = pair?.slice("session=".length);
+    const session = request.token &amp;&amp; findSession(request.token);
+    request.user = session &amp;&amp; users.get(session.userId);
+    next();
+});
+
+function readLogin(body) {
+    const { email, password } = body ?? {};
+    if (typeof email !== "string" || typeof password !== "string" || password.length &gt; 200) return null;
+    return { email: email.trim().toLowerCase(), password };
+}
+
+app.post("/register", async (request, response) =&gt; {
+    const login = readLogin(request.body);
+    if (!login?.email.includes("@") || login.password.length &lt; 12) {
+        return response.status(422).json({ error: "An email and at least 12 characters, please" });
+    }
+    if (users.has(login.email)) return response.status(409).json({ error: "Please log in" });
+    users.set(login.email, { email: login.email, hash: await hashPassword(login.password) });
+    response.status(201).json({ email: login.email });
+});
+
+app.post("/login", async (request, response) =&gt; {
+    const login = readLogin(request.body);
+    const user = login &amp;&amp; users.get(login.email);
+    const correct = await checkPassword(login?.password ?? "", user?.hash ?? dummyHash);
+    if (!user || !correct) {
+        return response.status(401).json({ error: "The email or the password is wrong" });
+    }
+    const { token, maxAge } = createSession(user.email);
+    response.cookie("session", token, { ...COOKIE, maxAge });
+    response.json({ email: user.email });
+});
+
+app.post("/logout", (request, response) =&gt; {
+    if (request.token) deleteSession(request.token);
+    response.clearCookie("session", COOKIE);
+    response.status(204).end();
+});
+
+app.get("/me", (request, response) =&gt; {
+    if (!request.user) return response.status(401).json({ error: "Please log in" });
+    response.json({ email: request.user.email });
+});
+
+app.listen(4000, () =&gt; console.log("Ready"));</code></pre>
+                <p class="label">ask.js</p>
+                <pre class="js"><code>let cookie = "";
+
+async function send(method, path, body) {
+    const response = await fetch(`http://localhost:4000${path}`, {
+        method,
+        headers: { "Content-Type": "application/json", cookie },
+        body: body &amp;&amp; JSON.stringify(body)
+    });
+    const received = response.headers.get("set-cookie");
+    if (received) cookie = received.split(";")[0];
+    console.log(method, path, response.status, await response.text());
+}
+
+const login = { email: "adithya@example.com", password: "monsoon-in-july" };
+
+await send("GET", "/me");
+await send("POST", "/register", login);
+await send("POST", "/login", { ...login, password: "wrong" });
+await send("POST", "/login", login);
+await send("GET", "/me");
+
+const old = cookie;
+await send("POST", "/logout");
+cookie = old;
+await send("GET", "/me");</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">First terminal: <code>node server.js</code></p>
+                <pre class="output">Ready</pre>
+                <p class="label">Second terminal: <code>node ask.js</code></p>
+                <pre class="output">GET /me 401 {"error":"Please log in"}
+POST /register 201 {"email":"adithya@example.com"}
+POST /login 401 {"error":"The email or the password is wrong"}
+POST /login 200 {"email":"adithya@example.com"}
+GET /me 200 {"email":"adithya@example.com"}
+POST /logout 204 
+GET /me 401 {"error":"Please log in"}</pre>
+                <p>The files are in <code>examples/02-login</code>.</p>
+            </figure>
+            <p>The last line is the important one: even with the old cookie, the visitor is out, because the <strong>server</strong> forgot the session.</p>
+        </section>
+
+        <section>
+            <h2 id="what-to-notice">What to notice</h2>
+            <ul>
+            <li><strong>One message for both mistakes.</strong> "Unknown email" would tell an attacker which addresses exist.</li>
+            <li><strong>A check even for unknown users.</strong> Without <code>dummyHash</code>, the answer would be noticeably faster, and tell the same.</li>
+            <li><strong><code>HttpOnly</code></strong> keeps the token away from JavaScript, <strong><code>Secure</code></strong> from unencrypted connections, and <strong><code>SameSite</code></strong> from most <a href="../41-Browser-Security/index.html#forged-requests">forged requests</a>.</li>
+            <li><strong>The hash of the token</strong> is stored, not the token. Whoever reads the session table cannot log in with it.</li>
+            </ul>
+            <p>Users and sessions are kept in memory here. In a real project they belong in the <a href="../65-PostgreSQL-in-Practice/index.html">database</a>, so that they survive a restart. And the number of attempts must be limited, as <a href="../70-Securing-a-Server/index.html">lesson 70</a> shows.</p>
+        </section>
+
+        <section>
+            <h2 id="good-rules-for-passwords">Good rules for passwords</h2>
+            <ul>
+            <li>At least 12 characters, and allow long ones and spaces. Length helps more than special characters.</li>
+            <li>Do not force people to change them regularly. They only add a number.</li>
+            <li>Compare with lists of stolen passwords.</li>
+            <li>Allow pasting, so that password managers work.</li>
+            <li>Offer a second factor, or <strong>passkeys</strong>: a login with the fingerprint or the device, without any password.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Passwords in the log:</strong> do not write out complete request bodies.</li>
+            <li><strong><code>Math.random()</code> for tokens:</strong> it can be predicted. Use <code>crypto</code>.</li>
+            <li><strong>The token in <code>localStorage</code>:</strong> every script can read it.</li>
+            <li><strong>Only deleting the cookie at logout:</strong> a copy would still work. Delete the session.</li>
+            <li><strong>Keeping the old session after a password change:</strong> end all sessions of this user.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Add a "log out everywhere" function.</li>
+            <li>How would you build "I forgot my password"? Write down the steps.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <p>Task 1:</p>
+                <pre><code>export function deleteAllSessions(userId) {
+    for (const [key, session] of sessions) {
+        if (session.userId === userId) sessions.delete(key);
+    }
+}</code></pre>
+                <p>Task 2:</p>
+                <ol>
+                <li>The visitor enters the email. The answer is always the same: "If this address exists, we have sent a message."</li>
+                <li>The server creates a random token, stores its hash with a limit of 30 minutes, and sends the link by email.</li>
+                <li>The link opens a form for the new password.</li>
+                <li>The server checks the token, saves the new hash, deletes the token and ends all sessions.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Why must the hash function be slow?</summary>
+                <p>So that a thief can try only few passwords per second.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is a salt?</summary>
+                <p>Random bytes for each user, so that equal passwords get different hashes.</p>
+            </details>
+            <details class="quiz">
+                <summary>What must happen at logout?</summary>
+                <p>The server deletes the session. Deleting the cookie alone is not enough.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Hash passwords with scrypt or Argon2. After the login, send a random token in an <code>HttpOnly; Secure; SameSite</code> cookie, and keep the session on the server. Give the same answer for all failed logins.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="session-fixation">Session fixation</h3>
+            <p>Create a new token at every login and after every change of rights. Otherwise an attacker could give the visitor a prepared token before the login and use it afterwards.</p>
+            <h3 id="how-long-does-a-session-live">How long does a session live?</h3>
+            <p>Use two limits: one without activity, for example a week, and an absolute one, for example 30 days. Before dangerous steps, such as changing the email, ask for the password again.</p>
+            <h3 id="stronger-with-every-year">Stronger with every year</h3>
+            <p>The cost <code>N</code> should grow with faster computers. Store the settings with the hash, for example <code>scrypt$17$8$1$salt$key</code>. After a successful login, you can calculate a new hash with the current settings.</p>
+            <h3 id="cookie-names">Cookie names</h3>
+            <p>A cookie called <code>__Host-session</code> is accepted by the browser only with <code>Secure</code>, with <code>Path=/</code> and without <code>Domain</code>. No other subdomain can then set it for you.</p>
+            <h3 id="slow-hashes-and-many-visitors">Slow hashes and many visitors</h3>
+            <p>A hash takes about a tenth of a second and much memory. <code>scrypt</code> runs outside the main thread, in a small <a href="../76-Threads-and-Processes/index.html#in-depth">pool</a> of four. Many logins at once still slow the server down. That is one more reason to limit attempts.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../67-Project-Structure/index.html">← Previous: Project Structure</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../69-Tokens-OAuth-and-Permissions/index.html">Next: Tokens, OAuth and Permissions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
