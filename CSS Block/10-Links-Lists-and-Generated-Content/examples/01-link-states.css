@@ -1,0 +1,21 @@
+.link {
+    color: #a3192b;
+    text-underline-offset: 3px;
+}
+
+.link:visited {
+    color: #6b2d5c;
+}
+
+.link:hover {
+    text-decoration-thickness: 3px;
+}
+
+.link:focus-visible {
+    outline: 3px solid black;
+    outline-offset: 2px;
+}
+
+.link:active {
+    color: black;
+}

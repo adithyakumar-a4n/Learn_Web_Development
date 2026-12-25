@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Style links and lists, and add small decorations from CSS.">
+    <title>Links, Lists and Generated Content | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html" aria-current="page">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../09-Backgrounds-and-Images/index.html">← Previous: Backgrounds and Images</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../11-Flexbox/index.html">Next: Flexbox →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 10 of 29 · Beginner</p>
+        <h1>Links, Lists and Generated Content</h1>
+        <p class="lead">Style links and lists, and add small decorations from CSS.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#link-states">Link states</a></li>
+                <li><a href="#list-markers">List markers</a></li>
+                <li><a href="#a-simple-menu">A simple menu</a></li>
+                <li><a href="#add-decorations-with-before-and-after">Add decorations with <code>::before</code> and <code>::after</code></a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Style each state of a link.</li>
+            <li>Change list markers, or remove them.</li>
+            <li>Add decorations with <code>::before</code> and <code>::after</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="link-states">Link states</h2>
+            <p>Write the states in this order. They have the same specificity, so the later one wins.</p>
+            <figure class="demo">
+                <figcaption>Link states</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p&gt;Read about &lt;a class="link" href="#"&gt;Mars&lt;/a&gt; and &lt;a class="link" href="#"&gt;Venus&lt;/a&gt;.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.link {
+    color: #a3192b;
+    text-underline-offset: 3px;
+}
+
+.link:visited {
+    color: #6b2d5c;
+}
+
+.link:hover {
+    text-decoration-thickness: 3px;
+}
+
+.link:focus-visible {
+    outline: 3px solid black;
+    outline-offset: 2px;
+}
+
+.link:active {
+    color: black;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Link states: without this css" height="110" loading="lazy" srcdoc="&lt;p&gt;Read about &lt;a class=&quot;link&quot; href=&quot;about:srcdoc#&quot;&gt;Mars&lt;/a&gt; and &lt;a class=&quot;link&quot; href=&quot;about:srcdoc#&quot;&gt;Venus&lt;/a&gt;.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Link states: with this css" height="110" loading="lazy" srcdoc="&lt;style&gt;.link {&#10;    color: #a3192b;&#10;    text-underline-offset: 3px;&#10;}&#10;&#10;.link:visited {&#10;    color: #6b2d5c;&#10;}&#10;&#10;.link:hover {&#10;    text-decoration-thickness: 3px;&#10;}&#10;&#10;.link:focus-visible {&#10;    outline: 3px solid black;&#10;    outline-offset: 2px;&#10;}&#10;&#10;.link:active {&#10;    color: black;&#10;}&lt;/style&gt;&lt;p&gt;Read about &lt;a class=&quot;link&quot; href=&quot;about:srcdoc#&quot;&gt;Mars&lt;/a&gt; and &lt;a class=&quot;link&quot; href=&quot;about:srcdoc#&quot;&gt;Venus&lt;/a&gt;.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-link-states.html">Open this example</a></p>
+            </figure>
+            <p>For privacy, browsers allow only colour changes on <code>:visited</code>.</p>
+            <p><strong>Keep links inside a paragraph underlined.</strong> Colour alone does not show a link to everyone. In a menu, where everything is a link, you can remove the underline.</p>
+        </section>
+
+        <section>
+            <h2 id="list-markers">List markers</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Example</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>list-style-type</code></td>
+            <td><code>disc</code>, <code>square</code>, <code>decimal</code>, <code>lower-roman</code>, <code>"✓ "</code></td>
+            </tr>
+            <tr>
+            <td><code>list-style-position</code></td>
+            <td><code>outside</code> or <code>inside</code></td>
+            </tr>
+            <tr>
+            <td><code>padding-left</code></td>
+            <td>The space where markers sit</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>::marker</code> styles the bullet or number itself.</p>
+            <figure class="demo">
+                <figcaption>List markers</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;ul class="checks"&gt;
+    &lt;li&gt;Passport&lt;/li&gt;
+    &lt;li&gt;Tickets&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol class="steps"&gt;
+    &lt;li&gt;Mix the flour&lt;/li&gt;
+    &lt;li&gt;Add the water&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.checks {
+    list-style-type: "✓ ";
+}
+
+.steps li::marker {
+    color: crimson;
+    font-weight: bold;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="List markers: without this css" height="220" loading="lazy" srcdoc="&lt;ul class=&quot;checks&quot;&gt;&#10;    &lt;li&gt;Passport&lt;/li&gt;&#10;    &lt;li&gt;Tickets&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;ol class=&quot;steps&quot;&gt;&#10;    &lt;li&gt;Mix the flour&lt;/li&gt;&#10;    &lt;li&gt;Add the water&lt;/li&gt;&#10;&lt;/ol&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="List markers: with this css" height="220" loading="lazy" srcdoc="&lt;style&gt;.checks {&#10;    list-style-type: &quot;✓ &quot;;&#10;}&#10;&#10;.steps li::marker {&#10;    color: crimson;&#10;    font-weight: bold;&#10;}&lt;/style&gt;&lt;ul class=&quot;checks&quot;&gt;&#10;    &lt;li&gt;Passport&lt;/li&gt;&#10;    &lt;li&gt;Tickets&lt;/li&gt;&#10;&lt;/ul&gt;&#10;&lt;ol class=&quot;steps&quot;&gt;&#10;    &lt;li&gt;Mix the flour&lt;/li&gt;&#10;    &lt;li&gt;Add the water&lt;/li&gt;&#10;&lt;/ol&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-list-markers.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="a-simple-menu">A simple menu</h2>
+            <p>A menu is a list of links. Remove the markers and the space for them, then place the items side by side.</p>
+            <figure class="demo">
+                <figcaption>A menu from a list</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;nav aria-label="Main"&gt;
+    &lt;ul class="menu"&gt;
+        &lt;li&gt;&lt;a href="#" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #1b1114;
+}
+
+.menu li {
+    display: inline-block;
+}
+
+.menu a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+    background-color: #b3202e;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A menu from a list: without this css" height="130" loading="lazy" srcdoc="&lt;nav aria-label=&quot;Main&quot;&gt;&#10;    &lt;ul class=&quot;menu&quot;&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Blog&lt;/a&gt;&lt;/li&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&#10;    &lt;/ul&gt;&#10;&lt;/nav&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A menu from a list: with this css" height="130" loading="lazy" srcdoc="&lt;style&gt;.menu {&#10;    list-style: none;&#10;    margin: 0;&#10;    padding: 0;&#10;    background-color: #1b1114;&#10;}&#10;&#10;.menu li {&#10;    display: inline-block;&#10;}&#10;&#10;.menu a {&#10;    display: block;&#10;    padding: 12px;&#10;    color: white;&#10;    text-decoration: none;&#10;}&#10;&#10;.menu a:hover,&#10;.menu a[aria-current=&quot;page&quot;] {&#10;    background-color: #b3202e;&#10;}&lt;/style&gt;&lt;nav aria-label=&quot;Main&quot;&gt;&#10;    &lt;ul class=&quot;menu&quot;&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Blog&lt;/a&gt;&lt;/li&gt;&#10;        &lt;li&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;&#10;    &lt;/ul&gt;&#10;&lt;/nav&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-menu.html">Open this example</a></p>
+            </figure>
+            <p>Some screen readers stop announcing a list when its markers are removed. Inside <code>&lt;nav&gt;</code> this is not a problem. Elsewhere, add <code>role="list"</code> to the <code>&lt;ul&gt;</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="add-decorations-with-before-and-after">Add decorations with <code>::before</code> and <code>::after</code></h2>
+            <p>A <strong>pseudo-element</strong> has two colons. <code>::before</code> and <code>::after</code> add something at the start or end of an element's content. They need the <code>content</code> property, even if it is empty.</p>
+            <figure class="demo">
+                <figcaption>Generated content</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h2 class="title"&gt;Chapter one&lt;/h2&gt;
+&lt;p class="quote"&gt;The road was longer than it looked.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>/* a line under the heading */
+.title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 8px;
+    background-color: crimson;
+}
+
+.quote::before {
+    content: "“";
+}
+
+.quote::after {
+    content: "”";
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Generated content: without this css" height="180" loading="lazy" srcdoc="&lt;h2 class=&quot;title&quot;&gt;Chapter one&lt;/h2&gt;&#10;&lt;p class=&quot;quote&quot;&gt;The road was longer than it looked.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Generated content: with this css" height="180" loading="lazy" srcdoc="&lt;style&gt;/* a line under the heading */&#10;.title::after {&#10;    content: &quot;&quot;;&#10;    display: block;&#10;    width: 60px;&#10;    height: 4px;&#10;    margin-top: 8px;&#10;    background-color: crimson;&#10;}&#10;&#10;.quote::before {&#10;    content: &quot;“&quot;;&#10;}&#10;&#10;.quote::after {&#10;    content: &quot;”&quot;;&#10;}&lt;/style&gt;&lt;h2 class=&quot;title&quot;&gt;Chapter one&lt;/h2&gt;&#10;&lt;p class=&quot;quote&quot;&gt;The road was longer than it looked.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-generated-content.html">Open this example</a></p>
+            </figure>
+            <p>Use this for decoration only. People may not be able to select or search for text added by CSS, and screen readers handle it differently. Real content belongs in the HTML.</p>
+            <p>They do not work on <code>&lt;img&gt;</code> or <code>&lt;input&gt;</code>, which cannot hold content.</p>
+            <details class="more">
+                <summary>Going deeper: Count with CSS</summary>
+                <p>Counters number things for you, such as sections in a long article:</p>
+                <pre><code>article {
+    counter-reset: section;
+}
+
+article h2::before {
+    counter-increment: section;
+    content: counter(section) &quot;. &quot;;
+}</code></pre>
+                <p>You can also style the first letter or line of a paragraph with <code>::first-letter</code> and <code>::first-line</code>, and selected text with <code>::selection</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>No <code>content</code> property:</strong> <code>::before</code> and <code>::after</code> do not appear without it.</li>
+            <li><strong><code>:hover</code> written before <code>:visited</code>:</strong> the hover colour stops working on visited links.</li>
+            <li><strong><code>list-style: none</code> leaves a gap:</strong> the list still has padding. Add <code>padding: 0</code>.</li>
+            <li><strong>Removing the focus outline:</strong> replace it with a clear one instead.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Give your links a hover and a keyboard focus style.</li>
+            <li>Make a list with your own marker, such as <code>"★ "</code>.</li>
+            <li>Why does this line not appear?</li>
+            </ol>
+            <pre><code>h2::after {
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: red;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><code>content: "";</code> is missing.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which part of a list does <code>::marker</code> style?</summary>
+                <p>The bullet or number.</p>
+            </details>
+            <details class="quiz">
+                <summary>What must every <code>::before</code> and <code>::after</code> have?</summary>
+                <p>The <code>content</code> property.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why keep the underline on links inside a paragraph?</summary>
+                <p>Colour alone does not show everyone that the text is a link.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Style <code>:hover</code> and <code>:focus-visible</code> on every link. Build menus from lists. Use <code>::before</code> and <code>::after</code> for decoration, never for real content.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="numbers-inside-numbers">Numbers inside numbers</h3>
+            <p><code>counters()</code>, with an s, joins the numbers of all levels.</p>
+            <figure class="demo">
+                <figcaption>Numbered sections</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;ol class="contents"&gt;
+    &lt;li&gt;Plan
+        &lt;ol&gt;
+            &lt;li&gt;Choose a route&lt;/li&gt;
+            &lt;li&gt;Check the weather&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Walk&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.contents,
+.contents ol {
+    counter-reset: item;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.contents li::before {
+    counter-increment: item;
+    content: counters(item, ".") " ";
+    font-weight: bold;
+    color: #a3192b;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Numbered sections: without this css" height="230" loading="lazy" srcdoc="&lt;ol class=&quot;contents&quot;&gt;&#10;    &lt;li&gt;Plan&#10;        &lt;ol&gt;&#10;            &lt;li&gt;Choose a route&lt;/li&gt;&#10;            &lt;li&gt;Check the weather&lt;/li&gt;&#10;        &lt;/ol&gt;&#10;    &lt;/li&gt;&#10;    &lt;li&gt;Walk&lt;/li&gt;&#10;&lt;/ol&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Numbered sections: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;.contents,&#10;.contents ol {&#10;    counter-reset: item;&#10;    padding-left: 20px;&#10;    list-style: none;&#10;}&#10;&#10;.contents li::before {&#10;    counter-increment: item;&#10;    content: counters(item, &quot;.&quot;) &quot; &quot;;&#10;    font-weight: bold;&#10;    color: #a3192b;&#10;}&lt;/style&gt;&lt;ol class=&quot;contents&quot;&gt;&#10;    &lt;li&gt;Plan&#10;        &lt;ol&gt;&#10;            &lt;li&gt;Choose a route&lt;/li&gt;&#10;            &lt;li&gt;Check the weather&lt;/li&gt;&#10;        &lt;/ol&gt;&#10;    &lt;/li&gt;&#10;    &lt;li&gt;Walk&lt;/li&gt;&#10;&lt;/ol&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/05-nested-counters.html">Open this example</a></p>
+            </figure>
+            <h3 id="your-own-markers">Your own markers</h3>
+            <p><code>@counter-style</code> defines a new kind of list number:</p>
+            <pre><code>@counter-style stars {
+    system: cyclic;
+    symbols: "★" "☆";
+    suffix: " ";
+}
+
+ul { list-style-type: stars; }</code></pre>
+            <p><code>::marker</code> accepts only a few properties, mainly <code>color</code>, the font properties and <code>content</code>. For anything more, use <code>::before</code>.</p>
+            <h3 id="pseudo-elements-at-a-glance">Pseudo-elements at a glance</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Styles</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>::before</code>, <code>::after</code></td>
+            <td>A box you add at the start or end</td>
+            </tr>
+            <tr>
+            <td><code>::marker</code></td>
+            <td>The bullet or number</td>
+            </tr>
+            <tr>
+            <td><code>::first-letter</code>, <code>::first-line</code></td>
+            <td>The start of a block of text</td>
+            </tr>
+            <tr>
+            <td><code>::selection</code></td>
+            <td>Text that someone has selected</td>
+            </tr>
+            <tr>
+            <td><code>::placeholder</code></td>
+            <td>The hint in an empty field</td>
+            </tr>
+            <tr>
+            <td><code>::file-selector-button</code></td>
+            <td>The button of a file input</td>
+            </tr>
+            <tr>
+            <td><code>::backdrop</code></td>
+            <td>The area behind an open <code>&lt;dialog&gt;</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="generated-content-and-accessibility">Generated content and accessibility</h3>
+            <p>Many screen readers read generated text, but it cannot be selected or found by searching, and automatic translation may miss it. Keep words that matter in the HTML. Give an icon empty alternative text after a slash: <code>content: "→" / "";</code>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../09-Backgrounds-and-Images/index.html">← Previous: Backgrounds and Images</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../11-Flexbox/index.html">Next: Flexbox →</a>
+        </nav>
+    </footer>
+</body>
+</html>
