@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Best Practices</title>
+</head>
+<body>
+
+    <a href="#main-content">
+        Skip to main content
+    </a>
+
+    <header>
+        <h1>Accessible Learning Website</h1>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#information">Information</a>
+    </nav>
+
+    <main id="main-content">
+        <section id="courses">
+            <h2>Available Courses</h2>
+
+            <article>
+                <h3>HTML Fundamentals</h3>
+
+                <p>
+                    Learn the structure and semantics of web documents.
+                </p>
+
+                <a href="01-semantic.html">
+                    Explore the HTML example
+                </a>
+            </article>
+
+            <article>
+                <h3>Accessibility Fundamentals</h3>
+
+                <p>
+                    Learn how to create inclusive web experiences.
+                </p>
+
+                <button type="button" id="readButton">
+                    Read accessibility tip
+                </button>
+
+                <p id="tip" aria-live="polite"></p>
+            </article>
+        </section>
+
+        <section id="information">
+            <h2>Important Information</h2>
+
+            <p>
+                Do not rely only on colour to communicate important
+                information. Provide clear text and meaningful structure.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Accessible web development example.</p>
+    </footer>
+
+    <script>
+        const readButton = document.getElementById("readButton");
+        const tip = document.getElementById("tip");
+
+        readButton.addEventListener("click", () => {
+            tip.textContent =
+                "Use semantic HTML and test your page with a keyboard.";
+        });
+    </script>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="09-accessible-media.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>
