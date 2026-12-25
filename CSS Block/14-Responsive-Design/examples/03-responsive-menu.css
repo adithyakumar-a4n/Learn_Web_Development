@@ -1,0 +1,16 @@
+.menu {
+    display: flex;
+    flex-direction: column;
+    background-color: #8b1e2d;
+}
+
+.menu a {
+    padding: 14px 16px; /* easy to tap */
+    color: white;
+}
+
+@media (width >= 500px) {
+    .menu {
+        flex-direction: row;
+    }
+}
