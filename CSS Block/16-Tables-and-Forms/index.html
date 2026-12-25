@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Make tables easy to scan and forms easy to fill in.">
+    <title>Tables and Forms | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html" aria-current="page">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../15-Custom-Properties/index.html">← Previous: Custom Properties</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../17-More-Selectors/index.html">Next: More Selectors →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 16 of 29 · Intermediate</p>
+        <h1>Tables and Forms</h1>
+        <p class="lead">Make tables easy to scan and forms easy to fill in.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#tables">Tables</a></li>
+                <li><a href="#form-controls">Form controls</a></li>
+                <li><a href="#states">States</a></li>
+                <li><a href="#checkboxes-and-radio-buttons">Checkboxes and radio buttons</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Style tables with clear rows.</li>
+            <li>Style inputs, buttons and their states.</li>
+            <li>Keep forms usable with a keyboard and on a phone.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="tables">Tables</h2>
+            <p><code>border-collapse: collapse</code> joins the double lines between cells. Then add space, and one line per row.</p>
+            <figure class="demo">
+                <figcaption>A clear table</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;table class="prices"&gt;
+    &lt;caption&gt;Bakery prices&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th scope="col"&gt;Item&lt;/th&gt;&lt;th scope="col"&gt;Size&lt;/th&gt;&lt;th class="number" scope="col"&gt;Price&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Sourdough&lt;/td&gt;&lt;td&gt;Large&lt;/td&gt;&lt;td class="number"&gt;₹180&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Croissant&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class="number"&gt;₹90&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Muffin&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class="number"&gt;₹70&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.prices {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prices caption {
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.prices th,
+.prices td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddb5ba;
+    text-align: left;
+}
+
+.prices thead {
+    background-color: #1b1114;
+    color: white;
+}
+
+.prices tbody tr:nth-child(even) {
+    background-color: #fdf3f4;
+}
+
+.prices .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums; /* digits of equal width */
+}</code></pre>
+                <div class="results wide">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A clear table: without this css" height="280" loading="lazy" srcdoc="&lt;table class=&quot;prices&quot;&gt;&#10;    &lt;caption&gt;Bakery prices&lt;/caption&gt;&#10;    &lt;thead&gt;&#10;        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Item&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Size&lt;/th&gt;&lt;th class=&quot;number&quot; scope=&quot;col&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;&#10;    &lt;/thead&gt;&#10;    &lt;tbody&gt;&#10;        &lt;tr&gt;&lt;td&gt;Sourdough&lt;/td&gt;&lt;td&gt;Large&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹180&lt;/td&gt;&lt;/tr&gt;&#10;        &lt;tr&gt;&lt;td&gt;Croissant&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹90&lt;/td&gt;&lt;/tr&gt;&#10;        &lt;tr&gt;&lt;td&gt;Muffin&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹70&lt;/td&gt;&lt;/tr&gt;&#10;    &lt;/tbody&gt;&#10;&lt;/table&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A clear table: with this css" height="280" loading="lazy" srcdoc="&lt;style&gt;.prices {&#10;    width: 100%;&#10;    border-collapse: collapse;&#10;}&#10;&#10;.prices caption {&#10;    margin-bottom: 8px;&#10;    font-weight: bold;&#10;    text-align: left;&#10;}&#10;&#10;.prices th,&#10;.prices td {&#10;    padding: 10px 12px;&#10;    border-bottom: 1px solid #ddb5ba;&#10;    text-align: left;&#10;}&#10;&#10;.prices thead {&#10;    background-color: #1b1114;&#10;    color: white;&#10;}&#10;&#10;.prices tbody tr:nth-child(even) {&#10;    background-color: #fdf3f4;&#10;}&#10;&#10;.prices .number {&#10;    text-align: right;&#10;    font-variant-numeric: tabular-nums; /* digits of equal width */&#10;}&lt;/style&gt;&lt;table class=&quot;prices&quot;&gt;&#10;    &lt;caption&gt;Bakery prices&lt;/caption&gt;&#10;    &lt;thead&gt;&#10;        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Item&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Size&lt;/th&gt;&lt;th class=&quot;number&quot; scope=&quot;col&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;&#10;    &lt;/thead&gt;&#10;    &lt;tbody&gt;&#10;        &lt;tr&gt;&lt;td&gt;Sourdough&lt;/td&gt;&lt;td&gt;Large&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹180&lt;/td&gt;&lt;/tr&gt;&#10;        &lt;tr&gt;&lt;td&gt;Croissant&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹90&lt;/td&gt;&lt;/tr&gt;&#10;        &lt;tr&gt;&lt;td&gt;Muffin&lt;/td&gt;&lt;td&gt;Small&lt;/td&gt;&lt;td class=&quot;number&quot;&gt;₹70&lt;/td&gt;&lt;/tr&gt;&#10;    &lt;/tbody&gt;&#10;&lt;/table&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-table.html">Open this example</a></p>
+            </figure>
+            <p>A wide table can be wider than a phone. Put it in a box that scrolls, so the page does not:</p>
+            <pre><code>.table-box {
+    overflow-x: auto;
+}</code></pre>
+            <p>Do not use <code>display: block</code> or <code>flex</code> on table parts. Some browsers then stop announcing them as a table.</p>
+        </section>
+
+        <section>
+            <h2 id="form-controls">Form controls</h2>
+            <p>Inputs and buttons do not use the page's font until you ask them to. Begin with that.</p>
+            <figure class="demo">
+                <figcaption>A simple form</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;form class="form"&gt;
+    &lt;label for="name"&gt;Name&lt;/label&gt;
+    &lt;input id="name" type="text"&gt;
+
+    &lt;label for="size"&gt;Size&lt;/label&gt;
+    &lt;select id="size"&gt;
+        &lt;option&gt;Small&lt;/option&gt;
+        &lt;option&gt;Large&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;button type="button"&gt;Order&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.form {
+    display: grid;
+    gap: 8px;
+    max-width: 300px;
+    font-family: sans-serif;
+}
+
+.form input,
+.form select,
+.form button {
+    padding: 10px 12px;
+    font: inherit; /* use the page's font */
+    border: 1px solid #7a5a5e;
+    border-radius: 6px;
+}
+
+.form button {
+    margin-top: 8px;
+    border-color: #a3192b;
+    background-color: #a3192b;
+    color: white;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A simple form: without this css" height="330" loading="lazy" srcdoc="&lt;form class=&quot;form&quot;&gt;&#10;    &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;&#10;    &lt;input id=&quot;name&quot; type=&quot;text&quot;&gt;&#10;&#10;    &lt;label for=&quot;size&quot;&gt;Size&lt;/label&gt;&#10;    &lt;select id=&quot;size&quot;&gt;&#10;        &lt;option&gt;Small&lt;/option&gt;&#10;        &lt;option&gt;Large&lt;/option&gt;&#10;    &lt;/select&gt;&#10;&#10;    &lt;button type=&quot;button&quot;&gt;Order&lt;/button&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A simple form: with this css" height="330" loading="lazy" srcdoc="&lt;style&gt;.form {&#10;    display: grid;&#10;    gap: 8px;&#10;    max-width: 300px;&#10;    font-family: sans-serif;&#10;}&#10;&#10;.form input,&#10;.form select,&#10;.form button {&#10;    padding: 10px 12px;&#10;    font: inherit; /* use the page&#x27;s font */&#10;    border: 1px solid #7a5a5e;&#10;    border-radius: 6px;&#10;}&#10;&#10;.form button {&#10;    margin-top: 8px;&#10;    border-color: #a3192b;&#10;    background-color: #a3192b;&#10;    color: white;&#10;}&lt;/style&gt;&lt;form class=&quot;form&quot;&gt;&#10;    &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;&#10;    &lt;input id=&quot;name&quot; type=&quot;text&quot;&gt;&#10;&#10;    &lt;label for=&quot;size&quot;&gt;Size&lt;/label&gt;&#10;    &lt;select id=&quot;size&quot;&gt;&#10;        &lt;option&gt;Small&lt;/option&gt;&#10;        &lt;option&gt;Large&lt;/option&gt;&#10;    &lt;/select&gt;&#10;&#10;    &lt;button type=&quot;button&quot;&gt;Order&lt;/button&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-form.html">Open this example</a></p>
+            </figure>
+            <p>Keep text in inputs at 16px or larger. iPhones zoom in when someone taps a smaller field.</p>
+        </section>
+
+        <section>
+            <h2 id="states">States</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Selector</th>
+            <th scope="col">Applies when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>:focus-visible</code></td>
+            <td>The control has focus and should show it</td>
+            </tr>
+            <tr>
+            <td><code>:disabled</code></td>
+            <td>It cannot be used</td>
+            </tr>
+            <tr>
+            <td><code>:checked</code></td>
+            <td>A checkbox or radio button is selected</td>
+            </tr>
+            <tr>
+            <td><code>:user-invalid</code></td>
+            <td>The value is wrong <strong>after</strong> the person has used the field</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Focus and error states</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;form class="form"&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input id="email" type="email" required aria-describedby="email-help"&gt;
+    &lt;p class="help" id="email-help"&gt;For example, name@example.com&lt;/p&gt;
+    &lt;button type="button" disabled&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.form input {
+    padding: 10px;
+    border: 2px solid #7a5a5e;
+}
+
+.form input:focus-visible {
+    outline: 3px solid #1b1114;
+    outline-offset: 2px;
+}
+
+.form input:user-invalid {
+    border-color: #c4162c;
+}
+
+.form input:user-invalid + .help {
+    color: #a3192b;
+    font-weight: bold;
+}
+
+.form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Focus and error states: without this css" height="220" loading="lazy" srcdoc="&lt;form class=&quot;form&quot;&gt;&#10;    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;&#10;    &lt;input id=&quot;email&quot; type=&quot;email&quot; required aria-describedby=&quot;email-help&quot;&gt;&#10;    &lt;p class=&quot;help&quot; id=&quot;email-help&quot;&gt;For example, name@example.com&lt;/p&gt;&#10;    &lt;button type=&quot;button&quot; disabled&gt;Send&lt;/button&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Focus and error states: with this css" height="220" loading="lazy" srcdoc="&lt;style&gt;.form input {&#10;    padding: 10px;&#10;    border: 2px solid #7a5a5e;&#10;}&#10;&#10;.form input:focus-visible {&#10;    outline: 3px solid #1b1114;&#10;    outline-offset: 2px;&#10;}&#10;&#10;.form input:user-invalid {&#10;    border-color: #c4162c;&#10;}&#10;&#10;.form input:user-invalid + .help {&#10;    color: #a3192b;&#10;    font-weight: bold;&#10;}&#10;&#10;.form button:disabled {&#10;    cursor: not-allowed;&#10;    opacity: 0.6;&#10;}&lt;/style&gt;&lt;form class=&quot;form&quot;&gt;&#10;    &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;&#10;    &lt;input id=&quot;email&quot; type=&quot;email&quot; required aria-describedby=&quot;email-help&quot;&gt;&#10;    &lt;p class=&quot;help&quot; id=&quot;email-help&quot;&gt;For example, name@example.com&lt;/p&gt;&#10;    &lt;button type=&quot;button&quot; disabled&gt;Send&lt;/button&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-states.html">Open this example</a></p>
+            </figure>
+            <p>Type a word that is not an email address, then press <kbd>Tab</kbd>. The text changes as well as the colour, so the error does not depend on seeing red.</p>
+            <p><code>:invalid</code> applies even before anyone types, so empty required fields look wrong at once. <code>:user-invalid</code> waits.</p>
+        </section>
+
+        <section>
+            <h2 id="checkboxes-and-radio-buttons">Checkboxes and radio buttons</h2>
+            <p>The easiest way to match your design is <code>accent-color</code>. The control keeps all its normal behaviour.</p>
+            <figure class="demo">
+                <figcaption>Accent colour</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;form class="options"&gt;
+    &lt;label&gt;&lt;input type="checkbox" checked&gt; Gift wrap&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="when" checked&gt; Today&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="when"&gt; Tomorrow&lt;/label&gt;
+&lt;/form&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.options {
+    display: grid;
+    gap: 10px;
+}
+
+.options input {
+    width: 20px;
+    height: 20px;
+    accent-color: #b3202e;
+    vertical-align: middle;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Accent colour: without this css" height="150" loading="lazy" srcdoc="&lt;form class=&quot;options&quot;&gt;&#10;    &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Gift wrap&lt;/label&gt;&#10;    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;when&quot; checked&gt; Today&lt;/label&gt;&#10;    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;when&quot;&gt; Tomorrow&lt;/label&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Accent colour: with this css" height="150" loading="lazy" srcdoc="&lt;style&gt;.options {&#10;    display: grid;&#10;    gap: 10px;&#10;}&#10;&#10;.options input {&#10;    width: 20px;&#10;    height: 20px;&#10;    accent-color: #b3202e;&#10;    vertical-align: middle;&#10;}&lt;/style&gt;&lt;form class=&quot;options&quot;&gt;&#10;    &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Gift wrap&lt;/label&gt;&#10;    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;when&quot; checked&gt; Today&lt;/label&gt;&#10;    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;when&quot;&gt; Tomorrow&lt;/label&gt;&#10;&lt;/form&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-accent.html">Open this example</a></p>
+            </figure>
+            <details class="more">
+                <summary>Going deeper: Remove the browser's own look</summary>
+                <p><code>appearance: none</code> removes the browser's drawing so that you can make your own. You must then draw every state again: checked, focused and disabled. Use it only when <code>accent-color</code> is not enough.</p>
+                <p>Other useful properties:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Property</th>
+                <th scope="col">Effect</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>resize: vertical</code></td>
+                <td>Lets people make a <code>&lt;textarea&gt;</code> taller, but not wider</td>
+                </tr>
+                <tr>
+                <td><code>caret-color</code></td>
+                <td>Colour of the typing cursor</td>
+                </tr>
+                <tr>
+                <td><code>cursor: pointer</code></td>
+                <td>Hand cursor</td>
+                </tr>
+                <tr>
+                <td><code>::placeholder</code></td>
+                <td>Styles the example text in an empty field</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>File, date and colour inputs look different in each browser. Accept small differences instead of forcing them to match.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>outline: none</code> without a replacement:</strong> keyboard users get lost.</li>
+            <li><strong>Using the placeholder as a label:</strong> it disappears when someone types.</li>
+            <li><strong>Showing errors only with a red border:</strong> add text.</li>
+            <li><strong>Small touch targets:</strong> give controls enough padding, about 44px in height for important ones.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Style a table with a dark header and striped rows.</li>
+            <li>Style a contact form with labels above the inputs.</li>
+            <li>The font in the button is different from the rest of the page. Why, and how do you fix it?</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>Browsers give form controls their own font. Add <code>font: inherit;</code> to the button.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What does <code>border-collapse: collapse</code> do?</summary>
+                <p>It joins the borders of neighbouring cells into one line.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is <code>:user-invalid</code> friendlier than <code>:invalid</code>?</summary>
+                <p>It waits until the person has used the field.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the simplest way to colour a checkbox?</summary>
+                <p><code>accent-color</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Collapse table borders and align numbers to the right. Give controls <code>font: inherit</code>, comfortable padding and a clear focus style, and explain errors in words.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="how-wide-are-table-columns">How wide are table columns?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"><code>table-layout</code></th>
+            <th scope="col">Columns</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>auto</code></td>
+            <td>Sized by the content of every cell</td>
+            </tr>
+            <tr>
+            <td><code>fixed</code></td>
+            <td>Sized by the first row or by <code>&lt;col&gt;</code>, and the rest shared equally. Needs a <code>width</code> on the table</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>With <code>fixed</code>, one long cell cannot push the others, and large tables appear faster. Other table properties are <code>border-spacing</code> for the gaps when borders are separate, <code>caption-side</code>, and <code>empty-cells</code>.</p>
+            <p>Keep the headings visible in a long table with <code>th { position: sticky; top: 0; }</code> and a solid background.</p>
+            <h3 id="every-form-state">Every form state</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Selector</th>
+            <th scope="col">Applies when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>:required</code>, <code>:optional</code></td>
+            <td>The field is or is not required</td>
+            </tr>
+            <tr>
+            <td><code>:valid</code>, <code>:invalid</code></td>
+            <td>At once, even before anyone types</td>
+            </tr>
+            <tr>
+            <td><code>:user-valid</code>, <code>:user-invalid</code></td>
+            <td>Only after the person has used the field</td>
+            </tr>
+            <tr>
+            <td><code>:in-range</code>, <code>:out-of-range</code></td>
+            <td>A number or date is inside or outside <code>min</code> and <code>max</code></td>
+            </tr>
+            <tr>
+            <td><code>:placeholder-shown</code></td>
+            <td>The field is empty and shows its hint</td>
+            </tr>
+            <tr>
+            <td><code>:read-only</code>, <code>:disabled</code></td>
+            <td>It cannot be edited, or not used at all</td>
+            </tr>
+            <tr>
+            <td><code>:checked</code>, <code>:indeterminate</code></td>
+            <td>A box is ticked, or partly ticked</td>
+            </tr>
+            <tr>
+            <td><code>:default</code></td>
+            <td>It was selected when the page opened, or is the main submit button</td>
+            </tr>
+            <tr>
+            <td><code>:autofill</code></td>
+            <td>The browser filled it in</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="a-checkbox-of-your-own">A checkbox of your own</h3>
+            <p>Keep the real input, so the keyboard and screen readers still work.</p>
+            <figure class="demo">
+                <figcaption>A custom checkbox</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;label class="check"&gt;
+    &lt;input type="checkbox" checked&gt;
+    Send me the newsletter
+&lt;/label&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.check input {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 8px 0 0;
+    border: 2px solid #7a5a5e;
+    border-radius: 6px;
+    vertical-align: middle;
+}
+
+.check input::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #a3192b;
+    transform: scale(0);
+}
+
+.check input:checked::before {
+    transform: scale(1);
+}
+
+.check input:focus-visible {
+    outline: 3px solid #1b1114;
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .check input::before { background-color: Highlight; }
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A custom checkbox: without this css" height="110" loading="lazy" srcdoc="&lt;label class=&quot;check&quot;&gt;&#10;    &lt;input type=&quot;checkbox&quot; checked&gt;&#10;    Send me the newsletter&#10;&lt;/label&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A custom checkbox: with this css" height="110" loading="lazy" srcdoc="&lt;style&gt;.check input {&#10;    appearance: none;&#10;    display: inline-grid;&#10;    place-content: center;&#10;    width: 24px;&#10;    height: 24px;&#10;    margin: 0 8px 0 0;&#10;    border: 2px solid #7a5a5e;&#10;    border-radius: 6px;&#10;    vertical-align: middle;&#10;}&#10;&#10;.check input::before {&#10;    content: &quot;&quot;;&#10;    width: 12px;&#10;    height: 12px;&#10;    background-color: #a3192b;&#10;    transform: scale(0);&#10;}&#10;&#10;.check input:checked::before {&#10;    transform: scale(1);&#10;}&#10;&#10;.check input:focus-visible {&#10;    outline: 3px solid #1b1114;&#10;    outline-offset: 2px;&#10;}&#10;&#10;@media (forced-colors: active) {&#10;    .check input::before { background-color: Highlight; }&#10;}&lt;/style&gt;&lt;label class=&quot;check&quot;&gt;&#10;    &lt;input type=&quot;checkbox&quot; checked&gt;&#10;    Send me the newsletter&#10;&lt;/label&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/05-custom-checkbox.html">Open this example</a></p>
+            </figure>
+            <h3 id="fields-that-grow-with-their-text">Fields that grow with their text</h3>
+            <p><code>field-sizing: content</code> makes a <code>&lt;textarea&gt;</code> or input as large as its text. Add a minimum and a maximum:</p>
+            <pre><code>textarea {
+    field-sizing: content;
+    min-height: 4lh;
+    max-height: 12lh;
+}</code></pre>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since June 2026. Older versions need a fallback.</p>
+            <h3 id="style-a-whole-select-menu">Style a whole select menu</h3>
+            <p><code>appearance: base-select</code> on <code>select</code> and <code>::picker(select)</code> lets you style the open list as well.</p>
+            <p class="support"><strong>Limited support:</strong> At the end of 2026 it works in Chrome, Edge and Safari, but not in Firefox. Other browsers show a normal menu, which is a good fallback.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../15-Custom-Properties/index.html">← Previous: Custom Properties</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../17-More-Selectors/index.html">Next: More Selectors →</a>
+        </nav>
+    </footer>
+</body>
+</html>
