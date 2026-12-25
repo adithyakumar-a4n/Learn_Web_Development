@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search every topic of the course, choose the right element, and test yourself.">
+    <title>Revise HTML | Learn HTML</title>
+    <link rel="stylesheet" href="lesson.css">
+    <script src="revise.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="index.html">Learn HTML</a>
+            <a href="cheat-sheet.html">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html" aria-current="page">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>Revise HTML</h1>
+        <p class="lead">For people who know some HTML already. Search for a topic, choose the right element, or test yourself.</p>
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#find-a-topic">Find a topic</a></li>
+                <li><a href="#which-element">Which element do I need?</a></li>
+                <li><a href="#test-yourself">Test yourself</a></li>
+            </ul>
+        </nav>
+        <p>For syntax alone, use the <a href="cheat-sheet.html">cheat sheet</a>. To practise, try the <a href="16-Exercises/index.html#challenges">challenges</a>.</p>
+
+        <h2 id="find-a-topic">Find a topic</h2>
+        <div class="search" id="search-box" hidden>
+            <label for="search">Search the topics</label>
+            <input type="search" id="search" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+            <p id="search-help">Press Enter to open the first result, or use the arrow keys to choose one.</p>
+            <p id="count" role="status"></p>
+            <ul id="results" hidden></ul>
+        </div>
+
+        <section class="index">
+            <h3 id="page-structure-and-head">Page structure and head</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>The page skeleton</td>
+            <td><code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></td>
+            <td><a href="02-Document-Structure/index.html#standard-html5-document-structure">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;!DOCTYPE html&gt;</code></td>
+            <td>Turns on standards mode. It is not an element</td>
+            <td><a href="02-Document-Structure/index.html#doctype-html">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;html lang&gt;</code></td>
+            <td>The root element and the language of the page</td>
+            <td><a href="02-Document-Structure/index.html#the-html-element">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;head&gt;</code> or <code>&lt;body&gt;</code></td>
+            <td>Information about the page, or what people see</td>
+            <td><a href="02-Document-Structure/index.html#difference-between-head-and-body">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;title&gt;</code> and description</td>
+            <td>Different on every page. Search results often show both</td>
+            <td><a href="02-Document-Structure/index.html#a-useful-title-and-description">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Viewport <code>&lt;meta&gt;</code></td>
+            <td>Without it, phones shrink a wide page. Never block zoom</td>
+            <td><a href="02-Document-Structure/index.html#what-the-viewport-line-really-does">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Favicon</td>
+            <td><code>rel="icon"</code> for the tab, <code>apple-touch-icon</code> for the home screen</td>
+            <td><a href="02-Document-Structure/index.html#favicon-and-icons">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Open Graph</td>
+            <td><code>og:</code> tags make the preview of a shared link. Use full addresses</td>
+            <td><a href="02-Document-Structure/index.html#how-a-shared-link-looks">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Canonical link</td>
+            <td>Tells search engines the main address. It does not move visitors</td>
+            <td><a href="02-Document-Structure/index.html#one-page-with-several-addresses">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;base&gt;</code></td>
+            <td>Changes where every relative URL starts. At most one</td>
+            <td><a href="02-Document-Structure/index.html#more-things-you-can-put-in-the-head">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Comments</td>
+            <td><code>&lt;!-- --&gt;</code>. Anyone can read them in the source</td>
+            <td><a href="01-Introduction/index.html#comments-in-html">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Tag or element</td>
+            <td>The markers, or the whole thing with its content</td>
+            <td><a href="01-Introduction/index.html#what-are-html-elements">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Void elements</td>
+            <td>No content and no closing tag: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code></td>
+            <td><a href="01-Introduction/index.html#void-elements">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Nesting</td>
+            <td>Close the inner element before the outer one</td>
+            <td><a href="01-Introduction/index.html#nesting-html-elements">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>DOM</td>
+            <td>The tree the browser builds from your HTML</td>
+            <td><a href="01-Introduction/index.html#how-the-browser-handles-html">Lesson 1</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="text">Text</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Headings, <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td>
+            <td>Choose the level for the structure, not for the size</td>
+            <td><a href="03-Text-Elements/index.html#headings">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;p&gt;</code></td>
+            <td>A paragraph. Extra spaces and new lines become one space</td>
+            <td><a href="03-Text-Elements/index.html#paragraph-element-p">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;br&gt;</code></td>
+            <td>A line break that belongs to the content, as in a poem or an address</td>
+            <td><a href="03-Text-Elements/index.html#line-break-br">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;hr&gt;</code></td>
+            <td>A change of topic</td>
+            <td><a href="03-Text-Elements/index.html#horizontal-rule-hr">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;strong&gt;</code> or <code>&lt;b&gt;</code></td>
+            <td>Important, or only bold to draw attention</td>
+            <td><a href="03-Text-Elements/index.html#text-formatting-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;em&gt;</code> or <code>&lt;i&gt;</code></td>
+            <td>Stressed, or italic for a term or foreign phrase</td>
+            <td><a href="03-Text-Elements/index.html#text-formatting-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td>
+            <td>Highlight, small print, below and above the line</td>
+            <td><a href="03-Text-Elements/index.html#text-formatting-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;s&gt;</code></td>
+            <td>Deleted, inserted, or no longer correct</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;cite&gt;</code></td>
+            <td>Long quotation, short quotation, title of a work</td>
+            <td><a href="03-Text-Elements/index.html#quotations">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;pre&gt;</code></td>
+            <td>Keeps spaces and line breaks</td>
+            <td><a href="03-Text-Elements/index.html#preformatted-text-pre">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;var&gt;</code></td>
+            <td>Code, keys to press, program output, variable</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;abbr&gt;</code></td>
+            <td>An abbreviation. <code>title</code> can hold the full form</td>
+            <td><a href="03-Text-Elements/index.html#abbreviations-abbr">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;dfn&gt;</code></td>
+            <td>A term, in the place where you define it</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;bdi&gt;</code>, <code>&lt;bdo&gt;</code></td>
+            <td>Isolate text of unknown direction, or force a direction</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;wbr&gt;</code></td>
+            <td>A place where a long word may break</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;ruby&gt;</code>, <code>&lt;rt&gt;</code>, <code>&lt;rp&gt;</code></td>
+            <td>Pronunciation above East Asian text</td>
+            <td><a href="03-Text-Elements/index.html#more-text-elements">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;div&gt;</code> or <code>&lt;span&gt;</code></td>
+            <td>Containers without meaning: block, or inside a line</td>
+            <td><a href="03-Text-Elements/index.html#difference-between-div-and-span">Lesson 3</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="links">Links</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;a&gt;</code> and <code>href</code></td>
+            <td>Goes to a page, a file or a place on a page</td>
+            <td><a href="04-Links-and-Navigation/index.html#anchor-element-a">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Absolute or relative URL</td>
+            <td>The full address, or a path from the current file</td>
+            <td><a href="04-Links-and-Navigation/index.html#absolute-and-relative-urls">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Link to a section</td>
+            <td><code>href="#name"</code> goes to the element with that <code>id</code></td>
+            <td><a href="04-Links-and-Navigation/index.html#the-id-attribute-and-fragment-navigation">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Email and telephone links</td>
+            <td><code>mailto:</code> and <code>tel:</code></td>
+            <td><a href="04-Links-and-Navigation/index.html#types-of-links">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td><code>target="_blank"</code></td>
+            <td>Opens a new tab. Add <code>rel="noopener"</code></td>
+            <td><a href="04-Links-and-Navigation/index.html#the-target-attribute">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td><code>download</code></td>
+            <td>Saves the file. Works for your own website</td>
+            <td><a href="04-Links-and-Navigation/index.html#the-download-attribute">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Link text</td>
+            <td>Must make sense alone. Avoid “click here”</td>
+            <td><a href="04-Links-and-Navigation/index.html#accessible-link-text">Lesson 4</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="page-regions-and-interactive-elements">Page regions and interactive elements</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code></td>
+            <td>For the page, or for one section or article</td>
+            <td><a href="05-Semantic-HTML/index.html#the-header-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;nav&gt;</code></td>
+            <td>Important groups of links, such as the main menu</td>
+            <td><a href="05-Semantic-HTML/index.html#the-nav-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;main&gt;</code></td>
+            <td>The main content. Only one visible per page</td>
+            <td><a href="05-Semantic-HTML/index.html#the-main-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;section&gt;</code></td>
+            <td>One topic with a heading. Not a container for styles</td>
+            <td><a href="05-Semantic-HTML/index.html#the-section-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;article&gt;</code></td>
+            <td>Makes sense on its own, such as a post or a comment</td>
+            <td><a href="05-Semantic-HTML/index.html#the-article-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;aside&gt;</code></td>
+            <td>Related, but not part of the main content</td>
+            <td><a href="05-Semantic-HTML/index.html#the-aside-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;search&gt;</code></td>
+            <td>Contains the controls for searching or filtering</td>
+            <td><a href="05-Semantic-HTML/index.html#the-search-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code></td>
+            <td>Content with a caption, often an image</td>
+            <td><a href="05-Semantic-HTML/index.html#the-figure-and-figcaption-elements">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;time&gt;</code></td>
+            <td><code>datetime</code> gives the date in a form computers read</td>
+            <td><a href="05-Semantic-HTML/index.html#the-time-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;address&gt;</code></td>
+            <td>Contact details, not any postal address</td>
+            <td><a href="05-Semantic-HTML/index.html#the-address-element">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code></td>
+            <td>Content that opens and closes without JavaScript</td>
+            <td><a href="05-Semantic-HTML/index.html#the-details-and-summary-elements">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;dialog&gt;</code></td>
+            <td>A dialog box. As a modal, it blocks the rest of the page</td>
+            <td><a href="05-Semantic-HTML/index.html#dialogs-and-popovers">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>popover</code></td>
+            <td>A small panel that closes when you click outside it</td>
+            <td><a href="05-Semantic-HTML/index.html#dialogs-and-popovers">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Semantic HTML or <code>&lt;div&gt;</code></td>
+            <td>Use <code>&lt;div&gt;</code> only when no element has the right meaning</td>
+            <td><a href="05-Semantic-HTML/index.html#semantic-elements-vs-div">Lesson 5</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="images-and-media">Images and media</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;img&gt;</code> and <code>alt</code> text</td>
+            <td>What the page would lose without the image. Empty for decoration</td>
+            <td><a href="06-Images-and-Media/index.html#decide-on-the-alt-text">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>width</code> and <code>height</code></td>
+            <td>On every <code>&lt;img&gt;</code>, reserve the space, so the page does not jump</td>
+            <td><a href="06-Images-and-Media/index.html#image-dimensions">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>srcset</code> and <code>sizes</code></td>
+            <td>The same picture in several sizes. The browser chooses</td>
+            <td><a href="06-Images-and-Media/index.html#responsive-images">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;picture&gt;</code></td>
+            <td>A different crop, or several formats with a fallback</td>
+            <td><a href="06-Images-and-Media/index.html#responsive-images">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Image formats</td>
+            <td>AVIF or WebP for photos, SVG for logos, PNG for sharp edges</td>
+            <td><a href="06-Images-and-Media/index.html#which-format">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>loading="lazy"</code></td>
+            <td>For images further down. Never for the main image</td>
+            <td><a href="06-Images-and-Media/index.html#image-loading-and-performance">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Image maps</td>
+            <td><code>&lt;map&gt;</code> and <code>&lt;area&gt;</code> make parts of an image into links</td>
+            <td><a href="06-Images-and-Media/index.html#image-maps">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;audio&gt;</code></td>
+            <td>Add <code>controls</code>, or nobody sees a player</td>
+            <td><a href="12-Audio-and-Video/index.html#the-audio-element">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;video&gt;</code></td>
+            <td><code>controls</code>, <code>poster</code>, <code>width</code> and <code>height</code></td>
+            <td><a href="12-Audio-and-Video/index.html#the-video-element">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td><code>autoplay</code>, <code>muted</code>, <code>loop</code>, <code>preload</code></td>
+            <td>Browsers often block autoplay with sound</td>
+            <td><a href="12-Audio-and-Video/index.html#understanding-loading-and-playback-attributes">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td><code>src</code> or <code>&lt;source&gt;</code></td>
+            <td>One file, or several formats to choose from</td>
+            <td><a href="12-Audio-and-Video/index.html#src-vs-source">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td>Captions, subtitles, transcript</td>
+            <td><code>&lt;track&gt;</code> with a WebVTT file. Captions include sounds</td>
+            <td><a href="12-Audio-and-Video/index.html#captions-subtitles-and-webvtt">Lesson 12</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="lists-and-tables">Lists and tables</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;ul&gt;</code></td>
+            <td>A list whose order does not matter</td>
+            <td><a href="07-Lists/index.html#unordered-lists">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;ol&gt;</code></td>
+            <td>A list whose order matters</td>
+            <td><a href="07-Lists/index.html#ordered-lists">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td><code>start</code>, <code>reversed</code>, <code>type</code>, <code>value</code></td>
+            <td>Change the numbers of an ordered list</td>
+            <td><a href="07-Lists/index.html#ordered-list-attributes">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+            <td>Terms and their descriptions</td>
+            <td><a href="07-Lists/index.html#description-lists">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Nested lists</td>
+            <td>The inner list goes inside an <code>&lt;li&gt;</code></td>
+            <td><a href="07-Lists/index.html#nested-lists">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+            <td>Table, row, header cell, data cell</td>
+            <td><a href="08-Tables/index.html#basic-table-elements">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;caption&gt;</code></td>
+            <td>The title of a table. It comes first inside <code>&lt;table&gt;</code></td>
+            <td><a href="08-Tables/index.html#table-caption">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td>
+            <td>Header rows, data, and totals</td>
+            <td><a href="08-Tables/index.html#table-sections">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>scope</code></td>
+            <td>Says whether a header belongs to a column or a row</td>
+            <td><a href="08-Tables/index.html#accessible-table-headers">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>colspan</code></td>
+            <td>One cell across several columns</td>
+            <td><a href="08-Tables/index.html#colspan-attribute">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>rowspan</code></td>
+            <td>One cell across several rows</td>
+            <td><a href="08-Tables/index.html#rowspan-attribute">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;colgroup&gt;</code>, <code>&lt;col&gt;</code></td>
+            <td>Style whole columns</td>
+            <td><a href="08-Tables/index.html#colgroup-and-col">Lesson 8</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="forms">Forms</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;form&gt;</code></td>
+            <td><code>action</code> is where the data goes, <code>method</code> is how</td>
+            <td><a href="09-Forms/index.html#the-form-element">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;label&gt;</code></td>
+            <td><code>for</code> matches the <code>id</code> of the control. Every control needs one</td>
+            <td><a href="09-Forms/index.html#labels-ids-and-names">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>id</code> or <code>name</code></td>
+            <td><code>id</code> connects the label, <code>name</code> is sent to the server</td>
+            <td><a href="09-Forms/index.html#labels-ids-and-names">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Input types</td>
+            <td><code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>date</code> and more</td>
+            <td><a href="09-Forms/index.html#the-input-element">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>placeholder</code> or <code>value</code></td>
+            <td>A hint, or real data. A placeholder does not replace a label</td>
+            <td><a href="09-Forms/index.html#placeholder-and-value">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Radio buttons</td>
+            <td>The same <code>name</code> makes a group with one answer</td>
+            <td><a href="09-Forms/index.html#radio-buttons">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Checkboxes</td>
+            <td>Any number of answers. An unticked box sends nothing</td>
+            <td><a href="09-Forms/index.html#checkboxes">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;select&gt;</code></td>
+            <td>A dropdown list of options</td>
+            <td><a href="09-Forms/index.html#select-dropdown">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;textarea&gt;</code></td>
+            <td>Text with several lines</td>
+            <td><a href="09-Forms/index.html#textarea">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;button type&gt;</code></td>
+            <td><code>submit</code>, <code>reset</code> or <code>button</code>. In a form, the default is <code>submit</code></td>
+            <td><a href="09-Forms/index.html#buttons">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></td>
+            <td>A group of controls and its name</td>
+            <td><a href="09-Forms/index.html#fieldset-and-legend">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Validation</td>
+            <td><code>required</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>minlength</code>, <code>pattern</code></td>
+            <td><a href="09-Forms/index.html#html-form-validation">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Browser or server checks</td>
+            <td>Browser checks help people. Only the server protects data</td>
+            <td><a href="09-Forms/index.html#browser-checks-and-server-checks">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>readonly</code> or <code>disabled</code></td>
+            <td><code>readonly</code> is sent with the form, <code>disabled</code> is not</td>
+            <td><a href="09-Forms/index.html#important-form-attributes">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>What a form sends</td>
+            <td>Controls with a <code>name</code>, as pairs of name and value</td>
+            <td><a href="09-Forms/index.html#what-the-browser-sends">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>GET or POST</td>
+            <td>GET to read something, POST to change something</td>
+            <td><a href="09-Forms/index.html#get-or-post">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>File upload</td>
+            <td>Needs POST and <code>enctype="multipart/form-data"</code></td>
+            <td><a href="09-Forms/index.html#file-upload">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>autocomplete</code>, <code>inputmode</code></td>
+            <td>What the browser fills in, and which keyboard a phone shows</td>
+            <td><a href="09-Forms/index.html#help-people-fill-in-the-form">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;datalist&gt;</code></td>
+            <td>Suggestions for an input. Other answers are still allowed</td>
+            <td><a href="09-Forms/index.html#more-form-elements">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;progress&gt;</code> or <code>&lt;meter&gt;</code></td>
+            <td>How much of a task is done, or a measurement in a range</td>
+            <td><a href="09-Forms/index.html#more-form-elements">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;output&gt;</code></td>
+            <td>The result of a calculation</td>
+            <td><a href="09-Forms/index.html#more-form-elements">Lesson 9</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="attributes-and-entities">Attributes and entities</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Global attributes</td>
+            <td>Work on every element: <code>id</code>, <code>class</code>, <code>title</code>, <code>lang</code>, <code>hidden</code></td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#types-of-html-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>id</code> or <code>class</code></td>
+            <td>One element, or as many as you like</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#the-id-attribute">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td>Boolean attributes</td>
+            <td>Present means on. <code>disabled="false"</code> is still disabled</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#boolean-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>data-*</code></td>
+            <td>Your own values for scripts. Never put secrets in them</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#the-data-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>hidden</code></td>
+            <td>Hides an element from everyone, screen readers too</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#the-hidden-attribute">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>tabindex</code></td>
+            <td><code>0</code> joins the Tab order, <code>-1</code> only by script. Avoid higher numbers</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#other-important-global-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>lang</code>, <code>dir</code>, <code>translate</code></td>
+            <td>Language, text direction, and what not to translate</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#other-important-global-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>contenteditable</code>, <code>spellcheck</code>, <code>draggable</code></td>
+            <td>Let people edit, check or drag an element</td>
+            <td><a href="10-Attributes-and-Global-Attributes/index.html#other-important-global-attributes">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td>Reserved characters</td>
+            <td><code>&amp;lt;</code> for &lt;, <code>&amp;amp;</code> for &amp;</td>
+            <td><a href="11-Entities-and-Symbols/index.html#reserved-html-characters">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td><code>&amp;nbsp;</code></td>
+            <td>A space where the line cannot break. Not for layout</td>
+            <td><a href="11-Entities-and-Symbols/index.html#non-breaking-space">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td>Common symbols</td>
+            <td><code>&amp;copy;</code>, <code>&amp;euro;</code>, <code>&amp;rarr;</code> and more</td>
+            <td><a href="11-Entities-and-Symbols/index.html#common-html-entities">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td>UTF-8</td>
+            <td>With <code>&lt;meta charset="UTF-8"&gt;</code> you can type most characters directly</td>
+            <td><a href="11-Entities-and-Symbols/index.html#unicode-and-utf-8">Lesson 11</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="embeds-svg-and-scripts">Embeds, SVG and scripts</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;iframe&gt;</code></td>
+            <td>Another page inside yours. Always give it a <code>title</code></td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#the-iframe-element">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td><code>sandbox</code></td>
+            <td>Limits an <code>&lt;iframe&gt;</code>. Allow only what it needs</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#iframe-sandbox">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;embed&gt;</code>, <code>&lt;object&gt;</code></td>
+            <td>Show a file such as a PDF. <code>&lt;object&gt;</code> can have a fallback</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#object-element">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>SVG</td>
+            <td>Drawings that stay sharp at every size</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#svg-scalable-vector-graphics">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Inline SVG or <code>&lt;img&gt;</code></td>
+            <td>Inline to style its parts, <code>&lt;img&gt;</code> to reuse a file</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#using-svg-in-html">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Accessible SVG</td>
+            <td><code>role="img"</code> and a <code>&lt;title&gt;</code>, or <code>aria-hidden</code> for decoration</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#svg-accessibility">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;canvas&gt;</code>, MathML</td>
+            <td>A drawing area for JavaScript, and mathematical notation</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#related-canvas-and-mathml">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td><code>defer</code> or <code>async</code></td>
+            <td>In order after the HTML, or as soon as it arrives</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#defer-and-async">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>type="module"</code></td>
+            <td>Waits like <code>defer</code>, and can <code>import</code> other files</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#module-scripts">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;noscript&gt;</code></td>
+            <td>Shown when JavaScript is off</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#noscript">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>&lt;template&gt;</code></td>
+            <td>HTML that does nothing until a script copies it</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#template">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>preload</code>, <code>preconnect</code>, <code>prefetch</code></td>
+            <td>Now, get ready, or for the next page. Measure first</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#tell-the-browser-what-comes-next">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>fetchpriority</code></td>
+            <td><code>high</code> for the main image, at most one or two files</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#say-what-is-important">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td>What delays the page</td>
+            <td>Stylesheets, and scripts without <code>defer</code> or <code>async</code></td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#what-delays-the-page">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>integrity</code></td>
+            <td>Refuses a file from another website if it was changed</td>
+            <td><a href="14-Scripts-and-HTML-Resources/index.html#check-a-file-from-another-website">Lesson 14</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="accessibility">Accessibility</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Accessible name</td>
+            <td>From the label, the text or <code>alt</code>. <code>aria-label</code> comes last</td>
+            <td><a href="15-Accessibility/index.html#names-focus-order-and-native-elements">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>ARIA</td>
+            <td>Adds meaning, never behaviour. Use native HTML first</td>
+            <td><a href="15-Accessibility/index.html#aria-basics">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Landmarks</td>
+            <td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code> help people jump</td>
+            <td><a href="15-Accessibility/index.html#html-landmarks">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Heading order</td>
+            <td>Do not skip a level without a reason</td>
+            <td><a href="15-Accessibility/index.html#heading-structure">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Link or button</td>
+            <td>A link goes somewhere, a button does something</td>
+            <td><a href="15-Accessibility/index.html#accessible-links-and-buttons">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Keyboard use</td>
+            <td>Everything must work with Tab, Enter, Space and Escape</td>
+            <td><a href="15-Accessibility/index.html#keyboard-accessibility">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Contrast</td>
+            <td>4.5 to 1 for text, 3 to 1 for large text. Never colour alone</td>
+            <td><a href="15-Accessibility/index.html#accessibility-and-colour">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>WCAG levels</td>
+            <td>A, AA and AAA</td>
+            <td><a href="15-Accessibility/index.html#accessibility-and-wcag">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Accessibility testing</td>
+            <td>Tools find some problems. Test with the keyboard too</td>
+            <td><a href="15-Accessibility/index.html#accessibility-testing">Lesson 15</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="which-element">Which element do I need?</h2>
+            <div class="scroll">
+            <table class="tools">
+            <thead>
+            <tr>
+            <th scope="col">I want to</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Go to another page or section</td>
+            <td><a href="04-Links-and-Navigation/index.html"><code>&lt;a&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Do something on this page</td>
+            <td><a href="09-Forms/index.html#buttons"><code>&lt;button&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Group content under a heading</td>
+            <td><a href="05-Semantic-HTML/index.html#the-section-element"><code>&lt;section&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Show content that makes sense alone</td>
+            <td><a href="05-Semantic-HTML/index.html#the-article-element"><code>&lt;article&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Group things only for styling</td>
+            <td><a href="03-Text-Elements/index.html#generic-text-containers-span-and-div"><code>&lt;div&gt;</code> or <code>&lt;span&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Hide and show an answer</td>
+            <td><a href="05-Semantic-HTML/index.html#the-details-and-summary-elements"><code>&lt;details&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Open a modal window</td>
+            <td><a href="05-Semantic-HTML/index.html#dialogs-and-popovers"><code>&lt;dialog&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Open a small panel, such as a menu or help text</td>
+            <td><a href="05-Semantic-HTML/index.html#dialogs-and-popovers"><code>popover</code></a></td>
+            </tr>
+            <tr>
+            <td>Compare values in rows and columns</td>
+            <td><a href="08-Tables/index.html"><code>&lt;table&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>List terms with their meanings</td>
+            <td><a href="07-Lists/index.html#description-lists"><code>&lt;dl&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Let people choose one of a few options</td>
+            <td><a href="09-Forms/index.html#radio-buttons">Radio buttons</a></td>
+            </tr>
+            <tr>
+            <td>Let people choose one of many options</td>
+            <td><a href="09-Forms/index.html#select-dropdown"><code>&lt;select&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Suggest answers but allow others</td>
+            <td><a href="09-Forms/index.html#more-form-elements"><code>&lt;datalist&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Show a different picture on small screens</td>
+            <td><a href="06-Images-and-Media/index.html#responsive-images"><code>&lt;picture&gt;</code></a></td>
+            </tr>
+            <tr>
+            <td>Show a video or map from another website</td>
+            <td><a href="13-Embedded-Content-and-SVG/index.html#the-iframe-element"><code>&lt;iframe&gt;</code></a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="test-yourself">Test yourself</h2>
+            <p>These questions are harder than the ones in the lessons. Answer first, then open.</p>
+            <details class="quiz">
+                <summary>A button has <code>disabled="false"</code>. Can people press it?</summary>
+                <p>No. A boolean attribute is on whenever it is present. Remove it to enable the button.</p>
+            </details>
+            <details class="quiz">
+                <summary>A text field has an <code>id</code> and a label, but its value never reaches the server. Why?</summary>
+                <p>It has no <code>name</code>. Only controls with a <code>name</code> are sent.</p>
+            </details>
+            <details class="quiz">
+                <summary>A checkbox is not ticked. What does the form send for it?</summary>
+                <p>Nothing. The server cannot tell it from a checkbox that never existed.</p>
+            </details>
+            <details class="quiz">
+                <summary>One field is <code>readonly</code> and another is <code>disabled</code>. Which one is sent?</summary>
+                <p>The <code>readonly</code> one.</p>
+            </details>
+            <details class="quiz">
+                <summary>A button inside a form should only open a help text, but it sends the form. Why?</summary>
+                <p>The default type is <code>submit</code>. Write <code>type="button"</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>An upload form sends only the name of the file. What is missing?</summary>
+                <p><code>enctype="multipart/form-data"</code>, together with <code>method="post"</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Every field has <code>required</code> and a <code>pattern</code>. Must the server still check the data?</summary>
+                <p>Yes. Anyone can edit the page or send a request without it.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>alt=""</code> and no <code>alt</code>?</summary>
+                <p>An empty <code>alt</code> marks the image as decoration, so screen readers skip it. Without <code>alt</code>, they may read the file name.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can <code>loading="lazy"</code> make a page feel slower?</summary>
+                <p>On the main image, it makes the browser start the download later.</p>
+            </details>
+            <details class="quiz">
+                <summary>When do you need <code>&lt;picture&gt;</code> and not only <code>srcset</code>?</summary>
+                <p>When small screens need a different crop, or when you offer several formats.</p>
+            </details>
+            <details class="quiz">
+                <summary>Two scripts must run in order after the HTML is read. <code>defer</code> or <code>async</code>?</summary>
+                <p><code>defer</code>. Scripts with <code>async</code> run as soon as they arrive, in any order.</p>
+            </details>
+            <details class="quiz">
+                <summary>A <code>&lt;div&gt;</code> has <code>role="button"</code>. What does it still not do?</summary>
+                <p>It cannot be reached with Tab, and Enter and Space do nothing. Use <code>&lt;button&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is a postal code not <code>type="number"</code>?</summary>
+                <p>It is a code, not an amount. A number field can remove zeros at the start.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is <code>&lt;section&gt;</code> a good container for a coloured background?</summary>
+                <p>No. Use <code>&lt;div&gt;</code>. A section is for a topic, usually with a heading.</p>
+            </details>
+            <details class="quiz">
+                <summary>You add a canonical link. Do visitors move to that address?</summary>
+                <p>No. It is only a suggestion to search engines.</p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>
