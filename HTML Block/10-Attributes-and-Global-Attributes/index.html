@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure elements, and learn the attributes that work everywhere.">
+    <title>Attributes and Global Attributes | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html" aria-current="page">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../09-Forms/index.html">← Previous: Forms</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../11-Entities-and-Symbols/index.html">Next: Entities and Symbols →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 10 of 16 · Intermediate</p>
+        <h1>Attributes and Global Attributes</h1>
+        <p class="lead">Configure elements, and learn the attributes that work everywhere.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-are-html-attributes">What Are HTML Attributes?</a></li>
+                <li><a href="#types-of-html-attributes">Types of HTML Attributes</a></li>
+                <li><a href="#the-id-attribute">The id Attribute</a></li>
+                <li><a href="#the-class-attribute">The class Attribute</a></li>
+                <li><a href="#the-title-attribute">The title Attribute</a></li>
+                <li><a href="#the-style-attribute">The style Attribute</a></li>
+                <li><a href="#the-hidden-attribute">The hidden Attribute</a></li>
+                <li><a href="#boolean-attributes">Boolean Attributes</a></li>
+                <li><a href="#the-data-attributes">The data-* Attributes</a></li>
+                <li><a href="#other-important-global-attributes">Other Important Global Attributes</a></li>
+                <li><a href="#combining-multiple-attributes">Combining Multiple Attributes</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Distinguish global and element-specific attributes.</li>
+        <li>Use id, class, title, hidden, and data attributes appropriately.</li>
+        <li>Recognize boolean attributes and avoid invalid or redundant values.</li>
+        </ul>
+        <p class="note">Some snippets show a few lines of CSS or JavaScript, because those languages use attributes to find elements. You only need to understand the HTML part for now.</p>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;p title="Extra information"&gt;Hover over me.&lt;/p&gt;
+&lt;p contenteditable="true"&gt;Click here and edit this text.&lt;/p&gt;
+&lt;button disabled&gt;You cannot press me&lt;/button&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="140" srcdoc="&lt;p title=&quot;Extra information&quot;&gt;Hover over me.&lt;/p&gt;&#10;&lt;p contenteditable=&quot;true&quot;&gt;Click here and edit this text.&lt;/p&gt;&#10;&lt;button disabled&gt;You cannot press me&lt;/button&gt;"></iframe>
+            <p><strong>Try it:</strong> Remove <code>disabled</code> from the button. Then try <code>disabled="false"</code>. Is the result what you expected? Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>HTML elements define the structure and meaning of webpage content.</p>
+            <p>Attributes provide additional information about HTML elements and can configure their behavior.</p>
+            <p>For example:</p>
+            <pre><code>&lt;a href=&quot;https://example.com&quot;&gt;Visit Website&lt;/a&gt;</code></pre>
+            <p>Here:</p>
+            <ul>
+            <li><code>&lt;a&gt;</code> is the HTML element.</li>
+            <li><code>href</code> is an attribute.</li>
+            <li><code>"https://example.com"</code> is the attribute value.</li>
+            <li><code>Visit Website</code> is the visible content.</li>
+            </ul>
+            <p>Attributes are generally written inside the opening tag.</p>
+        </section>
+
+        <section>
+            <h2 id="what-are-html-attributes">What Are HTML Attributes?</h2>
+            <p>An HTML attribute provides additional information about an element.</p>
+            <h3>General syntax</h3>
+            <pre><code>&lt;element attribute=&quot;value&quot;&gt;Content&lt;/element&gt;</code></pre>
+            <p>Example:</p>
+            <pre><code>&lt;img src=&quot;profile.jpg&quot; alt=&quot;Profile photograph&quot;&gt;</code></pre>
+            <p>In this example:</p>
+            <ul>
+            <li><code>img</code> defines an image element.</li>
+            <li><code>src</code> specifies the image resource.</li>
+            <li><code>alt</code> provides alternative text.</li>
+            </ul>
+            <h3>Attribute naming</h3>
+            <p>Attribute names are generally written in lowercase in HTML.</p>
+            <p>HTML attribute names are case-insensitive, but lowercase is the recommended convention.</p>
+            <h3>Attribute values</h3>
+            <p>Most attributes use quoted values:</p>
+            <pre><code>&lt;input type=&quot;text&quot; placeholder=&quot;Enter your name&quot;&gt;</code></pre>
+            <p>Double quotes are the common convention.</p>
+            <p>Single quotes are also valid:</p>
+            <pre><code>&lt;input type='text' placeholder='Enter your name'&gt;</code></pre>
+            <p>Avoid omitting quotes, especially when values contain spaces or special characters.</p>
+        </section>
+
+        <section>
+            <h2 id="types-of-html-attributes">Types of HTML Attributes</h2>
+            <p>Attributes can be understood in two broad groups:</p>
+            <h3>A. Global Attributes</h3>
+            <p>Global attributes can be used on all HTML elements, although individual attributes may only have meaningful effects on certain elements.</p>
+            <p>Examples:</p>
+            <ul>
+            <li><code>id</code></li>
+            <li><code>class</code></li>
+            <li><code>title</code></li>
+            <li><code>style</code></li>
+            <li><code>hidden</code></li>
+            <li><code>lang</code></li>
+            <li><code>dir</code></li>
+            <li><code>data-*</code></li>
+            <li><code>contenteditable</code></li>
+            <li><code>draggable</code></li>
+            <li><code>tabindex</code></li>
+            </ul>
+            <h3>B. Element-Specific Attributes</h3>
+            <p>These attributes apply to particular elements.</p>
+            <p>Examples:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>a</code></td>
+            <td><code>href</code></td>
+            <td>Destination URL</td>
+            </tr>
+            <tr>
+            <td><code>img</code></td>
+            <td><code>src</code></td>
+            <td>Image resource</td>
+            </tr>
+            <tr>
+            <td><code>img</code></td>
+            <td><code>alt</code></td>
+            <td>Alternative text</td>
+            </tr>
+            <tr>
+            <td><code>input</code></td>
+            <td><code>type</code></td>
+            <td>Input type</td>
+            </tr>
+            <tr>
+            <td><code>input</code></td>
+            <td><code>placeholder</code></td>
+            <td>Placeholder text</td>
+            </tr>
+            <tr>
+            <td><code>input</code></td>
+            <td><code>required</code></td>
+            <td>Makes a control required</td>
+            </tr>
+            <tr>
+            <td><code>form</code></td>
+            <td><code>action</code></td>
+            <td>Form submission destination</td>
+            </tr>
+            <tr>
+            <td><code>form</code></td>
+            <td><code>method</code></td>
+            <td>Submission method</td>
+            </tr>
+            <tr>
+            <td><code>video</code></td>
+            <td><code>controls</code></td>
+            <td>Displays media controls</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Global attributes are not the same as element-specific attributes.</p>
+        </section>
+
+        <section>
+            <h2 id="the-id-attribute">The id Attribute</h2>
+            <p>The <code>id</code> attribute gives an element a unique identifier within its document.</p>
+            <p>Example:</p>
+            <pre><code>&lt;h1 id=&quot;main-heading&quot;&gt;Welcome&lt;/h1&gt;</code></pre>
+            <p>The identifier can be used for:</p>
+            <ul>
+            <li>CSS styling.</li>
+            <li>JavaScript element selection.</li>
+            <li>Linking to a particular section of a page.</li>
+            <li>Associating form labels with controls.</li>
+            </ul>
+            <p>CSS example:</p>
+            <pre><code>#main-heading {
+    color: blue;
+}</code></pre>
+            <p>JavaScript example:</p>
+            <pre><code>const heading = document.getElementById(&quot;main-heading&quot;);</code></pre>
+            <h3>Important rules</h3>
+            <ul>
+            <li>An ID should be unique within the document.</li>
+            <li>Avoid assigning the same ID to multiple elements.</li>
+            <li>Choose meaningful IDs.</li>
+            <li>IDs are case-sensitive when used as identifiers.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-class-attribute">The class Attribute</h2>
+            <p>The <code>class</code> attribute assigns one or more class names to an element.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p class=&quot;highlight&quot;&gt;Important information&lt;/p&gt;</code></pre>
+            <p>Multiple classes can be assigned to one element:</p>
+            <pre><code>&lt;p class=&quot;highlight important&quot;&gt;Read this carefully.&lt;/p&gt;</code></pre>
+            <p>The classes can be selected independently in CSS:</p>
+            <pre><code>.highlight {
+    background-color: yellow;
+}
+
+.important {
+    font-weight: bold;
+}</code></pre>
+            <h3>ID vs Class</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">id</th>
+            <th scope="col">class</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Main purpose</td>
+            <td>Unique identification</td>
+            <td>Grouping elements</td>
+            </tr>
+            <tr>
+            <td>Reuse</td>
+            <td>Intended to be unique per document</td>
+            <td>Can be reused</td>
+            </tr>
+            <tr>
+            <td>CSS selector</td>
+            <td><code>#name</code></td>
+            <td><code>.name</code></td>
+            </tr>
+            <tr>
+            <td>Multiple values</td>
+            <td>One ID value</td>
+            <td>Multiple class tokens</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Use IDs for unique elements and classes for reusable styling or grouping.</p>
+        </section>
+
+        <section>
+            <h2 id="the-title-attribute">The title Attribute</h2>
+            <p>The <code>title</code> attribute provides advisory information about an element.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p title=&quot;Additional information&quot;&gt;
+    Move your pointer over this text.
+&lt;/p&gt;</code></pre>
+            <p>Browsers may display the title as a tooltip when the pointer hovers over an element.</p>
+            <p>Important:</p>
+            <ul>
+            <li>Do not use <code>title</code> as the only way to provide essential information.</li>
+            <li>Touch devices may not expose hover tooltips.</li>
+            <li>Screen reader support and behavior vary.</li>
+            <li>Use visible text for important instructions.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-style-attribute">The style Attribute</h2>
+            <p>The <code>style</code> attribute applies inline CSS to an element.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p style=&quot;color: red; font-size: 20px;&quot;&gt;
+    Styled paragraph
+&lt;/p&gt;</code></pre>
+            <p>The value contains CSS declarations.</p>
+            <p>Multiple declarations are separated by semicolons.</p>
+            <h3>Inline CSS vs External CSS</h3>
+            <p>Inline CSS:</p>
+            <pre><code>&lt;p style=&quot;color: blue;&quot;&gt;Hello&lt;/p&gt;</code></pre>
+            <p>External CSS:</p>
+            <pre><code>&lt;p class=&quot;message&quot;&gt;Hello&lt;/p&gt;</code></pre>
+            <pre><code>.message {
+    color: blue;
+}</code></pre>
+            <p>External CSS is generally preferable for maintainability, reuse, and separation of concerns.</p>
+            <p>Inline CSS is useful for limited cases, but avoid scattering large amounts of styling throughout HTML.</p>
+        </section>
+
+        <section>
+            <h2 id="the-hidden-attribute">The hidden Attribute</h2>
+            <p>The <code>hidden</code> attribute indicates that an element is not currently relevant and should not be rendered as visible content.</p>
+            <p>Example:</p>
+            <pre><code>&lt;p hidden&gt;This content is hidden.&lt;/p&gt;</code></pre>
+            <p>To display the element again, remove the attribute:</p>
+            <pre><code>&lt;p&gt;This content is visible.&lt;/p&gt;</code></pre>
+            <p><code>hidden</code> is a global attribute.</p>
+            <p>It is different from merely changing text color to match the background.</p>
+            <p>It should not be used to hide content that must remain available to users.</p>
+        </section>
+
+        <section>
+            <h2 id="boolean-attributes">Boolean Attributes</h2>
+            <p>Boolean attributes represent true or false states.</p>
+            <p>When a boolean attribute is present, it generally represents true.</p>
+            <p>When it is absent, it represents false.</p>
+            <p>Examples:</p>
+            <pre><code>&lt;input type=&quot;text&quot; required&gt;
+
+&lt;button disabled&gt;Submit&lt;/button&gt;
+
+&lt;input type=&quot;checkbox&quot; checked&gt;</code></pre>
+            <p>Important:</p>
+            <pre><code>&lt;button disabled=&quot;false&quot;&gt;Submit&lt;/button&gt;</code></pre>
+            <p>This button is still disabled because the <code>disabled</code> attribute is present.</p>
+            <p>Writing the string <code>"false"</code> does not turn a boolean attribute off.</p>
+            <p>To make the button enabled, remove the attribute:</p>
+            <pre><code>&lt;button&gt;Submit&lt;/button&gt;</code></pre>
+            <h3>Common boolean attributes</h3>
+            <ul>
+            <li><code>disabled</code></li>
+            <li><code>checked</code></li>
+            <li><code>required</code></li>
+            <li><code>readonly</code></li>
+            <li><code>multiple</code></li>
+            <li><code>autofocus</code></li>
+            <li><code>selected</code></li>
+            <li><code>hidden</code></li>
+            </ul>
+            <p>Note that some attributes, such as <code>hidden</code>, have their own specific behavior even though their presence/absence follows boolean semantics.</p>
+        </section>
+
+        <section>
+            <h2 id="the-data-attributes">The data-* Attributes</h2>
+            <p>Custom data attributes allow developers to attach application-specific information to HTML elements.</p>
+            <p>They use the <code>data-</code> prefix.</p>
+            <p>Example:</p>
+            <pre><code>&lt;article
+    data-product-id=&quot;101&quot;
+    data-category=&quot;electronics&quot;&gt;
+
+    Product information
+
+&lt;/article&gt;</code></pre>
+            <p>These attributes can be accessed using JavaScript.</p>
+            <pre><code>const product = document.querySelector(&quot;article&quot;);
+
+console.log(product.dataset.productId);
+console.log(product.dataset.category);</code></pre>
+            <p>The browser exposes <code>data-product-id</code> as <code>dataset.productId</code>.</p>
+            <h3>Important</h3>
+            <ul>
+            <li>Custom data attributes should begin with <code>data-</code>.</li>
+            <li>They are intended for information associated with an element.</li>
+            <li>They are not a replacement for semantic HTML.</li>
+            <li>Do not store secrets or sensitive information in them.</li>
+            <li>Their values are strings when accessed through <code>dataset</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="other-important-global-attributes">Other Important Global Attributes</h2>
+            <h3>lang</h3>
+            <p>Specifies the language of an element's content.</p>
+            <pre><code>&lt;p lang=&quot;en&quot;&gt;Hello&lt;/p&gt;
+
+&lt;p lang=&quot;fr&quot;&gt;Bonjour&lt;/p&gt;</code></pre>
+            <p>The document's primary language should generally be specified on the root element:</p>
+            <pre><code>&lt;html lang=&quot;en&quot;&gt;</code></pre>
+            <h3>dir</h3>
+            <p>Specifies text direction.</p>
+            <pre><code>&lt;p dir=&quot;ltr&quot;&gt;Left-to-right text&lt;/p&gt;
+
+&lt;p dir=&quot;rtl&quot;&gt;Right-to-left text&lt;/p&gt;
+
+&lt;p dir=&quot;auto&quot;&gt;Automatically determined direction&lt;/p&gt;</code></pre>
+            <p>Common values:</p>
+            <ul>
+            <li><code>ltr</code></li>
+            <li><code>rtl</code></li>
+            <li><code>auto</code></li>
+            </ul>
+            <h3>contenteditable</h3>
+            <p>Specifies whether the element's content can be edited by the user.</p>
+            <pre><code>&lt;p contenteditable=&quot;true&quot;&gt;
+    You can edit this paragraph.
+&lt;/p&gt;</code></pre>
+            <p>This makes content editable in the browser, but it does not automatically save changes to a server or database.</p>
+            <h3>draggable</h3>
+            <p>Specifies whether an element can be dragged.</p>
+            <pre><code>&lt;p draggable=&quot;true&quot;&gt;Drag this text&lt;/p&gt;</code></pre>
+            <p>The attribute alone does not implement a complete drag-and-drop application. JavaScript drag-and-drop event handling is needed for custom behavior.</p>
+            <h3>tabindex</h3>
+            <p>Controls whether an element can receive keyboard focus and its sequential focus order.</p>
+            <pre><code>&lt;div tabindex=&quot;0&quot;&gt;This box can now receive focus&lt;/div&gt;</code></pre>
+            <p>Important values:</p>
+            <ul>
+            <li><code>tabindex="0"</code> — participates in normal sequential keyboard navigation.</li>
+            <li><code>tabindex="-1"</code> — can receive programmatic focus but is not included in normal sequential navigation.</li>
+            <li>Positive values — create an explicit focus order and are generally discouraged.</li>
+            </ul>
+            <p>Prefer native interactive elements such as buttons and links instead of making ordinary elements interactive with tabindex alone.</p>
+            <h3>translate</h3>
+            <p>Indicates whether an element's content should be translated.</p>
+            <pre><code>&lt;p translate=&quot;no&quot;&gt;OpenAI&lt;/p&gt;</code></pre>
+            <h3>spellcheck</h3>
+            <p>Specifies whether spelling and grammar checking should be enabled for editable text.</p>
+            <pre><code>&lt;textarea spellcheck=&quot;true&quot;&gt;&lt;/textarea&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="combining-multiple-attributes">Combining Multiple Attributes</h2>
+            <p>An HTML element can contain several attributes.</p>
+            <p>Example:</p>
+            <pre><code>&lt;input
+    type=&quot;text&quot;
+    id=&quot;username&quot;
+    class=&quot;form-control&quot;
+    placeholder=&quot;Enter username&quot;
+    required
+    autocomplete=&quot;username&quot;&gt;</code></pre>
+            <p>Each attribute serves a different purpose:</p>
+            <ul>
+            <li><code>type</code> defines the input type.</li>
+            <li><code>id</code> identifies the control.</li>
+            <li><code>class</code> associates reusable styling.</li>
+            <li><code>placeholder</code> provides a hint.</li>
+            <li><code>required</code> makes it mandatory.</li>
+            <li><code>autocomplete</code> provides an autocomplete hint to the browser.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-basic-attributes.html">Basic HTML Attributes</a></li>
+                <li><a href="examples/02-id-and-class.html">ID and Class Attributes</a></li>
+                <li><a href="examples/03-title-and-style.html">Title and Style Attributes</a></li>
+                <li><a href="examples/04-boolean-attributes.html">Boolean Attributes</a></li>
+                <li><a href="examples/05-data-attributes.html">Data Attributes</a></li>
+                <li><a href="examples/06-global-attributes.html">Global Attributes</a></li>
+                <li><a href="examples/07-tabindex-and-accessibility.html">Tabindex and Accessibility</a></li>
+                <li><a href="examples/08-practical-attributes.html">Practical HTML Attributes</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Reusing the same ID</h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;p id=&quot;message&quot;&gt;First&lt;/p&gt;
+&lt;p id=&quot;message&quot;&gt;Second&lt;/p&gt;</code></pre>
+            <p>Better:</p>
+            <pre><code>&lt;p class=&quot;message&quot;&gt;First&lt;/p&gt;
+&lt;p class=&quot;message&quot;&gt;Second&lt;/p&gt;</code></pre>
+            <h3>Mistake 2: Misunderstanding boolean attributes</h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;input required=&quot;false&quot;&gt;</code></pre>
+            <p>The input is still required.</p>
+            <p>Correct:</p>
+            <pre><code>&lt;input&gt;</code></pre>
+            <h3>Mistake 3: Forgetting quotation marks</h3>
+            <p>Avoid:</p>
+            <pre><code>&lt;input placeholder=Enter your name&gt;</code></pre>
+            <p>Prefer:</p>
+            <pre><code>&lt;input placeholder=&quot;Enter your name&quot;&gt;</code></pre>
+            <h3>Mistake 4: Using too many inline styles</h3>
+            <p>Avoid repeating large inline styles throughout the document.</p>
+            <p>Use reusable CSS classes.</p>
+            <h3>Mistake 5: Using tabindex as a shortcut for accessibility</h3>
+            <p>Adding tabindex does not automatically make an element behave like a button or link.</p>
+            <p>Use the correct native element.</p>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <ol>
+            <li>Use meaningful IDs.</li>
+            <li>Use classes for reusable styles.</li>
+            <li>Prefer external CSS for maintainable styling.</li>
+            <li>Use boolean attributes correctly.</li>
+            <li>Provide meaningful alternative text for images.</li>
+            <li>Use labels with form controls.</li>
+            <li>Use data attributes for appropriate custom data.</li>
+            <li>Do not store secrets in HTML attributes.</li>
+            <li>Avoid unnecessary positive tabindex values.</li>
+            <li>Use native HTML elements before creating custom interactive behavior.</li>
+            <li>Set the document language.</li>
+            <li>Avoid using title as the only source of important instructions.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Beginner</h3>
+            <ol>
+            <li>Create a paragraph with an ID.</li>
+            <li>Assign the same class to three paragraphs.</li>
+            <li>Add a title attribute to an element.</li>
+            <li>Add inline CSS using style.</li>
+            <li>Hide an element using hidden.</li>
+            </ol>
+            <h3>Intermediate</h3>
+            <ol start="6">
+            <li>Create a form with required and disabled controls.</li>
+            <li>Use multiple classes on the same element.</li>
+            <li>Create elements with custom data attributes.</li>
+            <li>Use lang and dir on different elements.</li>
+            <li>Create an editable paragraph with contenteditable.</li>
+            </ol>
+            <h3>Advanced</h3>
+            <ol start="11">
+            <li>Create an accessible profile card using ID and class.</li>
+            <li>Build a form that demonstrates boolean attributes.</li>
+            <li>Create a product list with data-product-id attributes.</li>
+            <li>Create a keyboard-friendly page using native controls and appropriate tabindex values.</li>
+            <li>Inspect the attributes of elements using browser developer tools.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is an HTML attribute?</summary>
+                <p>Extra information about an element, written as a name and usually a value.</p>
+            </details>
+            <details class="quiz">
+                <summary>Where are attributes normally written?</summary>
+                <p>Inside the opening tag.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between global and element-specific attributes?</summary>
+                <p>Global attributes work on every element. Element-specific ones, such as <code>href</code>, work only on certain elements.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should IDs be unique?</summary>
+                <p>Links, labels, CSS and scripts use an ID to find exactly one element.</p>
+            </details>
+            <details class="quiz">
+                <summary>Can an element have multiple classes?</summary>
+                <p>Yes. Separate the names with spaces.</p>
+            </details>
+            <details class="quiz">
+                <summary>What happens when a boolean attribute is present?</summary>
+                <p>It is on, whatever its value.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does disabled="false" still disable a button?</summary>
+                <p>Only its presence counts. Remove the attribute to turn it off.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of data-*?</summary>
+                <p>It stores your own extra data on an element.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does contenteditable do?</summary>
+                <p>It lets the visitor edit the element's text in the browser. Nothing is saved.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between tabindex="0" and tabindex="-1"?</summary>
+                <p><code>0</code> puts an element in the normal Tab order. <code>-1</code> lets a script focus it but skips it when tabbing.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is external CSS usually preferable to extensive inline styling?</summary>
+                <p>One rule can be reused everywhere and changed in one place.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should important instructions not rely only on title tooltips?</summary>
+                <p>Touch and keyboard users may never see them.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <ul>
+            <li>Attributes provide additional information and configuration for HTML elements.</li>
+            <li>Attributes are normally written in opening tags.</li>
+            <li>Global attributes can be used across HTML elements, subject to their semantics.</li>
+            <li>Element-specific attributes apply to particular elements.</li>
+            <li>ID identifies a unique element.</li>
+            <li>Class groups elements.</li>
+            <li>Title provides advisory information.</li>
+            <li>Style applies inline CSS.</li>
+            <li>Hidden controls whether content is rendered as visible.</li>
+            <li>Boolean attributes are true when present and false when absent.</li>
+            <li>Data attributes store custom element-associated information.</li>
+            <li>Lang and dir provide language and direction information.</li>
+            <li>Contenteditable enables browser-side editing.</li>
+            <li>Draggable indicates whether an element can be dragged.</li>
+            <li>Tabindex influences keyboard focus behavior.</li>
+            </ul>
+            <p><strong>Understanding attributes is essential because they connect HTML structure with styling, accessibility, browser behavior, and JavaScript.</strong></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../09-Forms/index.html">← Previous: Forms</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../11-Entities-and-Symbols/index.html">Next: Entities and Symbols →</a>
+        </nav>
+    </footer>
+</body>
+</html>
