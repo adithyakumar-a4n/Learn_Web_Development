@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Group items with bulleted, numbered and description lists.">
+    <title>Lists | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html" aria-current="page">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../06-Images-and-Media/index.html">← Previous: Images and Media</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../08-Tables/index.html">Next: Tables →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 7 of 16 · Beginner</p>
+        <h1>Lists</h1>
+        <p class="lead">Group items with bulleted, numbered and description lists.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#unordered-lists">Unordered Lists</a></li>
+                <li><a href="#ordered-lists">Ordered Lists</a></li>
+                <li><a href="#ordered-list-attributes">Ordered List Attributes</a></li>
+                <li><a href="#description-lists">Description Lists</a></li>
+                <li><a href="#nested-lists">Nested Lists</a></li>
+                <li><a href="#lists-and-website-navigation">Lists and Website Navigation</a></li>
+                <li><a href="#html-lists-and-accessibility">HTML Lists and Accessibility</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Choose ordered, unordered, and description lists based on meaning.</li>
+        <li>Create correctly nested lists.</li>
+        <li>Use list semantics instead of visual characters to represent collections.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Bread&lt;/li&gt;
+    &lt;li&gt;Milk&lt;/li&gt;
+    &lt;li&gt;Eggs&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="110" srcdoc="&lt;ul&gt;&#10;    &lt;li&gt;Bread&lt;/li&gt;&#10;    &lt;li&gt;Milk&lt;/li&gt;&#10;    &lt;li&gt;Eggs&lt;/li&gt;&#10;&lt;/ul&gt;"></iframe>
+            <p><strong>Try it:</strong> Change <code>&lt;ul&gt;</code> to <code>&lt;ol&gt;</code> (both tags) and see the bullets become numbers. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>HTML Lists are used to group related information into a structured collection.</p>
+            <p>Instead of writing several related items as separate paragraphs, we can organize them into a list.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>A list of programming languages.</li>
+            <li>Steps required to install software.</li>
+            <li>A list of subjects in a semester.</li>
+            <li>Navigation links on a website.</li>
+            <li>Terms and their definitions.</li>
+            </ul>
+            <p>HTML provides three main types of lists:</p>
+            <ol>
+            <li>Unordered Lists (<code>&lt;ul&gt;</code>)</li>
+            <li>Ordered Lists (<code>&lt;ol&gt;</code>)</li>
+            <li>Description Lists (<code>&lt;dl&gt;</code>)</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="unordered-lists">Unordered Lists</h2>
+            <p>An unordered list represents a collection of items where the order does not matter.</p>
+            <p>It is created using the <code>&lt;ul&gt;</code> element.</p>
+            <p>Each individual item is placed inside an <code>&lt;li&gt;</code> element.</p>
+            <h3>Syntax</h3>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <h3>Explanation</h3>
+            <ul>
+            <li><code>&lt;ul&gt;</code> creates the unordered list.</li>
+            <li><code>&lt;li&gt;</code> represents an individual list item.</li>
+            <li>Browsers normally display unordered lists using bullets.</li>
+            <li>The order of items does not communicate a sequence.</li>
+            </ul>
+            <h3>Output</h3>
+            <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            </ul>
+            <h3>When to use</h3>
+            <p>Use unordered lists when:</p>
+            <ul>
+            <li>Listing features.</li>
+            <li>Displaying available options.</li>
+            <li>Showing technologies used in a project.</li>
+            <li>Listing ingredients.</li>
+            <li>Displaying categories.</li>
+            </ul>
+            <h3>Important</h3>
+            <p>Do not use an unordered list when the sequence or ranking of items matters.</p>
+        </section>
+
+        <section>
+            <h2 id="ordered-lists">Ordered Lists</h2>
+            <p>An ordered list represents items in a meaningful sequence.</p>
+            <p>It is created using the <code>&lt;ol&gt;</code> element.</p>
+            <p>Each item is placed inside an <code>&lt;li&gt;</code> element.</p>
+            <h3>Syntax</h3>
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;Open VS Code.&lt;/li&gt;
+    &lt;li&gt;Create an HTML file.&lt;/li&gt;
+    &lt;li&gt;Write HTML code.&lt;/li&gt;
+    &lt;li&gt;Open the file in a browser.&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <h3>Explanation</h3>
+            <ul>
+            <li><code>&lt;ol&gt;</code> creates the ordered list.</li>
+            <li><code>&lt;li&gt;</code> represents each step.</li>
+            <li>Browsers normally display numbers automatically.</li>
+            <li>The sequence communicates the order in which actions should occur.</li>
+            </ul>
+            <h3>When to use</h3>
+            <p>Use ordered lists for:</p>
+            <ul>
+            <li>Instructions.</li>
+            <li>Tutorials.</li>
+            <li>Rankings.</li>
+            <li>Procedures.</li>
+            <li>Sequential workflows.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="ordered-list-attributes">Ordered List Attributes</h2>
+            <p>The <code>&lt;ol&gt;</code> element supports several useful attributes.</p>
+            <h3>type</h3>
+            <p>The <code>type</code> attribute controls the numbering style.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Numbering style</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>1</code></td>
+            <td>1, 2, 3, 4</td>
+            </tr>
+            <tr>
+            <td><code>A</code></td>
+            <td>A, B, C, D</td>
+            </tr>
+            <tr>
+            <td><code>a</code></td>
+            <td>a, b, c, d</td>
+            </tr>
+            <tr>
+            <td><code>I</code></td>
+            <td>I, II, III, IV</td>
+            </tr>
+            <tr>
+            <td><code>i</code></td>
+            <td>i, ii, iii, iv</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>&lt;ol type=&quot;A&quot;&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <h3>start</h3>
+            <p>The <code>start</code> attribute specifies the starting number.</p>
+            <pre><code>&lt;ol start=&quot;5&quot;&gt;
+    &lt;li&gt;Fifth item&lt;/li&gt;
+    &lt;li&gt;Sixth item&lt;/li&gt;
+    &lt;li&gt;Seventh item&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p>The displayed numbering begins at 5.</p>
+            <p>Even when <code>type="A"</code> or another numbering style is used, <code>start</code> accepts an integer.</p>
+            <h3>reversed</h3>
+            <p>The <code>reversed</code> attribute makes the list count backwards.</p>
+            <pre><code>&lt;ol reversed&gt;
+    &lt;li&gt;Third&lt;/li&gt;
+    &lt;li&gt;Second&lt;/li&gt;
+    &lt;li&gt;First&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p>The browser automatically counts down.</p>
+            <h3>value on li</h3>
+            <p>The <code>value</code> attribute on an <code>&lt;li&gt;</code> changes that item's ordinal value in an ordered list.</p>
+            <pre><code>&lt;ol&gt;
+    &lt;li&gt;First&lt;/li&gt;
+    &lt;li value=&quot;5&quot;&gt;Fifth&lt;/li&gt;
+    &lt;li&gt;Sixth&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            <p>The next item continues from the changed value.</p>
+            <p>This attribute is relevant to ordered lists.</p>
+        </section>
+
+        <section>
+            <h2 id="description-lists">Description Lists</h2>
+            <p>A description list is used to display terms and their corresponding descriptions.</p>
+            <p>It is created using three elements:</p>
+            <ul>
+            <li><code>&lt;dl&gt;</code> — Description list container.</li>
+            <li><code>&lt;dt&gt;</code> — Description term.</li>
+            <li><code>&lt;dd&gt;</code> — Description or details of the term.</li>
+            </ul>
+            <h3>Syntax</h3>
+            <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HTML defines the structure of web pages.&lt;/dd&gt;
+
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;CSS controls the presentation of web pages.&lt;/dd&gt;
+
+    &lt;dt&gt;JavaScript&lt;/dt&gt;
+    &lt;dd&gt;JavaScript adds behaviour and interactivity.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            <h3>Explanation</h3>
+            <p><code>&lt;dl&gt;</code> contains the complete description list.</p>
+            <p><code>&lt;dt&gt;</code> identifies a term or name.</p>
+            <p><code>&lt;dd&gt;</code> provides the associated description or details.</p>
+            <h3>When to use</h3>
+            <p>Description lists are useful for:</p>
+            <ul>
+            <li>Glossaries.</li>
+            <li>Technical definitions.</li>
+            <li>Metadata.</li>
+            <li>Frequently asked questions with terms and explanations.</li>
+            <li>Product specifications.</li>
+            </ul>
+            <p>A description list is not simply another way to create bullets or numbers. It represents associations between terms and descriptions.</p>
+        </section>
+
+        <section>
+            <h2 id="nested-lists">Nested Lists</h2>
+            <p>A nested list is a list placed inside another list item.</p>
+            <p>It is useful when information has multiple levels.</p>
+            <h3>Example</h3>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Frontend
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+            &lt;li&gt;CSS&lt;/li&gt;
+            &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+
+    &lt;li&gt;Backend
+        &lt;ul&gt;
+            &lt;li&gt;Python&lt;/li&gt;
+            &lt;li&gt;Java&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <h3>Important structure rule</h3>
+            <p>A nested list must be placed inside an <code>&lt;li&gt;</code> element.</p>
+            <p>Correct:</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Frontend
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <p>Incorrect:</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;Frontend&lt;/li&gt;
+    &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/ul&gt;</code></pre>
+            <p>The second example places the nested <code>&lt;ul&gt;</code> directly inside the outer <code>&lt;ul&gt;</code>, instead of inside an <code>&lt;li&gt;</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="lists-and-website-navigation">Lists and Website Navigation</h2>
+            <p>Lists are commonly used to create navigation menus.</p>
+            <p>A navigation area can contain an unordered list of links.</p>
+            <pre><code>&lt;nav aria-label=&quot;Main navigation&quot;&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#home&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+            <h3>Why use a list?</h3>
+            <p>A navigation menu represents a collection of related links.</p>
+            <p>Using a list:</p>
+            <ul>
+            <li>Gives the links a meaningful group structure.</li>
+            <li>Helps assistive technologies understand the collection.</li>
+            <li>Makes the menu easier to maintain.</li>
+            <li>Allows CSS to style the list as a horizontal or vertical menu.</li>
+            </ul>
+            <p>CSS can remove the default bullets and arrange the links horizontally.</p>
+        </section>
+
+        <details class="optional">
+            <summary>Optional, for after you learn CSS: Styling HTML Lists with CSS</summary>
+            <p>HTML provides the structure. CSS controls the appearance.</p>
+            <h3>list-style-type</h3>
+            <p>Controls the marker style.</p>
+            <pre><code>ul {
+    list-style-type: square;
+}</code></pre>
+            <p>Common values include:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Appearance</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>disc</code></td>
+            <td>Filled circle</td>
+            </tr>
+            <tr>
+            <td><code>circle</code></td>
+            <td>Hollow circle</td>
+            </tr>
+            <tr>
+            <td><code>square</code></td>
+            <td>Square</td>
+            </tr>
+            <tr>
+            <td><code>decimal</code></td>
+            <td>1, 2, 3</td>
+            </tr>
+            <tr>
+            <td><code>lower-alpha</code></td>
+            <td>a, b, c</td>
+            </tr>
+            <tr>
+            <td><code>upper-alpha</code></td>
+            <td>A, B, C</td>
+            </tr>
+            <tr>
+            <td><code>lower-roman</code></td>
+            <td>i, ii, iii</td>
+            </tr>
+            <tr>
+            <td><code>upper-roman</code></td>
+            <td>I, II, III</td>
+            </tr>
+            <tr>
+            <td><code>none</code></td>
+            <td>No marker</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>list-style-position</h3>
+            <p>Controls where the marker is placed.</p>
+            <pre><code>ul {
+    list-style-position: inside;
+}</code></pre>
+            <p>Values:</p>
+            <ul>
+            <li><code>outside</code> — Marker is outside the list item's content box. This is the default.</li>
+            <li><code>inside</code> — Marker is inside the content box.</li>
+            </ul>
+            <h3>list-style-image</h3>
+            <p>Allows an image to be used as a list marker.</p>
+            <pre><code>ul {
+    list-style-image: url(&quot;assets/marker.png&quot;);
+}</code></pre>
+            <p>In practice, CSS <code>::marker</code> or custom pseudo-elements may be more flexible for modern designs.</p>
+            <h3>list-style shorthand</h3>
+            <p>Combines list marker properties.</p>
+            <pre><code>ul {
+    list-style: square inside;
+}</code></pre>
+        </details>
+
+        <section>
+            <h2 id="html-lists-and-accessibility">HTML Lists and Accessibility</h2>
+            <p>Lists are not just visual formatting. They communicate relationships between items.</p>
+            <p>Good practices:</p>
+            <ol>
+            <li>Use <code>&lt;ul&gt;</code> when item order does not matter.</li>
+            <li>Use <code>&lt;ol&gt;</code> when order matters.</li>
+            <li>Use <code>&lt;dl&gt;</code> for term-description relationships.</li>
+            <li>Keep nested lists inside their parent <code>&lt;li&gt;</code>.</li>
+            <li>Use meaningful text for every list item.</li>
+            <li>Do not use lists only to create indentation or visual spacing.</li>
+            <li>Use semantic navigation elements such as <code>&lt;nav&gt;</code> for navigation regions.</li>
+            <li>Give navigation regions an accessible name when multiple navigation regions exist.</li>
+            </ol>
+            <p>Assistive technologies can identify semantic lists and communicate their structure to users.</p>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-unordered-lists.html">Unordered Lists</a></li>
+                <li><a href="examples/02-ordered-lists.html">Ordered Lists</a></li>
+                <li><a href="examples/03-description-lists.html">Description Lists</a></li>
+                <li><a href="examples/04-nested-lists.html">Nested Lists</a></li>
+                <li><a href="examples/05-navigation-lists.html">Navigation Lists</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Forgetting li elements</h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;ul&gt;
+    HTML
+    CSS
+&lt;/ul&gt;</code></pre>
+            <p>Correct:</p>
+            <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            <h3>Mistake 2: Using ol when order does not matter</h3>
+            <p>Choose the list type according to the meaning of the content, not its appearance.</p>
+            <h3>Mistake 3: Incorrect nesting</h3>
+            <p>Nested lists should be children of an <code>&lt;li&gt;</code>.</p>
+            <h3>Mistake 4: Using lists for page layout</h3>
+            <p>Do not use lists merely to create columns, spacing or indentation. Use appropriate CSS layout techniques.</p>
+            <h3>Mistake 5: Confusing description lists with ordered lists</h3>
+            <p><code>&lt;dl&gt;</code> is for terms and descriptions, not for sequential steps.</p>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Exercise 1 — Unordered List</h3>
+            <p>Create a list containing five programming languages.</p>
+            <h3>Exercise 2 — Ordered List</h3>
+            <p>Create a list showing the steps involved in creating and running an HTML page.</p>
+            <h3>Exercise 3 — Numbering Styles</h3>
+            <p>Create separate ordered lists using:</p>
+            <ul>
+            <li>Numbers</li>
+            <li>Uppercase letters</li>
+            <li>Lowercase letters</li>
+            <li>Uppercase Roman numerals</li>
+            <li>Lowercase Roman numerals</li>
+            </ul>
+            <h3>Exercise 4 — Starting Number</h3>
+            <p>Create an ordered list that begins at 10.</p>
+            <h3>Exercise 5 — Reversed List</h3>
+            <p>Create a countdown list from 5 to 1.</p>
+            <h3>Exercise 6 — Description List</h3>
+            <p>Create a glossary containing HTML, CSS, JavaScript and DOM.</p>
+            <h3>Exercise 7 — Nested List</h3>
+            <p>Create a hierarchical list of:</p>
+            <ul>
+            <li>Frontend</li>
+            <li>Backend</li>
+            <li>Database</li>
+            <li>Tools</li>
+            </ul>
+            <p>Include relevant technologies under each category.</p>
+            <h3>Exercise 8 — Navigation Menu</h3>
+            <p>Create a navigation menu containing Home, About, Projects and Contact.</p>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>?</summary>
+                <p>Use <code>&lt;ul&gt;</code> when order does not matter and <code>&lt;ol&gt;</code> when it does.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>&lt;li&gt;</code> represent?</summary>
+                <p>One item in a list.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of <code>&lt;dl&gt;</code>?</summary>
+                <p>It pairs terms with their descriptions, as in a glossary.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code>?</summary>
+                <p><code>&lt;dt&gt;</code> is the term. <code>&lt;dd&gt;</code> is its description.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which attribute changes the starting number of an ordered list?</summary>
+                <p><code>start</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the <code>reversed</code> attribute do?</summary>
+                <p>It makes the numbers count down.</p>
+            </details>
+            <details class="quiz">
+                <summary>Where should a nested list be placed?</summary>
+                <p>Inside an <code>&lt;li&gt;</code> of the outer list.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why are lists useful for accessibility?</summary>
+                <p>Screen readers announce that it is a list and how many items it has.</p>
+            </details>
+            <details class="quiz">
+                <summary>Can an ordered list use Roman numerals?</summary>
+                <p>Yes, with <code>type="I"</code> or <code>type="i"</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element / Property</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;ul&gt;</code></td>
+            <td>Unordered list</td>
+            </tr>
+            <tr>
+            <td><code>&lt;ol&gt;</code></td>
+            <td>Ordered list</td>
+            </tr>
+            <tr>
+            <td><code>&lt;li&gt;</code></td>
+            <td>List item</td>
+            </tr>
+            <tr>
+            <td><code>&lt;dl&gt;</code></td>
+            <td>Description list</td>
+            </tr>
+            <tr>
+            <td><code>&lt;dt&gt;</code></td>
+            <td>Description term</td>
+            </tr>
+            <tr>
+            <td><code>&lt;dd&gt;</code></td>
+            <td>Description details</td>
+            </tr>
+            <tr>
+            <td><code>type</code></td>
+            <td>Ordered-list numbering style</td>
+            </tr>
+            <tr>
+            <td><code>start</code></td>
+            <td>Starting ordinal value</td>
+            </tr>
+            <tr>
+            <td><code>reversed</code></td>
+            <td>Reverse ordered-list numbering</td>
+            </tr>
+            <tr>
+            <td><code>value</code></td>
+            <td>Sets an individual ordered-list item's ordinal value</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Final takeaway:</strong> HTML lists organize information according to its meaning. Choose the appropriate list element first, then use CSS to control its appearance.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../06-Images-and-Media/index.html">← Previous: Images and Media</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../08-Tables/index.html">Next: Tables →</a>
+        </nav>
+    </footer>
+</body>
+</html>

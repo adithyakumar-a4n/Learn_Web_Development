@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>External SVG</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>External SVG</h1>
+
+            <p>
+                An external SVG file can be reused
+                in multiple HTML documents.
+            </p>
+
+            <h2>1. Using the img Element</h2>
+
+            <img
+                src="../assets/svg/reactor.svg"
+                alt="Stylized circular reactor illustration">
+
+            <h2>2. Using the Object Element</h2>
+
+            <object
+                data="../assets/svg/reactor.svg"
+                type="image/svg+xml"
+                width="300"
+                height="300">
+
+                <p>
+                    SVG could not be displayed.
+                    <a href="../assets/svg/reactor.svg">
+                        Open the SVG file.
+                    </a>
+                </p>
+
+            </object>
+
+            <h2>3. Comparing Both Methods</h2>
+
+            <ul>
+                <li>
+                    img is simple for displaying an SVG as an image.
+                </li>
+                <li>
+                    object embeds an external resource and supports fallback content.
+                </li>
+                <li>
+                    Inline SVG allows direct access to its individual elements.
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="09-svg-text-and-accessibility.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="11-complete-embedded-content-gallery.html">Next example →</a>
+    </nav>
+</body>
+</html>

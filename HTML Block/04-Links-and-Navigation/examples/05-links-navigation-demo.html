@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links and Navigation — Browser Demo</title>
+</head>
+<body>
+  <header>
+    <h1>Links and Navigation Demo</h1>
+    <nav aria-label="Primary navigation">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#resources">Resources</a>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a" target="_blank" rel="noopener">Anchor reference (opens new tab)</a>
+    </nav>
+  </header>
+  <main>
+    <section id="overview">
+      <h2>In-page navigation</h2>
+      <p>This section is reached through the Overview fragment link.</p>
+      <p><a href="#resources">Jump to resources</a></p>
+    </section>
+    <section id="resources">
+      <h2>Resource links</h2>
+      <p><a href="../README.md">Read the lesson notes</a></p>
+      <p><a href="mailto:hello@example.com">Email example</a></p>
+      <p><a href="tel:+15551234567">Telephone example</a></p>
+      <p><a href="#overview">Return to overview</a></p>
+    </section>
+  </main>
+  <footer><p>Use descriptive link text and test every destination.</p></footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-special-links.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>

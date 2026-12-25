@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Limits</title>
+</head>
+<body>
+    <main>
+        <h1>Validation Limits</h1>
+        <p>Try the value in each question, press Check, and read the browser's message.</p>
+
+        <form method="get">
+            <p>
+                <label for="seats">Seats, from 5 to 45 in tens</label><br>
+                <input type="number" id="seats" name="seats" min="5" max="45" step="10" value="15" aria-describedby="seats-try">
+                <br><small id="seats-try">Try 20. Which values does the browser suggest?</small>
+            </p>
+            <p>
+                <label for="price">Price, in steps of 0.50</label><br>
+                <input type="number" id="price" name="price" min="0" max="20" step="0.5" value="2.5" aria-describedby="price-try">
+                <br><small id="price-try">Try 2.75.</small>
+            </p>
+            <p>
+                <label for="day">Visit, in January 2027</label><br>
+                <input type="date" id="day" name="day" min="2027-01-01" max="2027-01-31" aria-describedby="day-try">
+                <br><small id="day-try">Try a day in February. Then leave it empty: is that allowed?</small>
+            </p>
+            <p>
+                <label for="short-name">Short name, 3 to 8 letters</label><br>
+                <input type="text" id="short-name" name="short-name" minlength="3" maxlength="8" aria-describedby="short-name-try">
+                <br><small id="short-name-try">Try 2 letters, then try to type 9.</small>
+            </p>
+            <p>
+                <label for="code">Product code, two capital letters and three digits, such as AB123</label><br>
+                <input type="text" id="code" name="code" pattern="[A-Z]{2}[0-9]{3}" title="Two capital letters and three digits" required aria-describedby="code-try">
+                <br><small id="code-try">Try ab123, then AB1234.</small>
+            </p>
+            <p>
+                <button type="submit">Check</button>
+                <button type="submit" formnovalidate>Send without checks</button>
+            </p>
+        </form>
+
+        <p>The second button uses <code>formnovalidate</code>. Wrong values then reach the address of the page. A server can receive wrong data just as easily, so it must always check again.</p>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="09-what-the-browser-sends.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>

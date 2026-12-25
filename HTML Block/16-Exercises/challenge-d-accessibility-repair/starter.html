@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Page 1</title>
+</head>
+<body>
+    <div>
+        <div><b>Lakeside Boats</b></div>
+        <div>
+            <a href="#boats">Boats</a>
+            <a href="#book">Book</a>
+        </div>
+    </div>
+
+    <div id="boats">
+        <h4>Our boats</h4>
+        <img src="../../06-Images-and-Media/assets/mountain-lake-600.jpg" alt="mountain-lake-600.jpg" width="600" height="400">
+        <img src="../../06-Images-and-Media/assets/wave-divider.png" alt="wave line decoration picture" width="300" height="30">
+        <p>We have rowing boats and small sailing boats. For prices, <a href="#prices">click here</a>.</p>
+    </div>
+
+    <div id="prices">
+        <table>
+            <tr><td><b>Boat</b></td><td><b>One hour</b></td></tr>
+            <tr><td>Rowing boat</td><td>12</td></tr>
+            <tr><td>Sailing boat</td><td>25</td></tr>
+        </table>
+    </div>
+
+    <div id="book">
+        <b>Book a boat</b>
+        <form action="#" method="get">
+            <input type="text" name="name" placeholder="Your name" tabindex="3">
+            <input type="date" name="day" tabindex="1">
+            <p>Boat:</p>
+            <input type="radio" name="boat" value="row"> Rowing boat
+            <input type="radio" name="boat" value="sail"> Sailing boat
+            <p>Fields in red are required.</p>
+            <div onclick="this.parentElement.requestSubmit()">Send</div>
+        </form>
+    </div>
+</body>
+</html>

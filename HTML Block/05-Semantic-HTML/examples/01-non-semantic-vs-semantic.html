@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic vs Non-semantic</title>
+</head>
+<body>
+    <main>
+        <h1>Semantic vs Non-semantic</h1>
+        <p>Both versions below can look the same on screen. Only the second one says what each part is for.</p>
+
+        <h2>Without semantic elements</h2>
+        <pre><code>&lt;div&gt;
+        &lt;div&gt;My Website&lt;/div&gt;
+        &lt;div&gt;Home | About&lt;/div&gt;
+        &lt;div&gt;Welcome to my website.&lt;/div&gt;
+        &lt;div&gt;Copyright 2026&lt;/div&gt;
+    &lt;/div&gt;</code></pre>
+
+        <h2>With semantic elements</h2>
+        <pre><code>&lt;header&gt;
+        &lt;h1&gt;My Website&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;nav aria-label="Main navigation"&gt;
+        &lt;a href="index.html"&gt;Home&lt;/a&gt;
+        &lt;a href="about.html"&gt;About&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;p&gt;Welcome to my website.&lt;/p&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;p&gt;Copyright 2026&lt;/p&gt;
+    &lt;/footer&gt;</code></pre>
+
+        <p>The code is shown as text because a page should have only one visible main element. Open <a href="08-complete-page-layout.html">the complete page layout</a> to see these elements working in a real page.</p>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="02-header-and-footer.html">Next example →</a>
+    </nav>
+</body>
+</html>

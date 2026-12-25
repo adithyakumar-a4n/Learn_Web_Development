@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARIA Basics</title>
+</head>
+<body>
+
+    <main>
+        <h1>ARIA Basics</h1>
+
+        <section>
+            <h2>Accessible Name</h2>
+
+            <button type="button" aria-label="Close notification">
+                X
+            </button>
+        </section>
+
+        <section>
+            <h2>Descriptive Relationship</h2>
+
+            <p id="help-text">
+                This section explains what the button does.
+            </p>
+
+            <button type="button" aria-describedby="help-text">
+                Learn more
+            </button>
+        </section>
+
+        <section>
+            <h2>Expandable Content</h2>
+
+            <button
+                type="button"
+                id="toggleButton"
+                aria-expanded="false"
+                aria-controls="details">
+                Show details
+            </button>
+
+            <div id="details" hidden>
+                <p>
+                    ARIA can communicate the expanded or collapsed
+                    state of an interactive component.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const toggleButton = document.getElementById("toggleButton");
+        const details = document.getElementById("details");
+
+        toggleButton.addEventListener("click", () => {
+            const isExpanded =
+                toggleButton.getAttribute("aria-expanded") === "true";
+
+            toggleButton.setAttribute("aria-expanded", String(!isExpanded));
+            details.hidden = isExpanded;
+
+            toggleButton.textContent = isExpanded
+                ? "Show details"
+                : "Hide details";
+        });
+    </script>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="06-landmarks-and-navigation.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="08-accessible-data-tables.html">Next example →</a>
+    </nav>
+</body>
+</html>

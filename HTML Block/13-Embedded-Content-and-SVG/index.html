@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Show other pages and files inside yours, and draw with SVG.">
+    <title>Embedded Content and SVG | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html" aria-current="page">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../12-Audio-and-Video/index.html">← Previous: Audio and Video</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../14-Scripts-and-HTML-Resources/index.html">Next: Scripts and HTML Resources →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 13 of 16 · Advanced</p>
+        <h1>Embedded Content and SVG</h1>
+        <p class="lead">Show other pages and files inside yours, and draw with SVG.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#embedded-content">Embedded Content</a></li>
+                <li><a href="#the-iframe-element">The iframe Element</a></li>
+                <li><a href="#iframe-sandbox">Iframe Sandbox</a></li>
+                <li><a href="#embed-element">Embed Element</a></li>
+                <li><a href="#object-element">Object Element</a></li>
+                <li><a href="#svg-scalable-vector-graphics">SVG — Scalable Vector Graphics</a></li>
+                <li><a href="#basic-svg-structure">Basic SVG Structure</a></li>
+                <li><a href="#svg-elements">SVG Elements</a></li>
+                <li><a href="#svg-paths">SVG Paths</a></li>
+                <li><a href="#svg-groups">SVG Groups</a></li>
+                <li><a href="#using-svg-in-html">Using SVG in HTML</a></li>
+                <li><a href="#svg-accessibility">SVG Accessibility</a></li>
+                <li><a href="#related-canvas-and-mathml">Related: canvas and MathML</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Embed external documents with appropriate iframe, embed, or object use.</li>
+        <li>Explain iframe sandbox and permissions considerations.</li>
+        <li>Read and author basic inline SVG markup.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Gold circle"&gt;
+    &lt;circle cx="60" cy="60" r="50" fill="gold" stroke="black" stroke-width="4" /&gt;
+&lt;/svg&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="150" srcdoc="&lt;svg width=&quot;120&quot; height=&quot;120&quot; viewBox=&quot;0 0 120 120&quot; role=&quot;img&quot; aria-label=&quot;Gold circle&quot;&gt;&#10;    &lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;50&quot; fill=&quot;gold&quot; stroke=&quot;black&quot; stroke-width=&quot;4&quot; /&gt;&#10;&lt;/svg&gt;"></iframe>
+            <p><strong>Try it:</strong> Change <code>r</code> to 30, then change <code>fill</code> to another colour name. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="embedded-content">Embedded Content</h2>
+            <p>Embedded content is content displayed inside the current webpage but loaded from another resource.</p>
+            <p>Common HTML elements:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>iframe</td>
+            <td>Embeds another browsing context</td>
+            </tr>
+            <tr>
+            <td>embed</td>
+            <td>Embeds external content</td>
+            </tr>
+            <tr>
+            <td>object</td>
+            <td>Represents an external resource and supports fallback content</td>
+            </tr>
+            <tr>
+            <td>svg</td>
+            <td>Defines scalable vector graphics</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A link navigates to another resource. An iframe displays a resource inside the current page, if the resource permits embedding.</p>
+        </section>
+
+        <section>
+            <h2 id="the-iframe-element">The iframe Element</h2>
+            <p>The iframe element creates an inline browsing context.</p>
+            <h3>Syntax</h3>
+            <pre><code>&lt;iframe
+    src=&quot;https://example.com&quot;
+    title=&quot;Example website&quot;
+    width=&quot;600&quot;
+    height=&quot;400&quot;&gt;
+&lt;/iframe&gt;</code></pre>
+            <h3>Important attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>src</td>
+            <td>URL of embedded content</td>
+            </tr>
+            <tr>
+            <td>title</td>
+            <td>Accessible description</td>
+            </tr>
+            <tr>
+            <td>width</td>
+            <td>Frame width</td>
+            </tr>
+            <tr>
+            <td>height</td>
+            <td>Frame height</td>
+            </tr>
+            <tr>
+            <td>loading</td>
+            <td>Loading behavior</td>
+            </tr>
+            <tr>
+            <td>name</td>
+            <td>Browsing context name</td>
+            </tr>
+            <tr>
+            <td>allow</td>
+            <td>Permissions policy</td>
+            </tr>
+            <tr>
+            <td>sandbox</td>
+            <td>Restricts embedded content</td>
+            </tr>
+            <tr>
+            <td>referrerpolicy</td>
+            <td>Controls referrer information</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Always provide a meaningful title.</p>
+            <h3>Loading</h3>
+            <ul>
+            <li>lazy: Defers loading until near the viewport.</li>
+            <li>eager: Loads without lazy-loading deferral.</li>
+            </ul>
+            <p>Loading is a browser hint, not a guarantee.</p>
+        </section>
+
+        <section>
+            <h2 id="iframe-sandbox">Iframe Sandbox</h2>
+            <p>The sandbox attribute applies restrictions to embedded documents.</p>
+            <pre><code>&lt;iframe
+    src=&quot;https://example.com&quot;
+    title=&quot;Restricted example&quot;
+    sandbox&gt;
+&lt;/iframe&gt;</code></pre>
+            <p>Common permission tokens:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Token</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>allow-scripts</td>
+            <td>Allows scripts</td>
+            </tr>
+            <tr>
+            <td>allow-forms</td>
+            <td>Allows form submission</td>
+            </tr>
+            <tr>
+            <td>allow-popups</td>
+            <td>Allows popups</td>
+            </tr>
+            <tr>
+            <td>allow-downloads</td>
+            <td>Allows downloads</td>
+            </tr>
+            <tr>
+            <td>allow-same-origin</td>
+            <td>Preserves the embedded document's normal origin</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Grant only the permissions that are necessary.</p>
+            <p>Combining allow-scripts and allow-same-origin for same-origin content can weaken sandbox protections.</p>
+        </section>
+
+        <section>
+            <h2 id="embed-element">Embed Element</h2>
+            <p>The embed element inserts an external resource.</p>
+            <pre><code>&lt;embed
+    src=&quot;assets/sample.pdf&quot;
+    type=&quot;application/pdf&quot;
+    width=&quot;600&quot;
+    height=&quot;400&quot;&gt;</code></pre>
+            <p>Its behavior depends on browser and resource support.</p>
+        </section>
+
+        <section>
+            <h2 id="object-element">Object Element</h2>
+            <p>The object element represents an external resource and can provide fallback content.</p>
+            <pre><code>&lt;object
+    data=&quot;assets/sample.pdf&quot;
+    type=&quot;application/pdf&quot;
+    width=&quot;600&quot;
+    height=&quot;400&quot;&gt;
+
+    &lt;p&gt;
+        Your browser cannot display the document.
+        &lt;a href=&quot;assets/sample.pdf&quot;&gt;Open the PDF&lt;/a&gt;
+    &lt;/p&gt;
+
+&lt;/object&gt;</code></pre>
+            <p>Important attributes:</p>
+            <ul>
+            <li>data: Resource URL.</li>
+            <li>type: Resource MIME type.</li>
+            <li>width: Display width.</li>
+            <li>height: Display height.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="svg-scalable-vector-graphics">SVG — Scalable Vector Graphics</h2>
+            <p>SVG stands for Scalable Vector Graphics.</p>
+            <p>SVG is an XML-based vector graphics format.</p>
+            <p>Unlike raster images, SVG describes graphics using mathematical shapes, paths and coordinates.</p>
+            <p>Common uses:</p>
+            <ul>
+            <li>Logos.</li>
+            <li>Icons.</li>
+            <li>Diagrams.</li>
+            <li>Illustrations.</li>
+            <li>Charts.</li>
+            <li>Interface graphics.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="basic-svg-structure">Basic SVG Structure</h2>
+            <pre><code>&lt;svg
+    width=&quot;200&quot;
+    height=&quot;200&quot;
+    viewBox=&quot;0 0 200 200&quot;
+    xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+
+    &lt;circle
+        cx=&quot;100&quot;
+        cy=&quot;100&quot;
+        r=&quot;70&quot;
+        fill=&quot;gold&quot;
+        stroke=&quot;black&quot;
+        stroke-width=&quot;5&quot;&gt;
+    &lt;/circle&gt;
+
+&lt;/svg&gt;</code></pre>
+            <h3>Important attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>width</td>
+            <td>Display width</td>
+            </tr>
+            <tr>
+            <td>height</td>
+            <td>Display height</td>
+            </tr>
+            <tr>
+            <td>viewBox</td>
+            <td>Internal coordinate system</td>
+            </tr>
+            <tr>
+            <td>xmlns</td>
+            <td>SVG namespace</td>
+            </tr>
+            <tr>
+            <td>fill</td>
+            <td>Interior color</td>
+            </tr>
+            <tr>
+            <td>stroke</td>
+            <td>Outline color</td>
+            </tr>
+            <tr>
+            <td>stroke-width</td>
+            <td>Outline thickness</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Understanding viewBox</h3>
+            <p>viewBox uses:</p>
+            <p>min-x min-y width height</p>
+            <p>For example:</p>
+            <pre><code>&lt;svg viewBox=&quot;0 0 200 100&quot;&gt;</code></pre>
+            <p>The coordinate system begins at (0, 0), with width 200 and height 100.</p>
+        </section>
+
+        <section>
+            <h2 id="svg-elements">SVG Elements</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>rect</td>
+            <td>Rectangle</td>
+            </tr>
+            <tr>
+            <td>circle</td>
+            <td>Circle</td>
+            </tr>
+            <tr>
+            <td>ellipse</td>
+            <td>Ellipse</td>
+            </tr>
+            <tr>
+            <td>line</td>
+            <td>Straight line</td>
+            </tr>
+            <tr>
+            <td>polyline</td>
+            <td>Connected line segments</td>
+            </tr>
+            <tr>
+            <td>polygon</td>
+            <td>Closed multi-point shape</td>
+            </tr>
+            <tr>
+            <td>path</td>
+            <td>Custom vector path</td>
+            </tr>
+            <tr>
+            <td>text</td>
+            <td>Text</td>
+            </tr>
+            <tr>
+            <td>g</td>
+            <td>Group of SVG elements</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="svg-paths">SVG Paths</h2>
+            <p>The path element creates custom vector shapes.</p>
+            <p>Common path commands:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Command</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>M</td>
+            <td>Move to position</td>
+            </tr>
+            <tr>
+            <td>L</td>
+            <td>Line to position</td>
+            </tr>
+            <tr>
+            <td>H</td>
+            <td>Horizontal line</td>
+            </tr>
+            <tr>
+            <td>V</td>
+            <td>Vertical line</td>
+            </tr>
+            <tr>
+            <td>C</td>
+            <td>Cubic Bézier curve</td>
+            </tr>
+            <tr>
+            <td>Q</td>
+            <td>Quadratic Bézier curve</td>
+            </tr>
+            <tr>
+            <td>Z</td>
+            <td>Close path</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Uppercase commands use absolute coordinates.
+            Lowercase commands use relative coordinates.</p>
+        </section>
+
+        <section>
+            <h2 id="svg-groups">SVG Groups</h2>
+            <p>The g element groups multiple SVG elements.</p>
+            <pre><code>&lt;svg viewBox=&quot;0 0 200 200&quot;&gt;
+    &lt;g fill=&quot;gold&quot; stroke=&quot;black&quot;&gt;
+        &lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;70&quot;&gt;&lt;/circle&gt;
+        &lt;circle cx=&quot;100&quot; cy=&quot;100&quot; r=&quot;35&quot;&gt;&lt;/circle&gt;
+    &lt;/g&gt;
+&lt;/svg&gt;</code></pre>
+            <p>Group-level attributes and transformations can affect child elements.</p>
+        </section>
+
+        <section>
+            <h2 id="using-svg-in-html">Using SVG in HTML</h2>
+            <h3>Inline SVG</h3>
+            <p>Write SVG elements directly inside HTML.</p>
+            <p>Useful for styling and controlling individual SVG elements.</p>
+            <h3>External SVG with img</h3>
+            <pre><code>&lt;img
+    src=&quot;assets/svg/reactor.svg&quot;
+    alt=&quot;Stylized circular reactor&quot;&gt;</code></pre>
+            <p>Useful for reusable graphics.</p>
+            <h3>External SVG with object</h3>
+            <pre><code>&lt;object
+    data=&quot;assets/svg/reactor.svg&quot;
+    type=&quot;image/svg+xml&quot;
+    width=&quot;250&quot;
+    height=&quot;250&quot;&gt;
+    SVG unavailable.
+&lt;/object&gt;</code></pre>
+            <p>Use img for ordinary image display unless document-like or interactive SVG behavior is required.</p>
+        </section>
+
+        <section>
+            <h2 id="svg-accessibility">SVG Accessibility</h2>
+            <p>For meaningful SVG images, provide alternative text or an accessible name.</p>
+            <p>For img:</p>
+            <pre><code>&lt;img
+    src=&quot;assets/svg/reactor.svg&quot;
+    alt=&quot;Stylized circular reactor&quot;&gt;</code></pre>
+            <p>For inline SVG:</p>
+            <pre><code>&lt;svg
+    viewBox=&quot;0 0 100 100&quot;
+    role=&quot;img&quot;
+    aria-labelledby=&quot;reactor-title&quot;&gt;
+
+    &lt;title id=&quot;reactor-title&quot;&gt;Arc reactor illustration&lt;/title&gt;
+
+    &lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;40&quot; fill=&quot;cyan&quot;&gt;&lt;/circle&gt;
+&lt;/svg&gt;</code></pre>
+            <p>Decorative SVG graphics can be hidden from assistive technology with aria-hidden="true".</p>
+        </section>
+
+        <section>
+            <h2 id="related-canvas-and-mathml">Related: canvas and MathML</h2>
+            <h3><code>&lt;canvas&gt;</code></h3>
+            <p><code>&lt;canvas&gt;</code> is an empty drawing area. JavaScript draws on it, so it shows nothing by itself. It suits games and image editing. For icons and diagrams, SVG is usually the better choice because it stays sharp and can be described to screen readers.</p>
+            <pre><code>&lt;canvas width=&quot;300&quot; height=&quot;150&quot;&gt;Text shown if canvas is not supported.&lt;/canvas&gt;</code></pre>
+            <h3>MathML</h3>
+            <p>MathML describes mathematical notation. This is the fraction one half:</p>
+            <pre><code>&lt;math&gt;
+    &lt;mfrac&gt;
+        &lt;mn&gt;1&lt;/mn&gt;
+        &lt;mn&gt;2&lt;/mn&gt;
+    &lt;/mfrac&gt;
+&lt;/math&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-basic-iframe.html">Basic Iframe</a></li>
+                <li><a href="examples/02-iframe-attributes.html">Iframe Attributes</a></li>
+                <li><a href="examples/03-iframe-security-and-sandbox.html">Iframe Security and Sandbox</a></li>
+                <li><a href="examples/04-embed-element.html">Embed Element</a></li>
+                <li><a href="examples/05-object-element.html">Object Element</a></li>
+                <li><a href="examples/06-inline-svg-basics.html">Inline SVG Basics</a></li>
+                <li><a href="examples/07-svg-shapes-and-colors.html">SVG Shapes and Colors</a></li>
+                <li><a href="examples/08-svg-paths-and-groups.html">SVG Paths and Groups</a></li>
+                <li><a href="examples/09-svg-text-and-accessibility.html">SVG Text and Accessibility</a></li>
+                <li><a href="examples/10-external-svg.html">External SVG</a></li>
+                <li><a href="examples/11-complete-embedded-content-gallery.html">Complete Embedded Content and SVG Gallery</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Missing iframe title</h3>
+            <p>Provide a meaningful title for accessibility.</p>
+            <h3>Mistake 2: Assuming every site allows iframe embedding</h3>
+            <p>Some websites block embedding using security policies.</p>
+            <h3>Mistake 3: Giving sandbox unnecessary permissions</h3>
+            <p>Grant only permissions that are required.</p>
+            <h3>Mistake 4: Forgetting object fallback content</h3>
+            <p>Provide useful alternative content and a normal resource link.</p>
+            <h3>Mistake 5: Missing viewBox</h3>
+            <p>Without a suitable coordinate system, scaling behavior may not match expectations.</p>
+            <h3>Mistake 6: Confusing SVG with raster images</h3>
+            <p>SVG uses vector descriptions, while raster images are made from pixels.</p>
+            <h3>Mistake 7: Missing SVG alternative text</h3>
+            <p>Provide an accessible name for meaningful graphics.</p>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <ol>
+            <li>Embed only trusted sources.</li>
+            <li>Use iframe sandbox restrictions when appropriate.</li>
+            <li>Grant only necessary iframe permissions.</li>
+            <li>Do not assume every external website permits iframe embedding.</li>
+            <li>Avoid unnecessary document-like SVG embedding from untrusted sources.</li>
+            <li>Prefer img for ordinary external SVG graphics.</li>
+            <li>Provide alternative links for embedded documents.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Beginner</h3>
+            <ol>
+            <li>Create an iframe.</li>
+            <li>Add a meaningful title.</li>
+            <li>Set its width and height.</li>
+            <li>Experiment with lazy loading.</li>
+            <li>Create a circle using SVG.</li>
+            </ol>
+            <h3>Intermediate</h3>
+            <ol>
+            <li>Create an iframe with sandbox.</li>
+            <li>Compare iframe and object.</li>
+            <li>Create SVG rectangles and circles.</li>
+            <li>Draw a polygon.</li>
+            <li>Create an SVG path using M, L and Z.</li>
+            <li>Group shapes using g.</li>
+            </ol>
+            <h3>Advanced</h3>
+            <ol>
+            <li>Build an embedded-content gallery.</li>
+            <li>Create an original SVG logo.</li>
+            <li>Add an accessible name to the SVG.</li>
+            <li>Embed the same SVG using inline SVG and img.</li>
+            <li>Compare the behavior of external SVG in img and object.</li>
+            <li>Inspect iframe sandbox permissions.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is embedded content?</summary>
+                <p>Something from another file or site shown inside your page.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does iframe create?</summary>
+                <p>A separate page inside the current page.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should iframe have a title?</summary>
+                <p>So screen-reader users know what the frame contains before entering it.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does loading="lazy" do?</summary>
+                <p>It waits to load the frame until the visitor scrolls near it.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of sandbox?</summary>
+                <p>It limits what the embedded page can do, such as running scripts.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between embed and object?</summary>
+                <p>Both show an external file, but <code>&lt;object&gt;</code> can contain fallback content and <code>&lt;embed&gt;</code> cannot.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does SVG stand for?</summary>
+                <p>Scalable Vector Graphics.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of viewBox?</summary>
+                <p>It sets the drawing's own coordinate system, so it scales to any display size.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between raster and vector graphics?</summary>
+                <p>Raster images are made of pixels and blur when enlarged. Vector images are made of shapes and stay sharp.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the SVG path element do?</summary>
+                <p>It draws any shape from a list of commands.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of the g element?</summary>
+                <p>It groups shapes so they can share styles or move together.</p>
+            </details>
+            <details class="quiz">
+                <summary>How can an SVG be made accessible?</summary>
+                <p>Use <code>alt</code> on an <code>&lt;img&gt;</code>. For inline SVG, use <code>role="img"</code> with a <code>&lt;title&gt;</code> or <code>aria-label</code>. Hide decorative SVG with <code>aria-hidden="true"</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <ul>
+            <li>iframe embeds another browsing context.</li>
+            <li>embed inserts an external resource.</li>
+            <li>object represents an external resource and supports fallback content.</li>
+            <li>SVG creates scalable vector graphics.</li>
+            <li>viewBox defines the SVG coordinate system.</li>
+            <li>SVG shapes include rect, circle, ellipse, line, polygon and path.</li>
+            <li>g groups SVG elements.</li>
+            <li>Inline SVG supports direct element-level styling.</li>
+            <li>External SVG can be displayed using img or object.</li>
+            <li>Accessibility and security must be considered when embedding content.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../12-Audio-and-Video/index.html">← Previous: Audio and Video</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../14-Scripts-and-HTML-Resources/index.html">Next: Scripts and HTML Resources →</a>
+        </nav>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Table Sections</title>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Table Sections</h1>
+      <p>Understanding thead, tbody and tfoot.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Monthly Expense Report</h2>
+
+        <table>
+          <caption>
+            Monthly Expenses
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Expense</th>
+              <th scope="col">Amount</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Food</th>
+              <td>₹3,000</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Transport</th>
+              <td>₹1,500</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Internet</th>
+              <td>₹800</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Other</th>
+              <td>₹1,200</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td>₹6,500</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <p>
+          Notice that the total is written manually. HTML tables do not
+          calculate values automatically.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Table Sections Example</p>
+    </footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="01-basic-table.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="03-caption-and-scope.html">Next example →</a>
+    </nav>
+</body>
+</html>

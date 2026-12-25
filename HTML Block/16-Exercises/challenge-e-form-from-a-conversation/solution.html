@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking class</title>
+</head>
+<body>
+    <main>
+        <h1>Sign up for the cooking class</h1>
+        <p>This page is an exercise. It has no server, so nothing is saved.</p>
+
+        <!-- Signing up changes something, so a real form would use POST. "get" is used here to show the data in the address. -->
+        <form action="#" method="get">
+            <p>
+                <label for="name">Name</label><br>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+            </p>
+            <p>
+                <label for="email">Email address, for the confirmation</label><br>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+            </p>
+            <p>
+                <label for="phone">Phone, only used if a class is cancelled (optional)</label><br>
+                <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </p>
+            <p>
+                <label for="people">Number of people, up to 4</label><br>
+                <input type="number" id="people" name="people" min="1" max="4" value="1" required>
+            </p>
+
+            <fieldset>
+                <legend>Which evening?</legend>
+                <label><input type="radio" name="evening" value="tuesday" required> Tuesday</label><br>
+                <label><input type="radio" name="evening" value="thursday"> Thursday</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>What can you not eat? (optional)</legend>
+                <label><input type="checkbox" name="avoid" value="nuts"> Nuts</label><br>
+                <label><input type="checkbox" name="avoid" value="milk"> Milk</label><br>
+                <label><input type="checkbox" name="avoid" value="gluten"> Gluten</label>
+            </fieldset>
+
+            <p>
+                <label for="note">Anything else? (optional, up to 300 characters)</label><br>
+                <textarea id="note" name="note" rows="4" cols="40" maxlength="300"></textarea>
+            </p>
+            <p>
+                <label><input type="checkbox" name="rules" value="accepted" required> I have read the kitchen rules</label>
+            </p>
+            <p><button type="submit">Sign up</button></p>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A free HTML course for beginners and for anyone revising: short lessons, plain examples, quizzes and projects.">
+    <title>Learn HTML</title>
+    <meta name="theme-color" content="#e34f26">
+    <link rel="stylesheet" href="style.css">
+    <script src="hub.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <div class="top">
+        <header class="site">
+            <nav class="courses" aria-label="Courses">
+                <a class="html" href="index.html" aria-current="page">HTML</a>
+                <a class="css" href="../CSS%20Block/index.html">CSS</a>
+                <a class="js" href="../JS%20Block/index.html">JavaScript</a>
+            </nav>
+            <nav aria-label="Main">
+                <a href="#lessons">Lessons</a>
+                <a href="#playground">Playground</a>
+                <a href="16-Exercises/index.html">Projects</a>
+                <a href="cheat-sheet.html">Cheat sheet</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="revise.html">Revise</a>
+            </nav>
+        </header>
+
+        <section class="intro" aria-labelledby="title">
+            <div>
+                <h1><span id="title">Learn HTML by writing it</span></h1>
+                <p>Start with your first page and finish with a complete website. Every lesson has a small example, things to try, and a quiz. You do not need any experience.</p>
+                <a class="start" id="start" href="00-Getting-Started/index.html">Start with lesson 0</a>
+            </div>
+            <div class="heading-editor" id="heading-editor" hidden>
+                <label for="heading-html">HTML for this heading</label>
+                <textarea id="heading-html" spellcheck="false" autocapitalize="off" rows="4" aria-describedby="heading-hint">Learn HTML by writing it</textarea>
+                <p id="heading-hint">Put <code>&lt;mark&gt;</code> before a word and <code>&lt;/mark&gt;</code> after it.</p>
+                <div class="buttons">
+                    <button type="button" id="heading-reset">Reset</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <main id="content">
+        <section class="paths" aria-labelledby="paths-title">
+            <h2 id="paths-title">Where should I begin?</h2>
+            <dl>
+                <div>
+                    <dt>I am new to this</dt>
+                    <dd>Begin with <a href="00-Getting-Started/index.html">Getting Started</a> and follow the lessons in order.</dd>
+                </div>
+                <div>
+                    <dt>I am revising</dt>
+                    <dd>Open <a href="revise.html">Revise</a> to search every topic and test yourself, or scan the <a href="cheat-sheet.html">cheat sheet</a>.</dd>
+                </div>
+                <div>
+                    <dt>I know the basics</dt>
+                    <dd>Read <a href="05-Semantic-HTML/index.html">Semantic HTML</a> and <a href="15-Accessibility/index.html">Accessibility</a>, then try the <a href="16-Exercises/index.html#challenges">challenges</a>.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="lessons" id="lessons" aria-labelledby="lessons-title">
+            <h2 id="lessons-title">Lessons</h2>
+            <div class="progress" id="progress" hidden>
+                <label for="bar" id="progress-text">0 of 17 done</label>
+                <progress id="bar" max="17" value="0"></progress>
+                <button type="button" id="reset">Clear progress</button>
+            </div>
+
+            <details class="stage" open>
+                <summary>
+                    <h3 id="beginner">Beginner</h3>
+                    <span class="about">Build a complete page and connect it to others.</span>
+                    <span class="count"></span>
+                </summary>
+                <ol>
+                    <li value="0" data-lesson="0">
+                        <a href="00-Getting-Started/index.html">Getting Started</a>
+                        <p>Set up your computer and put your first page in a browser.</p>
+                    </li>
+                    <li value="1" data-lesson="1">
+                        <a href="01-Introduction/index.html">Introduction to HTML</a>
+                        <p>What HTML is, what tags and elements are, and how a browser reads them.</p>
+                    </li>
+                    <li value="2" data-lesson="2">
+                        <a href="02-Document-Structure/index.html">Document Structure</a>
+                        <p>The skeleton every HTML page needs: doctype, html, head and body.</p>
+                    </li>
+                    <li value="3" data-lesson="3">
+                        <a href="03-Text-Elements/index.html">Text Elements</a>
+                        <p>Headings, paragraphs, emphasis, quotations, code and other text elements.</p>
+                    </li>
+                    <li value="4" data-lesson="4">
+                        <a href="04-Links-and-Navigation/index.html">Links and Navigation</a>
+                        <p>Connect pages, sections, files, email addresses and phone numbers.</p>
+                    </li>
+                    <li value="5" data-lesson="5">
+                        <a href="05-Semantic-HTML/index.html">Semantic HTML</a>
+                        <p>Choose elements that describe what each part of a page is for.</p>
+                    </li>
+                    <li value="6" data-lesson="6">
+                        <a href="06-Images-and-Media/index.html">Images and Media</a>
+                        <p>Add images people can see, understand and load quickly.</p>
+                    </li>
+                    <li value="7" data-lesson="7">
+                        <a href="07-Lists/index.html">Lists</a>
+                        <p>Group items with bulleted, numbered and description lists.</p>
+                    </li>
+                    <li value="8" data-lesson="8">
+                        <a href="08-Tables/index.html">Tables</a>
+                        <p>Show data in rows and columns that everyone can follow.</p>
+                    </li>
+                </ol>
+            </details>
+
+            <details class="stage" open>
+                <summary>
+                    <h3 id="intermediate">Intermediate</h3>
+                    <span class="about">Collect input and make fuller use of HTML.</span>
+                    <span class="count"></span>
+                </summary>
+                <ol>
+                    <li value="9" data-lesson="9">
+                        <a href="09-Forms/index.html">Forms</a>
+                        <p>Collect information with inputs, labels and built-in validation.</p>
+                    </li>
+                    <li value="10" data-lesson="10">
+                        <a href="10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a>
+                        <p>Configure elements, and learn the attributes that work everywhere.</p>
+                    </li>
+                    <li value="11" data-lesson="11">
+                        <a href="11-Entities-and-Symbols/index.html">Entities and Symbols</a>
+                        <p>Show reserved characters and special symbols safely.</p>
+                    </li>
+                    <li value="12" data-lesson="12">
+                        <a href="12-Audio-and-Video/index.html">Audio and Video</a>
+                        <p>Add players with controls, several formats, captions and transcripts.</p>
+                    </li>
+                </ol>
+            </details>
+
+            <details class="stage" open>
+                <summary>
+                    <h3 id="advanced">Advanced</h3>
+                    <span class="about">Embed, script and test like a professional.</span>
+                    <span class="count"></span>
+                </summary>
+                <ol>
+                    <li value="13" data-lesson="13">
+                        <a href="13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a>
+                        <p>Show other pages and files inside yours, and draw with SVG.</p>
+                    </li>
+                    <li value="14" data-lesson="14">
+                        <a href="14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a>
+                        <p>How HTML loads scripts and other files, in which order, and what to show when scripts do not run.</p>
+                    </li>
+                    <li value="15" data-lesson="15">
+                        <a href="15-Accessibility/index.html">Accessibility</a>
+                        <p>Build and test pages that everyone can use.</p>
+                    </li>
+                </ol>
+            </details>
+
+            <details class="stage" open>
+                <summary>
+                    <h3 id="practice">Practice</h3>
+                    <span class="about">Put it all together.</span>
+                    <span class="count"></span>
+                </summary>
+                <ol>
+                    <li value="16" data-lesson="16">
+                        <a href="16-Exercises/index.html">Exercises and Projects</a>
+                        <p>Guided projects, challenges where you choose the elements, and complete websites.</p>
+                    </li>
+                </ol>
+            </details>
+        </section>
+
+        <section class="playground" id="playground" aria-labelledby="playground-title">
+            <h2 id="playground-title">Playground</h2>
+            <p>Edit the HTML and watch the page change.</p>
+            <div class="panes">
+                <div class="code">
+                    <label for="code">HTML</label>
+                    <textarea id="code" spellcheck="false" autocapitalize="off" rows="11">&lt;h1&gt;My page&lt;/h1&gt;
+&lt;p&gt;I am &lt;strong&gt;learning HTML&lt;/strong&gt;.&lt;/p&gt;
+
+&lt;ul&gt;
+    &lt;li&gt;Change this text&lt;/li&gt;
+    &lt;li&gt;Add another item&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+                </div>
+                <div class="result">
+                    <p>Result</p>
+                    <iframe id="result" title="Playground result" sandbox srcdoc="&lt;h1&gt;My page&lt;/h1&gt;&#10;&lt;p&gt;I am &lt;strong&gt;learning HTML&lt;/strong&gt;.&lt;/p&gt;&#10;&#10;&lt;ul&gt;&#10;    &lt;li&gt;Change this text&lt;/li&gt;&#10;    &lt;li&gt;Add another item&lt;/li&gt;&#10;&lt;/ul&gt;"></iframe>
+                </div>
+            </div>
+            <noscript><p>The playground needs JavaScript. The lessons work without it.</p></noscript>
+        </section>
+
+        <section class="after" aria-labelledby="after-title">
+            <h2 id="after-title">After the lessons</h2>
+            <p>Come back to <a href="revise.html">Revise</a> when you need a reminder. It covers every topic of the course, with a search and harder questions.</p>
+            <p>Ready for the next step? Make your pages look good with the <a href="../CSS%20Block/index.html">CSS course</a>.</p>
+        </section>
+
+        <section class="creator" aria-labelledby="creator-title">
+            <img src="assets/adithya-kumar.webp" alt="Portrait of Adithya Kumar" width="400" height="400" loading="lazy">
+            <div>
+                <h2 id="creator-title">Created by Adithya Kumar</h2>
+                <p>I'm a Computer Science Engineering student specialising in AI and Machine Learning. I'm also interested in data science, software development and 3D animation, and I enjoy turning ideas into practical solutions.</p>
+                <p class="links"><a href="https://github.com/adithyakumar-a4n">GitHub</a> <a href="https://www.linkedin.com/in/adithyakumar07/">LinkedIn</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Found a mistake? <a href="https://github.com/adithyakumar-a4n/Learn_Web_Development/issues">Report it on GitHub</a>.</p>
+    </footer>
+</body>
+</html>

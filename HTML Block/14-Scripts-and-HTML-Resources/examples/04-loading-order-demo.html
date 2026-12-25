@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Order Demo</title>
+
+    <!-- The main image is needed at once, so it goes first. -->
+    <link rel="preload" href="../../06-Images-and-Media/assets/mountain-lake-1200.jpg" as="image" fetchpriority="high">
+
+    <!-- The next page that people will probably open. -->
+    <link rel="prefetch" href="03-custom-element-demo.html">
+
+    <!-- Runs after the HTML has been read. -->
+    <script src="scripts/deferred-demo.js" defer fetchpriority="low"></script>
+</head>
+<body>
+    <main>
+        <h1>Loading Order Demo</h1>
+        <img src="../../06-Images-and-Media/assets/mountain-lake-1200.jpg" alt="Mountain lake at sunset" width="1200" height="800" fetchpriority="high" style="max-width: 100%; height: auto">
+
+        <h2>Watch it load</h2>
+        <ol>
+            <li>Open the developer tools and choose the Network panel.</li>
+            <li>In Chrome or Edge, right-click a column title and switch on Priority.</li>
+            <li>Reload the page. Compare the priority of the large image, the script and the small images below.</li>
+            <li>Choose “Slow 4G” in the same panel and reload. The text appears before the pictures, and nothing jumps.</li>
+        </ol>
+
+        <h2>Further down the page</h2>
+        <p>These two wait until you scroll near them, because of <code>loading="lazy"</code>. On a tall screen they may load at once.</p>
+        <img src="../../06-Images-and-Media/assets/mountain-lake-portrait.webp" alt="Mountain lake at sunset, tall crop" width="300" height="450" loading="lazy">
+        <img src="../../06-Images-and-Media/assets/code-badge.png" alt="Code badge" width="180" height="180" loading="lazy">
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="03-custom-element-demo.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>

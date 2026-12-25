@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Common elements and attributes on one page, for quick revision.">
+    <title>HTML Cheat Sheet | Learn HTML</title>
+    <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="index.html">Learn HTML</a>
+            <a href="cheat-sheet.html" aria-current="page">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>HTML Cheat Sheet</h1>
+        <p class="lead">Common elements and attributes on one page, for quick revision.</p>
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#page-structure">Page structure</a></li>
+                <li><a href="#text">Text</a></li>
+                <li><a href="#links">Links</a></li>
+                <li><a href="#page-regions">Page regions</a></li>
+                <li><a href="#images">Images</a></li>
+                <li><a href="#lists">Lists</a></li>
+                <li><a href="#tables">Tables</a></li>
+                <li><a href="#forms">Forms</a></li>
+                <li><a href="#attributes-that-work-everywhere">Attributes that work everywhere</a></li>
+                <li><a href="#entities">Entities</a></li>
+                <li><a href="#media-embeds-and-scripts">Media, embeds and scripts</a></li>
+            </ul>
+        </nav>
+        <section>
+            <h2 id="page-structure">Page structure</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;!DOCTYPE html&gt;</code></td>
+                        <td>Turns on standards mode</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;html lang="en"&gt;</code></td>
+                        <td>Root element and page language</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;head&gt;</code></td>
+                        <td>Information about the page</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;title&gt;</code></td>
+                        <td>Name shown on the browser tab</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;meta charset="UTF-8"&gt;</code></td>
+                        <td>Character encoding</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></td>
+                        <td>Fits the page to small screens</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;link rel="icon" href="icon.svg"&gt;</code></td>
+                        <td>Browser tab icon</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;body&gt;</code></td>
+                        <td>Everything visitors see</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;!-- note --&gt;</code></td>
+                        <td>Comment</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;link rel="canonical" href="https://example.com/page"&gt;</code></td>
+                        <td>The main address of the page</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;meta property="og:title" content="..."&gt;</code></td>
+                        <td>Preview when the link is shared</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="02-Document-Structure/index.html">Lesson 2: Document Structure</a></p>
+        </section>
+        <section>
+            <h2 id="text">Text</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></td>
+                        <td>Headings, most to least important</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;p&gt;</code></td>
+                        <td>Paragraph</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td>
+                        <td>Line break, change of topic</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code></td>
+                        <td>Important, stressed</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;b&gt;</code>, <code>&lt;i&gt;</code></td>
+                        <td>Draws attention, different voice</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code></td>
+                        <td>Highlighted, side comment</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;s&gt;</code></td>
+                        <td>Removed, added, no longer accurate</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td>
+                        <td>Lowered, raised text</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code></td>
+                        <td>Code, text with its spacing kept</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;var&gt;</code></td>
+                        <td>Key press, program output, variable</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;cite&gt;</code></td>
+                        <td>Long quote, short quote, title of a work</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;abbr title="..."&gt;</code></td>
+                        <td>Abbreviation and its full form</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;span&gt;</code>, <code>&lt;div&gt;</code></td>
+                        <td>Inline and block containers with no meaning</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="03-Text-Elements/index.html">Lesson 3: Text Elements</a></p>
+        </section>
+        <section>
+            <h2 id="links">Links</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="page.html"&gt;</code></td>
+                        <td>Another page on the same site</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="https://example.com"&gt;</code></td>
+                        <td>Another website</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="#contact"&gt;</code></td>
+                        <td>The element with <code>id="contact"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="mailto:me@example.com"&gt;</code></td>
+                        <td>Email</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="tel:+911234567890"&gt;</code></td>
+                        <td>Phone</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;a href="notes.pdf" download&gt;</code></td>
+                        <td>Download a file</td>
+                    </tr>
+                    <tr>
+                        <td><code>target="_blank" rel="noopener"</code></td>
+                        <td>Open in a new tab</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="04-Links-and-Navigation/index.html">Lesson 4: Links and Navigation</a></p>
+        </section>
+        <section>
+            <h2 id="page-regions">Page regions</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code></td>
+                        <td>Introduction and closing information</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;nav&gt;</code></td>
+                        <td>Major navigation links</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;main&gt;</code></td>
+                        <td>Main content, one per page</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;section&gt;</code></td>
+                        <td>Group of content on one topic</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;article&gt;</code></td>
+                        <td>Content that makes sense alone</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;aside&gt;</code></td>
+                        <td>Related, not essential</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;search&gt;</code></td>
+                        <td>Search or filter controls</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;time datetime="2026-12-24"&gt;</code></td>
+                        <td>Date or time</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;details&gt;</code>, <code>&lt;summary&gt;</code></td>
+                        <td>Content that opens and closes</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;dialog&gt;</code></td>
+                        <td>Dialog box</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="05-Semantic-HTML/index.html">Lesson 5: Semantic HTML</a></p>
+        </section>
+        <section>
+            <h2 id="images">Images</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;img src="cat.jpg" alt="Sleeping cat" width="600" height="400"&gt;</code></td>
+                        <td>Image</td>
+                    </tr>
+                    <tr>
+                        <td><code>alt=""</code></td>
+                        <td>Decorative image</td>
+                    </tr>
+                    <tr>
+                        <td><code>loading="lazy"</code></td>
+                        <td>Load when scrolled near</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code></td>
+                        <td>Image or code with a caption</td>
+                    </tr>
+                    <tr>
+                        <td><code>srcset</code>, <code>sizes</code></td>
+                        <td>Same image in several sizes</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;picture&gt;</code>, <code>&lt;source&gt;</code></td>
+                        <td>Different crop or format</td>
+                    </tr>
+                    <tr>
+                        <td><code>fetchpriority="high"</code></td>
+                        <td>For the main image at the top</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="06-Images-and-Media/index.html">Lesson 6: Images and Media</a></p>
+        </section>
+        <section>
+            <h2 id="lists">Lists</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code></td>
+                        <td>Bulleted, numbered list</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;li&gt;</code></td>
+                        <td>List item</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;ol start="5"&gt;</code>, <code>&lt;ol reversed&gt;</code></td>
+                        <td>Start at 5, count down</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                        <td>Description list, term, description</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="07-Lists/index.html">Lesson 7: Lists</a></p>
+        </section>
+        <section>
+            <h2 id="tables">Tables</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code></td>
+                        <td>Table and its title</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td>
+                        <td>Header, main and summary rows</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+                        <td>Row, header cell, data cell</td>
+                    </tr>
+                    <tr>
+                        <td><code>scope="col"</code>, <code>scope="row"</code></td>
+                        <td>What a header describes</td>
+                    </tr>
+                    <tr>
+                        <td><code>colspan="2"</code>, <code>rowspan="2"</code></td>
+                        <td>Stretch a cell across or down</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="08-Tables/index.html">Lesson 8: Tables</a></p>
+        </section>
+        <section>
+            <h2 id="forms">Forms</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;form action="/send" method="post"&gt;</code></td>
+                        <td>Where and how to send data</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;label for="email"&gt;</code></td>
+                        <td>Label for the control with <code>id="email"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;input type="..." id="..." name="..."&gt;</code></td>
+                        <td>Text, email, password, number, date, checkbox, radio, file and more</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;textarea&gt;</code></td>
+                        <td>Several lines of text</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;select&gt;</code>, <code>&lt;option&gt;</code></td>
+                        <td>Dropdown</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;button type="submit"&gt;</code></td>
+                        <td>Send the form</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code></td>
+                        <td>Group of controls and its title</td>
+                    </tr>
+                    <tr>
+                        <td><code>inputmode="numeric"</code></td>
+                        <td>Keyboard on phones. Checks nothing</td>
+                    </tr>
+                    <tr>
+                        <td><code>autocomplete="email"</code>, <code>name</code>, <code>tel</code>, <code>new-password</code></td>
+                        <td>What the browser can fill in</td>
+                    </tr>
+                    <tr>
+                        <td><code>required</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code></td>
+                        <td>Validation</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;datalist&gt;</code>, <code>&lt;output&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code></td>
+                        <td>Suggestions, result, progress, measurement</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="09-Forms/index.html">Lesson 9: Forms</a></p>
+        </section>
+        <section>
+            <h2 id="attributes-that-work-everywhere">Attributes that work everywhere</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>id</code></td>
+                        <td>Unique name</td>
+                    </tr>
+                    <tr>
+                        <td><code>class</code></td>
+                        <td>Reusable group name</td>
+                    </tr>
+                    <tr>
+                        <td><code>title</code></td>
+                        <td>Extra information</td>
+                    </tr>
+                    <tr>
+                        <td><code>lang</code>, <code>dir</code></td>
+                        <td>Language, text direction</td>
+                    </tr>
+                    <tr>
+                        <td><code>hidden</code></td>
+                        <td>Do not show</td>
+                    </tr>
+                    <tr>
+                        <td><code>tabindex</code></td>
+                        <td>Keyboard focus</td>
+                    </tr>
+                    <tr>
+                        <td><code>data-*</code></td>
+                        <td>Your own data</td>
+                    </tr>
+                    <tr>
+                        <td><code>contenteditable</code></td>
+                        <td>Let visitors edit the text</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="10-Attributes-and-Global-Attributes/index.html">Lesson 10: Attributes and Global Attributes</a></p>
+        </section>
+        <section>
+            <h2 id="entities">Entities</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;lt;</code> <code>&amp;gt;</code></td>
+                        <td>&lt; and &gt;</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;amp;</code></td>
+                        <td>&amp;</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;quot;</code> <code>&amp;apos;</code></td>
+                        <td>" and '</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;nbsp;</code></td>
+                        <td>Space that does not break</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;copy;</code> <code>&amp;reg;</code> <code>&amp;trade;</code></td>
+                        <td>© ® ™</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;#8377;</code> <code>&amp;euro;</code> <code>&amp;pound;</code></td>
+                        <td>₹ € £</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;larr;</code> <code>&amp;rarr;</code></td>
+                        <td>← →</td>
+                    </tr>
+                    <tr>
+                        <td><code>&amp;times;</code> <code>&amp;divide;</code></td>
+                        <td>× ÷</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="11-Entities-and-Symbols/index.html">Lesson 11: Entities and Symbols</a></p>
+        </section>
+        <section>
+            <h2 id="media-embeds-and-scripts">Media, embeds and scripts</h2>
+            <div class="scroll">
+                <table>
+                    <tr>
+                        <th scope="col">Write</th>
+                        <th scope="col">Meaning</th>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;audio controls&gt;</code>, <code>&lt;video controls&gt;</code></td>
+                        <td>Players</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;source src="..." type="..."&gt;</code></td>
+                        <td>One file format to try</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;track kind="captions" src="..."&gt;</code></td>
+                        <td>Captions</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;iframe src="..." title="..."&gt;</code></td>
+                        <td>Another page inside this one</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;svg&gt;</code>, <code>&lt;canvas&gt;</code></td>
+                        <td>Vector drawing, drawing with a script</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;script src="app.js" defer&gt;</code></td>
+                        <td>Load a script</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;noscript&gt;</code>, <code>&lt;template&gt;</code></td>
+                        <td>Fallback content, reusable markup</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin&gt;</code></td>
+                        <td>Download a file early</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;link rel="preconnect" href="https://example.com"&gt;</code></td>
+                        <td>Get ready to use another website</td>
+                    </tr>
+                </table>
+            </div>
+            <p><a href="12-Audio-and-Video/index.html">Lesson 12: Audio and Video</a></p>
+        </section>
+
+    </main>
+</body>
+</html>

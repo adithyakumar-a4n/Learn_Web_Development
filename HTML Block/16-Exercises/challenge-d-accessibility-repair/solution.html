@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boats and booking | Lakeside Boats</title>
+</head>
+<body>
+    <header>
+        <p>Lakeside Boats</p>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#boats">Boats</a></li>
+                <li><a href="#prices">Prices</a></li>
+                <li><a href="#book">Book</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Boats and booking</h1>
+
+        <section id="boats">
+            <h2>Our boats</h2>
+            <img src="../../06-Images-and-Media/assets/mountain-lake-600.jpg" alt="The lake at sunset, with mountains behind it" width="600" height="400">
+            <img src="../../06-Images-and-Media/assets/wave-divider.png" alt="" width="300" height="30">
+            <p>We have rowing boats and small sailing boats. See the <a href="#prices">prices for one hour</a>.</p>
+        </section>
+
+        <section id="prices">
+            <h2>Prices</h2>
+            <table>
+                <caption>Price for one hour</caption>
+                <tr><th scope="col">Boat</th><th scope="col">One hour</th></tr>
+                <tr><th scope="row">Rowing boat</th><td>12</td></tr>
+                <tr><th scope="row">Sailing boat</th><td>25</td></tr>
+            </table>
+        </section>
+
+        <section id="book">
+            <h2>Book a boat</h2>
+            <form action="#" method="get">
+                <p>All fields are required.</p>
+                <p>
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </p>
+                <p>
+                    <label for="day">Day</label>
+                    <input type="date" id="day" name="day" required>
+                </p>
+                <fieldset>
+                    <legend>Boat</legend>
+                    <label><input type="radio" name="boat" value="row" required> Rowing boat</label>
+                    <label><input type="radio" name="boat" value="sail"> Sailing boat</label>
+                </fieldset>
+                <p><button type="submit">Send</button></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fieldset and Legend</title>
+  </head>
+  <body>
+    <main>
+      <h1>Fieldset and Legend</h1>
+      <p>Organizing related form controls.</p>
+
+      <section>
+        <form action="#" method="get">
+          <fieldset>
+            <legend>Personal Information</legend>
+
+            <p>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </p>
+
+            <p>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Course Preferences</legend>
+
+            <p>
+              <label for="course">Preferred Course</label>
+              <select id="course" name="course">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </p>
+
+            <p>Preferred Schedule:</p>
+
+            <label>
+              <input type="radio" name="schedule" value="morning">
+              Morning
+            </label><br>
+
+            <label>
+              <input type="radio" name="schedule" value="evening">
+              Evening
+            </label><br>
+          </fieldset>
+
+          <button type="submit">Submit Preferences</button>
+        </form>
+      </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="06-form-validation.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="08-complete-registration-form.html">Next example →</a>
+    </nav>
+</body>
+</html>

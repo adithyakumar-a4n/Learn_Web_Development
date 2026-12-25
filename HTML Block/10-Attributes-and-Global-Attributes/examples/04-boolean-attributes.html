@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boolean Attributes</title>
+</head>
+<body>
+
+    <main>
+
+        <h1>Boolean Attributes</h1>
+
+        <section>
+
+            <h2>Required Attribute</h2>
+
+            <form action="#" method="get">
+                <label for="username">Username:</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Required field"
+                    required>
+
+                <button type="submit">Submit</button>
+            </form>
+
+            <p>
+                Try submitting without entering a username.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Disabled Attribute</h2>
+
+            <button type="button" disabled>
+                Disabled Button
+            </button>
+
+            <p>
+                This button cannot be activated while disabled.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Checked Attribute</h2>
+
+            <label>
+                <input type="checkbox" checked>
+                Selected by default
+            </label>
+
+            <br>
+
+            <label>
+                <input type="checkbox">
+                Not selected by default
+            </label>
+
+        </section>
+
+        <section>
+
+            <h2>Readonly Attribute</h2>
+
+            <input
+                type="text"
+                value="This value cannot be edited"
+                readonly>
+
+            <h2>Multiple Attribute</h2>
+
+            <label for="skills">Select multiple skills:</label>
+
+            <select id="skills" name="skills" multiple>
+                <option>HTML</option>
+                <option>CSS</option>
+                <option>JavaScript</option>
+                <option>Python</option>
+            </select>
+
+            <p>
+                Hold Ctrl or Command while selecting multiple options.
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Important Difference</h2>
+
+            <pre><code>&lt;button disabled&gt;Disabled&lt;/button&gt;
+
+&lt;button disabled="false"&gt;Still Disabled&lt;/button&gt;
+
+&lt;button&gt;Enabled&lt;/button&gt;</code></pre>
+
+            <p>
+                Boolean attributes depend on presence or absence,
+                not on a textual true or false value.
+            </p>
+
+        </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="03-title-and-style.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="05-data-attributes.html">Next example →</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add players with controls, several formats, captions and transcripts.">
+    <title>Audio and Video | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html" aria-current="page">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../11-Entities-and-Symbols/index.html">← Previous: Entities and Symbols</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../13-Embedded-Content-and-SVG/index.html">Next: Embedded Content and SVG →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 12 of 16 · Intermediate</p>
+        <h1>Audio and Video</h1>
+        <p class="lead">Add players with controls, several formats, captions and transcripts.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#why-audio-and-video-elements">Why audio and video elements?</a></li>
+                <li><a href="#the-audio-element">The Audio Element</a></li>
+                <li><a href="#the-video-element">The Video Element</a></li>
+                <li><a href="#understanding-media-sources">Understanding Media Sources</a></li>
+                <li><a href="#common-media-formats">Common Media Formats</a></li>
+                <li><a href="#understanding-loading-and-playback-attributes">Understanding Loading and Playback Attributes</a></li>
+                <li><a href="#captions-subtitles-and-webvtt">Captions, Subtitles and WebVTT</a></li>
+                <li><a href="#src-vs-source">src vs &lt;source&gt;</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Select audio and video elements and source formats appropriately.</li>
+        <li>Provide controls, captions, and fallback content.</li>
+        <li>Explain media loading and autoplay trade-offs.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;audio controls src="media/audio/melody.mp3"&gt;
+    Your browser does not support audio.
+&lt;/audio&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="90" srcdoc="&lt;audio controls src=&quot;media/audio/melody.mp3&quot;&gt;&#10;    Your browser does not support audio.&#10;&lt;/audio&gt;"></iframe>
+            <p><strong>Try it:</strong> Add the <code>loop</code> attribute and listen to what happens at the end. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="why-audio-and-video-elements">Why audio and video elements?</h2>
+            <p>Web pages often need to present more than text and images.</p>
+            <p>Examples include:</p>
+            <ul>
+            <li>Music and podcasts.</li>
+            <li>Recorded lectures.</li>
+            <li>Product demonstrations.</li>
+            <li>Educational videos.</li>
+            <li>Interviews.</li>
+            <li>Tutorials and presentations.</li>
+            </ul>
+            <p>HTML provides two native elements for embedding media:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;audio&gt;</code></td>
+            <td>Embeds audio content</td>
+            </tr>
+            <tr>
+            <td><code>&lt;video&gt;</code></td>
+            <td>Embeds video content</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>These elements allow browsers to provide native playback controls without requiring JavaScript.</p>
+        </section>
+
+        <section>
+            <h2 id="the-audio-element">The Audio Element</h2>
+            <p>The <code>&lt;audio&gt;</code> element embeds sound content.</p>
+            <h3>Basic syntax</h3>
+            <pre><code>&lt;audio src=&quot;media/audio/melody.mp3&quot; controls&gt;
+    Your browser does not support audio.
+&lt;/audio&gt;</code></pre>
+            <h3>Important attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>src</code></td>
+            <td>Specifies the media file</td>
+            </tr>
+            <tr>
+            <td><code>controls</code></td>
+            <td>Displays native playback controls</td>
+            </tr>
+            <tr>
+            <td><code>autoplay</code></td>
+            <td>Requests automatic playback</td>
+            </tr>
+            <tr>
+            <td><code>muted</code></td>
+            <td>Starts the media muted</td>
+            </tr>
+            <tr>
+            <td><code>loop</code></td>
+            <td>Repeats playback</td>
+            </tr>
+            <tr>
+            <td><code>preload</code></td>
+            <td>Gives the browser a loading hint</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Why use <code>controls</code>?</h3>
+            <p>Without <code>controls</code>, the browser does not display its standard playback interface.</p>
+            <p>For ordinary user-facing media, provide controls so users can play, pause, seek, and adjust volume.</p>
+        </section>
+
+        <section>
+            <h2 id="the-video-element">The Video Element</h2>
+            <p>The <code>&lt;video&gt;</code> element embeds video content.</p>
+            <h3>Basic syntax</h3>
+            <pre><code>&lt;video src=&quot;media/video/three-steps.mp4&quot; controls&gt;
+    Your browser does not support video.
+&lt;/video&gt;</code></pre>
+            <h3>Important video attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>src</code></td>
+            <td>Specifies the video file</td>
+            </tr>
+            <tr>
+            <td><code>controls</code></td>
+            <td>Displays playback controls</td>
+            </tr>
+            <tr>
+            <td><code>width</code></td>
+            <td>Sets the displayed width</td>
+            </tr>
+            <tr>
+            <td><code>height</code></td>
+            <td>Sets the displayed height</td>
+            </tr>
+            <tr>
+            <td><code>poster</code></td>
+            <td>Displays an image before playback</td>
+            </tr>
+            <tr>
+            <td><code>autoplay</code></td>
+            <td>Requests automatic playback</td>
+            </tr>
+            <tr>
+            <td><code>muted</code></td>
+            <td>Starts muted</td>
+            </tr>
+            <tr>
+            <td><code>loop</code></td>
+            <td>Repeats playback</td>
+            </tr>
+            <tr>
+            <td><code>preload</code></td>
+            <td>Provides a loading hint</td>
+            </tr>
+            <tr>
+            <td><code>playsinline</code></td>
+            <td>Allows inline playback on supporting mobile browsers</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Poster image</h3>
+            <p>A poster is a preview image displayed before the video starts.</p>
+            <pre><code>&lt;video
+    src=&quot;media/video/three-steps.mp4&quot;
+    poster=&quot;media/video/poster.jpg&quot;
+    controls&gt;
+&lt;/video&gt;</code></pre>
+            <p>The poster image is not the video itself. It is a separate image file.</p>
+        </section>
+
+        <section>
+            <h2 id="understanding-media-sources">Understanding Media Sources</h2>
+            <p>There are two common ways to specify media files.</p>
+            <h3>Method 1: Using <code>src</code></h3>
+            <pre><code>&lt;audio src=&quot;media/audio/melody.mp3&quot; controls&gt;&lt;/audio&gt;</code></pre>
+            <p>This is suitable when you have one media file to provide.</p>
+            <h3>Method 2: Using nested <code>&lt;source&gt;</code> elements</h3>
+            <pre><code>&lt;audio controls&gt;
+    &lt;source src=&quot;media/audio/melody.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+    &lt;source src=&quot;media/audio/melody.ogg&quot; type=&quot;audio/ogg&quot;&gt;
+
+    Your browser does not support the audio element.
+&lt;/audio&gt;</code></pre>
+            <p>The browser examines the listed sources and selects a format it can play.</p>
+            <p>The <code>type</code> attribute identifies the media type and, where relevant, its container format. It helps the browser determine whether a source may be supported.</p>
+            <p><strong>Important:</strong> The browser does not necessarily download every source. It normally selects a suitable source rather than playing all of them.</p>
+        </section>
+
+        <section>
+            <h2 id="common-media-formats">Common Media Formats</h2>
+            <p>Format support depends on the browser, operating system, and codecs installed or supported.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Media type</th>
+            <th scope="col">Common format or MIME type</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>MP3 audio</td>
+            <td><code>audio/mpeg</code></td>
+            </tr>
+            <tr>
+            <td>Ogg audio</td>
+            <td><code>audio/ogg</code></td>
+            </tr>
+            <tr>
+            <td>WAV audio</td>
+            <td><code>audio/wav</code></td>
+            </tr>
+            <tr>
+            <td>MP4 video</td>
+            <td><code>video/mp4</code></td>
+            </tr>
+            <tr>
+            <td>WebM video</td>
+            <td><code>video/webm</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A file extension alone does not guarantee compatibility.</p>
+            <p>A media container and its codec are different concepts:</p>
+            <ul>
+            <li><strong>Container:</strong> Holds audio, video, and sometimes other data.</li>
+            <li><strong>Codec:</strong> Encodes and decodes the audio or video stream.</li>
+            </ul>
+            <p>For example, an MP4 file may contain video encoded with H.264 and audio encoded with AAC.</p>
+        </section>
+
+        <section>
+            <h2 id="understanding-loading-and-playback-attributes">Understanding Loading and Playback Attributes</h2>
+            <h3><code>autoplay</code></h3>
+            <p>Requests that the browser begin playback automatically.</p>
+            <pre><code>&lt;video autoplay muted controls&gt;
+    &lt;source src=&quot;media/video/three-steps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;</code></pre>
+            <p>Browsers commonly restrict autoplay, especially when sound is enabled.</p>
+            <p>Avoid unexpected automatic playback. If autoplay is genuinely necessary, muted playback is more likely to be permitted, but behavior still depends on browser policy.</p>
+            <h3><code>muted</code></h3>
+            <p>Starts playback without sound.</p>
+            <pre><code>&lt;video muted controls&gt;
+    &lt;source src=&quot;media/video/three-steps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;</code></pre>
+            <h3><code>loop</code></h3>
+            <p>Repeats playback after the media ends.</p>
+            <pre><code>&lt;audio controls loop&gt;
+    &lt;source src=&quot;media/audio/melody.mp3&quot; type=&quot;audio/mpeg&quot;&gt;
+&lt;/audio&gt;</code></pre>
+            <h3><code>preload</code></h3>
+            <p>Provides the browser with a hint about how much media to load before the user starts playback.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>none</code></td>
+            <td>Avoid preloading media</td>
+            </tr>
+            <tr>
+            <td><code>metadata</code></td>
+            <td>Load metadata such as duration</td>
+            </tr>
+            <tr>
+            <td><code>auto</code></td>
+            <td>Browser may load more of the media</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>&lt;video controls preload=&quot;metadata&quot;&gt;
+    &lt;source src=&quot;media/video/three-steps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+&lt;/video&gt;</code></pre>
+            <p><code>preload</code> is a hint, not a guarantee. The browser may make its own loading decisions.</p>
+        </section>
+
+        <section>
+            <h2 id="captions-subtitles-and-webvtt">Captions, Subtitles and WebVTT</h2>
+            <p>The <code>&lt;track&gt;</code> element connects timed text files to media.
+            It is commonly used inside the <code>&lt;video&gt;</code> element.</p>
+            <h3>Example</h3>
+            <pre><code>&lt;video controls&gt;
+    &lt;source src=&quot;media/video/three-steps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+
+    &lt;track
+        src=&quot;captions/three-steps-en.vtt&quot;
+        kind=&quot;captions&quot;
+        srclang=&quot;en&quot;
+        label=&quot;English&quot;
+        default
+    &gt;
+&lt;/video&gt;</code></pre>
+            <p>The video and WebVTT file must contain matching content.
+            The timestamps in the VTT file determine when each cue appears.</p>
+            <h3>Track attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>src</code></td>
+            <td>Path to the WebVTT file</td>
+            </tr>
+            <tr>
+            <td><code>kind</code></td>
+            <td>Type of text track</td>
+            </tr>
+            <tr>
+            <td><code>srclang</code></td>
+            <td>Language code</td>
+            </tr>
+            <tr>
+            <td><code>label</code></td>
+            <td>Human-readable track name</td>
+            </tr>
+            <tr>
+            <td><code>default</code></td>
+            <td>Marks the preferred default track</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Common <code>kind</code> values</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>captions</code></td>
+            <td>Dialogue and meaningful non-speech audio information</td>
+            </tr>
+            <tr>
+            <td><code>subtitles</code></td>
+            <td>Spoken dialogue, often translated</td>
+            </tr>
+            <tr>
+            <td><code>descriptions</code></td>
+            <td>Textual descriptions of visual content</td>
+            </tr>
+            <tr>
+            <td><code>chapters</code></td>
+            <td>Navigation chapter titles</td>
+            </tr>
+            <tr>
+            <td><code>metadata</code></td>
+            <td>Data intended for processing</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Captions vs subtitles vs transcripts</h3>
+            <ul>
+            <li><strong>Captions:</strong> Dialogue and relevant sounds, such as <code>[door closes]</code>.</li>
+            <li><strong>Subtitles:</strong> Spoken dialogue, often translated into another language.</li>
+            <li><strong>Transcript:</strong> A readable text version of spoken content, generally displayed separately on a webpage.</li>
+            </ul>
+            <h3>WebVTT file structure</h3>
+            <p>A WebVTT file normally begins with <code>WEBVTT</code>.</p>
+            <pre><code>WEBVTT
+
+00:00:01.000 --&gt; 00:00:04.000
+Welcome to this HTML media lesson.
+
+00:00:04.500 --&gt; 00:00:07.000
+We are learning about video captions.</code></pre>
+            <p>Each cue has a start time, an end time, and its text.</p>
+            <h3>Important browser consideration</h3>
+            <p>The <code>&lt;track&gt;</code> element is supported for audio and video, but visible caption presentation is most useful and consistently demonstrated with video. Do not rely on an audio player's native controls to display a transcript.</p>
+            <p>Provide a separate HTML transcript for audio-only content.</p>
+        </section>
+
+        <section>
+            <h2 id="src-vs-source"><code>src</code> vs <code>&lt;source&gt;</code></h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"><code>src</code> attribute</th>
+            <th scope="col"><code>&lt;source&gt;</code> element</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Directly specifies a media file</td>
+            <td>Lists a candidate media file</td>
+            </tr>
+            <tr>
+            <td>Simple for one source</td>
+            <td>Useful for multiple formats</td>
+            </tr>
+            <tr>
+            <td>Used on <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code></td>
+            <td>Placed inside <code>&lt;audio&gt;</code> or <code>&lt;video&gt;</code></td>
+            </tr>
+            <tr>
+            <td>Does not provide a source list</td>
+            <td>Allows the browser to choose a supported source</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-basic-audio.html">Basic Audio</a></li>
+                <li><a href="examples/02-audio-controls-and-attributes.html">Audio Controls and Attributes</a></li>
+                <li><a href="examples/03-multiple-audio-sources.html">Multiple Audio Sources</a></li>
+                <li><a href="examples/04-basic-video.html">Basic Video</a></li>
+                <li><a href="examples/05-video-dimensions-and-poster.html">Video Dimensions and Poster</a></li>
+                <li><a href="examples/06-multiple-video-sources.html">Multiple Video Sources</a></li>
+                <li><a href="examples/07-captions-and-subtitles.html">Captions and Subtitles</a></li>
+                <li><a href="examples/08-accessible-media.html">Accessible Media</a></li>
+                <li><a href="examples/09-complete-media-gallery.html">Complete Media Gallery</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Forgetting <code>controls</code></h3>
+            <pre><code>&lt;audio src=&quot;media/audio/melody.mp3&quot;&gt;&lt;/audio&gt;</code></pre>
+            <p><strong>Problem:</strong> Users may not have a visible native playback interface.</p>
+            <p><strong>Better:</strong></p>
+            <pre><code>&lt;audio src=&quot;media/audio/melody.mp3&quot; controls&gt;&lt;/audio&gt;</code></pre>
+            <h3>Mistake 2: Incorrect file paths</h3>
+            <pre><code>&lt;video src=&quot;three-steps.mp4&quot; controls&gt;&lt;/video&gt;</code></pre>
+            <p>If the file is actually in <code>media/video/</code>, this path is incorrect.</p>
+            <p><strong>Better:</strong></p>
+            <pre><code>&lt;video src=&quot;media/video/three-steps.mp4&quot; controls&gt;&lt;/video&gt;</code></pre>
+            <h3>Mistake 3: Assuming every browser supports every format</h3>
+            <p><strong>Problem:</strong> A file may not play because its container or codec is unsupported.</p>
+            <p><strong>Better:</strong> Offer alternative sources when appropriate and test them in target browsers.</p>
+            <h3>Mistake 4: Treating <code>preload</code> as a command</h3>
+            <p><strong>Problem:</strong> <code>preload="auto"</code> does not force a browser to download the entire file.</p>
+            <p><strong>Better:</strong> Understand that it is a browser hint.</p>
+            <h3>Mistake 5: Using autoplay without considering users</h3>
+            <p><strong>Problem:</strong> Unexpected sound or motion can disrupt users.</p>
+            <p><strong>Better:</strong> Prefer user-controlled playback.</p>
+            <h3>Mistake 6: Forgetting captions</h3>
+            <p><strong>Problem:</strong> Some users cannot access spoken or meaningful audio information.</p>
+            <p><strong>Better:</strong> Provide accurate captions and, when appropriate, transcripts.</p>
+            <h3>Mistake 7: Incorrect WebVTT file</h3>
+            <p><strong>Problem:</strong> A missing <code>WEBVTT</code> header or invalid timestamps can prevent cues from being interpreted correctly.</p>
+            <p><strong>Better:</strong> Validate the file structure and timestamps.</p>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <p>Multimedia should be usable by as many people as possible.</p>
+            <p>Follow these practices:</p>
+            <ol>
+            <li>Provide captions for videos containing speech or meaningful audio.</li>
+            <li>Provide transcripts for audio-only content.</li>
+            <li>Use native controls so users can operate playback with supported browser controls.</li>
+            <li>Avoid unexpected autoplay, especially with sound.</li>
+            <li>Provide meaningful fallback text inside media elements.</li>
+            <li>Do not communicate essential information through video alone.</li>
+            <li>Consider audio descriptions when important visual information is not conveyed by the audio.</li>
+            <li>Ensure that the media has a clear purpose and context.</li>
+            </ol>
+            <p>Example:</p>
+            <pre><code>&lt;video controls&gt;
+    &lt;source src=&quot;media/video/three-steps.mp4&quot; type=&quot;video/mp4&quot;&gt;
+
+    &lt;track
+        src=&quot;captions/three-steps-en.vtt&quot;
+        kind=&quot;captions&quot;
+        srclang=&quot;en&quot;
+        label=&quot;English&quot;
+        default
+    &gt;
+
+    Your browser cannot display this video.
+    Read the accompanying transcript for the lesson.
+&lt;/video&gt;</code></pre>
+            <p>Fallback text is useful, but it is not a replacement for captions or a transcript.</p>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Beginner</h3>
+            <ol>
+            <li>Create a page with one audio element.</li>
+            <li>Add the <code>controls</code> attribute.</li>
+            <li>Create a page with one video element.</li>
+            <li>Set its width and height.</li>
+            <li>Add a poster image.</li>
+            </ol>
+            <h3>Intermediate</h3>
+            <ol>
+            <li>Provide two audio sources.</li>
+            <li>Provide two video sources.</li>
+            <li>Experiment with <code>muted</code>, <code>loop</code>, and <code>preload</code>.</li>
+            <li>Add a captions track to a video.</li>
+            <li>Create a valid WebVTT file with at least three cues.</li>
+            </ol>
+            <h3>Advanced</h3>
+            <ol>
+            <li>Build a media gallery containing audio and video.</li>
+            <li>Provide captions and a transcript.</li>
+            <li>Test the page in multiple browsers.</li>
+            <li>Compare loading behavior with different <code>preload</code> values.</li>
+            <li>Investigate a media file that fails to play and identify whether the path, container, or codec is responsible.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which HTML element embeds audio?</summary>
+                <p><code>&lt;audio&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which HTML element embeds video?</summary>
+                <p><code>&lt;video&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>controls</code> do?</summary>
+                <p>It shows the browser's playback controls.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of <code>&lt;source&gt;</code>?</summary>
+                <p>It lists one possible file, so the browser can pick a format it supports.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the <code>poster</code> attribute specify?</summary>
+                <p>The image shown before the video plays.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between captions and subtitles?</summary>
+                <p>Captions include speech and important sounds. Subtitles cover speech only, often translated.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>preload="metadata"</code> request?</summary>
+                <p>Only basic details such as the length, not the whole file.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is a WebVTT file?</summary>
+                <p>A text file of captions with start and end times.</p>
+            </details>
+            <details class="quiz">
+                <summary>Does <code>autoplay</code> guarantee playback?</summary>
+                <p>No. Browsers often block it, especially with sound.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should you avoid unexpected autoplay with sound?</summary>
+                <p>It startles people and can drown out a screen reader.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>HTML audio and video elements allow web pages to include multimedia without requiring JavaScript.</p>
+            <p>Remember:</p>
+            <ul>
+            <li><code>&lt;audio&gt;</code> embeds sound.</li>
+            <li><code>&lt;video&gt;</code> embeds video.</li>
+            <li><code>controls</code> provides native playback controls.</li>
+            <li><code>&lt;source&gt;</code> offers alternative media files.</li>
+            <li><code>poster</code> provides a video preview image.</li>
+            <li><code>preload</code> is a loading hint.</li>
+            <li><code>&lt;track&gt;</code> connects timed text tracks.</li>
+            <li>WebVTT is a common format for captions and subtitles.</li>
+            <li>Accessibility must be considered when publishing multimedia.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../11-Entities-and-Symbols/index.html">← Previous: Entities and Symbols</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../13-Embedded-Content-and-SVG/index.html">Next: Embedded Content and SVG →</a>
+        </nav>
+    </footer>
+</body>
+</html>

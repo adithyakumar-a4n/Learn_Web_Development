@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+  </head>
+  <body>
+    <main>
+      <h1>HTML Form Validation</h1>
+      <p>Experiment with browser-side validation.</p>
+
+      <aside aria-label="Validation and submission behaviour">
+        <strong>What happens on submit?</strong>
+        The form uses <code>action="#"</code> and <code>method="get"</code>.
+        The browser first checks the constraints on these controls. A missing
+        required value or invalid email, age, or postal code normally blocks
+        submission and displays browser feedback. After the constraints pass,
+        eligible controls are submitted as name/value pairs; each key comes from
+        its <code>name</code>. This demonstration has no backend.
+      </aside>
+
+      <section>
+        <form action="#" method="get">
+          <p>
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              minlength="3"
+              maxlength="20"
+              required>
+            <small>Enter between 3 and 20 characters.</small>
+          </p>
+
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </p>
+
+          <p>
+            <label for="age">Age</label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              min="18"
+              max="60"
+              required>
+            <small>Allowed range: 18 to 60.</small>
+          </p>
+
+          <p>
+            <label for="postal-code">Six-Digit Postal Code</label>
+            <input
+              type="text"
+              id="postal-code"
+              name="postalCode"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              inputmode="numeric"
+              title="Enter exactly six digits"
+              required>
+          </p>
+
+          <p>
+            <label for="website">Website</label>
+            <input type="url" id="website" name="website">
+          </p>
+
+          <button type="submit">Validate and Submit</button>
+        </form>
+      </section>
+
+      <p>
+        Try submitting with missing or invalid values, then submit valid values
+        and inspect the URL query string. <code>required</code> is a browser-side
+        constraint, not proof that submitted data is safe or valid. A real
+        server must validate every submitted value independently.
+      </p>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="05-select-and-textarea.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="07-fieldset-and-legend.html">Next example →</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Shapes and Colors</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>SVG Shapes and Colors</h1>
+
+            <p>
+                SVG includes several elements for creating
+                geometric shapes.
+            </p>
+
+            <h2>Rectangle</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Blue rectangle">
+                <rect
+                    x="20"
+                    y="20"
+                    width="120"
+                    height="80"
+                    rx="8"
+                    fill="#2563eb">
+                </rect>
+            </svg>
+
+            <h2>Circle</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Gold circle">
+                <circle
+                    cx="80"
+                    cy="60"
+                    r="45"
+                    fill="gold"
+                    stroke="#111827"
+                    stroke-width="4">
+                </circle>
+            </svg>
+
+            <h2>Ellipse</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Green ellipse">
+                <ellipse
+                    cx="80"
+                    cy="60"
+                    rx="65"
+                    ry="35"
+                    fill="#16a34a">
+                </ellipse>
+            </svg>
+
+            <h2>Line</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Red diagonal line">
+                <line
+                    x1="20"
+                    y1="100"
+                    x2="140"
+                    y2="20"
+                    stroke="#dc2626"
+                    stroke-width="8"
+                    stroke-linecap="round">
+                </line>
+            </svg>
+
+            <h2>Polygon</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Purple triangle">
+                <polygon
+                    points="80,10 145,105 15,105"
+                    fill="#9333ea"
+                    stroke="#111827"
+                    stroke-width="3">
+                </polygon>
+            </svg>
+
+            <h2>Polyline</h2>
+
+            <svg viewBox="0 0 160 120" role="img"
+                aria-label="Orange zigzag line">
+                <polyline
+                    points="10,100 45,20 80,100 115,20 150,100"
+                    fill="none"
+                    stroke="#ea580c"
+                    stroke-width="6"
+                    stroke-linejoin="round">
+                </polyline>
+            </svg>
+
+            <h2>Important Difference</h2>
+
+            <ul>
+                <li>Polygon creates a closed shape.</li>
+                <li>Polyline creates connected line segments.</li>
+                <li>Circle uses a center and radius.</li>
+                <li>Ellipse uses horizontal and vertical radii.</li>
+            </ul>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="06-inline-svg-basics.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="08-svg-paths-and-groups.html">Next example →</a>
+    </nav>
+</body>
+</html>

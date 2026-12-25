@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Headings, paragraphs, emphasis, quotations, code and other text elements.">
+    <title>Text Elements | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html" aria-current="page">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../02-Document-Structure/index.html">← Previous: Document Structure</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../04-Links-and-Navigation/index.html">Next: Links and Navigation →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 3 of 16 · Beginner</p>
+        <h1>Text Elements</h1>
+        <p class="lead">Headings, paragraphs, emphasis, quotations, code and other text elements.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#headings">Headings</a></li>
+                <li><a href="#paragraph-element-p">Paragraph Element — &lt;p&gt;</a></li>
+                <li><a href="#line-break-br">Line Break — &lt;br&gt;</a></li>
+                <li><a href="#horizontal-rule-hr">Horizontal Rule — &lt;hr&gt;</a></li>
+                <li><a href="#text-formatting-elements">Text Formatting Elements</a></li>
+                <li><a href="#preformatted-text-pre">Preformatted Text — &lt;pre&gt;</a></li>
+                <li><a href="#code-element-code">Code Element — &lt;code&gt;</a></li>
+                <li><a href="#quotations">Quotations</a></li>
+                <li><a href="#abbreviations-abbr">Abbreviations — &lt;abbr&gt;</a></li>
+                <li><a href="#contact-information-address">Contact Information — &lt;address&gt;</a></li>
+                <li><a href="#bidirectional-text-override-bdo">Bidirectional Text Override — &lt;bdo&gt;</a></li>
+                <li><a href="#generic-text-containers-span-and-div">Generic Text Containers — &lt;span&gt; and &lt;div&gt;</a></li>
+                <li><a href="#difference-between-div-and-span">Difference Between &lt;div&gt; and &lt;span&gt;</a></li>
+                <li><a href="#more-text-elements">More text elements</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Choose headings and paragraphs to express document structure.</li>
+        <li>Use semantic text elements such as strong, em, and quotations appropriately.</li>
+        <li>Maintain a logical heading hierarchy and readable text.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;h2&gt;Shopping list&lt;/h2&gt;
+&lt;p&gt;Buy &lt;strong&gt;milk&lt;/strong&gt; today. We &lt;em&gt;really&lt;/em&gt; need it.&lt;/p&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="120" srcdoc="&lt;h2&gt;Shopping list&lt;/h2&gt;&#10;&lt;p&gt;Buy &lt;strong&gt;milk&lt;/strong&gt; today. We &lt;em&gt;really&lt;/em&gt; need it.&lt;/p&gt;"></iframe>
+            <p><strong>Try it:</strong> Swap <code>&lt;strong&gt;</code> for <code>&lt;mark&gt;</code>. What changes, and what does each one mean? Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>HTML provides several elements to structure and format textual content on webpages.</p>
+            <p>Text elements help us:</p>
+            <ul>
+            <li>Organize information into meaningful sections.</li>
+            <li>Create headings and paragraphs.</li>
+            <li>Emphasize important information.</li>
+            <li>Represent quotations and citations.</li>
+            <li>Display technical or preformatted text.</li>
+            <li>Identify abbreviations and special text.</li>
+            </ul>
+            <p>HTML text elements primarily describe the structure and meaning of content. CSS is used when we need to control its visual appearance.</p>
+        </section>
+
+        <section>
+            <h2 id="headings">Headings</h2>
+            <p>HTML provides six heading elements:</p>
+            <pre><code>&lt;h1&gt;Main Heading&lt;/h1&gt;
+&lt;h2&gt;Section Heading&lt;/h2&gt;
+&lt;h3&gt;Subsection Heading&lt;/h3&gt;
+&lt;h4&gt;Smaller Heading&lt;/h4&gt;
+&lt;h5&gt;Lower-Level Heading&lt;/h5&gt;
+&lt;h6&gt;Lowest-Level Heading&lt;/h6&gt;</code></pre>
+            <h3>Heading hierarchy</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;h1&gt;</code></td>
+            <td>Main heading</td>
+            </tr>
+            <tr>
+            <td><code>&lt;h2&gt;</code></td>
+            <td>Major section</td>
+            </tr>
+            <tr>
+            <td><code>&lt;h3&gt;</code></td>
+            <td>Subsection</td>
+            </tr>
+            <tr>
+            <td><code>&lt;h4&gt;</code></td>
+            <td>Subsection under h3</td>
+            </tr>
+            <tr>
+            <td><code>&lt;h5&gt;</code></td>
+            <td>Lower-level subsection</td>
+            </tr>
+            <tr>
+            <td><code>&lt;h6&gt;</code></td>
+            <td>Lowest heading level</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>Example</h3>
+            <pre><code>&lt;h1&gt;Web Development&lt;/h1&gt;
+
+&lt;h2&gt;HTML&lt;/h2&gt;
+&lt;p&gt;HTML structures webpage content.&lt;/p&gt;
+
+&lt;h3&gt;HTML Elements&lt;/h3&gt;
+&lt;p&gt;Elements define different parts of a webpage.&lt;/p&gt;
+
+&lt;h2&gt;CSS&lt;/h2&gt;
+&lt;p&gt;CSS controls the presentation of webpages.&lt;/p&gt;</code></pre>
+            <h3>Important points</h3>
+            <ul>
+            <li>HTML provides six heading levels.</li>
+            <li>Heading levels represent document hierarchy, not merely text size.</li>
+            <li>Browsers provide default heading styles, but CSS can change them.</li>
+            <li>Use headings in a logical order based on content hierarchy.</li>
+            <li>Do not select heading levels only because their default font sizes look suitable.</li>
+            </ul>
+            <p>A page can have a main heading and multiple section headings. Use heading levels to represent the actual organization of the content.</p>
+        </section>
+
+        <section>
+            <h2 id="paragraph-element-p">Paragraph Element — <code>&lt;p&gt;</code></h2>
+            <p>The <code>&lt;p&gt;</code> element represents a paragraph.</p>
+            <pre><code>&lt;p&gt;HTML is used to structure content on webpages.&lt;/p&gt;
+
+&lt;p&gt;CSS is used to style the content.&lt;/p&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li>Paragraphs are block-level elements.</li>
+            <li>Browsers normally display paragraphs as separate blocks.</li>
+            <li>Browsers provide default spacing around paragraphs.</li>
+            <li>A paragraph should contain phrasing content, not another paragraph or a heading.</li>
+            </ul>
+            <h3>Multiple paragraphs</h3>
+            <pre><code>&lt;p&gt;HTML defines the structure of a webpage.&lt;/p&gt;
+
+&lt;p&gt;CSS defines its visual presentation.&lt;/p&gt;
+
+&lt;p&gt;JavaScript adds dynamic behavior.&lt;/p&gt;</code></pre>
+            <p>Each paragraph represents a separate unit of text.</p>
+        </section>
+
+        <section>
+            <h2 id="line-break-br">Line Break — <code>&lt;br&gt;</code></h2>
+            <p>The <code>&lt;br&gt;</code> element inserts a line break within text.</p>
+            <pre><code>&lt;p&gt;
+    Adithya&lt;br&gt;
+    Web Development Learner&lt;br&gt;
+    HTML Practice
+&lt;/p&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li><code>&lt;br&gt;</code> is a void element.</li>
+            <li>It does not require a closing tag.</li>
+            <li>It creates a line break without starting a new paragraph.</li>
+            </ul>
+            <p>Use <code>&lt;br&gt;</code> when a line break is meaningful, such as in an address or poem.</p>
+            <p>Do not use repeated <code>&lt;br&gt;</code> elements to create large spaces between sections. Use CSS for layout and spacing.</p>
+        </section>
+
+        <section>
+            <h2 id="horizontal-rule-hr">Horizontal Rule — <code>&lt;hr&gt;</code></h2>
+            <p>The <code>&lt;hr&gt;</code> element represents a thematic break between sections of content.</p>
+            <pre><code>&lt;h2&gt;HTML&lt;/h2&gt;
+&lt;p&gt;HTML structures webpage content.&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h2&gt;CSS&lt;/h2&gt;
+&lt;p&gt;CSS controls webpage presentation.&lt;/p&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li><code>&lt;hr&gt;</code> is a void element.</li>
+            <li>Browsers commonly display it as a horizontal line.</li>
+            <li>Its meaning is a thematic change or separation, not simply decoration.</li>
+            <li>CSS can control its appearance.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="text-formatting-elements">Text Formatting Elements</h2>
+            <p>HTML provides elements that give text particular meaning or emphasis.</p>
+            <h3>Bold Importance — <code>&lt;strong&gt;</code></h3>
+            <p>The <code>&lt;strong&gt;</code> element represents text of strong importance, seriousness, or urgency.</p>
+            <pre><code>&lt;p&gt;
+    &lt;strong&gt;Important:&lt;/strong&gt; Save your work regularly.
+&lt;/p&gt;</code></pre>
+            <p>Browsers normally display strong text in bold.</p>
+            <h3>Stress Emphasis — <code>&lt;em&gt;</code></h3>
+            <p>The <code>&lt;em&gt;</code> element represents stress emphasis.</p>
+            <pre><code>&lt;p&gt;
+    You &lt;em&gt;must&lt;/em&gt; understand HTML fundamentals.
+&lt;/p&gt;</code></pre>
+            <p>Browsers normally display emphasized text in italics.</p>
+            <h3>Bold Presentation — <code>&lt;b&gt;</code></h3>
+            <p>The <code>&lt;b&gt;</code> element draws attention to text without expressing additional importance.</p>
+            <pre><code>&lt;p&gt;
+    Learn the term &lt;b&gt;HTML&lt;/b&gt; before moving forward.
+&lt;/p&gt;</code></pre>
+            <p>Use <code>&lt;b&gt;</code> when attention is useful but strong importance is not intended.</p>
+            <h3>Italic Presentation — <code>&lt;i&gt;</code></h3>
+            <p>The <code>&lt;i&gt;</code> element represents text set apart from normal prose, such as a technical term, foreign phrase, or taxonomic designation.</p>
+            <pre><code>&lt;p&gt;
+    The term &lt;i&gt;et cetera&lt;/i&gt; is commonly abbreviated as etc.
+&lt;/p&gt;</code></pre>
+            <p>Use <code>&lt;i&gt;</code> for its semantic purpose rather than choosing it simply because it appears italic.</p>
+            <h3>Highlighted Text — <code>&lt;mark&gt;</code></h3>
+            <p>The <code>&lt;mark&gt;</code> element represents text highlighted for reference or relevance.</p>
+            <pre><code>&lt;p&gt;
+    Remember the term &lt;mark&gt;semantic HTML&lt;/mark&gt;.
+&lt;/p&gt;</code></pre>
+            <p>Browsers normally display marked text with a highlighted background.</p>
+            <h3>Small Print — <code>&lt;small&gt;</code></h3>
+            <p>The <code>&lt;small&gt;</code> element represents side comments or small print, such as disclaimers and copyright information.</p>
+            <pre><code>&lt;p&gt;
+    &lt;small&gt;Copyright information and applicable terms.&lt;/small&gt;
+&lt;/p&gt;</code></pre>
+            <h3>Deleted Text — <code>&lt;del&gt;</code></h3>
+            <p>The <code>&lt;del&gt;</code> element represents content that has been deleted from a document.</p>
+            <pre><code>&lt;p&gt;
+    Original price:
+    &lt;del&gt;₹1000&lt;/del&gt;
+&lt;/p&gt;</code></pre>
+            <h3>Inserted Text — <code>&lt;ins&gt;</code></h3>
+            <p>The <code>&lt;ins&gt;</code> element represents content that has been inserted into a document.</p>
+            <pre><code>&lt;p&gt;
+    Updated price:
+    &lt;ins&gt;₹800&lt;/ins&gt;
+&lt;/p&gt;</code></pre>
+            <h3>Subscript — <code>&lt;sub&gt;</code></h3>
+            <p>The <code>&lt;sub&gt;</code> element represents subscript text.</p>
+            <pre><code>&lt;p&gt;Water formula: H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+            <h3>Superscript — <code>&lt;sup&gt;</code></h3>
+            <p>The <code>&lt;sup&gt;</code> element represents superscript text.</p>
+            <pre><code>&lt;p&gt;Mathematical expression: x&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</code></pre>
+            <h3>Formatting elements summary</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Element</th>
+            <th scope="col">Meaning / purpose</th>
+            <th scope="col">Typical appearance</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;strong&gt;</code></td>
+            <td>Strong importance</td>
+            <td>Bold</td>
+            </tr>
+            <tr>
+            <td><code>&lt;em&gt;</code></td>
+            <td>Stress emphasis</td>
+            <td>Italic</td>
+            </tr>
+            <tr>
+            <td><code>&lt;b&gt;</code></td>
+            <td>Attention without added importance</td>
+            <td>Bold</td>
+            </tr>
+            <tr>
+            <td><code>&lt;i&gt;</code></td>
+            <td>Text set apart from normal prose</td>
+            <td>Italic</td>
+            </tr>
+            <tr>
+            <td><code>&lt;mark&gt;</code></td>
+            <td>Highlighted or relevant text</td>
+            <td>Highlighted</td>
+            </tr>
+            <tr>
+            <td><code>&lt;small&gt;</code></td>
+            <td>Side comments or small print</td>
+            <td>Smaller text</td>
+            </tr>
+            <tr>
+            <td><code>&lt;del&gt;</code></td>
+            <td>Deleted content</td>
+            <td>Strikethrough</td>
+            </tr>
+            <tr>
+            <td><code>&lt;ins&gt;</code></td>
+            <td>Inserted content</td>
+            <td>Underline</td>
+            </tr>
+            <tr>
+            <td><code>&lt;sub&gt;</code></td>
+            <td>Subscript</td>
+            <td>Lower-positioned text</td>
+            </tr>
+            <tr>
+            <td><code>&lt;sup&gt;</code></td>
+            <td>Superscript</td>
+            <td>Upper-positioned text</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Remember: visual appearance alone does not define the meaning of these elements.</p>
+        </section>
+
+        <section>
+            <h2 id="preformatted-text-pre">Preformatted Text — <code>&lt;pre&gt;</code></h2>
+            <p>The <code>&lt;pre&gt;</code> element represents preformatted text.</p>
+            <p>Whitespace and line breaks inside it are generally preserved.</p>
+            <pre><code>&lt;pre&gt;
+Name: Adithya
+Role: Student
+Subject: HTML
+&lt;/pre&gt;</code></pre>
+            <p>This is useful for displaying:</p>
+            <ul>
+            <li>Code examples.</li>
+            <li>Text diagrams.</li>
+            <li>ASCII illustrations.</li>
+            <li>Text where spacing and line breaks matter.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="code-element-code">Code Element — <code>&lt;code&gt;</code></h2>
+            <p>The <code>&lt;code&gt;</code> element represents a fragment of computer code.</p>
+            <pre><code>&lt;p&gt;
+    Use the &lt;code&gt;console.log()&lt;/code&gt; function in JavaScript.
+&lt;/p&gt;</code></pre>
+            <p>Browsers commonly display code in a monospace font.</p>
+            <h3>Combining <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code></h3>
+            <p>For a multi-line code example:</p>
+            <pre><code>&lt;pre&gt;&lt;code&gt;
+function greet() {
+    console.log(&quot;Hello, World!&quot;);
+}
+&lt;/code&gt;&lt;/pre&gt;</code></pre>
+            <p>The <code>&lt;pre&gt;</code> element preserves whitespace, while <code>&lt;code&gt;</code> identifies the content as computer code.</p>
+        </section>
+
+        <section>
+            <h2 id="quotations">Quotations</h2>
+            <p>HTML provides different elements for quotations.</p>
+            <h3>Blockquote — <code>&lt;blockquote&gt;</code></h3>
+            <p>The <code>&lt;blockquote&gt;</code> element represents an extended quotation from another source.</p>
+            <pre><code>&lt;blockquote cite=&quot;https://developer.mozilla.org/&quot;&gt;
+    HTML provides the structure of web content.
+&lt;/blockquote&gt;</code></pre>
+            <p>The <code>cite</code> attribute can provide the URL of the source.</p>
+            <p>Browsers commonly indent blockquotes, but CSS controls their presentation.</p>
+            <h3>Inline Quotation — <code>&lt;q&gt;</code></h3>
+            <p>The <code>&lt;q&gt;</code> element represents a short inline quotation.</p>
+            <pre><code>&lt;p&gt;
+    The instructor said:
+    &lt;q&gt;Practice consistently to improve.&lt;/q&gt;
+&lt;/p&gt;</code></pre>
+            <p>Browsers generally add quotation marks automatically.</p>
+            <p>Avoid manually adding quotation marks around <code>&lt;q&gt;</code> content when the browser already supplies them.</p>
+            <h3>Citation Title — <code>&lt;cite&gt;</code></h3>
+            <p>The <code>&lt;cite&gt;</code> element represents the title of a creative work.</p>
+            <pre><code>&lt;p&gt;
+    One useful reference is
+    &lt;cite&gt;Learning Web Design&lt;/cite&gt;.
+&lt;/p&gt;</code></pre>
+            <p>It can represent the title of a book, film, article, or other creative work.</p>
+            <p>It is not intended to identify the author or speaker of a quotation.</p>
+        </section>
+
+        <section>
+            <h2 id="abbreviations-abbr">Abbreviations — <code>&lt;abbr&gt;</code></h2>
+            <p>The <code>&lt;abbr&gt;</code> element represents an abbreviation or acronym.</p>
+            <pre><code>&lt;p&gt;
+    &lt;abbr title=&quot;HyperText Markup Language&quot;&gt;HTML&lt;/abbr&gt;
+    structures webpages.
+&lt;/p&gt;</code></pre>
+            <p>The <code>title</code> attribute can provide the expanded form.</p>
+            <p>This helps communicate the meaning of unfamiliar abbreviations.</p>
+        </section>
+
+        <section>
+            <h2 id="contact-information-address">Contact Information — <code>&lt;address&gt;</code></h2>
+            <p>The <code>&lt;address&gt;</code> element represents contact information for the relevant person, organization, or document.</p>
+            <pre><code>&lt;address&gt;
+    Contact the Web Development Team:
+    &lt;a href=&quot;mailto:team@example.com&quot;&gt;team@example.com&lt;/a&gt;
+&lt;/address&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li>It can contain contact information.</li>
+            <li>It is not intended for every ordinary postal address.</li>
+            <li>Use it in the appropriate context, such as contact information for a page or article.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="bidirectional-text-override-bdo">Bidirectional Text Override — <code>&lt;bdo&gt;</code></h2>
+            <p>The <code>&lt;bdo&gt;</code> element explicitly overrides the text direction.</p>
+            <pre><code>&lt;p&gt;
+    &lt;bdo dir=&quot;rtl&quot;&gt;This text uses right-to-left direction.&lt;/bdo&gt;
+&lt;/p&gt;</code></pre>
+            <p>The <code>dir</code> attribute can take values such as:</p>
+            <ul>
+            <li><code>ltr</code> — left to right.</li>
+            <li><code>rtl</code> — right to left.</li>
+            </ul>
+            <p>Use this element only when an explicit directional override is required.</p>
+        </section>
+
+        <section>
+            <h2 id="generic-text-containers-span-and-div">Generic Text Containers — <code>&lt;span&gt;</code> and <code>&lt;div&gt;</code></h2>
+            <h3><code>&lt;span&gt;</code></h3>
+            <p>The <code>&lt;span&gt;</code> element is a generic inline container.</p>
+            <pre><code>&lt;p&gt;
+    HTML is a
+    &lt;span&gt;markup language&lt;/span&gt;.
+&lt;/p&gt;</code></pre>
+            <p>It is useful when we need to group a portion of inline content for styling or scripting without adding special semantic meaning.</p>
+            <h3><code>&lt;div&gt;</code></h3>
+            <p>The <code>&lt;div&gt;</code> element is a generic container for flow content.</p>
+            <pre><code>&lt;div&gt;
+    &lt;h2&gt;HTML Learning&lt;/h2&gt;
+    &lt;p&gt;Learning HTML step by step.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            <p>It is useful for grouping content when no more suitable semantic element applies.</p>
+        </section>
+
+        <section>
+            <h2 id="difference-between-div-and-span">Difference Between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code></h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"><code>&lt;div&gt;</code></th>
+            <th scope="col"><code>&lt;span&gt;</code></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Generic flow-content container</td>
+            <td>Generic phrasing-content container</td>
+            </tr>
+            <tr>
+            <td>Used to group larger content sections</td>
+            <td>Used to group inline text or phrasing content</td>
+            </tr>
+            <tr>
+            <td>Normally block-level in browser presentation</td>
+            <td>Normally inline in browser presentation</td>
+            </tr>
+            <tr>
+            <td>Can contain paragraphs and other flow content</td>
+            <td>Can contain phrasing content</td>
+            </tr>
+            <tr>
+            <td>Does not add semantic meaning by itself</td>
+            <td>Does not add semantic meaning by itself</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Their default display behavior can be changed using CSS.</p>
+        </section>
+
+        <section>
+            <h2 id="more-text-elements">More text elements</h2>
+            <h3><code>&lt;bdi&gt;</code> — isolate bidirectional text</h3>
+            <p>Use <code>&lt;bdi&gt;</code> when inserted text may have a different text direction from its surrounding context, such as a user name.</p>
+            <pre><code>&lt;p&gt;Comment by &lt;bdi&gt;مريم&lt;/bdi&gt;: Welcome!&lt;/p&gt;</code></pre>
+            <h3><code>&lt;wbr&gt;</code> — optional line-break opportunity</h3>
+            <p><code>&lt;wbr&gt;</code> suggests a place where the browser may break a long word if needed; it does not insert a hyphen.</p>
+            <pre><code>&lt;p&gt;veryLongFileName&lt;wbr&gt;.archive&lt;wbr&gt;.backup&lt;/p&gt;</code></pre>
+            <h3>Ruby annotations: <code>&lt;ruby&gt;</code>, <code>&lt;rt&gt;</code>, and <code>&lt;rp&gt;</code></h3>
+            <p>Ruby markup associates short pronunciation or annotation text with a base text, commonly in East Asian typography. <code>&lt;rp&gt;</code> provides fallback parentheses for browsers that do not render ruby annotations.</p>
+            <pre><code>&lt;ruby&gt;漢 &lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;kan&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre>
+            <h3><code>&lt;dfn&gt;</code> — defining term</h3>
+            <p>Use <code>&lt;dfn&gt;</code> for the term being defined in its surrounding context.</p>
+            <pre><code>&lt;p&gt;&lt;dfn id=&quot;dom&quot;&gt;Document Object Model (DOM)&lt;/dfn&gt; represents a document as a tree.&lt;/p&gt;
+&lt;p&gt;Read the &lt;a href=&quot;#dom&quot;&gt;DOM definition&lt;/a&gt;.&lt;/p&gt;</code></pre>
+            <p>Choose these elements for their meaning, not their default visual appearance.</p>
+            <h3><code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code> and <code>&lt;var&gt;</code> — technical text</h3>
+            <p>Use <code>&lt;kbd&gt;</code> for keys the user presses, <code>&lt;samp&gt;</code> for output from a program, and <code>&lt;var&gt;</code> for a variable.</p>
+            <pre><code>&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+&lt;p&gt;The computer replied: &lt;samp&gt;File saved&lt;/samp&gt;&lt;/p&gt;
+&lt;p&gt;The area is &lt;var&gt;w&lt;/var&gt; × &lt;var&gt;h&lt;/var&gt;.&lt;/p&gt;</code></pre>
+            <h3><code>&lt;s&gt;</code> and <code>&lt;u&gt;</code> — no longer accurate, and annotated</h3>
+            <p>Use <code>&lt;s&gt;</code> for something that is no longer correct or relevant, such as an old price. Use <code>&lt;del&gt;</code> when you are recording an edit to the document. <code>&lt;u&gt;</code> marks text with a non-textual note, such as a spelling mistake. Avoid it for ordinary emphasis because readers expect underlined text to be a link.</p>
+            <pre><code>&lt;p&gt;&lt;s&gt;₹1000&lt;/s&gt; Now ₹800&lt;/p&gt;
+&lt;p&gt;This word is &lt;u&gt;mispelled&lt;/u&gt;.&lt;/p&gt;</code></pre>
+            <h3><code>&lt;data&gt;</code> — a machine-readable value</h3>
+            <pre><code>&lt;p&gt;Selected: &lt;data value=&quot;SKU-101&quot;&gt;Blue notebook&lt;/data&gt;&lt;/p&gt;</code></pre>
+            <h3><code>&lt;hgroup&gt;</code> — a heading with a subtitle</h3>
+            <p><code>&lt;hgroup&gt;</code> keeps a heading together with a related paragraph, such as a tagline.</p>
+            <pre><code>&lt;hgroup&gt;
+    &lt;h1&gt;HTML Basics&lt;/h1&gt;
+    &lt;p&gt;A short guide for beginners&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-headings-and-paragraphs.html">Headings and Paragraphs</a></li>
+                <li><a href="examples/02-text-formatting.html">HTML Text Formatting</a></li>
+                <li><a href="examples/03-quotations-and-special-text.html">Quotations and Special Text</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Using headings only for large text</h3>
+            <p>Incorrect reasoning: use <code>&lt;h1&gt;</code> because the text needs to be large.</p>
+            <p>Better reasoning: choose a heading level according to the document hierarchy. Use CSS to control size.</p>
+            <h3>Mistake 2: Using <code>&lt;br&gt;</code> for layout spacing</h3>
+            <p>Avoid:</p>
+            <pre><code>&lt;br&gt;&lt;br&gt;&lt;br&gt;</code></pre>
+            <p>Use CSS margins and padding for layout spacing.</p>
+            <h3>Mistake 3: Confusing <code>&lt;strong&gt;</code> with <code>&lt;b&gt;</code></h3>
+            <ul>
+            <li><code>&lt;strong&gt;</code> expresses strong importance.</li>
+            <li><code>&lt;b&gt;</code> draws attention without adding that importance.</li>
+            </ul>
+            <h3>Mistake 4: Confusing <code>&lt;em&gt;</code> with <code>&lt;i&gt;</code></h3>
+            <ul>
+            <li><code>&lt;em&gt;</code> represents stress emphasis.</li>
+            <li><code>&lt;i&gt;</code> represents text set apart from normal prose.</li>
+            </ul>
+            <h3>Mistake 5: Using <code>&lt;pre&gt;</code> without understanding whitespace</h3>
+            <p>The <code>&lt;pre&gt;</code> element preserves whitespace and line breaks. Indentation in the source file can therefore affect its displayed content.</p>
+            <h3>Mistake 6: Using <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> everywhere</h3>
+            <p>Choose a meaningful HTML element when one exists. Use generic containers when no more appropriate semantic element applies.</p>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <ol>
+            <li>Use headings to create a logical document hierarchy.</li>
+            <li>Use paragraphs for separate units of textual content.</li>
+            <li>Use <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> according to their meaning.</li>
+            <li>Use <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> for their appropriate semantic purposes.</li>
+            <li>Use <code>&lt;br&gt;</code> only when a meaningful line break is required.</li>
+            <li>Use <code>&lt;hr&gt;</code> for thematic breaks.</li>
+            <li>Use <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code> for code examples.</li>
+            <li>Use <code>&lt;blockquote&gt;</code> for extended quotations.</li>
+            <li>Use <code>&lt;abbr&gt;</code> to explain abbreviations when useful.</li>
+            <li>Prefer semantic elements over generic containers when appropriate.</li>
+            <li>Use CSS for visual presentation and spacing.</li>
+            <li>Keep the document structure understandable and accessible.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Exercise 1 — Headings and Paragraphs</h3>
+            <p>Create a page about Web Development containing:</p>
+            <ul>
+            <li>One main heading.</li>
+            <li>At least three section headings.</li>
+            <li>Multiple paragraphs.</li>
+            <li>A logical heading hierarchy.</li>
+            </ul>
+            <h3>Exercise 2 — Text Formatting</h3>
+            <p>Create a page demonstrating:</p>
+            <ul>
+            <li><code>&lt;strong&gt;</code></li>
+            <li><code>&lt;em&gt;</code></li>
+            <li><code>&lt;b&gt;</code></li>
+            <li><code>&lt;i&gt;</code></li>
+            <li><code>&lt;mark&gt;</code></li>
+            <li><code>&lt;small&gt;</code></li>
+            <li><code>&lt;del&gt;</code></li>
+            <li><code>&lt;ins&gt;</code></li>
+            <li><code>&lt;sub&gt;</code></li>
+            <li><code>&lt;sup&gt;</code></li>
+            </ul>
+            <p>Write meaningful examples for each element.</p>
+            <h3>Exercise 3 — Quotations and Special Text</h3>
+            <p>Create examples using:</p>
+            <ul>
+            <li><code>&lt;blockquote&gt;</code></li>
+            <li><code>&lt;q&gt;</code></li>
+            <li><code>&lt;cite&gt;</code></li>
+            <li><code>&lt;abbr&gt;</code></li>
+            <li><code>&lt;address&gt;</code></li>
+            <li><code>&lt;bdo&gt;</code></li>
+            </ul>
+            <h3>Exercise 4 — Code Display</h3>
+            <p>Display a JavaScript function using <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code>.</p>
+            <p>Make sure indentation and line breaks are preserved.</p>
+            <h3>Exercise 5 — div and span</h3>
+            <p>Create a paragraph containing a <code>&lt;span&gt;</code> and a section grouped inside a <code>&lt;div&gt;</code>.</p>
+            <p>Explain why each container is appropriate.</p>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>How many heading levels does HTML provide?</summary>
+                <p>Six, from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;strong&gt;</code> and <code>&lt;b&gt;</code>?</summary>
+                <p><code>&lt;strong&gt;</code> means the text is important. <code>&lt;b&gt;</code> only draws attention to it.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;em&gt;</code> and <code>&lt;i&gt;</code>?</summary>
+                <p><code>&lt;em&gt;</code> stresses a word as you would when speaking. <code>&lt;i&gt;</code> marks text in a different voice, such as a foreign phrase.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>&lt;br&gt;</code> do?</summary>
+                <p>It starts a new line inside the same block of text.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the semantic purpose of <code>&lt;hr&gt;</code>?</summary>
+                <p>A change of topic between sections.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;pre&gt;</code> and <code>&lt;code&gt;</code>?</summary>
+                <p><code>&lt;pre&gt;</code> keeps spaces and line breaks. <code>&lt;code&gt;</code> says the text is computer code. They are often used together.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should we use <code>&lt;blockquote&gt;</code> instead of <code>&lt;q&gt;</code>?</summary>
+                <p>Use <code>&lt;blockquote&gt;</code> for a longer quotation on its own, and <code>&lt;q&gt;</code> for a short one inside a sentence.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of <code>&lt;abbr&gt;</code>?</summary>
+                <p>It marks an abbreviation, and its <code>title</code> can give the full form.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?</summary>
+                <p><code>&lt;div&gt;</code> groups larger blocks of content. <code>&lt;span&gt;</code> groups a piece of text inside a line.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should CSS be used for visual spacing instead of repeated <code>&lt;br&gt;</code> elements?</summary>
+                <p>Repeated <code>&lt;br&gt;</code> elements add meaningless line breaks. Spacing is presentation, so it belongs in CSS.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>HTML text elements allow developers to structure and communicate information meaningfully.</p>
+            <p>Important groups include:</p>
+            <ul>
+            <li>Headings and paragraphs: <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>.</li>
+            <li>Text breaks: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>.</li>
+            <li>Emphasis and importance: <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>.</li>
+            <li>Text presentation and other meanings: <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>.</li>
+            <li>Code: <code>&lt;pre&gt;</code>, <code>&lt;code&gt;</code>.</li>
+            <li>Quotations and references: <code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;cite&gt;</code>.</li>
+            <li>Special text: <code>&lt;abbr&gt;</code>, <code>&lt;address&gt;</code>, <code>&lt;bdo&gt;</code>.</li>
+            <li>Generic containers: <code>&lt;div&gt;</code>, <code>&lt;span&gt;</code>.</li>
+            </ul>
+            <p><strong>Core principle:</strong> HTML describes the meaning and structure of content. CSS controls its visual presentation.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../02-Document-Structure/index.html">← Previous: Document Structure</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../04-Links-and-Navigation/index.html">Next: Links and Navigation →</a>
+        </nav>
+    </footer>
+</body>
+</html>

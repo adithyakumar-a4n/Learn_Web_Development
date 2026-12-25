@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Workshop Registration</title>
+</head>
+<body>
+    <main>
+        <h1>Coding Workshop Registration</h1>
+        <p>This is a practice form. It has no server, so nothing is saved. Do not enter real passwords or personal details: this page sends them to its own address bar.</p>
+        <p>Fields marked (required) must be filled in.</p>
+
+        <form action="#" method="get">
+            <fieldset>
+                <legend>Your details</legend>
+                <p>
+                    <label for="name">Full name (required)</label><br>
+                    <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="80" required>
+                </p>
+                <p>
+                    <label for="email">Email (required)</label><br>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+                </p>
+                <p>
+                    <label for="password">Password, at least 8 characters (required)</label><br>
+                    <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+                </p>
+                <p>
+                    <label for="birth-date">Date of birth (required)</label><br>
+                    <input type="date" id="birth-date" name="birthDate" autocomplete="bday" required>
+                </p>
+                <p>
+                    <label for="phone">Phone number</label><br>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel">
+                </p>
+                <p>
+                    <label for="gender">Gender</label><br>
+                    <select id="gender" name="gender">
+                        <option value="not-disclosed">Prefer not to say</option>
+                        <option value="woman">Woman</option>
+                        <option value="man">Man</option>
+                        <option value="another">Another gender</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>Workshop</legend>
+                <p>
+                    <label for="course">Course (required)</label><br>
+                    <select id="course" name="course" required>
+                        <option value="">Choose a course</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="experience">Years of programming experience</label><br>
+                    <input type="number" id="experience" name="experience" min="0" max="50" value="0">
+                </p>
+            </fieldset>
+
+            <fieldset>
+                <legend>How would you like to learn? (required)</legend>
+                <label><input type="radio" name="mode" value="online" required> Online</label><br>
+                <label><input type="radio" name="mode" value="classroom"> In a classroom</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Skills you already have</legend>
+                <label><input type="checkbox" name="skills" value="html"> HTML</label><br>
+                <label><input type="checkbox" name="skills" value="css"> CSS</label><br>
+                <label><input type="checkbox" name="skills" value="python"> Python</label>
+            </fieldset>
+
+            <p>
+                <label for="message">What do you hope to learn?</label><br>
+                <textarea id="message" name="message" rows="5" cols="40" maxlength="500"></textarea>
+            </p>
+            <p>
+                <label><input type="checkbox" name="terms" value="accepted" required> I accept the workshop terms (required)</label>
+            </p>
+            <p>
+                <button type="submit">Register</button>
+                <button type="reset">Clear the form</button>
+            </p>
+        </form>
+    </main>
+</body>
+</html>

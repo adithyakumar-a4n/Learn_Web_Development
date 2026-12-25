@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic HTML Form</title>
+  </head>
+  <body>
+    <main>
+      <h1>Basic HTML Form</h1>
+      <p>Understanding form, label, input, name, and button.</p>
+      <p>This is a browser-only exercise. Do not enter sensitive information; no data is stored or sent to a service.</p>
+
+      <aside aria-label="Submission behaviour">
+        <strong>Understand the form attributes:</strong>
+        <code>action="#"</code> targets this page, <code>method="get"</code> puts
+        successful name/value pairs in the URL, each control's <code>name</code>
+        supplies the field key, and <code>required</code> asks the browser to check
+        that a value is present before normal submission. This page has no backend.
+      </aside>
+
+      <section aria-labelledby="basic-form-title">
+        <h2 id="basic-form-title">Contact details example</h2>
+        <form action="#" method="get">
+          <p>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username" required>
+          </p>
+          <p>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </p>
+          <p>
+            <button type="submit">Try submit</button>
+            <button type="reset">Reset</button>
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="submission-result-title">
+        <h2 id="submission-result-title">Read the submission as name/value pairs</h2>
+        <p>
+          If you submit valid values, inspect the URL. The query string will
+          contain fields such as <code>username=...</code> and <code>email=...</code>.
+          Their keys come from <code>name</code>, not from the visible label or
+          the control's <code>id</code>. The browser performs this GET navigation;
+          no application backend stores the values.
+        </p>
+      </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="02-input-types.html">Next example →</a>
+    </nav>
+</body>
+</html>

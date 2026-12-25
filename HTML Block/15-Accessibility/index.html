@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build and test pages that everyone can use.">
+    <title>Accessibility | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html" aria-current="page">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../14-Scripts-and-HTML-Resources/index.html">← Previous: Scripts and HTML Resources</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../16-Exercises/index.html">Next: Exercises and Projects →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 15 of 16 · Advanced</p>
+        <h1>Accessibility</h1>
+        <p class="lead">Build and test pages that everyone can use.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#what-is-web-accessibility">What Is Web Accessibility?</a></li>
+                <li><a href="#core-accessibility-principles">Core Accessibility Principles</a></li>
+                <li><a href="#semantic-html">Semantic HTML</a></li>
+                <li><a href="#heading-structure">Heading Structure</a></li>
+                <li><a href="#images-and-alternative-text">Images and Alternative Text</a></li>
+                <li><a href="#accessible-links-and-buttons">Accessible Links and Buttons</a></li>
+                <li><a href="#keyboard-accessibility">Keyboard Accessibility</a></li>
+                <li><a href="#html-landmarks">HTML Landmarks</a></li>
+                <li><a href="#aria-basics">ARIA Basics</a></li>
+                <li><a href="#accessible-data-tables">Accessible Data Tables</a></li>
+                <li><a href="#accessible-audio-and-video">Accessible Audio and Video</a></li>
+                <li><a href="#accessibility-and-colour">Accessibility and Colour</a></li>
+                <li><a href="#accessibility-testing">Accessibility Testing</a></li>
+                <li><a href="#accessibility-and-wcag">Accessibility and WCAG</a></li>
+                <li><a href="#names-focus-order-and-native-elements">Names, focus order and native elements</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Identify common barriers and apply semantic HTML.</li>
+        <li>Provide accessible names, alternatives, and keyboard-operable controls.</li>
+        <li>Test focus order and accessibility behaviour with assistive-technology-aware practices.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+&lt;input type="email" id="email"&gt;
+&lt;button type="button"&gt;Subscribe&lt;/button&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="75" srcdoc="&lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;&#10;&lt;input type=&quot;email&quot; id=&quot;email&quot;&gt;&#10;&lt;button type=&quot;button&quot;&gt;Subscribe&lt;/button&gt;"></iframe>
+            <p><strong>Try it:</strong> Put your mouse aside. Use <kbd>Tab</kbd> to reach the box and the button, and <kbd>Shift</kbd> + <kbd>Tab</kbd> to go back. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>HTML Accessibility (often abbreviated as a11y) is the practice of creating web pages that can be understood, navigated, and used by people with different abilities and assistive technologies.</p>
+            <p>Accessibility benefits:</p>
+            <ul>
+            <li>People who use screen readers.</li>
+            <li>People who navigate using a keyboard.</li>
+            <li>People with low vision or colour-vision deficiencies.</li>
+            <li>People who use screen magnification.</li>
+            <li>People with temporary or situational limitations.</li>
+            <li>People using different devices and input methods.</li>
+            </ul>
+            <p>Accessibility is not an optional visual enhancement. It is an important part of building usable and inclusive websites.</p>
+        </section>
+
+        <section>
+            <h2 id="what-is-web-accessibility">What Is Web Accessibility?</h2>
+            <p>Web accessibility means designing and developing websites so that people with different abilities can perceive, understand, navigate, and interact with web content.</p>
+            <p>A website should not depend entirely on:</p>
+            <ul>
+            <li>Seeing the screen.</li>
+            <li>Hearing audio.</li>
+            <li>Using a mouse.</li>
+            <li>Distinguishing information through colour alone.</li>
+            </ul>
+            <h3>Assistive Technologies</h3>
+            <p>Examples include:</p>
+            <ul>
+            <li>Screen readers: Read page content aloud or through a refreshable Braille display.</li>
+            <li>Screen magnifiers: Enlarge page content.</li>
+            <li>Speech recognition: Allow users to control a device using speech.</li>
+            <li>Alternative keyboards and switches: Provide different methods of interaction.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="core-accessibility-principles">Core Accessibility Principles</h2>
+            <p>The Web Content Accessibility Guidelines (WCAG) organize accessibility around four principles.</p>
+            <h3>Perceivable</h3>
+            <p>Information must be presented in ways users can perceive.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Provide alternative text for meaningful images.</li>
+            <li>Provide captions for prerecorded video with audio.</li>
+            <li>Maintain sufficient text contrast.</li>
+            <li>Do not communicate information through colour alone.</li>
+            </ul>
+            <h3>Operable</h3>
+            <p>Interface components and navigation must be usable.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Make interactive controls keyboard accessible.</li>
+            <li>Provide visible keyboard focus.</li>
+            <li>Avoid keyboard traps.</li>
+            <li>Give users enough time to interact with content.</li>
+            </ul>
+            <h3>Understandable</h3>
+            <p>Information and interface behaviour should be understandable.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Use clear language.</li>
+            <li>Keep navigation consistent.</li>
+            <li>Identify form instructions and errors clearly.</li>
+            <li>Use predictable interface behaviour.</li>
+            </ul>
+            <h3>Robust</h3>
+            <p>Content should work with different browsers and assistive technologies.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Use valid, meaningful HTML.</li>
+            <li>Use native HTML elements correctly.</li>
+            <li>Give controls accessible names.</li>
+            <li>Use ARIA only when necessary and correctly.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="semantic-html">Semantic HTML</h2>
+            <p>Semantic HTML uses elements that communicate the meaning and purpose of content.</p>
+            <p>Examples:</p>
+            <ul>
+            <li><code>&lt;header&gt;</code> — introductory content or a section header.</li>
+            <li><code>&lt;nav&gt;</code> — a navigation section.</li>
+            <li><code>&lt;main&gt;</code> — the main content of the document.</li>
+            <li><code>&lt;article&gt;</code> — independent, self-contained content.</li>
+            <li><code>&lt;section&gt;</code> — a thematic section.</li>
+            <li><code>&lt;aside&gt;</code> — complementary content.</li>
+            <li><code>&lt;footer&gt;</code> — footer information.</li>
+            <li><code>&lt;button&gt;</code> — an interactive button.</li>
+            </ul>
+            <p>Semantic elements provide useful structure to browsers and assistive technologies.</p>
+            <p>Prefer native semantic HTML over generic <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> elements when an appropriate semantic element exists.</p>
+        </section>
+
+        <section>
+            <h2 id="heading-structure">Heading Structure</h2>
+            <p>HTML headings range from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>.</p>
+            <p>They describe the hierarchy of page content.</p>
+            <p>Good practices:</p>
+            <ul>
+            <li>Use headings in a logical hierarchy.</li>
+            <li>Give each major page a clear primary heading.</li>
+            <li>Use heading levels to represent structure, not visual size.</li>
+            <li>Do not choose heading elements merely because their default font size looks suitable.</li>
+            <li>Do not skip levels without a structural reason.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;h1&gt;Web Development&lt;/h1&gt;
+
+&lt;h2&gt;HTML&lt;/h2&gt;
+&lt;h3&gt;HTML Elements&lt;/h3&gt;
+&lt;h3&gt;HTML Attributes&lt;/h3&gt;
+
+&lt;h2&gt;CSS&lt;/h2&gt;
+&lt;h3&gt;Selectors&lt;/h3&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="images-and-alternative-text">Images and Alternative Text</h2>
+            <p>The <code>alt</code> attribute provides a text alternative for an image.</p>
+            <p>Example:</p>
+            <pre><code>&lt;img src=&quot;student-learning.jpg&quot;
+     alt=&quot;A student studying HTML on a laptop&quot;&gt;</code></pre>
+            <h3>Meaningful Images</h3>
+            <p>Provide alternative text that communicates the important information or purpose of the image.</p>
+            <h3>Decorative Images</h3>
+            <p>Use an empty alternative text value:</p>
+            <pre><code>&lt;img src=&quot;decorative-pattern.png&quot; alt=&quot;&quot;&gt;</code></pre>
+            <p>This tells assistive technology that the image can be ignored.</p>
+            <h3>Functional Images</h3>
+            <p>When an image acts as a link or control, its alternative text should communicate the action or destination.</p>
+            <p>Avoid:</p>
+            <ul>
+            <li>Unnecessary phrases such as "image of" when they add no value.</li>
+            <li>Repeating nearby text.</li>
+            <li>Using filenames as alternative text.</li>
+            <li>Leaving meaningful images without an alternative.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="accessible-links-and-buttons">Accessible Links and Buttons</h2>
+            <p>Links and buttons have different purposes.</p>
+            <h3>Links</h3>
+            <p>Use <code>&lt;a&gt;</code> when navigating to another location or resource.</p>
+            <pre><code>&lt;a href=&quot;about.html&quot;&gt;Read about our team&lt;/a&gt;</code></pre>
+            <h3>Buttons</h3>
+            <p>Use <code>&lt;button&gt;</code> for actions such as submitting, opening, or toggling something.</p>
+            <pre><code>&lt;button type=&quot;button&quot;&gt;Open menu&lt;/button&gt;</code></pre>
+            <p>Good practices:</p>
+            <ul>
+            <li>Use descriptive link text.</li>
+            <li>Avoid vague text such as "click here" when the destination is unclear.</li>
+            <li>Use native buttons instead of clickable <code>&lt;div&gt;</code> elements.</li>
+            <li>Ensure controls have meaningful accessible names.</li>
+            <li>Preserve keyboard functionality.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="keyboard-accessibility">Keyboard Accessibility</h2>
+            <p>Users must be able to operate interactive page features without requiring a mouse.</p>
+            <p>Important keyboard keys:</p>
+            <ul>
+            <li>Tab: Move forward through focusable elements.</li>
+            <li>Shift + Tab: Move backward.</li>
+            <li>Enter: Activate links and many controls.</li>
+            <li>Space: Activate buttons and toggle certain controls.</li>
+            <li>Arrow keys: Navigate within certain widgets and controls.</li>
+            <li>Escape: Often closes dialogs and menus.</li>
+            </ul>
+            <h3>Focus</h3>
+            <p>Keyboard focus identifies the element currently receiving keyboard interaction.</p>
+            <p>Use CSS to make focus visible:</p>
+            <pre><code>a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}</code></pre>
+            <p>Do not remove outlines without providing an equally visible replacement.</p>
+            <p>Avoid positive <code>tabindex</code> values. Use the natural document order whenever possible.</p>
+        </section>
+
+        <section>
+            <h2 id="html-landmarks">HTML Landmarks</h2>
+            <p>Landmarks identify important regions of a page.</p>
+            <p>Common landmark elements:</p>
+            <ul>
+            <li><code>&lt;header&gt;</code></li>
+            <li><code>&lt;nav&gt;</code></li>
+            <li><code>&lt;main&gt;</code></li>
+            <li><code>&lt;aside&gt;</code></li>
+            <li><code>&lt;footer&gt;</code></li>
+            </ul>
+            <p>A well-structured page helps assistive technology users navigate directly to important regions.</p>
+            <p>Use one primary <code>&lt;main&gt;</code> landmark per document.</p>
+            <p>When multiple navigation regions exist, give each a distinguishable accessible name.</p>
+        </section>
+
+        <section>
+            <h2 id="aria-basics">ARIA Basics</h2>
+            <p>ARIA means Accessible Rich Internet Applications.</p>
+            <p>ARIA attributes provide additional accessibility information when native HTML does not communicate enough about a component's purpose, state, or relationships.</p>
+            <p>Examples:</p>
+            <pre><code>&lt;button aria-label=&quot;Close dialog&quot;&gt;X&lt;/button&gt;</code></pre>
+            <pre><code>&lt;nav aria-label=&quot;Primary navigation&quot;&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+            <pre><code>&lt;button aria-expanded=&quot;false&quot;&gt;
+    More information
+&lt;/button&gt;</code></pre>
+            <p>Important ARIA attributes:</p>
+            <ul>
+            <li><code>aria-label</code>: Provides an accessible name.</li>
+            <li><code>aria-labelledby</code>: Uses another element's text as the accessible name.</li>
+            <li><code>aria-describedby</code>: References additional descriptive information.</li>
+            <li><code>aria-hidden</code>: Hides content from the accessibility tree.</li>
+            <li><code>aria-expanded</code>: Communicates whether a controlled region is expanded.</li>
+            <li><code>aria-current</code>: Identifies the current item in a related set.</li>
+            <li><code>aria-live</code>: Announces certain dynamic content changes.</li>
+            </ul>
+            <h3>Important ARIA Rule</h3>
+            <p>First use native HTML when it provides the required semantics and behaviour.</p>
+            <p>ARIA does not automatically:</p>
+            <ul>
+            <li>Make an element keyboard accessible.</li>
+            <li>Add button behaviour.</li>
+            <li>Add focus behaviour.</li>
+            <li>Validate HTML.</li>
+            <li>Fix poor page structure.</li>
+            </ul>
+            <p>Incorrect ARIA can make accessibility worse.</p>
+        </section>
+
+        <section>
+            <h2 id="accessible-data-tables">Accessible Data Tables</h2>
+            <p>Use table markup to represent genuine tabular data.</p>
+            <p>Important elements:</p>
+            <ul>
+            <li><code>&lt;table&gt;</code> — table container.</li>
+            <li><code>&lt;caption&gt;</code> — table description or title.</li>
+            <li><code>&lt;thead&gt;</code> — header rows.</li>
+            <li><code>&lt;tbody&gt;</code> — body rows.</li>
+            <li><code>&lt;th&gt;</code> — header cell.</li>
+            <li><code>&lt;td&gt;</code> — data cell.</li>
+            <li><code>scope</code> — identifies the direction of a header's relationship.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;table&gt;
+    &lt;caption&gt;Student examination results&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th scope=&quot;col&quot;&gt;Student&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;HTML&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;th scope=&quot;row&quot;&gt;Nani&lt;/th&gt;
+            &lt;td&gt;92&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            <p>Do not use tables for page layout.</p>
+        </section>
+
+        <section>
+            <h2 id="accessible-audio-and-video">Accessible Audio and Video</h2>
+            <p>Media should provide alternatives for users who cannot access the original audio or visual information.</p>
+            <p>Examples:</p>
+            <ul>
+            <li>Captions for spoken dialogue and meaningful sounds in video.</li>
+            <li>Text transcripts for audio content.</li>
+            <li>Audio description when important visual information is not conveyed through the existing audio.</li>
+            <li>Controls that can be operated with a keyboard.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;video controls&gt;
+    &lt;source src=&quot;lesson.mp4&quot; type=&quot;video/mp4&quot;&gt;
+    &lt;track
+        src=&quot;captions.vtt&quot;
+        kind=&quot;captions&quot;
+        srclang=&quot;en&quot;
+        label=&quot;English&quot;
+        default&gt;
+    Your browser does not support video.
+&lt;/video&gt;</code></pre>
+            <p>A transcript and captions are related but different:</p>
+            <ul>
+            <li>Captions are synchronized with media playback.</li>
+            <li>A transcript is a text version of the content.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="accessibility-and-colour">Accessibility and Colour</h2>
+            <p>Colour must not be the only way to communicate important information.</p>
+            <p>Poor example:</p>
+            <pre><code>&lt;p style=&quot;color: red;&quot;&gt;Required field&lt;/p&gt;</code></pre>
+            <p>Better:</p>
+            <pre><code>&lt;p&gt;
+    &lt;strong&gt;Required:&lt;/strong&gt; Enter your email address.
+&lt;/p&gt;</code></pre>
+            <p>Use sufficient contrast between text and its background.</p>
+            <p>For WCAG 2.2 Level AA, the general minimum contrast ratios are:</p>
+            <ul>
+            <li>4.5:1 for normal text.</li>
+            <li>3:1 for large text.</li>
+            </ul>
+            <p>These are contrast requirements, not a guarantee that every design is accessible.</p>
+        </section>
+
+        <section>
+            <h2 id="accessibility-testing">Accessibility Testing</h2>
+            <p>Accessibility should be tested using multiple methods.</p>
+            <h3>Manual Checks</h3>
+            <ol>
+            <li>Navigate the entire page using Tab and Shift + Tab.</li>
+            <li>Confirm that focus is visible.</li>
+            <li>Activate links and buttons using the keyboard.</li>
+            <li>Inspect the heading hierarchy.</li>
+            <li>Check alternative text for images.</li>
+            <li>Verify that page landmarks are meaningful.</li>
+            <li>Zoom the page and check whether content remains usable.</li>
+            <li>Check text contrast.</li>
+            <li>Test with a screen reader where possible.</li>
+            </ol>
+            <h3>Automated Tools</h3>
+            <p>Examples:</p>
+            <ul>
+            <li>axe DevTools.</li>
+            <li>WAVE.</li>
+            <li>Lighthouse accessibility audit.</li>
+            </ul>
+            <p>Automated tools can identify many issues, but they cannot verify every accessibility requirement. Manual testing remains necessary.</p>
+        </section>
+
+        <section>
+            <h2 id="accessibility-and-wcag">Accessibility and WCAG</h2>
+            <p>WCAG stands for Web Content Accessibility Guidelines.</p>
+            <p>WCAG provides internationally recognized recommendations for making web content accessible.</p>
+            <p>It has three conformance levels:</p>
+            <ul>
+            <li>Level A — minimum level of conformance.</li>
+            <li>Level AA — addresses additional and important accessibility barriers.</li>
+            <li>Level AAA — a higher level of conformance.</li>
+            </ul>
+            <p>WCAG 2.2 is an important current reference for accessibility work.</p>
+        </section>
+
+        <section>
+            <h2 id="names-focus-order-and-native-elements">Names, focus order and native elements</h2>
+            <h3>Accessible names</h3>
+            <p>Every interactive control needs a programmatically determinable name. Prefer a visible <code>&lt;label&gt;</code> for form controls, visible text inside buttons and links, and <code>alt</code> text for linked images. Use <code>aria-label</code> only when visible text or another native naming mechanism is not suitable. An accessible name is not necessarily the same as a tooltip or placeholder.</p>
+            <h3>Focus order</h3>
+            <p>Keyboard focus should follow a meaningful sequence that preserves the reading and interaction order. Keep DOM order aligned with the visual and logical order. Avoid positive <code>tabindex</code>; use <code>tabindex="0"</code> only when a custom element must join the normal tab sequence, and <code>tabindex="-1"</code> when an element should be focusable programmatically but not through sequential tab navigation.</p>
+            <h3>Native semantics before ARIA</h3>
+            <p>Use an anchor for navigation, a button for an action, a label for a form control, and native disclosure or dialog elements when they fit. ARIA adds accessibility semantics; it does not implement keyboard interaction, focus management, or state changes for a custom widget.</p>
+            <h3>Practical focus test</h3>
+            <ol>
+            <li>Reload the page and use only Tab and Shift+Tab.</li>
+            <li>Confirm the focus indicator is visible and not obscured.</li>
+            <li>Check that the focus sequence follows the content.</li>
+            <li>Open and close overlays with keyboard controls and verify focus is restored appropriately.</li>
+            <li>Confirm every control has a useful accessible name.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-semantic.html">Semantic HTML</a></li>
+                <li><a href="examples/02-heading-structure.html">Heading Structure</a></li>
+                <li><a href="examples/03-images-and-alt-text.html">Images and Alternative Text</a></li>
+                <li><a href="examples/04-links-and-button-accessibility.html">Accessible Links and Buttons</a></li>
+                <li><a href="examples/05-keyboard-accessibility.html">Keyboard Accessibility</a></li>
+                <li><a href="examples/06-landmarks-and-navigation.html">Landmarks and Navigation</a></li>
+                <li><a href="examples/07-aria-basics.html">ARIA Basics</a></li>
+                <li><a href="examples/08-accessible-data-tables.html">Accessible Data Tables</a></li>
+                <li><a href="examples/09-accessible-media.html">Accessible Media</a></li>
+                <li><a href="examples/10-accessibility-best-practices.html">Accessibility Best Practices</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li>Using <code>&lt;div&gt;</code> elements for every part of a page.</li>
+            <li>Skipping heading levels without considering structure.</li>
+            <li>Leaving meaningful images without useful alternative text.</li>
+            <li>Using vague link names.</li>
+            <li>Making controls available only through a mouse.</li>
+            <li>Removing visible keyboard focus.</li>
+            <li>Using colour as the only indicator.</li>
+            <li>Adding ARIA when native HTML is sufficient.</li>
+            <li>Using <code>aria-hidden="true"</code> on focusable content.</li>
+            <li>Creating interactive elements without accessible names.</li>
+            <li>Providing video without appropriate captions.</li>
+            <li>Using tables for visual layout.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Open <code>examples/01-semantic.html</code> and improve its structure so that the main content and navigation landmarks are clear.</li>
+            <li>Inspect <code>examples/03-images-and-alt-text.html</code>. For each image, decide whether it is informative, decorative, or functional, then write or remove alternative text accordingly.</li>
+            <li>Use only the keyboard to complete the interactions in <code>examples/05-keyboard-accessibility.html</code>. Record any control that cannot be reached or activated.</li>
+            <li>Review <code>examples/07-aria-basics.html</code>. Identify where native HTML can replace ARIA and explain why ARIA alone does not create keyboard behaviour.</li>
+            <li>Run an automated accessibility checker on one of your own pages, then manually verify its keyboard focus, heading order, and accessible names.</li>
+            </ol>
+            <h3>Final task: audit a page</h3>
+            <p>Choose an existing page in this repository or one of your own HTML pages. Do not begin by copying a corrected example. Inspect the page as a user and as an engineer, record evidence, make the fixes, and explain each decision.</p>
+            <p><strong>Audit procedure</strong></p>
+            <ol>
+            <li><strong>Choose and record the page.</strong> Write down its path and the page's purpose.</li>
+            <li><strong>Inspect structure.</strong> Check the document language, page title, one clear primary heading, heading hierarchy, landmarks, and logical reading order.</li>
+            <li><strong>Inspect images and content.</strong> Check whether informative images have useful alternative text and decorative images use <code>alt=""</code>. Check link text and content clarity.</li>
+            <li><strong>Inspect interaction.</strong> Use only Tab and Shift+Tab. Confirm focus is visible, the sequence is logical, and every link, button, and form control has an accessible name and can be operated with the keyboard.</li>
+            <li><strong>Inspect forms and state.</strong> Check label associations, required-field instructions, error feedback, and whether ARIA state matches the actual interface state.</li>
+            <li><strong>Check presentation.</strong> Zoom the page, inspect text contrast, and check that information is not communicated by colour alone.</li>
+            <li><strong>Use an automated checker.</strong> Run axe, WAVE, or Lighthouse, then manually verify findings. Record false positives or issues the tool cannot judge.</li>
+            <li><strong>Fix and retest.</strong> Correct the issues you can reproduce. Repeat the relevant keyboard, visual, and automated checks.</li>
+            </ol>
+            <p><strong>Submit an audit record</strong> with one row per finding:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Finding and evidence</th>
+            <th scope="col">User impact</th>
+            <th scope="col">Fix made</th>
+            <th scope="col">Why this fix is appropriate</th>
+            <th scope="col">Retest result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Describe the observed issue and where it occurs.</td>
+            <td>Explain who may be blocked or inconvenienced.</td>
+            <td>State the HTML/CSS change.</td>
+            <td>Connect the change to semantics, keyboard use, or another accessibility principle.</td>
+            <td>State what you retested and what remains unverified.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Do not report an issue merely because a tool flags it: confirm the behaviour. Do not mark the page fully accessible based only on an automated score. Explain any remaining limitation honestly.</p>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between an accessible name and a visible label?</summary>
+                <p>A visible label is text on the screen. An accessible name is what assistive technology announces. Ideally they match.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should native HTML semantics be preferred over recreating controls with generic elements and ARIA?</summary>
+                <p>Native elements already have the right role, keyboard support and focus. ARIA adds only descriptions, not behaviour.</p>
+            </details>
+            <details class="quiz">
+                <summary>What makes alternative text appropriate for an informative image, and when should it be empty?</summary>
+                <p>It should give the same information or purpose as the image. Leave it empty when the image is decorative.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is a visible focus indicator necessary for keyboard users?</summary>
+                <p>It shows them where they are on the page.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can an automated accessibility scan not prove that a page is fully accessible?</summary>
+                <p>Tools can only check some rules. They cannot judge whether alt text is useful or the reading order makes sense.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between a link and a button in terms of user intent?</summary>
+                <p>A link takes you somewhere. A button does something.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <ul>
+            <li>Accessibility makes web content usable by more people.</li>
+            <li>Semantic HTML provides meaningful structure.</li>
+            <li>Headings should communicate content hierarchy.</li>
+            <li>Alternative text gives meaningful images a text alternative.</li>
+            <li>Links navigate; buttons perform actions.</li>
+            <li>Keyboard access and visible focus are essential.</li>
+            <li>Landmarks help users navigate page regions.</li>
+            <li>ARIA supplements native HTML; it does not replace it.</li>
+            <li>Tables should communicate genuine tabular relationships.</li>
+            <li>Media should provide suitable alternatives.</li>
+            <li>Automated checks must be supplemented with manual testing.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../14-Scripts-and-HTML-Resources/index.html">← Previous: Scripts and HTML Resources</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../16-Exercises/index.html">Next: Exercises and Projects →</a>
+        </nav>
+    </footer>
+</body>
+</html>
