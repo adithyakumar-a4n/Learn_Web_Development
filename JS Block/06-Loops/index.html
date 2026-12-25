@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Repeat instructions without writing them again.">
+    <title>Loops | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html" aria-current="page">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../05-Making-Decisions/index.html">← Previous: Making Decisions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../07-Functions/index.html">Next: Functions →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 6 of 79 · Language · Beginner</p>
+        <h1>Loops</h1>
+        <p class="lead">Repeat instructions without writing them again.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#repeat-with-for">Repeat with for</a></li>
+                <li><a href="#build-a-result-in-a-loop">Build a result in a loop</a></li>
+                <li><a href="#repeat-with-while">Repeat with while</a></li>
+                <li><a href="#go-through-a-text">Go through a text</a></li>
+                <li><a href="#leave-early-or-skip">Leave early or skip</a></li>
+                <li><a href="#which-loop-do-i-need">Which loop do I need?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Repeat code a fixed number of times with <code>for</code>.</li>
+            <li>Repeat while a condition is true with <code>while</code>.</li>
+            <li>Go through text one character at a time with <code>for...of</code>.</li>
+            <li>Leave a loop early, or skip one round.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="repeat-with-for">Repeat with for</h2>
+            <figure class="demo" data-run>
+                <figcaption>Count to five</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>for (let i = 1; i &lt;= 5; i++) {
+    console.log(i);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">1
+2
+3
+4
+5</pre>
+                <p><a href="examples/01-count.html">Open this example</a></p>
+            </figure>
+            <p>The parentheses contain three parts, separated by semicolons:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Part</th>
+            <th scope="col">When it runs</th>
+            <th scope="col">Here</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>let i = 1</code></td>
+            <td>Once, at the start</td>
+            <td>Begin at 1</td>
+            </tr>
+            <tr>
+            <td><code>i &lt;= 5</code></td>
+            <td>Before every round</td>
+            <td>Continue while this is true</td>
+            </tr>
+            <tr>
+            <td><code>i++</code></td>
+            <td>After every round</td>
+            <td>Add 1</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>One round of a loop is called an <strong>iteration</strong>. The name <code>i</code> is a tradition for a counter. Use a better name when it helps.</p>
+            <figure class="demo" data-run>
+                <figcaption>A times table</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const number = 7;
+
+for (let i = 1; i &lt;= 4; i++) {
+    console.log(`${number} x ${i} = ${number * i}`);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28</pre>
+                <p><a href="examples/02-times-table.html">Open this example</a></p>
+            </figure>
+            <p>You can count in other steps, and backwards:</p>
+            <figure class="demo" data-run>
+                <figcaption>A countdown</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>for (let seconds = 6; seconds &gt; 0; seconds -= 2) {
+    console.log(seconds);
+}
+
+console.log("Go!");</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">6
+4
+2
+Go!</pre>
+                <p><a href="examples/03-countdown.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="build-a-result-in-a-loop">Build a result in a loop</h2>
+            <p>Create a variable <strong>before</strong> the loop and change it in every round:</p>
+            <figure class="demo" data-run>
+                <figcaption>Add the numbers from 1 to 10</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>let total = 0;
+
+for (let i = 1; i &lt;= 10; i++) {
+    total += i;
+}
+
+console.log(total);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">55</pre>
+                <p><a href="examples/04-running-total.html">Open this example</a></p>
+            </figure>
+            <p>If you create <code>total</code> inside the loop, it starts at 0 again in every round.</p>
+        </section>
+
+        <section>
+            <h2 id="repeat-with-while">Repeat with while</h2>
+            <p>Use <code>while</code> when you do not know how many rounds you need:</p>
+            <figure class="demo" data-run>
+                <figcaption>Save for a bicycle</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>let savings = 0;
+let weeks = 0;
+
+while (savings &lt; 5000) {
+    savings += 800;
+    weeks++;
+}
+
+console.log(`${weeks} weeks, ${savings} rupees`);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">7 weeks, 5600 rupees</pre>
+                <p><a href="examples/05-savings.html">Open this example</a></p>
+            </figure>
+            <p>Something inside the loop must change the condition. Here it is <code>savings</code>. If nothing changes, the loop never ends and the page freezes. The <strong>Run</strong> button in these lessons stops such a loop after two seconds. A real page does not.</p>
+        </section>
+
+        <section>
+            <h2 id="go-through-a-text">Go through a text</h2>
+            <p><code>for...of</code> gives you each character in turn, without a counter:</p>
+            <figure class="demo" data-run>
+                <figcaption>Count the vowels</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const word = "Hyderabad";
+let vowels = 0;
+
+for (const letter of word) {
+    if ("aeiou".includes(letter.toLowerCase())) {
+        vowels++;
+    }
+}
+
+console.log(vowels);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">3</pre>
+                <p><a href="examples/06-vowels.html">Open this example</a></p>
+            </figure>
+            <p><code>letter</code> is a new variable in every round, so it can be a <code>const</code>. <a href="../08-Arrays/index.html">Lesson 8</a> uses the same loop for lists.</p>
+        </section>
+
+        <section>
+            <h2 id="leave-early-or-skip">Leave early or skip</h2>
+            <ul>
+            <li><code>break</code> ends the whole loop.</li>
+            <li><code>continue</code> ends only this round and goes on with the next one.</li>
+            </ul>
+            <figure class="demo" data-run>
+                <figcaption>break and continue</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>for (let i = 1; i &lt;= 10; i++) {
+    if (i === 3) {
+        continue;
+    }
+    if (i === 6) {
+        break;
+    }
+    console.log(i);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">1
+2
+4
+5</pre>
+                <p><a href="examples/07-break-and-continue.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="which-loop-do-i-need">Which loop do I need?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Loop</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>A fixed number of rounds</td>
+            <td><code>for</code></td>
+            </tr>
+            <tr>
+            <td>Every character of a text or every item of a list</td>
+            <td><code>for...of</code></td>
+            </tr>
+            <tr>
+            <td>Until something happens</td>
+            <td><code>while</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>One round too many or too few:</strong> <code>i &lt; 5</code> from 0 gives five rounds, and <code>i &lt;= 5</code> gives six. Check the first and the last value.</li>
+            <li><strong>A loop that never ends:</strong> check that the counter moves towards the limit. <code>for (let i = 5; i &gt; 0; i++)</code> runs away from it.</li>
+            <li><strong>A semicolon after the parentheses:</strong> <code>for (…);</code> repeats nothing, and the block runs once at most.</li>
+            <li><strong>Commas in the parentheses of <code>for</code>:</strong> the three parts need semicolons.</li>
+            <li><strong><code>const</code> for the counter:</strong> <code>for (const i = 0; …; i++)</code> fails in the first <code>i++</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Show all even numbers from 2 to 20.</li>
+            <li>Show a line of ten stars, <code>**********</code>, built in a loop.</li>
+            <li>Show the numbers from 1 to 15. Write "Fizz" instead of multiples of 3, "Buzz" instead of multiples of 5, and "FizzBuzz" for multiples of both.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>for (let i = 2; i &lt;= 20; i += 2) {
+    console.log(i);
+}
+
+let stars = "";
+for (let i = 0; i &lt; 10; i++) {
+    stars += "*";
+}
+console.log(stars);
+
+for (let i = 1; i &lt;= 15; i++) {
+    if (i % 3 === 0 &amp;&amp; i % 5 === 0) {
+        console.log("FizzBuzz");
+    } else if (i % 3 === 0) {
+        console.log("Fizz");
+    } else if (i % 5 === 0) {
+        console.log("Buzz");
+    } else {
+        console.log(i);
+    }
+}</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+**********
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz</pre>
+                </figure>
+                <p>The test for both must come first. A text of ten stars is also simply <code>"*".repeat(10)</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>How many rounds does for (let i = 0; i &lt; 4; i++) make?</summary>
+                <p>Four: 0, 1, 2 and 3.</p>
+            </details>
+            <details class="quiz">
+                <summary>When is while a better choice than for?</summary>
+                <p>When you do not know the number of rounds before the loop starts.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between break and continue?</summary>
+                <p><code>break</code> ends the loop. <code>continue</code> skips the rest of this round.</p>
+            </details>
+            <details class="quiz">
+                <summary>A while loop checks a condition that is false from the beginning. How often does its block run?</summary>
+                <p>Never. The condition is tested before the first round.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Use <code>for</code> to count, <code>for...of</code> to go through text or a list, and <code>while</code> to repeat until something changes. Create totals before the loop, and make sure that every loop can end.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="do-while">do...while</h3>
+            <p>This loop tests the condition <strong>after</strong> each round, so the block runs at least once:</p>
+            <figure class="demo" data-run>
+                <figcaption>At least one round</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>let tries = 10;
+
+do {
+    console.log(`Try number ${tries}`);
+    tries++;
+} while (tries &lt; 3);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Try number 10</pre>
+            </figure>
+            <h3 id="loops-inside-loops">Loops inside loops</h3>
+            <p>The inner loop runs completely for every round of the outer one:</p>
+            <figure class="demo" data-run>
+                <figcaption>Rows and seats</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>for (let row = 1; row &lt;= 2; row++) {
+    for (let seat = 1; seat &lt;= 3; seat++) {
+        console.log(`Row ${row}, seat ${seat}`);
+    }
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">Row 1, seat 1
+Row 1, seat 2
+Row 1, seat 3
+Row 2, seat 1
+Row 2, seat 2
+Row 2, seat 3</pre>
+            </figure>
+            <p>Two loops of 1,000 rounds each make 1,000,000 rounds. Slow programs often have a nested loop that could be avoided.</p>
+            <h3 id="leave-both-loops">Leave both loops</h3>
+            <p><code>break</code> leaves only the inner loop. A <strong>label</strong> names the outer one:</p>
+            <figure class="demo" data-run>
+                <figcaption>A label</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>search: for (let a = 1; a &lt;= 9; a++) {
+    for (let b = 1; b &lt;= 9; b++) {
+        if (a * b === 42) {
+            console.log(a, b);
+            break search;
+        }
+    }
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">6 7</pre>
+            </figure>
+            <p>Labels are rare. Moving the loops into a function and using <code>return</code> is usually clearer.</p>
+            <h3 id="for-in-is-for-property-names">for...in is for property names</h3>
+            <p><code>for...in</code> goes through the <strong>names</strong> of an object's properties, including inherited ones. With an array, it gives the positions as text:</p>
+            <figure class="demo" data-run>
+                <figcaption>of and in</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const word = "ab";
+
+for (const value of word) {
+    console.log("of:", value);
+}
+for (const key in word) {
+    console.log("in:", key, typeof key);
+}</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">of: a
+of: b
+in: 0 string
+in: 1 string</pre>
+            </figure>
+            <p>Use <code>for...of</code> for lists and text. For objects, use <code>Object.entries()</code>, from <a href="../09-Objects/index.html#go-through-an-object">lesson 9</a>.</p>
+            <h3 id="what-for-of-accepts">What for...of accepts</h3>
+            <p>It works with every <strong>iterable</strong>: strings, arrays, maps, sets and more. With text, it gives code points, so it does not cut most emoji in half as <code>text[i]</code> does.</p>
+            <h3 id="a-new-variable-in-every-round">A new variable in every round</h3>
+            <p>With <code>let</code>, each round has its own copy of the counter. With the old <code>var</code>, all rounds share one. The difference matters when a function uses the counter later. <a href="../12-Scope-and-Closures/index.html#the-old-loop-problem">Lesson 12</a> shows it.</p>
+            <h3 id="decimal-counters">Decimal counters</h3>
+            <p><code>for (let x = 0; x !== 1; x += 0.1)</code> never ends, because the sum misses 1 by a tiny amount. Count in whole numbers and divide inside the loop.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../05-Making-Decisions/index.html">← Previous: Making Decisions</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../07-Functions/index.html">Next: Functions →</a>
+        </nav>
+    </footer>
+</body>
+</html>
