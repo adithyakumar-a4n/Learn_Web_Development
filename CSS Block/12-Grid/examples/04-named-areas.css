@@ -1,0 +1,21 @@
+.page {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header"
+        "menu   main"
+        "footer footer";
+    gap: 8px;
+    min-height: 300px;
+}
+
+.page > * {
+    padding: 16px;
+    background-color: #fbe3e5;
+}
+
+.page header { grid-area: header; }
+.page nav    { grid-area: menu; }
+.page main   { grid-area: main; }
+.page footer { grid-area: footer; }
