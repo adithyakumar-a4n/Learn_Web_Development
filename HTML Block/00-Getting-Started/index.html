@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Set up your computer and put your first page in a browser.">
+    <title>Getting Started | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html" aria-current="page">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../01-Introduction/index.html">Next: Introduction to HTML →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 0 of 16 · Beginner</p>
+        <h1>Getting Started</h1>
+        <p class="lead">Set up your computer and put your first page in a browser.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-need">What you need</a></li>
+                <li><a href="#make-your-first-page">Make your first page</a></li>
+                <li><a href="#edit-save-refresh">Edit, save, refresh</a></li>
+                <li><a href="#name-your-files-well">Name your files well</a></li>
+                <li><a href="#look-inside-any-web-page">Look inside any web page</a></li>
+                <li><a href="#check-your-html">Check your HTML</a></li>
+                <li><a href="#local-server">Local server</a></li>
+                <li><a href="#common-problems">Common problems</a></li>
+                <li><a href="#practice">Practice</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-need">What you need</h2>
+            <ul>
+            <li>A computer. Windows, macOS and Linux all work.</li>
+            <li>A web browser, such as Chrome, Edge, Firefox or Safari.</li>
+            <li>A text editor. <a href="https://code.visualstudio.com/">Visual Studio Code</a> is free and popular, but any plain text editor works.</li>
+            </ul>
+            <p>You do not need an internet connection, a server or an account to write HTML. Do not use Word or Google Docs: they save hidden formatting that breaks HTML.</p>
+        </section>
+
+        <section>
+            <h2 id="make-your-first-page">Make your first page</h2>
+            <ol>
+            <li>Create a folder called <code>my-website</code>.</li>
+            <li>Open the folder in your editor. In VS Code, choose <strong>File → Open Folder</strong>.</li>
+            <li>Create a new file called <code>index.html</code>.</li>
+            <li>Type this code. Typing it yourself helps you remember it.</li>
+            <li>Save the file with <kbd>Ctrl</kbd> + <kbd>S</kbd>, or <kbd>Cmd</kbd> + <kbd>S</kbd> on a Mac.</li>
+            <li>Find the file in its folder and double-click it. It opens in your browser.</li>
+            </ol>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;My first page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+    &lt;p&gt;I made this page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p>Compare yours with <a href="examples/01-my-first-page.html">the finished page</a>. Do not worry about what each line means yet. The next two lessons explain them all.</p>
+        </section>
+
+        <section>
+            <h2 id="edit-save-refresh">Edit, save, refresh</h2>
+            <p>This is how you will work from now on:</p>
+            <ol>
+            <li><strong>Edit</strong> the file in your editor.</li>
+            <li><strong>Save</strong> it.</li>
+            <li><strong>Refresh</strong> the browser with <kbd>F5</kbd>, or <kbd>Cmd</kbd> + <kbd>R</kbd> on a Mac.</li>
+            </ol>
+            <p>Try it now: change the heading to your name.</p>
+        </section>
+
+        <section>
+            <h2 id="name-your-files-well">Name your files well</h2>
+            <ul>
+            <li>Use lowercase letters: <code>about.html</code>, not <code>About.html</code>.</li>
+            <li>Use hyphens instead of spaces: <code>contact-us.html</code>.</li>
+            <li>End every page with <code>.html</code>.</li>
+            <li>Call the first page of a site <code>index.html</code>. Web servers open it automatically.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="look-inside-any-web-page">Look inside any web page</h2>
+            <ul>
+            <li><strong>View the source:</strong> right-click a page and choose <strong>View page source</strong> to see its HTML.</li>
+            <li><strong>Inspect an element:</strong> right-click something on the page and choose <strong>Inspect</strong>. This opens the developer tools and shows the element in the page's structure. You can change it there; your changes disappear when you refresh.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="check-your-html">Check your HTML</h2>
+            <p>Browsers hide many mistakes instead of reporting them. Paste your code into the <a href="https://validator.w3.org/#validate_by_input">W3C HTML checker</a> to find problems. Fix the first error first, because it often causes the others.</p>
+        </section>
+
+        <section>
+            <h2 id="local-server">Local server</h2>
+            <p>Almost every example here opens with a double-click. A few features, such as video captions and script modules, work only when the page comes from a server. You can skip this until a lesson asks for it.</p>
+            <ul>
+            <li><strong>In VS Code:</strong> install the <strong>Live Server</strong> extension, right-click the HTML file and choose <strong>Open with Live Server</strong>.</li>
+            <li><strong>With Python installed:</strong> open a terminal in the course folder, run <code>python -m http.server</code>, then visit <code>http://localhost:8000</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="common-problems">Common problems</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">What you see</th>
+            <th scope="col">What to check</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Your code appears as text in the browser</td>
+            <td>The file may be called <code>index.html.txt</code>. Turn on file name extensions and rename it.</td>
+            </tr>
+            <tr>
+            <td>Your change does not appear</td>
+            <td>Save the file, then refresh. Check that you are viewing the same file you are editing.</td>
+            </tr>
+            <tr>
+            <td>An image is missing</td>
+            <td>Check the spelling, capital letters and folder in <code>src</code>.</td>
+            </tr>
+            <tr>
+            <td>Strange symbols instead of letters</td>
+            <td>Add <code>&lt;meta charset="UTF-8"&gt;</code> inside <code>&lt;head&gt;</code>.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Change the title and see where it appears in the browser.</li>
+            <li>Add a second paragraph.</li>
+            <li>Open the developer tools and find your heading.</li>
+            <li>Create <code>about.html</code> in the same folder and open it.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../01-Introduction/index.html">Next: Introduction to HTML →</a>
+        </nav>
+    </footer>
+</body>
+</html>
