@@ -1,0 +1,6 @@
+/* Build the page in the design folder. The HTML is ready.
+   Measure, compare, adjust. */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}

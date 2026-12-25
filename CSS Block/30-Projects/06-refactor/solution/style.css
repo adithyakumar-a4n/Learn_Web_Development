@@ -1,0 +1,144 @@
+/* Harbour Cinema
+   1. Tokens  2. Base  3. Layout  4. Components */
+
+@layer base, layout, components;
+
+/* 1. Tokens */
+
+:root {
+    --night: #1b1114;
+    --wine: #8b1e2d;
+    --blush: #fdf3f4;
+    --line: #ddb5ba;
+    --text: #22181a;
+    --white: #ffffff;
+
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2rem;
+    --radius: 8px;
+}
+
+/* 2. Base */
+
+@layer base {
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+        color: var(--text);
+        background-color: var(--white);
+    }
+
+    h1, h2, p { margin: 0; }
+    h1, h2 { color: var(--wine); }
+    h1 { font-size: 2rem; line-height: 1.25; }
+    h2 { font-size: 1.25rem; line-height: 1.4; }
+
+    :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+}
+
+/* 3. Layout */
+
+@layer layout {
+    .site-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-m) var(--space-l);
+        color: var(--white);
+        background-color: var(--night);
+    }
+
+    main {
+        max-width: 60rem;
+        margin-inline: auto;
+        padding: var(--space-xl) var(--space-l);
+    }
+
+    .films {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: var(--space-m);
+        margin-top: var(--space-m);
+    }
+
+    .site-footer {
+        padding: var(--space-l);
+        text-align: center;
+        color: var(--white);
+        background-color: var(--night);
+    }
+}
+
+/* 4. Components */
+
+@layer components {
+    .site-name { font-size: 1.25rem; line-height: 1.2; font-weight: bold; }
+
+    .menu {
+        display: flex;
+        gap: var(--space-l);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .menu a { color: inherit; text-decoration: none; }
+    .menu a:hover,
+    .menu a[aria-current="page"] { text-decoration: underline; }
+
+    /* A film changes its look by changing these variables. */
+    .film {
+        --film-background: var(--blush);
+        --film-line: var(--line);
+        --film-title: var(--wine);
+        --film-text: var(--text);
+
+        padding: var(--space-l);
+        border: 1px solid var(--film-line);
+        border-radius: var(--radius);
+        color: var(--film-text);
+        background-color: var(--film-background);
+    }
+
+    .film h2 { color: var(--film-title); }
+    .film p { margin-top: var(--space-s); }
+    .film .note { margin-top: var(--space-m); font-weight: bold; color: var(--wine); }
+    .time { font-weight: bold; }
+
+    .film-late {
+        --film-background: var(--night);
+        --film-line: var(--night);
+        --film-title: var(--white);
+        --film-text: var(--white);
+        --button-background: var(--white);
+        --button-hover: var(--blush);
+        --button-text: var(--night);
+    }
+
+    .film-sold-out { --film-background: var(--white); }
+
+    .button {
+        display: inline-block;
+        margin-top: var(--space-m);
+        padding: var(--space-s) var(--space-m);
+        border-radius: var(--radius);
+        color: var(--button-text, var(--white));
+        background-color: var(--button-background, var(--wine));
+        text-decoration: none;
+    }
+
+    .button:hover { background-color: var(--button-hover, var(--night)); }
+
+    .notice {
+        margin-top: var(--space-xl);
+        padding-left: var(--space-m);
+        border-left: 4px solid var(--wine);
+    }
+}

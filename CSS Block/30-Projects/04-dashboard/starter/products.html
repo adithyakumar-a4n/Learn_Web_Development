@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Bakery dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <p class="topbar__title">Bakery dashboard</p>
+        <p class="topbar__date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" aria-label="Main">
+            <ul class="sidebar__list">
+                <li><a class="sidebar__link" href="index.html">Today</a></li>
+                <li><a class="sidebar__link" href="orders.html">Orders</a></li>
+                <li><a class="sidebar__link" href="products.html" aria-current="page">Products</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <h1 class="content__title">Products</h1>
+
+            <section class="products" aria-label="Products in stock">
+                <article class="product">
+                    <h2 class="product__name">Sourdough loaf</h2>
+                    <p class="product__type">Bread</p>
+                    <p class="product__price">₹180</p>
+                    <p class="product__stock">12 of 20 left</p>
+                    <meter class="product__meter" min="0" max="20" value="12" aria-label="Sourdough loaf in stock">12 of 20 left</meter>
+                </article>
+                <article class="product">
+                    <h2 class="product__name">Garlic bread</h2>
+                    <p class="product__type">Bread</p>
+                    <p class="product__price">₹120</p>
+                    <p class="product__stock">4 of 20 left</p>
+                    <meter class="product__meter" min="0" max="20" value="4" aria-label="Garlic bread in stock">4 of 20 left</meter>
+                </article>
+                <article class="product">
+                    <h2 class="product__name">Butter croissant</h2>
+                    <p class="product__type">Pastry</p>
+                    <p class="product__price">₹90</p>
+                    <p class="product__stock">18 of 30 left</p>
+                    <meter class="product__meter" min="0" max="30" value="18" aria-label="Butter croissant in stock">18 of 30 left</meter>
+                </article>
+                <article class="product product--sold-out">
+                    <h2 class="product__name">Chocolate muffin</h2>
+                    <p class="product__type">Pastry</p>
+                    <p class="product__price">₹70</p>
+                    <p class="product__stock">Sold out</p>
+                    <meter class="product__meter" min="0" max="24" value="0" aria-label="Chocolate muffin in stock">Sold out</meter>
+                </article>
+                <article class="product">
+                    <h2 class="product__name">Chocolate cake</h2>
+                    <p class="product__type">Cake</p>
+                    <p class="product__price">₹950</p>
+                    <p class="product__stock">3 of 6 left</p>
+                    <meter class="product__meter" min="0" max="6" value="3" aria-label="Chocolate cake in stock">3 of 6 left</meter>
+                </article>
+                <article class="product">
+                    <h2 class="product__name">Birthday cake</h2>
+                    <p class="product__type">Cake</p>
+                    <p class="product__price">₹1,450</p>
+                    <p class="product__stock">2 of 4 left</p>
+                    <meter class="product__meter" min="0" max="4" value="2" aria-label="Birthday cake in stock">2 of 4 left</meter>
+                </article>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

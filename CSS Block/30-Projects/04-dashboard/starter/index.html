@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today | Bakery dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <p class="topbar__title">Bakery dashboard</p>
+        <p class="topbar__date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" aria-label="Main">
+            <ul class="sidebar__list">
+                <li><a class="sidebar__link" href="index.html" aria-current="page">Today</a></li>
+                <li><a class="sidebar__link" href="orders.html">Orders</a></li>
+                <li><a class="sidebar__link" href="products.html">Products</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <h1 class="content__title">Today</h1>
+
+            <section class="stats" aria-label="Today in numbers">
+                <article class="stat">
+                    <h2 class="stat__label">Sales</h2>
+                    <p class="stat__value">₹18,450</p>
+                </article>
+                <article class="stat">
+                    <h2 class="stat__label">Orders</h2>
+                    <p class="stat__value">64</p>
+                </article>
+                <article class="stat">
+                    <h2 class="stat__label">Waiting</h2>
+                    <p class="stat__value">5</p>
+                </article>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel__title">Open orders</h2>
+                <div class="panel__scroll" tabindex="0" role="region" aria-label="Open orders table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Item</th>
+                                <th scope="col">Status</th>
+                                <th class="table__number" scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Nani</th>
+                                <td>Birthday cake</td>
+                                <td><span class="badge badge--done">Ready</span></td>
+                                <td class="table__number">₹1,450</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Nithya</th>
+                                <td>Bread basket</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹520</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Gowri</th>
+                                <td>Croissants</td>
+                                <td><span class="badge badge--done">Ready</span></td>
+                                <td class="table__number">₹360</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="panel__more"><a href="orders.html">See all open orders</a></p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
