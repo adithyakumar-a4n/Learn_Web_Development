@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Audio Sources</title>
+</head>
+<body>
+    <main>
+        <h1>Multiple Audio Sources</h1>
+        <p>All three files contain the same melody. The browser uses the first format it can play.</p>
+
+        <audio controls preload="metadata">
+            <source src="../media/audio/melody.ogg" type="audio/ogg">
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            <source src="../media/audio/melody.wav" type="audio/wav">
+            Your browser does not support audio. <a href="../media/audio/melody.mp3">Download the melody</a>.
+        </audio>
+
+        <h2>Compare the file sizes</h2>
+        <table>
+            <caption>The same six seconds in three formats</caption>
+            <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Type</th>
+                <th scope="col">Approximate size</th>
+            </tr>
+            <tr>
+                <td>OGG</td>
+                <td><code>audio/ogg</code></td>
+                <td>15 KB</td>
+            </tr>
+            <tr>
+                <td>MP3</td>
+                <td><code>audio/mpeg</code></td>
+                <td>73 KB</td>
+            </tr>
+            <tr>
+                <td>WAV (not compressed)</td>
+                <td><code>audio/wav</code></td>
+                <td>265 KB</td>
+            </tr>
+        </table>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="02-audio-controls-and-attributes.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="04-basic-video.html">Next example →</a>
+    </nav>
+</body>
+</html>

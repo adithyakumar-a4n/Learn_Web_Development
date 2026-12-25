@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Media</title>
+</head>
+<body>
+    <main>
+        <h1>Accessible Media</h1>
+
+        <h2>Audio with a text alternative</h2>
+        <p>This melody has no words. Thirteen notes rise, fall and return to the starting note.</p>
+        <audio controls preload="metadata">
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <h2>Video with captions and a transcript</h2>
+        <video controls preload="metadata" width="640" height="360" poster="../media/video/poster.jpg">
+            <source src="../media/video/three-steps.mp4" type="video/mp4">
+            <source src="../media/video/three-steps.webm" type="video/webm">
+            <track src="../captions/three-steps-en.vtt" kind="captions" srclang="en" label="English" default>
+            Your browser does not support video.
+        </video>
+        <details>
+            <summary>Read the transcript</summary>
+            <ol>
+                <li>A chime plays. The screen shows “Step 1: Write your HTML” and the code <code>&lt;h1&gt;Hello&lt;/h1&gt;</code> is typed.</li>
+                <li>A chime plays. The screen shows “Step 2: Save the file” and the name <code>index.html</code>.</li>
+                <li>A chime plays. The screen shows “Step 3: Refresh the browser” and a page with the heading “Hello”.</li>
+            </ol>
+        </details>
+
+        <h2>Checklist</h2>
+        <ul>
+            <li>The controls are visible and work with a keyboard.</li>
+            <li>Nothing plays by itself.</li>
+            <li>Captions include important sounds as well as words.</li>
+            <li>A transcript is available on the page.</li>
+        </ul>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="07-captions-and-subtitles.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="09-complete-media-gallery.html">Next example →</a>
+    </nav>
+</body>
+</html>

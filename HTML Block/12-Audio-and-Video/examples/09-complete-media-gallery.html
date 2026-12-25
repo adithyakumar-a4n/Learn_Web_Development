@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Media Gallery</title>
+</head>
+<body>
+    <header>
+        <h1>Media Gallery</h1>
+        <nav aria-label="Gallery sections">
+            <a href="#listen">Listen</a> |
+            <a href="#watch">Watch</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="listen">
+            <h2>Listen</h2>
+            <figure>
+                <audio controls preload="metadata">
+                    <source src="../media/audio/melody.ogg" type="audio/ogg">
+                    <source src="../media/audio/melody.mp3" type="audio/mpeg">
+                    Your browser does not support audio.
+                </audio>
+                <figcaption>A short melody without words.</figcaption>
+            </figure>
+        </section>
+
+        <section id="watch">
+            <h2>Watch</h2>
+            <figure>
+                <video controls preload="metadata" width="640" height="360" poster="../media/video/poster.jpg">
+                    <source src="../media/video/three-steps.mp4" type="video/mp4">
+                    <source src="../media/video/three-steps.webm" type="video/webm">
+                    <track src="../captions/three-steps-en.vtt" kind="captions" srclang="en" label="English" default>
+                    Your browser does not support video.
+                </video>
+                <figcaption>Three steps to see your HTML in the browser.</figcaption>
+            </figure>
+            <p><a href="08-accessible-media.html">Read the transcript</a></p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="08-accessible-media.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>

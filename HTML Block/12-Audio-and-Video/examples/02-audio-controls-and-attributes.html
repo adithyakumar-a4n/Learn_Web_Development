@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Controls and Attributes</title>
+</head>
+<body>
+    <main>
+        <h1>Audio Controls and Attributes</h1>
+
+        <h2>Load only the details first: preload="metadata"</h2>
+        <audio controls preload="metadata">
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <h2>Repeat: loop</h2>
+        <audio controls loop>
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <h2>Start with no sound: muted</h2>
+        <audio controls muted>
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+
+        <h2>Load nothing until Play is pressed: preload="none"</h2>
+        <audio controls preload="none">
+            <source src="../media/audio/melody.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="01-basic-audio.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="03-multiple-audio-sources.html">Next example →</a>
+    </nav>
+</body>
+</html>
