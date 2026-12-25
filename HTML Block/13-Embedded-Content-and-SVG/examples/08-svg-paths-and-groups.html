@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Paths and Groups</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>SVG Paths and Groups</h1>
+
+            <h2>1. Triangle Using Path</h2>
+
+            <svg
+                viewBox="0 0 200 140"
+                role="img"
+                aria-label="Orange triangle drawn with an SVG path">
+
+                <path
+                    d="M 20 120 L 100 20 L 180 120 Z"
+                    fill="#f97316"
+                    stroke="#111827"
+                    stroke-width="4">
+                </path>
+
+            </svg>
+
+            <h2>2. Understanding Path Commands</h2>
+
+            <pre><code>M 20 120
+L 100 20
+L 180 120
+Z</code></pre>
+
+            <ul>
+                <li>M moves to the starting point.</li>
+                <li>L draws a line to another point.</li>
+                <li>Z closes the path.</li>
+            </ul>
+
+            <h2>3. Curved Path</h2>
+
+            <svg
+                viewBox="0 0 200 120"
+                role="img"
+                aria-label="Blue curved line">
+
+                <path
+                    d="M 15 100 Q 100 -20 185 100"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="6">
+                </path>
+
+            </svg>
+
+            <h2>4. Grouping Elements</h2>
+
+            <svg
+                viewBox="0 0 200 200"
+                role="img"
+                aria-label="Two concentric circles grouped together">
+
+                <g
+                    fill="none"
+                    stroke="#111827"
+                    stroke-width="5">
+
+                    <circle
+                        cx="100"
+                        cy="100"
+                        r="75">
+                    </circle>
+
+                    <circle
+                        cx="100"
+                        cy="100"
+                        r="45">
+                    </circle>
+
+                    <circle
+                        cx="100"
+                        cy="100"
+                        r="15"
+                        fill="#facc15">
+                    </circle>
+
+                </g>
+            </svg>
+
+            <p>
+                The g element groups SVG elements so shared
+                styles and transformations can be applied.
+            </p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="07-svg-shapes-and-colors.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="09-svg-text-and-accessibility.html">Next example →</a>
+    </nav>
+</body>
+</html>

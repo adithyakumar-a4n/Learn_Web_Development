@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Text and Accessibility</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>SVG Text and Accessibility</h1>
+
+            <h2>1. SVG Text</h2>
+
+            <svg
+                viewBox="0 0 300 120"
+                role="img"
+                aria-label="SVG text saying Hello HTML">
+
+                <rect
+                    x="5"
+                    y="5"
+                    width="290"
+                    height="110"
+                    rx="12"
+                    fill="#111827">
+                </rect>
+
+                <text
+                    x="150"
+                    y="70"
+                    fill="white"
+                    font-size="30"
+                    text-anchor="middle"
+                    font-family="Arial">
+                    Hello HTML
+                </text>
+
+            </svg>
+
+            <h2>2. Accessible Inline SVG</h2>
+
+            <svg
+                viewBox="0 0 200 200"
+                role="img"
+                aria-labelledby="reactor-title reactor-description">
+
+                <title id="reactor-title">
+                    Circular reactor
+                </title>
+
+                <desc id="reactor-description">
+                    A stylized reactor made from three concentric circles.
+                </desc>
+
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="80"
+                    fill="#111827"
+                    stroke="#94a3b8"
+                    stroke-width="8">
+                </circle>
+
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="55"
+                    fill="#0891b2">
+                </circle>
+
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="25"
+                    fill="#cffafe">
+                </circle>
+
+            </svg>
+
+            <h2>3. Decorative SVG</h2>
+
+            <p>
+                A purely decorative SVG should not create
+                unnecessary announcements for screen readers.
+            </p>
+
+            <svg
+                viewBox="0 0 200 100"
+                aria-hidden="true">
+
+                <circle cx="50" cy="50" r="30" fill="#f97316"></circle>
+                <circle cx="100" cy="50" r="30" fill="#2563eb"></circle>
+                <circle cx="150" cy="50" r="30" fill="#16a34a"></circle>
+
+            </svg>
+
+            <h2>4. Accessible External SVG</h2>
+
+            <img
+                src="../assets/svg/reactor.svg"
+                alt="Stylized circular reactor illustration">
+
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="08-svg-paths-and-groups.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="10-external-svg.html">Next example →</a>
+    </nav>
+</body>
+</html>
