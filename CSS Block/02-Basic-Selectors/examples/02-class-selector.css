@@ -1,0 +1,9 @@
+.notice {
+    background-color: #fdecec;
+    padding: 8px;
+}
+
+.urgent {
+    font-weight: bold;
+    color: #9b1c1c;
+}

@@ -1,0 +1,16 @@
+.button {
+    padding: 10px 20px;
+    border: 2px solid crimson;
+    background-color: white;
+    color: crimson;
+}
+
+.button:hover {
+    background-color: crimson;
+    color: white;
+}
+
+.button:focus-visible {
+    outline: 3px solid black;
+    outline-offset: 3px;
+}
