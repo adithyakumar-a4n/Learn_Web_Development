@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test a server through its real addresses, with a real database.">
+    <title>API Testing | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html" aria-current="page">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../71-Uploads-and-Outside-Services/index.html">← Previous: Uploads and Outside Services</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../73-Real-Time/index.html">Next: Real Time →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 72 of 79 · Server · Advanced</p>
+        <h1>API Testing</h1>
+        <p class="lead">Test a server through its real addresses, with a real database.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#test-through-http">Test through HTTP</a></li>
+                <li><a href="#which-database">Which database?</a></li>
+                <li><a href="#what-do-you-replace">What do you replace?</a></li>
+                <li><a href="#the-test-first">The test first</a></li>
+                <li><a href="#what-deserves-a-test">What deserves a test?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Start a server inside a test.</li>
+            <li>Prepare fresh data for each test.</li>
+            <li>Decide what to replace and what to keep real.</li>
+            <li>Write a test before the code.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="test-through-http">Test through HTTP</h2>
+            <p>A test of the complete API finds mistakes that no unit test sees: a wrong path, a missing middleware, a wrong status. The app must be <a href="../61-Express/index.html#app-and-server-apart">separate from <code>listen</code></a>. The test then starts it on port 0, which means "any free port":</p>
+            <figure class="demo">
+                <figcaption>Test an API</figcaption>
+                <p class="label">package.json</p>
+                <pre><code>{
+    "type": "module",
+    "dependencies": { "express": "^5.0.0" },
+    "scripts": { "test": "node --test" }
+}</code></pre>
+                <p class="label">app.js</p>
+                <pre class="js"><code>import express from "express";
+
+export function createApp({ db }) {
+    const app = express();
+    app.use(express.json());
+
+    app.get("/dishes", (request, response) =&gt; {
+        response.json(db.prepare("SELECT id, name, price FROM dishes ORDER BY id").all());
+    });
+
+    app.post("/dishes", (request, response) =&gt; {
+        const { name, price } = request.body ?? {};
+        if (typeof name !== "string" || name === "" || !Number.isInteger(price) || price &lt;= 0) {
+            return response.status(422).json({ error: "Please check the name and the price" });
+        }
+        const { lastInsertRowid } = db.prepare("INSERT INTO dishes (name, price) VALUES (?, ?)").run(name, price);
+        response.status(201).json({ id: Number(lastInsertRowid), name, price });
+    });
+
+    return app;
+}</code></pre>
+                <p class="label">app.test.js</p>
+                <pre class="js"><code>import { after, beforeEach, test } from "node:test";
+import assert from "node:assert/strict";
+import { once } from "node:events";
+import { DatabaseSync } from "node:sqlite";
+import { createApp } from "./app.js";
+
+const db = new DatabaseSync(":memory:");
+db.exec("CREATE TABLE dishes (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL)");
+
+const server = createApp({ db }).listen(0);
+await once(server, "listening");
+const address = `http://localhost:${server.address().port}`;
+
+beforeEach(() =&gt; db.exec("DELETE FROM dishes"));
+after(() =&gt; server.close());
+
+const post = (body) =&gt; fetch(`${address}/dishes`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+});
+
+test("a new dish appears in the list", async () =&gt; {
+    const created = await post({ name: "Dosa", price: 60 });
+    assert.equal(created.status, 201);
+
+    const list = await (await fetch(`${address}/dishes`)).json();
+    assert.equal(list.length, 1);
+    assert.equal(list[0].name, "Dosa");
+});
+
+for (const [reason, body] of [
+    ["no name", { price: 60 }],
+    ["a negative price", { name: "Dosa", price: -1 }],
+    ["a price as text", { name: "Dosa", price: "60" }]
+]) {
+    test(`refuses ${reason}`, async () =&gt; {
+        assert.equal((await post(body)).status, 422);
+        assert.equal(db.prepare("SELECT count(*) AS n FROM dishes").get().n, 0);
+    });
+}</code></pre>
+                <p class="label">Terminal: <code>npm install</code></p>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ a new dish appears in the list
+✔ refuses no name
+✔ refuses a negative price
+✔ refuses a price as text
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/01-api-test</code>.</p>
+            </figure>
+            <p>What makes these tests good:</p>
+            <ul>
+            <li>Each one starts with an empty table, so the order does not matter.</li>
+            <li>They check what is visible from outside: status, answer and data.</li>
+            <li>One loop covers many bad inputs.</li>
+            </ul>
+            <p>The package <code>supertest</code> offers a shorter way of writing the same.</p>
+        </section>
+
+        <section>
+            <h2 id="which-database">Which database?</h2>
+            <p>Test with the <strong>same</strong> kind that you use in real life. SQLite and PostgreSQL differ in types, locks and functions. For PostgreSQL:</p>
+            <ul>
+            <li>Use a database of its own for tests. <strong>Never</strong> the real one: check at the start that its name ends in <code>_test</code>.</li>
+            <li>Run your <a href="../65-PostgreSQL-in-Practice/index.html#change-the-structure">migrations</a> before the tests. That tests them as well.</li>
+            <li>Empty the tables before each test, or roll back a transaction after it.</li>
+            </ul>
+            <p>The package <code>testcontainers</code> starts a fresh PostgreSQL in Docker for the tests.</p>
+        </section>
+
+        <section>
+            <h2 id="what-do-you-replace">What do you replace?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Keep real</th>
+            <th scope="col">Replace</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Your own code</td>
+            <td>Payment, email, foreign APIs</td>
+            </tr>
+            <tr>
+            <td>The database</td>
+            <td>The time, when the rule depends on it</td>
+            </tr>
+            <tr>
+            <td>JSON, HTTP</td>
+            <td>Chance</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Because the parts are <a href="../67-Project-Structure/index.html#pass-in-what-is-needed">passed in</a>, replacing is easy:</p>
+            <figure class="demo">
+                <figcaption>A mailer that only remembers</figcaption>
+                <p class="label">signup.js</p>
+                <pre class="js"><code>export async function signUp({ email, users, mailer }) {
+    if (users.has(email)) return { created: false };
+    users.add(email);
+    await mailer.send({ to: email, subject: "Welcome" });
+    return { created: true };
+}</code></pre>
+                <p class="label">signup.test.js</p>
+                <pre class="js"><code>import { mock, test } from "node:test";
+import assert from "node:assert/strict";
+import { signUp } from "./signup.js";
+
+test("sends exactly one welcome email", async () =&gt; {
+    const mailer = { send: mock.fn(async () =&gt; {}) };
+    const users = new Set();
+
+    await signUp({ email: "a@example.com", users, mailer });
+    await signUp({ email: "a@example.com", users, mailer });
+
+    assert.equal(mailer.send.mock.callCount(), 1);
+    assert.equal(mailer.send.mock.calls[0].arguments[0].to, "a@example.com");
+});</code></pre>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ sends exactly one welcome email
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/02-fake</code>.</p>
+            </figure>
+            <p>If you replace everything, you test only your replacements.</p>
+        </section>
+
+        <section>
+            <h2 id="the-test-first">The test first</h2>
+            <p>In <strong>test-driven development</strong>, you work in small circles:</p>
+            <ol>
+            <li><strong>Red:</strong> write a test for the next small behaviour. It fails.</li>
+            <li><strong>Green:</strong> write just enough code to make it pass.</li>
+            <li><strong>Clean:</strong> improve the code while the tests stay green.</li>
+            </ol>
+            <p>It is most useful for clear rules and for repairing mistakes: first a test that shows the mistake, then the repair.</p>
+        </section>
+
+        <section>
+            <h2 id="what-deserves-a-test">What deserves a test?</h2>
+            <ul>
+            <li>Everything with money, permissions and deleting.</li>
+            <li>The border cases: empty, exactly at the limit, one above it.</li>
+            <li>Foreign access: user B asks for the order of user A.</li>
+            <li>Every mistake that has already happened once.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Tests that depend on each other:</strong> "test 3 needs the user from test 1".</li>
+            <li><strong>Only testing success:</strong> most mistakes live in the failures.</li>
+            <li><strong>Forgetting to close the server or the pool:</strong> the test never ends.</li>
+            <li><strong>Comparing complete answers with changing dates:</strong> check the fields that matter.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <p>Add <code>GET /dishes/:id</code> to the example. Write the tests first: one for a dish that exists, one for a missing one.</p>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <pre><code>test("returns one dish", async () =&gt; {
+    const { id } = await (await post({ name: "Dosa", price: 60 })).json();
+    const response = await fetch(`${address}/dishes/${id}`);
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).name, "Dosa");
+});
+
+test("answers 404 for a missing dish", async () =&gt; {
+    assert.equal((await fetch(`${address}/dishes/999`)).status, 404);
+});</code></pre>
+                <pre><code>app.get("/dishes/:id", (request, response) =&gt; {
+    const dish = db.prepare("SELECT id, name, price FROM dishes WHERE id = ?").get(Number(request.params.id));
+    if (!dish) return response.status(404).json({ error: "Dish not found" });
+    response.json(dish);
+});</code></pre>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Why listen on port 0 in a test?</summary>
+                <p>The system chooses a free port, so tests never collide.</p>
+            </details>
+            <details class="quiz">
+                <summary>Should a test replace the database?</summary>
+                <p>Usually not. Use a real one of the same kind, with test data.</p>
+            </details>
+            <details class="quiz">
+                <summary>What are the three steps of test-driven development?</summary>
+                <p>A failing test, the simplest code that passes, then cleaning up.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Test through HTTP with fresh data. Keep your code and database real, and replace foreign services. Test failures, borders and permissions.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="tests-with-random-values">Tests with random values</h3>
+            <p>In <strong>property-based testing</strong>, you describe a rule, and a tool looks for a counterexample with hundreds of random values. By hand it looks like this:</p>
+            <figure class="demo">
+                <figcaption>Look for a counterexample</figcaption>
+                <p class="label">slug.js</p>
+                <pre class="js"><code>export const toSlug = (text) =&gt; text.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");</code></pre>
+                <p class="label">slug.test.js</p>
+                <pre class="js"><code>import test from "node:test";
+import assert from "node:assert/strict";
+import { toSlug } from "./slug.js";
+
+const CHARACTERS = "ab Z9-_/.é₹";
+
+function randomText() {
+    const length = Math.floor(Math.random() * 12);
+    return Array.from({ length }, () =&gt; CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]).join("");
+}
+
+test("a slug contains only allowed characters, and stays the same", () =&gt; {
+    for (let i = 0; i &lt; 2000; i++) {
+        const text = randomText();
+        const slug = toSlug(text);
+        assert.match(slug, /^([a-z0-9]+(-[a-z0-9]+)*)?$/, `failed for "${text}"`);
+        assert.equal(toSlug(slug), slug);
+    }
+});</code></pre>
+                <p class="label">Terminal: <code>node --test</code></p>
+                <pre class="output">✔ a slug contains only allowed characters, and stays the same
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0</pre>
+                <p>The files are in <code>examples/03-property</code>.</p>
+            </figure>
+            <p>The package <code>fast-check</code> also shrinks a failure to its smallest form. <strong>Fuzzing</strong> sends random data to a complete program and waits for a crash.</p>
+            <h3 id="load-tests">Load tests</h3>
+            <p>Tools such as k6 or autocannon imitate many visitors. A <strong>load test</strong> checks the expected crowd. A <strong>stress test</strong> increases it until something breaks, so that you know the limit. Look at the slowest 5 %, not at the average. Test your own systems only, and not the live one without a plan.</p>
+            <h3 id="contract-tests">Contract tests</h3>
+            <p>When two teams build two services, each can be tested alone and still not fit together. A <strong>contract test</strong>, for example with Pact, records what one side expects and checks the other side against it.</p>
+            <h3 id="coverage">Coverage</h3>
+            <p><code>node --test --experimental-test-coverage</code> shows lines that no test reaches. Use it to find gaps, not as a goal.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../71-Uploads-and-Outside-Services/index.html">← Previous: Uploads and Outside Services</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../73-Real-Time/index.html">Next: Real Time →</a>
+        </nav>
+    </footer>
+</body>
+</html>
