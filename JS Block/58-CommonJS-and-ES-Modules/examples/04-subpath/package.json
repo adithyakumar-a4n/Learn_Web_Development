@@ -1,0 +1,4 @@
+{
+    "type": "module",
+    "imports": { "#db": "./src/shared/db.js" }
+}
