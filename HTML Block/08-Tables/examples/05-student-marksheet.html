@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Marksheet</title>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Student Marksheet</h1>
+      <p>A practical example of tabular student records.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Examination Results</h2>
+
+        <table>
+          <caption>
+            Student Examination Marksheet
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">HTML</th>
+              <th scope="col">CSS</th>
+              <th scope="col">JavaScript</th>
+              <th scope="col">Total</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Nani</th>
+              <td>85</td>
+              <td>90</td>
+              <td>88</td>
+              <td>263</td>
+              <td>Pass</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Nithya</th>
+              <td>92</td>
+              <td>87</td>
+              <td>91</td>
+              <td>270</td>
+              <td>Pass</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Gowri</th>
+              <td>89</td>
+              <td>94</td>
+              <td>86</td>
+              <td>269</td>
+              <td>Pass</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Adithya</th>
+              <td>95</td>
+              <td>91</td>
+              <td>96</td>
+              <td>282</td>
+              <td>Pass</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="4">Highest Total</th>
+              <td>282</td>
+              <td>Pass</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <p>
+          Note: The values in this demonstration are manually entered. HTML does
+          not calculate totals or results.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Student Marksheet Example</p>
+    </footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-colspan-and-rowspan.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="06-product-comparison.html">Next example →</a>
+    </nav>
+</body>
+</html>
