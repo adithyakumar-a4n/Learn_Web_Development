@@ -1,0 +1,10 @@
+.row {
+    display: flex;
+    gap: 12px; /* space between items */
+}
+
+.item {
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}

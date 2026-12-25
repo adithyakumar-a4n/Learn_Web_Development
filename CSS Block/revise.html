@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search every topic of the course, choose the right tool, and test yourself.">
+    <title>Revise CSS | Learn CSS</title>
+    <link rel="stylesheet" href="lesson.css">
+    <script src="revise.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="index.html">Learn CSS</a>
+            <a href="index.html#playground">Playground</a>
+            <a href="cheat-sheet.html">Cheat sheet</a>
+            <a href="glossary.html">Glossary</a>
+            <a href="revise.html" aria-current="page">Revise</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <h1>Revise CSS</h1>
+        <p class="lead">For people who know some CSS already. Search for a topic, choose the right tool, or test yourself.</p>
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#find-a-topic">Find a topic</a></li>
+                <li><a href="#which-tool">Which tool do I need?</a></li>
+                <li><a href="#test-yourself">Test yourself</a></li>
+            </ul>
+        </nav>
+        <p>For syntax alone, use the <a href="cheat-sheet.html">cheat sheet</a>. For the newest features, see <a href="20-Modern-CSS/index.html#what-arrived-recently">what arrived recently</a>.</p>
+
+        <h2 id="find-a-topic">Find a topic</h2>
+        <div class="search" id="search-box" hidden>
+            <label for="search">Search the topics</label>
+            <input type="search" id="search" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+            <p id="search-help">Press Enter to open the first result, or use the arrow keys to choose one.</p>
+            <p id="count" role="status"></p>
+            <ul id="results" hidden></ul>
+        </div>
+
+        <section class="index">
+            <h3 id="cascade-and-selectors">Cascade and selectors</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Cascade order</td>
+            <td>Origin and importance, context, style attribute, layers, specificity, scope proximity, order</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#the-complete-order-of-the-cascade">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Specificity</td>
+            <td>IDs, then classes, then elements. Compare from the left</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#specificity">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>:is()</code>, <code>:not()</code>, <code>:has()</code> specificity</td>
+            <td>Their strongest argument. <code>:where()</code> counts as nothing</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#special-cases-of-specificity">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Inheritance</td>
+            <td>Text styles pass to children, box styles do not</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#inheritance">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>inherit</code>, <code>initial</code>, <code>unset</code>, <code>revert</code>, <code>revert-layer</code></td>
+            <td>Five ways to undo a value</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#the-keywords-compared">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Specified, computed, used, actual</td>
+            <td>The stages of a value. Children inherit the computed one</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#from-the-value-you-write-to-the-pixel-you-see">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>!important</code></td>
+            <td>Reverses origins and layers</td>
+            <td><a href="03-Cascade-and-Inheritance/index.html#the-complete-order-of-the-cascade">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td><code>@layer</code></td>
+            <td>A later layer wins, whatever the specificity</td>
+            <td><a href="21-Organising-CSS/index.html#a-complete-layer-plan">Lesson 21</a></td>
+            </tr>
+            <tr>
+            <td><code>@scope</code></td>
+            <td>Limits where rules apply. The nearest root wins</td>
+            <td><a href="21-Organising-CSS/index.html#scope-and-proximity">Lesson 21</a></td>
+            </tr>
+            <tr>
+            <td>Combinators</td>
+            <td>Space, <code>&gt;</code>, <code>+</code>, <code>~</code></td>
+            <td><a href="02-Basic-Selectors/index.html#all-four-combinators">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td><code>:focus</code>, <code>:focus-visible</code>, <code>:focus-within</code></td>
+            <td>Any focus, focus worth showing, focus inside</td>
+            <td><a href="02-Basic-Selectors/index.html#the-three-kinds-of-focus">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Attribute selectors</td>
+            <td><code>^=</code> starts, <code>$=</code> ends, <code>*=</code> contains, <code>~=</code> whole word</td>
+            <td><a href="17-More-Selectors/index.html#attribute-selectors">Lesson 17</a></td>
+            </tr>
+            <tr>
+            <td><code>:nth-child(An+B)</code></td>
+            <td>Every A-th item, from B</td>
+            <td><a href="17-More-Selectors/index.html#the-numbers-in-nth-child">Lesson 17</a></td>
+            </tr>
+            <tr>
+            <td>Quantity queries</td>
+            <td>Style items by how many there are</td>
+            <td><a href="17-More-Selectors/index.html#style-by-how-many-there-are">Lesson 17</a></td>
+            </tr>
+            <tr>
+            <td><code>:has()</code></td>
+            <td>Style an element by what it contains or what follows</td>
+            <td><a href="17-More-Selectors/index.html#what-has-can-do">Lesson 17</a></td>
+            </tr>
+            <tr>
+            <td>Forgiving lists</td>
+            <td><code>:is()</code> and <code>:where()</code> skip unknown selectors</td>
+            <td><a href="17-More-Selectors/index.html#lists-that-forgive-mistakes">Lesson 17</a></td>
+            </tr>
+            <tr>
+            <td>Pseudo-elements</td>
+            <td><code>::before</code>, <code>::marker</code>, <code>::selection</code>, <code>::backdrop</code></td>
+            <td><a href="10-Links-Lists-and-Generated-Content/index.html#pseudo-elements-at-a-glance">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td>Nesting and <code>&amp;</code></td>
+            <td>Works like <code>:is()</code>, including its specificity</td>
+            <td><a href="20-Modern-CSS/index.html#details-of-nesting">Lesson 20</a></td>
+            </tr>
+            <tr>
+            <td>Error handling</td>
+            <td>One bad selector in a list cancels the whole rule</td>
+            <td><a href="01-Introduction-and-Syntax/index.html#what-the-browser-skips">Lesson 1</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="values-units-and-variables">Values, units and variables</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Custom properties, also called variables</td>
+            <td>Declare with <code>--name</code>, use with <code>var()</code>, children inherit them</td>
+            <td><a href="15-Custom-Properties/index.html#what-you-will-learn">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>All units</td>
+            <td>Fixed, text, window, container, angle, time, resolution</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#every-unit">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>svh</code>, <code>lvh</code>, <code>dvh</code></td>
+            <td>Phone screen with the bar, without it, or changing</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#three-heights-for-a-phone-screen">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>rem</code> or <code>em</code></td>
+            <td>The root's text size, or the element's own</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#em-and-rem">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>calc()</code>, <code>min()</code>, <code>max()</code>, <code>clamp()</code></td>
+            <td>Combine and limit values</td>
+            <td><a href="15-Custom-Properties/index.html#maths-functions">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td><code>round()</code>, <code>mod()</code>, <code>sin()</code>, <code>pow()</code></td>
+            <td>More maths</td>
+            <td><a href="15-Custom-Properties/index.html#more-maths">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Work out a <code>clamp()</code></td>
+            <td>Growth in <code>vw</code>, start in <code>rem</code></td>
+            <td><a href="14-Responsive-Design/index.html#work-out-a-clamp">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>var()</code> and wrong values</td>
+            <td>A wrong value gives <code>unset</code>, not the earlier rule</td>
+            <td><a href="15-Custom-Properties/index.html#when-a-variable-has-the-wrong-value">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td><code>@property</code></td>
+            <td>A type, inheritance and a first value for a variable</td>
+            <td><a href="15-Custom-Properties/index.html#typed-variables-in-detail">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td><code>attr()</code> with types</td>
+            <td>Read numbers and lengths from the HTML</td>
+            <td><a href="15-Custom-Properties/index.html#read-a-value-from-the-html">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td><code>env()</code></td>
+            <td>Safe areas on phones</td>
+            <td><a href="14-Responsive-Design/index.html#phones-with-rounded-corners">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>@function</code>, <code>if()</code></td>
+            <td>Your own functions and conditions. Not in Firefox yet</td>
+            <td><a href="15-Custom-Properties/index.html#your-own-functions">Lesson 15</a></td>
+            </tr>
+            <tr>
+            <td>Dark theme with <code>light-dark()</code></td>
+            <td>Follows <code>color-scheme</code></td>
+            <td><a href="15-Custom-Properties/index.html#a-theme-people-can-choose">Lesson 15</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="colour">Colour</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Colour formats</td>
+            <td>Hex, <code>rgb()</code>, <code>hsl()</code>, <code>hwb()</code>, <code>lab()</code>, <code>oklch()</code>, <code>color()</code></td>
+            <td><a href="04-Colours/index.html#every-way-to-write-a-colour">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td><code>oklch()</code></td>
+            <td>Lightness, chroma, hue. Even steps for palettes</td>
+            <td><a href="04-Colours/index.html#every-way-to-write-a-colour">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Relative colours</td>
+            <td><code>oklch(from var(--brand) calc(l + 0.1) c h)</code></td>
+            <td><a href="04-Colours/index.html#build-a-palette-from-one-colour">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td><code>color-mix()</code> and interpolation</td>
+            <td>Mix in <code>oklab</code> or <code>oklch</code> to avoid grey</td>
+            <td><a href="04-Colours/index.html#mixing-space-and-gradients">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Wide-gamut colour</td>
+            <td><code>color(display-p3 ...)</code> with a normal colour first</td>
+            <td><a href="04-Colours/index.html#more-vivid-colours">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td><code>contrast-color()</code></td>
+            <td>Black or white, whichever contrasts more</td>
+            <td><a href="04-Colours/index.html#let-the-browser-choose-black-or-white-text">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Contrast limits</td>
+            <td>4.5 to 1 for text, 3 to 1 for large text and controls</td>
+            <td><a href="04-Colours/index.html#contrast">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>System colours</td>
+            <td><code>Canvas</code>, <code>CanvasText</code>, <code>LinkText</code>, <code>Highlight</code></td>
+            <td><a href="24-Accessibility/index.html#colours-in-forced-colours-mode">Lesson 24</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="text-and-fonts">Text and fonts</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Variable fonts</td>
+            <td>One file, many weights</td>
+            <td><a href="05-Text-and-Fonts/index.html#variable-fonts">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>font-display</code></td>
+            <td>What people see while a font loads</td>
+            <td><a href="05-Text-and-Fonts/index.html#what-people-see-while-a-font-loads">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>OpenType features</td>
+            <td><code>tabular-nums</code>, <code>small-caps</code></td>
+            <td><a href="05-Text-and-Fonts/index.html#features-inside-a-font">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Wrapping</td>
+            <td><code>overflow-wrap</code>, <code>word-break</code>, <code>hyphens</code>, <code>text-wrap</code></td>
+            <td><a href="05-Text-and-Fonts/index.html#every-way-to-control-wrapping">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>line-clamp</code></td>
+            <td>Cut text after some lines</td>
+            <td><a href="05-Text-and-Fonts/index.html#every-way-to-control-wrapping">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td><code>text-box</code></td>
+            <td>Trim the space above and below letters</td>
+            <td><a href="05-Text-and-Fonts/index.html#trim-the-space-above-and-below-letters">Lesson 5</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="boxes-images-and-lists">Boxes, images and lists</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Margin collapsing</td>
+            <td>When it happens, and what stops it</td>
+            <td><a href="06-Box-Model/index.html#when-margins-collapse-and-when-they-do-not">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>%</code> padding and margin</td>
+            <td>Measured from the width, on all sides</td>
+            <td><a href="06-Box-Model/index.html#percentages-use-the-width">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td><code>border-radius</code>, <code>border-image</code>, shadows</td>
+            <td>Two radii, image borders, several shadows</td>
+            <td><a href="06-Box-Model/index.html#corners-in-detail">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Several backgrounds</td>
+            <td>The first is on top, the colour goes last</td>
+            <td><a href="09-Backgrounds-and-Images/index.html#several-backgrounds">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Gradients</td>
+            <td>Linear, radial, conic, hard stops</td>
+            <td><a href="09-Backgrounds-and-Images/index.html#gradients-as-drawings">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>image-set()</code></td>
+            <td>Offer formats and resolutions</td>
+            <td><a href="09-Backgrounds-and-Images/index.html#offer-several-files">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Replaced elements</td>
+            <td>Images and videos have their own size rules</td>
+            <td><a href="09-Backgrounds-and-Images/index.html#replaced-elements">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td><code>object-fit</code>, <code>aspect-ratio</code></td>
+            <td>Crop to a box, keep a shape</td>
+            <td><a href="09-Backgrounds-and-Images/index.html#replaced-elements">Lesson 9</a></td>
+            </tr>
+            <tr>
+            <td>Gap under an image</td>
+            <td>Images sit on the baseline. Use <code>display: block</code></td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#lines-of-text-and-the-gap-under-images">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Counters</td>
+            <td><code>counter-reset</code>, <code>counters()</code></td>
+            <td><a href="10-Links-Lists-and-Generated-Content/index.html#numbers-inside-numbers">Lesson 10</a></td>
+            </tr>
+            <tr>
+            <td><code>@counter-style</code></td>
+            <td>Your own list markers</td>
+            <td><a href="10-Links-Lists-and-Generated-Content/index.html#your-own-markers">Lesson 10</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="display-and-size">Display and size</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Center something</td>
+            <td>Text, a block such as a <code>&lt;div&gt;</code>, or both directions</td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#center-things">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td><code>box-sizing: border-box</code></td>
+            <td>Padding and border count inside the width</td>
+            <td><a href="06-Box-Model/index.html#width-and-box-sizing">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Two-value <code>display</code></td>
+            <td>Outside and inside: <code>inline flow-root</code></td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#the-two-halves-of-display">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Block formatting context</td>
+            <td>What creates one, and why</td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#what-creates-a-block-formatting-context">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Anonymous boxes</td>
+            <td>Boxes for loose text</td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#boxes-that-have-no-element">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Ways to hide</td>
+            <td><code>none</code>, <code>hidden</code>, <code>inert</code>, <code>until-found</code></td>
+            <td><a href="07-Display-and-Normal-Flow/index.html#more-ways-to-hide">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Intrinsic and extrinsic size</td>
+            <td>From the content, or from outside</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#sizes-from-outside-and-inside">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>height: 100%</code> does nothing</td>
+            <td>The parent needs a definite height</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#sizes-from-outside-and-inside">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td><code>overflow: hidden</code> or <code>clip</code></td>
+            <td><code>clip</code> does not create a scroll container</td>
+            <td><a href="08-Sizes-Units-and-Overflow/index.html#overflow-in-detail">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td>Floats and <code>flow-root</code></td>
+            <td>Text around pictures</td>
+            <td><a href="26-Floats-and-Columns/index.html#text-around-a-picture">Lesson 26</a></td>
+            </tr>
+            <tr>
+            <td>Clearfix</td>
+            <td>The old form of <code>flow-root</code></td>
+            <td><a href="26-Floats-and-Columns/index.html#layouts-in-older-websites">Lesson 26</a></td>
+            </tr>
+            <tr>
+            <td>Multi-column text</td>
+            <td><code>columns</code>, <code>column-span</code>, balancing</td>
+            <td><a href="26-Floats-and-Columns/index.html#columns-of-text">Lesson 26</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="flexbox-and-grid">Flexbox and grid</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>flex: 1</code> and <code>flex: auto</code></td>
+            <td>Equal widths, or content plus a share</td>
+            <td><a href="11-Flexbox/index.html#how-flex-shares-the-space">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td><code>min-width: 0</code></td>
+            <td>Lets a flex item become smaller than its content</td>
+            <td><a href="11-Flexbox/index.html#when-a-flex-layout-looks-wrong">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td>Flex alignment</td>
+            <td>Which property moves what</td>
+            <td><a href="11-Flexbox/index.html#alignment-reference">Lesson 11</a></td>
+            </tr>
+            <tr>
+            <td>Flex or grid</td>
+            <td>One direction, or two</td>
+            <td><a href="12-Grid/index.html#flexbox-or-grid">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td>Explicit and implicit tracks</td>
+            <td><code>grid-auto-rows</code>, <code>grid-auto-flow: dense</code></td>
+            <td><a href="12-Grid/index.html#tracks-you-made-and-tracks-the-browser-made">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td>Track sizes</td>
+            <td><code>fr</code>, <code>minmax()</code>, <code>fit-content()</code></td>
+            <td><a href="12-Grid/index.html#every-way-to-size-a-track">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td><code>auto-fit</code> and <code>auto-fill</code></td>
+            <td>Close empty columns, or keep them</td>
+            <td><a href="12-Grid/index.html#auto-fit-and-auto-fill">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td>Named lines</td>
+            <td>A full-width item in a narrow article</td>
+            <td><a href="12-Grid/index.html#named-lines">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td><code>subgrid</code></td>
+            <td>Line up the parts of neighbouring cards</td>
+            <td><a href="12-Grid/index.html#line-up-neighbouring-cards">Lesson 12</a></td>
+            </tr>
+            <tr>
+            <td>Masonry</td>
+            <td><code>display: grid-lanes</code>. Safari only</td>
+            <td><a href="12-Grid/index.html#layouts-with-uneven-heights">Lesson 12</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="position-layers-and-scrolling">Position, layers and scrolling</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>position</code></td>
+            <td><code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code></td>
+            <td><a href="13-Positioning-and-Stacking/index.html#five-kinds-of-position">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Containing block</td>
+            <td>Which box each position uses</td>
+            <td><a href="13-Positioning-and-Stacking/index.html#which-box-is-an-element-placed-in">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Stacking contexts</td>
+            <td><code>z-index</code> only competes inside one. What creates them</td>
+            <td><a href="13-Positioning-and-Stacking/index.html#everything-that-creates-a-stacking-context">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Painting order</td>
+            <td>Seven steps from back to front</td>
+            <td><a href="13-Positioning-and-Stacking/index.html#the-order-inside-one-stacking-context">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Top layer</td>
+            <td>Dialogs and popovers are above every <code>z-index</code></td>
+            <td><a href="13-Positioning-and-Stacking/index.html#the-top-layer">Lesson 13</a></td>
+            </tr>
+            <tr>
+            <td>Sticky does not stick</td>
+            <td>Three things to check</td>
+            <td><a href="27-Scrolling/index.html#sticky-inside-a-scroll-container">Lesson 27</a></td>
+            </tr>
+            <tr>
+            <td>Anchor positioning</td>
+            <td><code>anchor-name</code>, <code>position-area</code></td>
+            <td><a href="28-Anchor-Positioning/index.html#attach-it-to-the-button">Lesson 28</a></td>
+            </tr>
+            <tr>
+            <td><code>position-try-fallbacks</code>, <code>@position-try</code></td>
+            <td>Other places when there is no room</td>
+            <td><a href="28-Anchor-Positioning/index.html#your-own-fallback">Lesson 28</a></td>
+            </tr>
+            <tr>
+            <td><code>anchor()</code>, <code>anchor-size()</code></td>
+            <td>Place and size from the anchor</td>
+            <td><a href="28-Anchor-Positioning/index.html#place-each-edge-yourself">Lesson 28</a></td>
+            </tr>
+            <tr>
+            <td>Popover</td>
+            <td>Open and close without JavaScript</td>
+            <td><a href="28-Anchor-Positioning/index.html#open-it-with-html">Lesson 28</a></td>
+            </tr>
+            <tr>
+            <td>Scroll snapping</td>
+            <td><code>mandatory</code> or <code>proximity</code></td>
+            <td><a href="27-Scrolling/index.html#snap-into-place">Lesson 27</a></td>
+            </tr>
+            <tr>
+            <td><code>scroll-padding</code>, <code>scroll-margin</code></td>
+            <td>Room for a sticky header</td>
+            <td><a href="27-Scrolling/index.html#scroll-to-a-section">Lesson 27</a></td>
+            </tr>
+            <tr>
+            <td><code>overscroll-behavior</code></td>
+            <td>Keep scrolling inside a box</td>
+            <td><a href="27-Scrolling/index.html#at-the-end-of-a-box">Lesson 27</a></td>
+            </tr>
+            <tr>
+            <td>Scrollbars</td>
+            <td><code>scrollbar-color</code>, <code>scrollbar-width</code>, <code>scrollbar-gutter</code></td>
+            <td><a href="27-Scrolling/index.html#scrollbars">Lesson 27</a></td>
+            </tr>
+            <tr>
+            <td>Scroll anchoring</td>
+            <td><code>overflow-anchor</code></td>
+            <td><a href="27-Scrolling/index.html#scroll-anchoring">Lesson 27</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="responsive-design">Responsive design</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Mobile first</td>
+            <td>Start small, then add with <code>min-width</code></td>
+            <td><a href="14-Responsive-Design/index.html#mobile-first-or-desktop-first">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td>Fluid text and spacing</td>
+            <td><code>clamp()</code> between two limits</td>
+            <td><a href="14-Responsive-Design/index.html#text-and-spacing-that-scale">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td>Media features</td>
+            <td>Size, pointer, screen, preferences</td>
+            <td><a href="14-Responsive-Design/index.html#media-features-to-know">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td>Media or container query</td>
+            <td>Page layout, or component</td>
+            <td><a href="14-Responsive-Design/index.html#which-tool-for-which-job">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td>Container queries and <code>cqi</code></td>
+            <td>Style by the space a component has</td>
+            <td><a href="20-Modern-CSS/index.html#container-units-and-names">Lesson 20</a></td>
+            </tr>
+            <tr>
+            <td>Style queries</td>
+            <td>Test a variable of the container</td>
+            <td><a href="20-Modern-CSS/index.html#ask-about-a-style">Lesson 20</a></td>
+            </tr>
+            <tr>
+            <td>Reflow</td>
+            <td>1280px at 400% behaves like 320px</td>
+            <td><a href="14-Responsive-Design/index.html#test-for-reflow">Lesson 14</a></td>
+            </tr>
+            <tr>
+            <td><code>@supports</code></td>
+            <td>Test a feature, also with <code>selector()</code></td>
+            <td><a href="20-Modern-CSS/index.html#everything-supports-can-ask">Lesson 20</a></td>
+            </tr>
+            <tr>
+            <td>Baseline</td>
+            <td>How to decide about a new feature</td>
+            <td><a href="20-Modern-CSS/index.html#how-to-decide-about-a-new-feature">Lesson 20</a></td>
+            </tr>
+            <tr>
+            <td>Recent features</td>
+            <td>What arrived, and when</td>
+            <td><a href="20-Modern-CSS/index.html#what-arrived-recently">Lesson 20</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="tables-and-forms">Tables and forms</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>table-layout: fixed</code></td>
+            <td>Column widths from the first row</td>
+            <td><a href="16-Tables-and-Forms/index.html#how-wide-are-table-columns">Lesson 16</a></td>
+            </tr>
+            <tr>
+            <td>Form states</td>
+            <td><code>:user-invalid</code>, <code>:placeholder-shown</code>, <code>:indeterminate</code></td>
+            <td><a href="16-Tables-and-Forms/index.html#every-form-state">Lesson 16</a></td>
+            </tr>
+            <tr>
+            <td>Custom checkbox</td>
+            <td><code>appearance: none</code> on a real input</td>
+            <td><a href="16-Tables-and-Forms/index.html#a-checkbox-of-your-own">Lesson 16</a></td>
+            </tr>
+            <tr>
+            <td><code>field-sizing</code></td>
+            <td>Fields that grow with their text</td>
+            <td><a href="16-Tables-and-Forms/index.html#fields-that-grow-with-their-text">Lesson 16</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="movement-and-effects">Movement and effects</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Transitions</td>
+            <td>Smooth a change of state, such as hover</td>
+            <td><a href="18-Transforms-and-Transitions/index.html#transitions">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td><code>@keyframes</code></td>
+            <td>The steps of an animation</td>
+            <td><a href="19-Animations/index.html#keyframes">Lesson 19</a></td>
+            </tr>
+            <tr>
+            <td>What to animate</td>
+            <td><code>transform</code> and <code>opacity</code> cost the least</td>
+            <td><a href="18-Transforms-and-Transitions/index.html#what-to-animate">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td><code>translate</code>, <code>rotate</code>, <code>scale</code></td>
+            <td>Separate properties, always in this order</td>
+            <td><a href="18-Transforms-and-Transitions/index.html#three-properties-instead-of-one">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td>3D</td>
+            <td><code>perspective</code>, <code>preserve-3d</code>, <code>backface-visibility</code></td>
+            <td><a href="18-Transforms-and-Transitions/index.html#working-in-three-dimensions">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td>Easing</td>
+            <td>Named curves, <code>cubic-bezier()</code>, <code>steps()</code>, <code>linear()</code></td>
+            <td><a href="18-Transforms-and-Transitions/index.html#easing-reference">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td>Animate to an unknown height</td>
+            <td>A grid row from <code>0fr</code> to <code>1fr</code></td>
+            <td><a href="18-Transforms-and-Transitions/index.html#open-to-an-unknown-height">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td><code>@starting-style</code>, <code>allow-discrete</code></td>
+            <td>Animate things that appear</td>
+            <td><a href="18-Transforms-and-Transitions/index.html#things-that-appear-and-disappear">Lesson 18</a></td>
+            </tr>
+            <tr>
+            <td>Fill mode, direction, delay</td>
+            <td>Common questions about animations</td>
+            <td><a href="19-Animations/index.html#the-properties-that-cause-questions">Lesson 19</a></td>
+            </tr>
+            <tr>
+            <td><code>animation-composition</code></td>
+            <td>Add an animation to an existing value</td>
+            <td><a href="19-Animations/index.html#several-animations-at-once">Lesson 19</a></td>
+            </tr>
+            <tr>
+            <td>Motion path</td>
+            <td><code>offset-path</code>, <code>offset-distance</code></td>
+            <td><a href="19-Animations/index.html#animate-along-a-path">Lesson 19</a></td>
+            </tr>
+            <tr>
+            <td>Scroll-driven animations</td>
+            <td><code>scroll()</code>, <code>view()</code>, <code>animation-range</code></td>
+            <td><a href="19-Animations/index.html#animate-with-the-scroll-position">Lesson 19</a></td>
+            </tr>
+            <tr>
+            <td>View transitions</td>
+            <td>Animate between views or pages</td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#animate-from-one-view-to-the-next">Lesson 29</a></td>
+            </tr>
+            <tr>
+            <td>Filters</td>
+            <td>Reference, and <code>drop-shadow()</code></td>
+            <td><a href="22-Visual-Effects/index.html#filter-reference">Lesson 22</a></td>
+            </tr>
+            <tr>
+            <td><code>clip-path</code>, <code>shape()</code></td>
+            <td>Cut out shapes</td>
+            <td><a href="22-Visual-Effects/index.html#shapes-for-clip-path">Lesson 22</a></td>
+            </tr>
+            <tr>
+            <td>Masks</td>
+            <td>Layers and <code>mask-composite</code></td>
+            <td><a href="22-Visual-Effects/index.html#masks-in-detail">Lesson 22</a></td>
+            </tr>
+            <tr>
+            <td>Blend modes</td>
+            <td><code>multiply</code>, <code>screen</code>, <code>overlay</code></td>
+            <td><a href="22-Visual-Effects/index.html#blend-modes-to-remember">Lesson 22</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="languages-and-print">Languages and print</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Print styles</td>
+            <td><code>@media print</code></td>
+            <td><a href="23-Languages-and-Print/index.html#a-useful-print-stylesheet">Lesson 23</a></td>
+            </tr>
+            <tr>
+            <td>Logical properties</td>
+            <td><code>margin-inline-start</code> and its relatives</td>
+            <td><a href="23-Languages-and-Print/index.html#from-physical-to-logical">Lesson 23</a></td>
+            </tr>
+            <tr>
+            <td>Writing modes</td>
+            <td>Vertical text</td>
+            <td><a href="23-Languages-and-Print/index.html#vertical-writing">Lesson 23</a></td>
+            </tr>
+            <tr>
+            <td>Page and column breaks</td>
+            <td><code>break-inside: avoid</code>, <code>orphans</code>, <code>widows</code></td>
+            <td><a href="23-Languages-and-Print/index.html#control-page-breaks">Lesson 23</a></td>
+            </tr>
+            <tr>
+            <td><code>@page</code></td>
+            <td>Paper size and margins</td>
+            <td><a href="23-Languages-and-Print/index.html#set-up-the-paper">Lesson 23</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="accessibility">Accessibility</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Hide text only visually</td>
+            <td>Screen readers still read it</td>
+            <td><a href="24-Accessibility/index.html#hide-something-only-visually">Lesson 24</a></td>
+            </tr>
+            <tr>
+            <td>CSS that changes meaning</td>
+            <td><code>list-style: none</code>, <code>display</code> on tables, <code>order</code></td>
+            <td><a href="24-Accessibility/index.html#css-that-changes-what-screen-readers-say">Lesson 24</a></td>
+            </tr>
+            <tr>
+            <td>Forced colours</td>
+            <td>What the browser replaces</td>
+            <td><a href="24-Accessibility/index.html#colours-in-forced-colours-mode">Lesson 24</a></td>
+            </tr>
+            <tr>
+            <td>Reduced motion</td>
+            <td>Add movement only for those who accept it</td>
+            <td><a href="24-Accessibility/index.html#ask-first-then-move">Lesson 24</a></td>
+            </tr>
+            <tr>
+            <td>Target size</td>
+            <td>At least 24 by 24px</td>
+            <td><a href="24-Accessibility/index.html#a-larger-touch-area">Lesson 24</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section class="index">
+            <h3 id="architecture-and-performance">Architecture and performance</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Debugging</td>
+            <td>A method for every bug</td>
+            <td><a href="25-Debugging-and-Performance/index.html#a-method-for-every-bug">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td>BEM, layers, scope, CSS Modules, Shadow DOM</td>
+            <td>Compared</td>
+            <td><a href="21-Organising-CSS/index.html#ways-to-keep-styles-apart">Lesson 21</a></td>
+            </tr>
+            <tr>
+            <td>Design tokens</td>
+            <td>Three levels</td>
+            <td><a href="21-Organising-CSS/index.html#three-levels-of-tokens">Lesson 21</a></td>
+            </tr>
+            <tr>
+            <td>Refactoring</td>
+            <td>Signs of trouble and first steps</td>
+            <td><a href="21-Organising-CSS/index.html#pay-back-old-css">Lesson 21</a></td>
+            </tr>
+            <tr>
+            <td>Layout, paint, compositing</td>
+            <td>What each change costs</td>
+            <td><a href="25-Debugging-and-Performance/index.html#what-each-change-costs">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td><code>contain</code></td>
+            <td>Layout, paint, size, style</td>
+            <td><a href="25-Debugging-and-Performance/index.html#containment-in-detail">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td><code>content-visibility</code></td>
+            <td>Skip what is off screen</td>
+            <td><a href="25-Debugging-and-Performance/index.html#skip-what-is-off-screen">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td><code>will-change</code></td>
+            <td>Only for a problem you have measured</td>
+            <td><a href="25-Debugging-and-Performance/index.html#in-depth">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td>LCP, INP, CLS</td>
+            <td>Three numbers for page experience</td>
+            <td><a href="25-Debugging-and-Performance/index.html#three-numbers-that-describe-a-page">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td>Going live</td>
+            <td>A checklist</td>
+            <td><a href="25-Debugging-and-Performance/index.html#before-a-large-site-goes-live">Lesson 25</a></td>
+            </tr>
+            <tr>
+            <td>SVG styling</td>
+            <td><code>fill</code>, <code>stroke</code>, <code>currentColor</code></td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#style-svg-drawings">Lesson 29</a></td>
+            </tr>
+            <tr>
+            <td>CSSOM and Typed OM</td>
+            <td>Stylesheets and values as objects</td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#stylesheets-as-objects">Lesson 29</a></td>
+            </tr>
+            <tr>
+            <td><code>::highlight()</code></td>
+            <td>Highlight text without extra elements</td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#highlight-text-without-extra-elements">Lesson 29</a></td>
+            </tr>
+            <tr>
+            <td><code>::part()</code>, <code>:host</code>, <code>::slotted()</code></td>
+            <td>Style web components</td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#style-web-components">Lesson 29</a></td>
+            </tr>
+            <tr>
+            <td>Houdini</td>
+            <td>What you can use today</td>
+            <td><a href="29-CSS-with-SVG-and-JavaScript/index.html#houdini">Lesson 29</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="which-tool">Which tool do I need?</h2>
+            <div class="scroll">
+            <table class="tools">
+            <thead>
+            <tr>
+            <th scope="col">I want to</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Put things in one row or column</td>
+            <td><a href="11-Flexbox/index.html">Flexbox</a></td>
+            </tr>
+            <tr>
+            <td>Arrange a page, or cards in rows and columns</td>
+            <td><a href="12-Grid/index.html">Grid</a></td>
+            </tr>
+            <tr>
+            <td>Let text flow around a picture</td>
+            <td><a href="26-Floats-and-Columns/index.html">Float</a></td>
+            </tr>
+            <tr>
+            <td>Change the page for small screens</td>
+            <td><a href="14-Responsive-Design/index.html">Media query</a></td>
+            </tr>
+            <tr>
+            <td>Change a component for the space it has</td>
+            <td><a href="20-Modern-CSS/index.html">Container query</a></td>
+            </tr>
+            <tr>
+            <td>Keep something visible while scrolling</td>
+            <td><a href="27-Scrolling/index.html#sticky-inside-a-scroll-container">Sticky</a></td>
+            </tr>
+            <tr>
+            <td>Open a menu beside a button</td>
+            <td><a href="28-Anchor-Positioning/index.html">Popover and anchor positioning</a></td>
+            </tr>
+            <tr>
+            <td>Reuse a value, or add a theme</td>
+            <td><a href="15-Custom-Properties/index.html">Custom properties</a></td>
+            </tr>
+            <tr>
+            <td>Stop styles from fighting</td>
+            <td><a href="21-Organising-CSS/index.html#a-complete-layer-plan">Layers</a></td>
+            </tr>
+            <tr>
+            <td>Smooth a change of state</td>
+            <td><a href="18-Transforms-and-Transitions/index.html">Transition</a></td>
+            </tr>
+            <tr>
+            <td>Move something without a trigger</td>
+            <td><a href="19-Animations/index.html">Animation</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="test-yourself">Test yourself</h2>
+            <p>These questions are harder than the ones in the lessons. Answer first, then open.</p>
+            <details class="quiz">
+                <summary>An ID rule in the layer <code>base</code> and a class rule in the later layer <code>components</code> set the same property. Which wins?</summary>
+                <p>The class rule. Layers are compared before specificity.</p>
+            </details>
+            <details class="quiz">
+                <summary>Both rules above get <code>!important</code>. Which wins now?</summary>
+                <p>The ID rule in <code>base</code>. Importance reverses the order of layers.</p>
+            </details>
+            <details class="quiz">
+                <summary><code>.card</code> has <code>line-height: 1.5em</code> and a font size of 16px. What line height does a 32px heading inside it get?</summary>
+                <p>24px, because the computed value is inherited. With <code>1.5</code> it would be 48px.</p>
+            </details>
+            <details class="quiz">
+                <summary>A child has <code>z-index: 9999</code> and still appears under another element. Why?</summary>
+                <p>An ancestor creates a stacking context that sits below the other element.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does a long word push a flex item out of its container, and what fixes it?</summary>
+                <p>The minimum size of a flex item is its content. Set <code>min-width: 0</code>, and let the word break with <code>overflow-wrap: anywhere</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>1fr</code> and <code>minmax(0, 1fr)</code>?</summary>
+                <p><code>1fr</code> means <code>minmax(auto, 1fr)</code>, so it cannot become smaller than its content. The other one can.</p>
+            </details>
+            <details class="quiz">
+                <summary><code>height: 100%</code> has no effect. What is the usual reason?</summary>
+                <p>The parent's height comes from its content, so there is nothing definite to take 100% of.</p>
+            </details>
+            <details class="quiz">
+                <summary>A sticky header stopped working after someone added <code>overflow: hidden</code> to a wrapper. Why, and what is the smallest fix?</summary>
+                <p>The wrapper became the scroll container. Use <code>overflow: clip</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>A <code>position: fixed</code> element scrolls with the page. What happened?</summary>
+                <p>An ancestor has <code>transform</code>, <code>filter</code> or a similar property, and became its containing block.</p>
+            </details>
+            <details class="quiz">
+                <summary><code>color: green;</code> is followed by <code>color: var(--x);</code>, and <code>--x</code> is <code>20px</code>. What colour is the text?</summary>
+                <p>The inherited colour. The error is found too late to use the earlier declaration.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can <code>:is(#menu, .menu) a</code> be hard to override?</summary>
+                <p>It has the specificity of an ID, even when the class matched.</p>
+            </details>
+            <details class="quiz">
+                <summary>A hover style does not work on an animated property. Why?</summary>
+                <p>Running animations beat normal rules in the cascade.</p>
+            </details>
+            <details class="quiz">
+                <summary>When is <code>flex: 1</code> a better choice than <code>flex: auto</code>?</summary>
+                <p>When the items must have equal widths, whatever they contain.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>contain: size</code> require from you?</summary>
+                <p>You must set the size yourself, because the content no longer affects it.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which properties can usually animate without layout and paint?</summary>
+                <p><code>transform</code> and <code>opacity</code>.</p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

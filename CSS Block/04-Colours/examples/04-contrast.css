@@ -1,0 +1,9 @@
+.low {
+    color: #b8b8b8; /* about 2 to 1: too low */
+    background-color: white;
+}
+
+.good {
+    color: #595959; /* about 7 to 1 */
+    background-color: white;
+}

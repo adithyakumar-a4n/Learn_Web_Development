@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Use filters, shapes, masks and blending to create effects without an image editor.">
+    <title>Visual Effects | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html" aria-current="page">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../21-Organising-CSS/index.html">← Previous: Organising CSS</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../23-Languages-and-Print/index.html">Next: Languages and Print →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 22 of 29 · Advanced</p>
+        <h1>Visual Effects</h1>
+        <p class="lead">Use filters, shapes, masks and blending to create effects without an image editor.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#filters">Filters</a></li>
+                <li><a href="#frosted-glass">Frosted glass</a></li>
+                <li><a href="#cut-a-shape">Cut a shape</a></li>
+                <li><a href="#fade-with-a-mask">Fade with a mask</a></li>
+                <li><a href="#blend">Blend</a></li>
+                <li><a href="#use-them-carefully">Use them carefully</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Adjust pictures with filters.</li>
+            <li>Cut elements into shapes.</li>
+            <li>Fade and blend images.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="filters">Filters</h2>
+            <p><code>filter</code> changes how an element looks, like a photo app.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>grayscale(100%)</code></td>
+            <td>Black and white</td>
+            </tr>
+            <tr>
+            <td><code>brightness(70%)</code></td>
+            <td>Darker</td>
+            </tr>
+            <tr>
+            <td><code>contrast(130%)</code></td>
+            <td>Stronger light and dark</td>
+            </tr>
+            <tr>
+            <td><code>saturate(150%)</code></td>
+            <td>Stronger colour</td>
+            </tr>
+            <tr>
+            <td><code>sepia(80%)</code></td>
+            <td>Old brown photo</td>
+            </tr>
+            <tr>
+            <td><code>blur(4px)</code></td>
+            <td>Out of focus</td>
+            </tr>
+            <tr>
+            <td><code>drop-shadow(0 4px 6px black)</code></td>
+            <td>Shadow that follows the shape</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Colour on hover</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;a href="#"&gt;&lt;img class="photo" src="../../assets/traffic-800.jpg" alt="Light trails in front of the New York skyline" width="800" height="534"&gt;&lt;/a&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.photo {
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%) contrast(110%);
+    transition: filter 0.3s;
+}
+
+.photo:hover,
+a:focus-visible .photo {
+    filter: none;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Colour on hover: without this css" height="270" loading="lazy" srcdoc="&lt;a href=&quot;about:srcdoc#&quot;&gt;&lt;img class=&quot;photo&quot; src=&quot;../assets/traffic-800.jpg&quot; alt=&quot;Light trails in front of the New York skyline&quot; width=&quot;800&quot; height=&quot;534&quot;&gt;&lt;/a&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Colour on hover: with this css" height="270" loading="lazy" srcdoc="&lt;style&gt;.photo {&#10;    width: 100%;&#10;    height: auto;&#10;    filter: grayscale(100%) contrast(110%);&#10;    transition: filter 0.3s;&#10;}&#10;&#10;.photo:hover,&#10;a:focus-visible .photo {&#10;    filter: none;&#10;}&lt;/style&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;&lt;img class=&quot;photo&quot; src=&quot;../assets/traffic-800.jpg&quot; alt=&quot;Light trails in front of the New York skyline&quot; width=&quot;800&quot; height=&quot;534&quot;&gt;&lt;/a&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-filters.html">Open this example</a></p>
+            </figure>
+            <p><code>box-shadow</code> follows the rectangular box. <code>drop-shadow()</code> follows the visible shape of a transparent PNG or SVG.</p>
+        </section>
+
+        <section>
+            <h2 id="frosted-glass">Frosted glass</h2>
+            <p><code>backdrop-filter</code> changes what is <strong>behind</strong> an element. The element needs a partly transparent background.</p>
+            <figure class="demo">
+                <figcaption>A glass panel</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="scene"&gt;
+    &lt;p class="glass"&gt;Tonight: clear skies&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.scene {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    background: url("../../assets/stars-800.jpg") center / cover;
+}
+
+.glass {
+    padding: 20px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    background-color: rgb(20 10 12 / 60%);
+    color: white;
+    backdrop-filter: blur(8px);
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A glass panel: without this css" height="230" loading="lazy" srcdoc="&lt;div class=&quot;scene&quot;&gt;&#10;    &lt;p class=&quot;glass&quot;&gt;Tonight: clear skies&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A glass panel: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;.scene {&#10;    display: grid;&#10;    place-items: center;&#10;    height: 190px;&#10;    background: url(&quot;../assets/stars-800.jpg&quot;) center / cover;&#10;}&#10;&#10;.glass {&#10;    padding: 20px;&#10;    border: 1px solid rgb(255 255 255 / 40%);&#10;    background-color: rgb(20 10 12 / 60%);&#10;    color: white;&#10;    backdrop-filter: blur(8px);&#10;}&lt;/style&gt;&lt;div class=&quot;scene&quot;&gt;&#10;    &lt;p class=&quot;glass&quot;&gt;Tonight: clear skies&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-glass.html">Open this example</a></p>
+            </figure>
+            <p>Make the background dark enough to read the text even where <code>backdrop-filter</code> does not work.</p>
+        </section>
+
+        <section>
+            <h2 id="cut-a-shape">Cut a shape</h2>
+            <p><code>clip-path</code> shows only the part inside a shape.</p>
+            <figure class="demo">
+                <figcaption>Three shapes</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="shape circle"&gt;&lt;/div&gt;
+&lt;div class="shape slant"&gt;&lt;/div&gt;
+&lt;div class="shape arrow"&gt;&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.shape {
+    height: 90px;
+    margin-bottom: 12px;
+    background: linear-gradient(to right, #1b1114, #c4162c);
+}
+
+.circle {
+    clip-path: circle(45px at 50% 50%);
+}
+
+.slant {
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+
+.arrow {
+    clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Three shapes: without this css" height="330" loading="lazy" srcdoc="&lt;div class=&quot;shape circle&quot;&gt;&lt;/div&gt;&#10;&lt;div class=&quot;shape slant&quot;&gt;&lt;/div&gt;&#10;&lt;div class=&quot;shape arrow&quot;&gt;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Three shapes: with this css" height="330" loading="lazy" srcdoc="&lt;style&gt;.shape {&#10;    height: 90px;&#10;    margin-bottom: 12px;&#10;    background: linear-gradient(to right, #1b1114, #c4162c);&#10;}&#10;&#10;.circle {&#10;    clip-path: circle(45px at 50% 50%);&#10;}&#10;&#10;.slant {&#10;    clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);&#10;}&#10;&#10;.arrow {&#10;    clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);&#10;}&lt;/style&gt;&lt;div class=&quot;shape circle&quot;&gt;&lt;/div&gt;&#10;&lt;div class=&quot;shape slant&quot;&gt;&lt;/div&gt;&#10;&lt;div class=&quot;shape arrow&quot;&gt;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-clip-path.html">Open this example</a></p>
+            </figure>
+            <p>Each pair in <code>polygon()</code> is a point: across, then down. The developer tools let you drag the points. Shadows and focus outlines outside the shape are cut off too.</p>
+        </section>
+
+        <section>
+            <h2 id="fade-with-a-mask">Fade with a mask</h2>
+            <p>A mask uses transparency: solid areas stay, and transparent areas disappear.</p>
+            <figure class="demo">
+                <figcaption>A photo that fades out</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;img class="fade" src="../../assets/mountain-800.jpg" alt="Snowy peak at sunset" width="800" height="533"&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.fade {
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(black 50%, transparent);
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A photo that fades out: without this css" height="260" loading="lazy" srcdoc="&lt;img class=&quot;fade&quot; src=&quot;../assets/mountain-800.jpg&quot; alt=&quot;Snowy peak at sunset&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A photo that fades out: with this css" height="260" loading="lazy" srcdoc="&lt;style&gt;.fade {&#10;    width: 100%;&#10;    height: auto;&#10;    mask-image: linear-gradient(black 50%, transparent);&#10;}&lt;/style&gt;&lt;img class=&quot;fade&quot; src=&quot;../assets/mountain-800.jpg&quot; alt=&quot;Snowy peak at sunset&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-mask.html">Open this example</a></p>
+            </figure>
+            <p><code>mask-size</code>, <code>mask-position</code> and <code>mask-repeat</code> work like the background properties.</p>
+        </section>
+
+        <section>
+            <h2 id="blend">Blend</h2>
+            <p><code>mix-blend-mode</code> mixes an element with what is behind it. <code>background-blend-mode</code> mixes the backgrounds of one element.</p>
+            <figure class="demo">
+                <figcaption>A photo in one colour</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="duotone"&gt;
+    &lt;h2&gt;Red city&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.duotone {
+    height: 190px;
+    padding: 16px;
+    box-sizing: border-box;
+    color: white;
+    background-color: #b3202e;
+    background-image: url("../../assets/city-800.jpg");
+    background-size: cover;
+    background-blend-mode: multiply;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A photo in one colour: without this css" height="230" loading="lazy" srcdoc="&lt;div class=&quot;duotone&quot;&gt;&#10;    &lt;h2&gt;Red city&lt;/h2&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A photo in one colour: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;.duotone {&#10;    height: 190px;&#10;    padding: 16px;&#10;    box-sizing: border-box;&#10;    color: white;&#10;    background-color: #b3202e;&#10;    background-image: url(&quot;../assets/city-800.jpg&quot;);&#10;    background-size: cover;&#10;    background-blend-mode: multiply;&#10;}&lt;/style&gt;&lt;div class=&quot;duotone&quot;&gt;&#10;    &lt;h2&gt;Red city&lt;/h2&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/05-blend.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mode</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>multiply</code></td>
+            <td>Darker. White disappears</td>
+            </tr>
+            <tr>
+            <td><code>screen</code></td>
+            <td>Lighter. Black disappears</td>
+            </tr>
+            <tr>
+            <td><code>overlay</code></td>
+            <td>More contrast</td>
+            </tr>
+            <tr>
+            <td><code>luminosity</code></td>
+            <td>Light from the top, colour from below</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="use-them-carefully">Use them carefully</h2>
+            <ul>
+            <li>Large blurs are slow on older phones.</li>
+            <li>Check contrast after every effect.</li>
+            <li>One strong effect on a page is usually enough.</li>
+            </ul>
+            <details class="more">
+                <summary>Going deeper: Wrap text around a shape</summary>
+                <p><code>shape-outside</code> lets text follow a curve around a floated element:</p>
+                <pre><code>.portrait {
+    float: left;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    shape-outside: circle(50%);
+}</code></pre>
+                <p><code>isolation: isolate</code> on a parent stops its children from blending with the rest of the page.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>backdrop-filter</code> shows nothing:</strong> the element's background is solid. Make it partly transparent.</li>
+            <li><strong><code>filter</code> on a parent to change its photo:</strong> it changes the text and all children too.</li>
+            <li><strong>A cut-off focus outline:</strong> put the <code>clip-path</code> on an inner element.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make a gallery that is black and white until you hover or focus.</li>
+            <li>Give a page header a slanted bottom edge.</li>
+            <li>The panel should look like glass, but it is plain white. Why?</li>
+            </ol>
+            <pre><code>.glass {
+    background-color: white;
+    backdrop-filter: blur(10px);
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>The white background hides everything behind it. Use <code>rgb(255 255 255 / 40%)</code>, for example.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between <code>filter</code> and <code>backdrop-filter</code>?</summary>
+                <p><code>filter</code> changes the element. <code>backdrop-filter</code> changes what is behind it.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which property cuts an element into a shape?</summary>
+                <p><code>clip-path</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>In a mask, what happens where it is transparent?</summary>
+                <p>The element is hidden there.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Filters adjust, <code>clip-path</code> cuts, masks fade and blend modes mix. Check that text stays readable.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="filter-reference">Filter reference</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Normal value</th>
+            <th scope="col">Example</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>blur()</code></td>
+            <td><code>0</code></td>
+            <td><code>blur(4px)</code></td>
+            </tr>
+            <tr>
+            <td><code>brightness()</code>, <code>contrast()</code>, <code>saturate()</code></td>
+            <td><code>1</code></td>
+            <td><code>brightness(0.7)</code></td>
+            </tr>
+            <tr>
+            <td><code>grayscale()</code>, <code>sepia()</code>, <code>invert()</code></td>
+            <td><code>0</code></td>
+            <td><code>grayscale(1)</code></td>
+            </tr>
+            <tr>
+            <td><code>hue-rotate()</code></td>
+            <td><code>0deg</code></td>
+            <td><code>hue-rotate(90deg)</code></td>
+            </tr>
+            <tr>
+            <td><code>drop-shadow()</code></td>
+            <td>None</td>
+            <td><code>drop-shadow(0 4px 6px black)</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>They run from left to right, so the order matters. <code>drop-shadow()</code> follows the visible shape, while <code>box-shadow</code> follows the box.</p>
+            <h3 id="shapes-for-clip-path">Shapes for clip-path</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Shape</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>inset(10px round 12px)</code></td>
+            <td>A rectangle, with optional rounding</td>
+            </tr>
+            <tr>
+            <td><code>circle(40% at 50% 50%)</code>, <code>ellipse()</code></td>
+            <td>Round</td>
+            </tr>
+            <tr>
+            <td><code>polygon(0 0, 100% 0, 50% 100%)</code></td>
+            <td>Any straight-sided shape</td>
+            </tr>
+            <tr>
+            <td><code>path("M0 0 ...")</code></td>
+            <td>An SVG path, in pixels only</td>
+            </tr>
+            <tr>
+            <td><code>shape(from 0 0, line to 100% 0, ...)</code></td>
+            <td>Curves with any unit. New in February 2026</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>You can animate between two polygons with the same number of points. Clipped areas do not react to the pointer, but the element keeps its space.</p>
+            <h3 id="masks-in-detail">Masks in detail</h3>
+            <p>A mask shows the element where the mask is solid and hides it where the mask is transparent. It works like a background: <code>mask-size</code>, <code>mask-position</code>, <code>mask-repeat</code>, and several layers separated by commas. <code>mask-composite</code> combines layers: <code>add</code>, <code>subtract</code>, <code>intersect</code> or <code>exclude</code>. <code>mask-mode: luminance</code> uses brightness instead of transparency.</p>
+            <h3 id="blend-modes-to-remember">Blend modes to remember</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mode</th>
+            <th scope="col">Result</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>multiply</code></td>
+            <td>Darker. White disappears</td>
+            </tr>
+            <tr>
+            <td><code>screen</code></td>
+            <td>Lighter. Black disappears</td>
+            </tr>
+            <tr>
+            <td><code>overlay</code></td>
+            <td>More contrast</td>
+            </tr>
+            <tr>
+            <td><code>difference</code></td>
+            <td>Inverted colours</td>
+            </tr>
+            <tr>
+            <td><code>color</code>, <code>luminosity</code></td>
+            <td>Only the colour or only the lightness</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>mix-blend-mode</code> blends an element with everything behind it in the same stacking context. <code>background-blend-mode</code> blends only the element's own backgrounds.</p>
+            <h3 id="side-effects">Side effects</h3>
+            <p>Filters, masks, clipping and blending all create a stacking context. <code>filter</code> and <code>backdrop-filter</code> also become the containing block of fixed children. Large blurs are slow on weak devices. With forced colours, information that is only in an effect may disappear.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../21-Organising-CSS/index.html">← Previous: Organising CSS</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../23-Languages-and-Print/index.html">Next: Languages and Print →</a>
+        </nav>
+    </footer>
+</body>
+</html>

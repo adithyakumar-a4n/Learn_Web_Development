@@ -1,0 +1,13 @@
+.card {
+    box-sizing: border-box;
+    max-width: 260px;
+    padding: 20px;
+    border: 1px solid #e5c5c9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #8b1e2d;
+}

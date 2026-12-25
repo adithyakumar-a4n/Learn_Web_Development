@@ -1,0 +1,13 @@
+.row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.row span {
+    padding: 12px;
+    background-color: #fbe3e5;
+}
+
+.equal span { flex: 1; }
+.natural span { flex: auto; }

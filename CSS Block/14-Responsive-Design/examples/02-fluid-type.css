@@ -1,0 +1,10 @@
+.hero {
+    padding: clamp(1rem, 5vw, 4rem);
+    background-color: #1b1114;
+    color: white;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1rem + 3vw, 3rem);
+}

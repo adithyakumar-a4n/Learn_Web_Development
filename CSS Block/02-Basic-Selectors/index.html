@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Choose exactly which elements to style.">
+    <title>Basic Selectors | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html" aria-current="page">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../01-Introduction-and-Syntax/index.html">← Previous: Introduction and Syntax</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../03-Cascade-and-Inheritance/index.html">Next: Cascade and Inheritance →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 2 of 29 · Beginner</p>
+        <h1>Basic Selectors</h1>
+        <p class="lead">Choose exactly which elements to style.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#element-selectors">Element selectors</a></li>
+                <li><a href="#class-selectors">Class selectors</a></li>
+                <li><a href="#id-selectors">ID selectors</a></li>
+                <li><a href="#groups">Groups</a></li>
+                <li><a href="#elements-inside-elements">Elements inside elements</a></li>
+                <li><a href="#states">States</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Select elements by name, class and ID.</li>
+            <li>Style several selectors at once.</li>
+            <li>Select elements inside other elements.</li>
+            <li>React to the mouse and keyboard.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="element-selectors">Element selectors</h2>
+            <p>Write the element's name to select every one on the page.</p>
+            <figure class="demo">
+                <figcaption>Element selector</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h2&gt;Fruit&lt;/h2&gt;
+&lt;p&gt;Apples are in season.&lt;/p&gt;
+&lt;p&gt;Mangoes arrive in summer.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>p {
+    color: crimson;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Element selector: without this css" height="150" loading="lazy" srcdoc="&lt;h2&gt;Fruit&lt;/h2&gt;&#10;&lt;p&gt;Apples are in season.&lt;/p&gt;&#10;&lt;p&gt;Mangoes arrive in summer.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Element selector: with this css" height="150" loading="lazy" srcdoc="&lt;style&gt;p {&#10;    color: crimson;&#10;}&lt;/style&gt;&lt;h2&gt;Fruit&lt;/h2&gt;&#10;&lt;p&gt;Apples are in season.&lt;/p&gt;&#10;&lt;p&gt;Mangoes arrive in summer.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-element-selector.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="class-selectors">Class selectors</h2>
+            <p>A class is a name you choose. Add it in HTML with <code>class</code>, then select it in CSS with a dot. Many elements can share a class, and one element can have several, separated by spaces.</p>
+            <figure class="demo">
+                <figcaption>Class selector</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p&gt;Your order is ready.&lt;/p&gt;
+&lt;p class="notice"&gt;Collect it before 6 pm.&lt;/p&gt;
+&lt;p class="notice urgent"&gt;We close early today.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.notice {
+    background-color: #fdecec;
+    padding: 8px;
+}
+
+.urgent {
+    font-weight: bold;
+    color: #9b1c1c;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Class selector: without this css" height="170" loading="lazy" srcdoc="&lt;p&gt;Your order is ready.&lt;/p&gt;&#10;&lt;p class=&quot;notice&quot;&gt;Collect it before 6 pm.&lt;/p&gt;&#10;&lt;p class=&quot;notice urgent&quot;&gt;We close early today.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Class selector: with this css" height="170" loading="lazy" srcdoc="&lt;style&gt;.notice {&#10;    background-color: #fdecec;&#10;    padding: 8px;&#10;}&#10;&#10;.urgent {&#10;    font-weight: bold;&#10;    color: #9b1c1c;&#10;}&lt;/style&gt;&lt;p&gt;Your order is ready.&lt;/p&gt;&#10;&lt;p class=&quot;notice&quot;&gt;Collect it before 6 pm.&lt;/p&gt;&#10;&lt;p class=&quot;notice urgent&quot;&gt;We close early today.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-class-selector.html">Open this example</a></p>
+            </figure>
+            <p><strong>Classes are what you will use most.</strong> Name them after their purpose, such as <code>notice</code>, not their look, such as <code>red-text</code>. The colour may change; the purpose will not.</p>
+        </section>
+
+        <section>
+            <h2 id="id-selectors">ID selectors</h2>
+            <p>An ID is unique on the page. Select it with a hash.</p>
+            <pre><code>#main-title {
+    color: crimson;
+}</code></pre>
+            <p>IDs are useful for links and form labels, but avoid them for styling. They are hard to override, as you will see in the next lesson.</p>
+        </section>
+
+        <section>
+            <h2 id="groups">Groups</h2>
+            <p>Use commas to give several selectors the same style.</p>
+            <pre><code>h1, h2, h3 {
+    font-family: Georgia, serif;
+}</code></pre>
+        </section>
+
+        <section>
+            <h2 id="elements-inside-elements">Elements inside elements</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Means</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>nav a</code></td>
+            <td>Every link anywhere inside <code>&lt;nav&gt;</code></td>
+            </tr>
+            <tr>
+            <td><code>ul &gt; li</code></td>
+            <td>List items directly inside the <code>&lt;ul&gt;</code></td>
+            </tr>
+            <tr>
+            <td><code>h2 + p</code></td>
+            <td>The paragraph right after an <code>&lt;h2&gt;</code></td>
+            </tr>
+            <tr>
+            <td><code>p.intro</code></td>
+            <td>Paragraphs that have the class <code>intro</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Notice the spaces: <code>p .intro</code> means "something with the class <code>intro</code> <strong>inside</strong> a paragraph". <code>p.intro</code> means "a paragraph <strong>with</strong> the class <code>intro</code>".</p>
+            <figure class="demo">
+                <figcaption>Combining selectors</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;article class="card"&gt;
+    &lt;h2&gt;Red pandas&lt;/h2&gt;
+    &lt;p&gt;They live in mountain forests.&lt;/p&gt;
+    &lt;p&gt;They eat mostly &lt;strong&gt;bamboo&lt;/strong&gt;.&lt;/p&gt;
+&lt;/article&gt;
+&lt;p&gt;This paragraph is outside the card.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>/* paragraphs inside the card */
+.card p {
+    color: #444;
+}
+
+/* the paragraph right after the heading */
+.card h2 + p {
+    font-size: 1.2em;
+}
+
+/* bold text inside the card */
+.card strong {
+    color: crimson;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Combining selectors: without this css" height="230" loading="lazy" srcdoc="&lt;article class=&quot;card&quot;&gt;&#10;    &lt;h2&gt;Red pandas&lt;/h2&gt;&#10;    &lt;p&gt;They live in mountain forests.&lt;/p&gt;&#10;    &lt;p&gt;They eat mostly &lt;strong&gt;bamboo&lt;/strong&gt;.&lt;/p&gt;&#10;&lt;/article&gt;&#10;&lt;p&gt;This paragraph is outside the card.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Combining selectors: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;/* paragraphs inside the card */&#10;.card p {&#10;    color: #444;&#10;}&#10;&#10;/* the paragraph right after the heading */&#10;.card h2 + p {&#10;    font-size: 1.2em;&#10;}&#10;&#10;/* bold text inside the card */&#10;.card strong {&#10;    color: crimson;&#10;}&lt;/style&gt;&lt;article class=&quot;card&quot;&gt;&#10;    &lt;h2&gt;Red pandas&lt;/h2&gt;&#10;    &lt;p&gt;They live in mountain forests.&lt;/p&gt;&#10;    &lt;p&gt;They eat mostly &lt;strong&gt;bamboo&lt;/strong&gt;.&lt;/p&gt;&#10;&lt;/article&gt;&#10;&lt;p&gt;This paragraph is outside the card.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-combining-selectors.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="states">States</h2>
+            <p>A <strong>pseudo-class</strong> starts with one colon and selects an element in a certain state.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Applies when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>a:hover</code></td>
+            <td>The pointer is over the link</td>
+            </tr>
+            <tr>
+            <td><code>a:focus-visible</code></td>
+            <td>The link was reached with the keyboard</td>
+            </tr>
+            <tr>
+            <td><code>button:active</code></td>
+            <td>The button is being pressed</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Hover and keyboard focus</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;button class="button"&gt;Save&lt;/button&gt;
+&lt;button class="button"&gt;Cancel&lt;/button&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.button {
+    padding: 10px 20px;
+    border: 2px solid crimson;
+    background-color: white;
+    color: crimson;
+}
+
+.button:hover {
+    background-color: crimson;
+    color: white;
+}
+
+.button:focus-visible {
+    outline: 3px solid black;
+    outline-offset: 3px;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Hover and keyboard focus: without this css" height="90" loading="lazy" srcdoc="&lt;button class=&quot;button&quot;&gt;Save&lt;/button&gt;&#10;&lt;button class=&quot;button&quot;&gt;Cancel&lt;/button&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Hover and keyboard focus: with this css" height="90" loading="lazy" srcdoc="&lt;style&gt;.button {&#10;    padding: 10px 20px;&#10;    border: 2px solid crimson;&#10;    background-color: white;&#10;    color: crimson;&#10;}&#10;&#10;.button:hover {&#10;    background-color: crimson;&#10;    color: white;&#10;}&#10;&#10;.button:focus-visible {&#10;    outline: 3px solid black;&#10;    outline-offset: 3px;&#10;}&lt;/style&gt;&lt;button class=&quot;button&quot;&gt;Save&lt;/button&gt;&#10;&lt;button class=&quot;button&quot;&gt;Cancel&lt;/button&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-states.html">Open this example</a></p>
+            </figure>
+            <p>Move your mouse over the buttons, then press <kbd>Tab</kbd>. Touch screens have no hover, so never hide something important behind it.</p>
+            <details class="more">
+                <summary>Going deeper: The universal and attribute selectors</summary>
+                <p><code>*</code> selects every element. You will use it in the box model lesson.</p>
+                <p>Square brackets select by attribute: <code>input[type="email"]</code> selects only email fields, and <code>a[href^="https"]</code> selects links whose address starts with <code>https</code>. <a href="../17-More-Selectors/index.html">Lesson 17</a> covers more selectors.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Forgetting the dot:</strong> <code>notice</code> looks for a <code>&lt;notice&gt;</code> element. Write <code>.notice</code>.</li>
+            <li><strong>Putting the dot in HTML:</strong> write <code>class="notice"</code>, not <code>class=".notice"</code>.</li>
+            <li><strong>Class names that start with a number:</strong> <code>.2nd</code> does not work. Use <code>.second</code>.</li>
+            <li><strong>Removing the focus outline:</strong> keyboard users can no longer see where they are.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Give two of three paragraphs a class and style only those.</li>
+            <li>Style links inside <code>&lt;nav&gt;</code> without changing other links.</li>
+            <li>This rule should style <code>&lt;p class="tip"&gt;</code>, but it does nothing. Why?</li>
+            </ol>
+            <pre><code>p .tip {
+    color: green;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>The space makes it look for <code>.tip</code> <strong>inside</strong> a paragraph. Write <code>p.tip</code>, or just <code>.tip</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between a class and an ID?</summary>
+                <p>A class can be used on many elements. An ID must be unique on the page.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>nav a</code> select?</summary>
+                <p>Every link inside a <code>&lt;nav&gt;</code>, at any depth.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which selector should you use most often for styling?</summary>
+                <p>The class selector.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Use element selectors for general defaults, classes for almost everything else, and <code>:hover</code> with <code>:focus-visible</code> for states.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="all-four-combinators">All four combinators</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Name</th>
+            <th scope="col">Selects</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>.card p</code></td>
+            <td>Descendant</td>
+            <td>Paragraphs anywhere inside</td>
+            </tr>
+            <tr>
+            <td><code>.card &gt; p</code></td>
+            <td>Child</td>
+            <td>Paragraphs directly inside</td>
+            </tr>
+            <tr>
+            <td><code>h2 + p</code></td>
+            <td>Next sibling</td>
+            <td>The paragraph immediately after</td>
+            </tr>
+            <tr>
+            <td><code>h2 ~ p</code></td>
+            <td>Subsequent sibling</td>
+            <td>Every later paragraph with the same parent</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="pseudo-class-or-pseudo-element">Pseudo-class or pseudo-element?</h3>
+            <p>A <strong>pseudo-class</strong> has one colon and selects an element in a state: <code>a:hover</code>. A <strong>pseudo-element</strong> has two colons and styles a part of an element, or a box that is not in the HTML: <code>p::first-line</code>. Old code writes <code>:before</code> with one colon. It still works.</p>
+            <h3 id="the-three-kinds-of-focus">The three kinds of focus</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Applies when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>:focus</code></td>
+            <td>The element has focus, however it got it</td>
+            </tr>
+            <tr>
+            <td><code>:focus-visible</code></td>
+            <td>The browser thinks the person needs to see the focus, for example after pressing Tab</td>
+            </tr>
+            <tr>
+            <td><code>:focus-within</code></td>
+            <td>The element, or anything inside it, has focus</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="order-of-link-states">Order of link states</h3>
+            <p>All four link states have the same specificity, so the last one wins. Write them in this order: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code>. For privacy, <code>:visited</code> can change only colours.</p>
+            <h3 id="rules-for-names">Rules for names</h3>
+            <p>Class and ID names are case-sensitive. They cannot begin with a digit unless you escape it: the class <code>2col</code> needs <code>.\32 col</code>. It is easier to choose another name.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../01-Introduction-and-Syntax/index.html">← Previous: Introduction and Syntax</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../03-Cascade-and-Inheritance/index.html">Next: Cascade and Inheritance →</a>
+        </nav>
+    </footer>
+</body>
+</html>

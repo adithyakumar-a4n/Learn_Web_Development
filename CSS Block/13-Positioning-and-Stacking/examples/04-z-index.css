@@ -1,0 +1,26 @@
+.stack {
+    position: relative;
+    height: 150px;
+}
+
+.box {
+    position: absolute;
+    width: 110px;
+    height: 80px;
+    padding: 10px;
+    color: white;
+}
+
+.one {
+    top: 0;
+    left: 0;
+    background-color: #b3202e;
+    z-index: 2; /* above the second box */
+}
+
+.two {
+    top: 40px;
+    left: 60px;
+    background-color: #1b1114;
+    z-index: 1;
+}

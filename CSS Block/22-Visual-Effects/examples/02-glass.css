@@ -1,0 +1,14 @@
+.scene {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    background: url("../../assets/stars-800.jpg") center / cover;
+}
+
+.glass {
+    padding: 20px;
+    border: 1px solid rgb(255 255 255 / 40%);
+    background-color: rgb(20 10 12 / 60%);
+    color: white;
+    backdrop-filter: blur(8px);
+}

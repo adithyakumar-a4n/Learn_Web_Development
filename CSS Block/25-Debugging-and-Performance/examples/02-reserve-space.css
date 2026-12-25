@@ -1,0 +1,6 @@
+.photo {
+    display: block;
+    width: 100%;
+    height: auto; /* keeps the shape from the HTML width and height */
+    background-color: #e7d3d5; /* shows while loading */
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Attach menus and tooltips to a button, and let the browser find room for them.">
+    <title>Anchor Positioning | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html" aria-current="page">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../27-Scrolling/index.html">← Previous: Scrolling</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../29-CSS-with-SVG-and-JavaScript/index.html">Next: CSS with SVG and JavaScript →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 28 of 29 · Advanced</p>
+        <h1>Anchor Positioning</h1>
+        <p class="lead">Attach menus and tooltips to a button, and let the browser find room for them.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#the-problem">The problem</a></li>
+                <li><a href="#open-it-with-html">Open it with HTML</a></li>
+                <li><a href="#attach-it-to-the-button">Attach it to the button</a></li>
+                <li><a href="#choose-a-place">Choose a place</a></li>
+                <li><a href="#when-there-is-no-room">When there is no room</a></li>
+                <li><a href="#support-older-browsers">Support older browsers</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Open a menu with the HTML popover attribute.</li>
+            <li>Attach it to its button with anchor positioning.</li>
+            <li>Let it move when there is no room.</li>
+            <li>Keep it usable in older browsers.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-problem">The problem</h2>
+            <p>A menu must appear beside its button, above everything else, and not outside the screen. <code>position: absolute</code> does the first part, but a parent with <code>overflow</code> can cut the menu off, and it does not know where the screen ends. Until recently this needed JavaScript.</p>
+            <p>Two features solve it together. The <strong>popover</strong> attribute in HTML opens and closes the menu, and puts it above the page. <strong>Anchor positioning</strong> in CSS places it.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since December 2026. Older versions need a fallback.</p>
+        </section>
+
+        <section>
+            <h2 id="open-it-with-html">Open it with HTML</h2>
+            <p>No JavaScript is needed:</p>
+            <pre><code>&lt;button popovertarget="menu"&gt;Options&lt;/button&gt;
+
+&lt;div id="menu" popover&gt;
+    &lt;a href="#"&gt;Rename&lt;/a&gt;
+    &lt;a href="#"&gt;Delete&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+            <p>The browser closes the menu when someone presses Escape or clicks elsewhere. An open popover is in the <strong>top layer</strong>, so no <code>z-index</code> or <code>overflow</code> affects it. Without more CSS, it appears in the middle of the screen.</p>
+        </section>
+
+        <section>
+            <h2 id="attach-it-to-the-button">Attach it to the button</h2>
+            <ol>
+            <li>Give the button a name with <code>anchor-name</code>. It starts with two hyphens, like a variable.</li>
+            <li>Use that name in the menu with <code>position-anchor</code>.</li>
+            <li>Choose a side with <code>position-area</code>.</li>
+            </ol>
+            <figure class="demo">
+                <figcaption>Press the button</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;button class="options" popovertarget="menu"&gt;Options&lt;/button&gt;
+
+&lt;div class="menu" id="menu" popover&gt;
+    &lt;a href="#"&gt;Rename&lt;/a&gt;
+    &lt;a href="#"&gt;Move&lt;/a&gt;
+    &lt;a href="#"&gt;Delete&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.options {
+    anchor-name: --options;
+    padding: 10px 16px;
+}
+
+.menu {
+    position-anchor: --options;
+    position-area: bottom span-right; /* below, growing to the right */
+    margin: 4px 0;                    /* replaces the automatic margin */
+    padding: 8px;
+    border: 1px solid #a3192b;
+}
+
+.menu a {
+    display: block;
+    padding: 8px 12px;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Press the button: without this css" height="250" loading="lazy" srcdoc="&lt;button class=&quot;options&quot; popovertarget=&quot;menu&quot;&gt;Options&lt;/button&gt;&#10;&#10;&lt;div class=&quot;menu&quot; id=&quot;menu&quot; popover&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Rename&lt;/a&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Move&lt;/a&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Delete&lt;/a&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Press the button: with this css" height="250" loading="lazy" srcdoc="&lt;style&gt;.options {&#10;    anchor-name: --options;&#10;    padding: 10px 16px;&#10;}&#10;&#10;.menu {&#10;    position-anchor: --options;&#10;    position-area: bottom span-right; /* below, growing to the right */&#10;    margin: 4px 0;                    /* replaces the automatic margin */&#10;    padding: 8px;&#10;    border: 1px solid #a3192b;&#10;}&#10;&#10;.menu a {&#10;    display: block;&#10;    padding: 8px 12px;&#10;}&lt;/style&gt;&lt;button class=&quot;options&quot; popovertarget=&quot;menu&quot;&gt;Options&lt;/button&gt;&#10;&#10;&lt;div class=&quot;menu&quot; id=&quot;menu&quot; popover&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Rename&lt;/a&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Move&lt;/a&gt;&#10;    &lt;a href=&quot;about:srcdoc#&quot;&gt;Delete&lt;/a&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-anchored-menu.html">Open this example</a></p>
+            </figure>
+            <p>Popovers have <code>margin: auto</code> in the browser's styles, which centers them. Always set your own margin.</p>
+        </section>
+
+        <section>
+            <h2 id="choose-a-place">Choose a place</h2>
+            <p><code>position-area</code> imagines a grid of nine cells, with the anchor in the middle.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Place</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>top</code></td>
+            <td>Above, centered</td>
+            </tr>
+            <tr>
+            <td><code>bottom span-right</code></td>
+            <td>Below, lined up on the left and growing right</td>
+            </tr>
+            <tr>
+            <td><code>right</code></td>
+            <td>Beside, on the right</td>
+            </tr>
+            <tr>
+            <td><code>top left</code></td>
+            <td>The corner above on the left</td>
+            </tr>
+            <tr>
+            <td><code>block-end span-inline-end</code></td>
+            <td>Below, following the direction of the text</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="when-there-is-no-room">When there is no room</h2>
+            <p><code>position-try-fallbacks</code> lists other places to try. The browser uses the first one that fits.</p>
+            <figure class="demo">
+                <figcaption>Scroll the box and watch the note</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="room" tabindex="0" role="region" aria-label="Demo area"&gt;
+    &lt;p class="term"&gt;Sourdough&lt;/p&gt;
+    &lt;p class="note"&gt;Bread made with natural yeast&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.room {
+    position: relative;
+    height: 200px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.term {
+    anchor-name: --term;
+    width: fit-content;
+    margin: 180px 40px;
+    padding: 8px;
+    background-color: #fbe3e5;
+}
+
+.note {
+    position: absolute;
+    position-anchor: --term;
+    position-area: top;
+    position-try-fallbacks: flip-block; /* go below when there is no room above */
+    margin: 4px;
+    padding: 6px 10px;
+    background-color: #1b1114;
+    color: white;
+}</code></pre>
+                <div class="results wide">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Scroll the box and watch the note: without this css" height="280" loading="lazy" srcdoc="&lt;div class=&quot;room&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Demo area&quot;&gt;&#10;    &lt;p class=&quot;term&quot;&gt;Sourdough&lt;/p&gt;&#10;    &lt;p class=&quot;note&quot;&gt;Bread made with natural yeast&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Scroll the box and watch the note: with this css" height="280" loading="lazy" srcdoc="&lt;style&gt;.room {&#10;    position: relative;&#10;    height: 200px;&#10;    overflow: auto;&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.term {&#10;    anchor-name: --term;&#10;    width: fit-content;&#10;    margin: 180px 40px;&#10;    padding: 8px;&#10;    background-color: #fbe3e5;&#10;}&#10;&#10;.note {&#10;    position: absolute;&#10;    position-anchor: --term;&#10;    position-area: top;&#10;    position-try-fallbacks: flip-block; /* go below when there is no room above */&#10;    margin: 4px;&#10;    padding: 6px 10px;&#10;    background-color: #1b1114;&#10;    color: white;&#10;}&lt;/style&gt;&lt;div class=&quot;room&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Demo area&quot;&gt;&#10;    &lt;p class=&quot;term&quot;&gt;Sourdough&lt;/p&gt;&#10;    &lt;p class=&quot;note&quot;&gt;Bread made with natural yeast&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-tooltip.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Tries</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>flip-block</code></td>
+            <td>The opposite side, above or below</td>
+            </tr>
+            <tr>
+            <td><code>flip-inline</code></td>
+            <td>The opposite side, left or right</td>
+            </tr>
+            <tr>
+            <td><code>flip-block flip-inline</code></td>
+            <td>The opposite corner</td>
+            </tr>
+            <tr>
+            <td><code>top, right, left</code></td>
+            <td>Your own list of areas</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="support-older-browsers">Support older browsers</h2>
+            <p>The menu must still work without anchor positioning. Write a simple place first, then improve it:</p>
+            <pre><code>.menu {
+    /* without anchor positioning: at the bottom of the screen */
+    margin: auto auto 1rem;
+}
+
+@supports (position-area: bottom) {
+    .menu {
+        position-anchor: --options;
+        position-area: bottom span-right;
+        margin: 4px 0;
+    }
+}</code></pre>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>The menu is in the middle of the screen:</strong> the margin is still automatic, or the names do not match.</li>
+            <li><strong>The name has no hyphens:</strong> write <code>--options</code>, not <code>options</code>.</li>
+            <li><strong><code>position-area</code> does nothing:</strong> the element is not <code>absolute</code> or <code>fixed</code>. Popovers are fixed already.</li>
+            <li><strong>All menus open at the last button:</strong> several buttons share one name. Limit it with <code>anchor-scope</code>. See In depth.</li>
+            <li><strong>A tooltip only on hover:</strong> keyboard and touch users never see it. Show it on focus too, or use a button.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Move the menu above its button, and let it flip when there is no room.</li>
+            <li>Make the menu at least as wide as its button with <code>min-width: anchor-size(width)</code>.</li>
+            <li>This menu does not sit close to its button. Why?</li>
+            </ol>
+            <pre><code>.button { anchor-name: --menu-button; }
+.menu {
+    position-anchor: --menu-button;
+    position-area: bottom;
+    margin: auto;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><code>margin: auto</code> centers it in the whole space below the button. Set a small margin such as <code>4px 0</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What do popovers and anchor positioning each do?</summary>
+                <p>Popover opens the element and puts it above the page. Anchor positioning decides where it appears.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does <code>z-index</code> not affect an open popover?</summary>
+                <p>It is in the top layer, above every stacking context.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>position-try-fallbacks</code> do?</summary>
+                <p>It lists other places to use when the first one does not fit.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Open with <code>popover</code>, name the button with <code>anchor-name</code>, and place the menu with <code>position-area</code>. Add <code>position-try-fallbacks</code> for small spaces and a simple place for older browsers.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="place-each-edge-yourself">Place each edge yourself</h3>
+            <p><code>anchor()</code> gives the position of one side of the anchor, and <code>anchor-size()</code> gives its size:</p>
+            <pre><code>.menu {
+    position: fixed;
+    position-anchor: --options;
+    top: calc(anchor(bottom) + 4px);
+    left: anchor(left);
+    min-width: anchor-size(width);
+}</code></pre>
+            <p>An element can use several anchors: <code>left: anchor(--start right); right: anchor(--end left);</code> stretches it between two others.</p>
+            <h3 id="your-own-fallback">Your own fallback</h3>
+            <p><code>@position-try</code> describes a complete alternative. It can change the position, size, margins and alignment, but not colours:</p>
+            <pre><code>@position-try --beside {
+    position-area: right;
+    margin: 0 0 0 8px;
+    width: 200px;
+}
+
+.menu { position-try-fallbacks: flip-block, --beside; }</code></pre>
+            <p><code>position-try-order: most-height</code> tries the place with the most room first.</p>
+            <h3 id="the-same-component-many-times">The same component many times</h3>
+            <p>In a list where every row has a menu, one name would point to the last button. <code>anchor-scope</code> limits a name to one part of the page:</p>
+            <pre><code>.row { anchor-scope: --options; }</code></pre>
+            <p>For a popover opened by a button with <code>popovertarget</code>, the button is already its <strong>implicit anchor</strong>. You can then leave out both names and write only <code>position-area</code>.</p>
+            <h3 id="when-the-anchor-scrolls-away">When the anchor scrolls away</h3>
+            <p><code>position-visibility: anchors-visible</code> hides the element when its anchor cannot be seen. Support for the individual values still differs.</p>
+            <h3 id="rules-for-a-valid-anchor">Rules for a valid anchor</h3>
+            <p>The browser must finish the layout of the anchor before it places the element. An anchor that comes later in the HTML, or that is inside another positioned element, may not be found. Put the button before the menu, or use a popover, which avoids most of these problems.</p>
+            <h3 id="which-kind-of-popover">Which kind of popover?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">HTML</th>
+            <th scope="col">Closes when</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>popover</code> or <code>popover="auto"</code></td>
+            <td>You click elsewhere, press Escape or open another</td>
+            </tr>
+            <tr>
+            <td><code>popover="hint"</code></td>
+            <td>The same, but it leaves an open menu alone. New in December 2026</td>
+            </tr>
+            <tr>
+            <td><code>popover="manual"</code></td>
+            <td>Only a button or a script closes it</td>
+            </tr>
+            <tr>
+            <td><code>&lt;dialog&gt;</code> opened as a modal</td>
+            <td>The person answers. The rest of the page cannot be used</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A popover does not give its content a role. A list of links needs nothing more, but an application menu needs ARIA and arrow keys.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../27-Scrolling/index.html">← Previous: Scrolling</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../29-CSS-with-SVG-and-JavaScript/index.html">Next: CSS with SVG and JavaScript →</a>
+        </nav>
+    </footer>
+</body>
+</html>

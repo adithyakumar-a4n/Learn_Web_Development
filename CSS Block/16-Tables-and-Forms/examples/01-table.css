@@ -1,0 +1,31 @@
+.prices {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prices caption {
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.prices th,
+.prices td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddb5ba;
+    text-align: left;
+}
+
+.prices thead {
+    background-color: #1b1114;
+    color: white;
+}
+
+.prices tbody tr:nth-child(even) {
+    background-color: #fdf3f4;
+}
+
+.prices .number {
+    text-align: right;
+    font-variant-numeric: tabular-nums; /* digits of equal width */
+}

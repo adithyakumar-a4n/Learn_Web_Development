@@ -1,0 +1,13 @@
+.menu {
+    padding: 0;
+    list-style: none;
+}
+
+.menu li {
+    padding: 10px 0;
+}
+
+/* every item except the last */
+.menu li:not(:last-child) {
+    border-bottom: 1px solid #c98a92;
+}

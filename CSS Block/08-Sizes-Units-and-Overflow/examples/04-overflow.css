@@ -1,0 +1,10 @@
+.box {
+    width: 170px;
+    height: 80px;
+    border: 2px solid crimson;
+    margin-bottom: 60px;
+}
+
+.auto {
+    overflow: auto;
+}

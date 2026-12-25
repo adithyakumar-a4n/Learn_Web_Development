@@ -1,0 +1,21 @@
+.reader {
+    height: 180px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.reader p { padding: 0 16px; font-size: 1.3rem; }
+
+.bar {
+    position: sticky;
+    top: 0;
+    height: 8px;
+    background-color: #b3202e;
+    transform-origin: left;
+    animation: grow linear;
+    animation-timeline: scroll(nearest);
+}
+
+@keyframes grow {
+    from { transform: scaleX(0); }
+}

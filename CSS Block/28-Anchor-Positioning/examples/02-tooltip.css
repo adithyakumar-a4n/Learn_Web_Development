@@ -1,0 +1,25 @@
+.room {
+    position: relative;
+    height: 200px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.term {
+    anchor-name: --term;
+    width: fit-content;
+    margin: 180px 40px;
+    padding: 8px;
+    background-color: #fbe3e5;
+}
+
+.note {
+    position: absolute;
+    position-anchor: --term;
+    position-area: top;
+    position-try-fallbacks: flip-block; /* go below when there is no room above */
+    margin: 4px;
+    padding: 6px 10px;
+    background-color: #1b1114;
+    color: white;
+}

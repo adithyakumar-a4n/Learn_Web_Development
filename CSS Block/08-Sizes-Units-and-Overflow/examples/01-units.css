@@ -1,0 +1,18 @@
+.bar {
+    background-color: #8b1e2d;
+    color: white;
+    padding-block: 10px;
+    margin-bottom: 8px;
+}
+
+.fixed {
+    width: 200px;
+}
+
+.half {
+    width: 50%;
+}
+
+.text {
+    width: 12rem;
+}

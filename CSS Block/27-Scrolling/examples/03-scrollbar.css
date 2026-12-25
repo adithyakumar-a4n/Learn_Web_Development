@@ -1,0 +1,9 @@
+.list {
+    height: 130px;
+    overflow: auto;
+    padding: 0 12px;
+    background-color: #1b1114;
+    color: white;
+    scrollbar-color: #ff8a80 #3a2226; /* thumb, then track */
+    scrollbar-width: thin;
+}

@@ -1,0 +1,8 @@
+/* for testing only: remove it afterwards */
+* {
+    outline: 1px solid red;
+}
+
+.wide {
+    width: 600px; /* the cause */
+}

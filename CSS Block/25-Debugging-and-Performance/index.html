@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find out why CSS does not work, and keep pages fast.">
+    <title>Debugging and Performance | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html" aria-current="page">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../24-Accessibility/index.html">← Previous: Accessibility</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../26-Floats-and-Columns/index.html">Next: Floats and Columns →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 25 of 29 · Advanced</p>
+        <h1>Debugging and Performance</h1>
+        <p class="lead">Find out why CSS does not work, and keep pages fast.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#a-method-for-every-bug">A method for every bug</a></li>
+                <li><a href="#useful-tools">Useful tools</a></li>
+                <li><a href="#frequent-bugs">Frequent bugs</a></li>
+                <li><a href="#ask-for-help-well">Ask for help well</a></li>
+                <li><a href="#fast-loading">Fast loading</a></li>
+                <li><a href="#stop-the-page-from-jumping">Stop the page from jumping</a></li>
+                <li><a href="#smooth-movement">Smooth movement</a></li>
+                <li><a href="#long-pages">Long pages</a></li>
+                <li><a href="#before-you-publish">Before you publish</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Follow a method instead of guessing.</li>
+            <li>Use the right tool in the browser.</li>
+            <li>Avoid the most common causes of slow pages.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="a-method-for-every-bug">A method for every bug</h2>
+            <ol>
+            <li><strong>Repeat it.</strong> Which page, browser and window width?</li>
+            <li><strong>Inspect it.</strong> Right-click the element and choose <strong>Inspect</strong>.</li>
+            <li><strong>Is your rule in the Styles panel?</strong>
+               - <em>Not there:</em> the selector does not match, or the file did not load.
+               - <em>There, but crossed out:</em> another rule wins, or the value is wrong.
+               - <em>There and active:</em> the property does something different from what you expect.</li>
+            <li><strong>Change one thing</strong> in the panel until it works.</li>
+            <li><strong>Copy the fix</strong> into your file, and check other pages and widths.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="useful-tools">Useful tools</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">What it answers</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Styles or Rules panel</td>
+            <td>Which rules apply, and which lose?</td>
+            </tr>
+            <tr>
+            <td>Computed panel</td>
+            <td>What is the final value?</td>
+            </tr>
+            <tr>
+            <td>Box model drawing</td>
+            <td>Where does this space come from?</td>
+            </tr>
+            <tr>
+            <td><code>flex</code> and <code>grid</code> labels in the Elements panel</td>
+            <td>Where are the lines and gaps?</td>
+            </tr>
+            <tr>
+            <td><code>:hov</code> button</td>
+            <td>How does it look on hover or focus?</td>
+            </tr>
+            <tr>
+            <td>Device toolbar</td>
+            <td>How does it look at other widths?</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="frequent-bugs">Frequent bugs</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Problem</th>
+            <th scope="col">Likely cause</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>The page scrolls sideways</td>
+            <td>Something has a fixed width, a long word or a large image</td>
+            </tr>
+            <tr>
+            <td>Space above the page</td>
+            <td>A child's margin collapsed through its parent</td>
+            </tr>
+            <tr>
+            <td><code>z-index</code> does nothing</td>
+            <td>A stacking context, or an element without a position</td>
+            </tr>
+            <tr>
+            <td><code>height: 100%</code> does nothing</td>
+            <td>The parent has no height</td>
+            </tr>
+            <tr>
+            <td>A flex item is too wide</td>
+            <td>Add <code>min-width: 0</code></td>
+            </tr>
+            <tr>
+            <td><code>sticky</code> does not stick</td>
+            <td>No <code>top</code>, or an ancestor with <code>overflow</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>To find a box that is too wide, draw a line around everything. An outline takes up no space, so the layout stays the same.</p>
+            <figure class="demo">
+                <figcaption>Find the wide box</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h2&gt;Our shop&lt;/h2&gt;
+&lt;p class="wide"&gt;This box is wider than the page.&lt;/p&gt;
+&lt;p&gt;This one is fine.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>/* for testing only: remove it afterwards */
+* {
+    outline: 1px solid red;
+}
+
+.wide {
+    width: 600px; /* the cause */
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Find the wide box: without this css" height="220" loading="lazy" srcdoc="&lt;h2&gt;Our shop&lt;/h2&gt;&#10;&lt;p class=&quot;wide&quot;&gt;This box is wider than the page.&lt;/p&gt;&#10;&lt;p&gt;This one is fine.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Find the wide box: with this css" height="220" loading="lazy" srcdoc="&lt;style&gt;/* for testing only: remove it afterwards */&#10;* {&#10;    outline: 1px solid red;&#10;}&#10;&#10;.wide {&#10;    width: 600px; /* the cause */&#10;}&lt;/style&gt;&lt;h2&gt;Our shop&lt;/h2&gt;&#10;&lt;p class=&quot;wide&quot;&gt;This box is wider than the page.&lt;/p&gt;&#10;&lt;p&gt;This one is fine.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-find-overflow.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="ask-for-help-well">Ask for help well</h2>
+            <p>Make the smallest example that still shows the problem: a few lines of HTML and CSS. You will often find the answer while doing it. If not, share it with what you expected, what happened, and the browser you use.</p>
+        </section>
+
+        <section>
+            <h2 id="fast-loading">Fast loading</h2>
+            <p>The browser waits for the CSS in <code>&lt;head&gt;</code> before it shows anything. In most projects, these help most:</p>
+            <ol>
+            <li><strong>Images:</strong> use the right size and a modern format such as WebP. They are usually much larger than the CSS.</li>
+            <li><strong>Fonts:</strong> load few weights, in WOFF2 format, with <code>font-display: swap</code>.</li>
+            <li><strong>CSS files:</strong> remove what you do not use, and minify the file for publishing. Avoid <code>@import</code>, which loads files one after another.</li>
+            </ol>
+            <p>The <strong>Coverage</strong> panel in Chrome shows unused CSS on the current page. Check other pages before you delete anything.</p>
+        </section>
+
+        <section>
+            <h2 id="stop-the-page-from-jumping">Stop the page from jumping</h2>
+            <p>When something loads late and pushes the text down, people lose their place. Reserve the space:</p>
+            <figure class="demo">
+                <figcaption>Space for an image</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;img class="photo" src="../../assets/forest-800.jpg" alt="Path through a foggy forest" width="800" height="533"&gt;
+&lt;p&gt;This text does not jump when the photo arrives.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.photo {
+    display: block;
+    width: 100%;
+    height: auto; /* keeps the shape from the HTML width and height */
+    background-color: #e7d3d5; /* shows while loading */
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Space for an image: without this css" height="310" loading="lazy" srcdoc="&lt;img class=&quot;photo&quot; src=&quot;../assets/forest-800.jpg&quot; alt=&quot;Path through a foggy forest&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;p&gt;This text does not jump when the photo arrives.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Space for an image: with this css" height="310" loading="lazy" srcdoc="&lt;style&gt;.photo {&#10;    display: block;&#10;    width: 100%;&#10;    height: auto; /* keeps the shape from the HTML width and height */&#10;    background-color: #e7d3d5; /* shows while loading */&#10;}&lt;/style&gt;&lt;img class=&quot;photo&quot; src=&quot;../assets/forest-800.jpg&quot; alt=&quot;Path through a foggy forest&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;p&gt;This text does not jump when the photo arrives.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-reserve-space.html">Open this example</a></p>
+            </figure>
+            <p>Always write <code>width</code> and <code>height</code> on <code>&lt;img&gt;</code>. For other content, use <code>aspect-ratio</code> or <code>min-height</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="smooth-movement">Smooth movement</h2>
+            <p>The browser works in steps:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Step</th>
+            <th scope="col">Changed by</th>
+            <th scope="col">Cost</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Layout: sizes and places</td>
+            <td><code>width</code>, <code>margin</code>, <code>font-size</code></td>
+            <td>High</td>
+            </tr>
+            <tr>
+            <td>Paint: colours and shadows</td>
+            <td><code>color</code>, <code>box-shadow</code></td>
+            <td>Medium</td>
+            </tr>
+            <tr>
+            <td>Composite: join the layers</td>
+            <td><code>transform</code>, <code>opacity</code></td>
+            <td>Low</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Animate the last group when you can.</p>
+        </section>
+
+        <section>
+            <h2 id="long-pages">Long pages</h2>
+            <p><code>content-visibility: auto</code> lets the browser skip parts that are not on the screen yet. Give it an estimated size, so that the scrollbar does not jump:</p>
+            <pre><code>.comment {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 200px;
+}</code></pre>
+        </section>
+
+        <section>
+            <h2 id="before-you-publish">Before you publish</h2>
+            <ul>
+            <li>Test in Chrome or Edge, in Firefox and in Safari. Chrome and Edge share an engine; the other two have their own.</li>
+            <li>Check the CSS with the <a href="https://jigsaw.w3.org/css-validator/">W3C validator</a>.</li>
+            <li>Run <strong>Lighthouse</strong> in Chrome's developer tools.</li>
+            <li>Look at new features on <a href="https://caniuse.com/">Can I use</a>.</li>
+            </ul>
+            <details class="more">
+                <summary>Going deeper: Containment, <code>will-change</code> and visual tests</summary>
+                <p><code>contain: layout paint</code> promises that a component does not affect the outside. The browser then has less to calculate. <code>content-visibility</code> uses the same idea.</p>
+                <p><code>will-change: transform</code> prepares the browser for an animation. It uses memory, so add it only when you have measured a problem.</p>
+                <p><strong>Critical CSS</strong> means putting the styles for the first screen directly in the HTML and loading the rest later. Build tools can do it. Small sites do not need it.</p>
+                <p><strong>Visual regression tests</strong> take screenshots before and after a change and compare them. They are useful in large projects.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Changing many things at once:</strong> you will not know which one worked.</li>
+            <li><strong>Adding <code>!important</code> until it works:</strong> the real cause stays.</li>
+            <li><strong><code>overflow-x: hidden</code> on <code>body</code>:</strong> it hides the problem, can cut off content and breaks <code>sticky</code>.</li>
+            <li><strong>Making selectors "faster":</strong> the effect is almost never noticeable. Look at images first.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Force the hover state of a button in the developer tools and change its colour.</li>
+            <li>Run Lighthouse on one of your pages and fix the first problem it reports.</li>
+            <li>A rule is in your file but does not appear in the Styles panel. Name two possible causes.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>The selector does not match the element, or the file is not loaded or not saved. A missing <code>}</code> before the rule can also be the cause.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>A declaration is crossed out in the developer tools. What does it mean?</summary>
+                <p>Another rule wins, or the browser does not accept the value.</p>
+            </details>
+            <details class="quiz">
+                <summary>What usually makes a page slow: CSS or images?</summary>
+                <p>Images.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you stop an image from pushing the text down while it loads?</summary>
+                <p>Write <code>width</code> and <code>height</code> in the HTML, so the browser can reserve the space.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Inspect first, change one thing at a time and fix the cause. For speed, start with images and fonts, and reserve space for what loads late.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="what-each-change-costs">What each change costs</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You change</th>
+            <th scope="col">The browser repeats</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>width</code>, <code>padding</code>, <code>font-size</code>, <code>top</code></td>
+            <td>Layout, paint, compositing</td>
+            </tr>
+            <tr>
+            <td><code>color</code>, <code>background</code>, <code>box-shadow</code></td>
+            <td>Paint, compositing</td>
+            </tr>
+            <tr>
+            <td><code>transform</code>, <code>opacity</code></td>
+            <td>Usually only compositing</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Reading a size in JavaScript right after changing a style forces a layout at once. Doing that in a loop is a common cause of slow pages.</p>
+            <h3 id="containment-in-detail">Containment in detail</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"><code>contain</code></th>
+            <th scope="col">Promise</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>layout</code></td>
+            <td>Nothing inside affects the layout outside</td>
+            </tr>
+            <tr>
+            <td><code>paint</code></td>
+            <td>Nothing is drawn outside the box</td>
+            </tr>
+            <tr>
+            <td><code>size</code>, <code>inline-size</code></td>
+            <td>The content does not affect the box's size, so you must set it</td>
+            </tr>
+            <tr>
+            <td><code>style</code></td>
+            <td>Counters and quotes stay inside</td>
+            </tr>
+            <tr>
+            <td><code>content</code></td>
+            <td>Layout, paint and style. Usually safe</td>
+            </tr>
+            <tr>
+            <td><code>strict</code></td>
+            <td>All of them, including size</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="skip-what-is-off-screen">Skip what is off screen</h3>
+            <pre><code>.chapter {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+}</code></pre>
+            <p>The browser does not lay out or paint chapters far from the screen. <code>600px</code> is a guess that keeps the scrollbar steady, and <code>auto</code> remembers the real size once it is known. Searching the page still finds the text.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since September 2025. Older versions need a fallback.</p>
+            <h3 id="three-numbers-that-describe-a-page">Three numbers that describe a page</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Core Web Vital</th>
+            <th scope="col">Measures</th>
+            <th scope="col">Good</th>
+            <th scope="col">CSS that helps</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>LCP</td>
+            <td>When the largest item appears</td>
+            <td>2.5s or less</td>
+            <td>Small CSS, suitable images</td>
+            </tr>
+            <tr>
+            <td>INP</td>
+            <td>How fast the page reacts</td>
+            <td>200ms or less</td>
+            <td>Animate only <code>transform</code> and <code>opacity</code>, use containment</td>
+            </tr>
+            <tr>
+            <td>CLS</td>
+            <td>How much things jump</td>
+            <td>0.1 or less</td>
+            <td>Sizes on images, <code>aspect-ratio</code>, matching fallback fonts</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="tools-that-many-people-miss">Tools that many people miss</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Where</th>
+            <th scope="col">What</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Elements, <code>grid</code> and <code>flex</code> badges</td>
+            <td>Draw the lines and gaps</td>
+            </tr>
+            <tr>
+            <td>Rendering panel</td>
+            <td>Dark mode, reduced motion, print, forced colours, paint flashing</td>
+            </tr>
+            <tr>
+            <td>Animations panel</td>
+            <td>Slow down and replay</td>
+            </tr>
+            <tr>
+            <td>Layers panel</td>
+            <td>Too many layers from <code>will-change</code></td>
+            </tr>
+            <tr>
+            <td>Changes panel</td>
+            <td>Everything you edited, ready to copy</td>
+            </tr>
+            <tr>
+            <td>Performance panel</td>
+            <td>Long layout and paint work</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="before-a-large-site-goes-live">Before a large site goes live</h3>
+            <ol>
+            <li>Decide which browsers you support, and write it down.</li>
+            <li>Minify the CSS, and let the server compress it with Brotli or gzip.</li>
+            <li>Put a version in file names, such as <code>style.4f2a.css</code>, and let browsers keep them for a long time.</li>
+            <li>Preload only the one or two fonts used at the top of the page.</li>
+            <li>Test in Chrome, Firefox and Safari, on a real phone, and with a slow connection.</li>
+            <li>Compare screenshots before and after, for the main pages.</li>
+            </ol>
+            <p>Tools such as Autoprefixer add old prefixes for you. Most new CSS no longer needs them.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../24-Accessibility/index.html">← Previous: Accessibility</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../26-Floats-and-Columns/index.html">Next: Floats and Columns →</a>
+        </nav>
+    </footer>
+</body>
+</html>

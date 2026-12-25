@@ -1,0 +1,6 @@
+.box {
+    padding: 16px;             /* space inside */
+    border: 3px solid crimson; /* the edge */
+    margin: 20px;              /* space outside */
+    background-color: #fdecec;
+}

@@ -1,0 +1,13 @@
+.contents,
+.contents ol {
+    counter-reset: item;
+    padding-left: 20px;
+    list-style: none;
+}
+
+.contents li::before {
+    counter-increment: item;
+    content: counters(item, ".") " ";
+    font-weight: bold;
+    color: #a3192b;
+}

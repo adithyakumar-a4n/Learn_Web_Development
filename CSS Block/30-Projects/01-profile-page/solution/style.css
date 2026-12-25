@@ -1,0 +1,139 @@
+/* Profile page: one possible solution */
+
+/* 1. Start clean */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: #2a1a1d;
+    background-color: #f7efef;
+}
+
+/* 2. Header */
+.hero {
+    padding: 48px 16px 0;
+    text-align: center;
+    color: white;
+    background-color: #1b1114;
+    background-image:
+        linear-gradient(rgb(20 8 11 / 45%), rgb(20 8 11 / 90%)),
+        url("images/mountain.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    margin: 12px 0 0;
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.tagline {
+    margin-top: 4px;
+}
+
+/* 3. Avatar */
+.avatar {
+    width: 140px;
+    height: 140px;
+    border: 4px solid white;
+    border-radius: 50%;
+    background-color: white;
+    object-fit: cover;
+}
+
+/* 4. Menu */
+.menu {
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li {
+    display: inline-block;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 18px;
+    color: white;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: #b3202e;
+}
+
+/* 5. Page */
+.page {
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: 24px 16px;
+}
+
+/* 6. Cards */
+.card {
+    margin-bottom: 20px;
+    padding: 24px;
+    background-color: white;
+    border: 1px solid #e7d3d5;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgb(60 10 20 / 10%);
+}
+
+.card h2 {
+    margin-top: 0;
+    line-height: 1.2;
+    color: #8b1e2d;
+}
+
+/* 7. Interests */
+.tags {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tags li {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background-color: #fbe3e5;
+}
+
+/* 8. Goals */
+.goals {
+    margin-bottom: 0;
+}
+
+.goals li::marker {
+    color: #b3202e;
+    font-weight: bold;
+}
+
+/* 9. Links */
+.card a {
+    color: #a3192b;
+}
+
+.card a:hover {
+    text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* 10. Footer */
+.site-footer {
+    padding: 8px 16px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6b4a4f;
+}

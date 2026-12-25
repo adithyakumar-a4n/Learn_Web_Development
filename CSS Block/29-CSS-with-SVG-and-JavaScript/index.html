@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Style drawings, animate between views, and see how scripts work with CSS.">
+    <title>CSS with SVG and JavaScript | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html" aria-current="page">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../28-Anchor-Positioning/index.html">← Previous: Anchor Positioning</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../30-Projects/index.html">Next: Projects →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 29 of 29 · Advanced</p>
+        <h1>CSS with SVG and JavaScript</h1>
+        <p class="lead">Style drawings, animate between views, and see how scripts work with CSS.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#style-svg-drawings">Style SVG drawings</a></li>
+                <li><a href="#change-styles-from-javascript">Change styles from JavaScript</a></li>
+                <li><a href="#animate-from-one-view-to-the-next">Animate from one view to the next</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Style SVG icons with CSS.</li>
+            <li>Change styles from JavaScript in a clean way.</li>
+            <li>Animate from one view to the next.</li>
+            <li>Recognise the browser's CSS tools for scripts.</li>
+            </ul>
+            <p>You need no JavaScript for the first part. The other parts are easier to follow if you know a little.</p>
+        </section>
+
+        <section>
+            <h2 id="style-svg-drawings">Style SVG drawings</h2>
+            <p>An SVG written inside your HTML can be styled like any element. Use <code>fill</code> for the inside and <code>stroke</code> for the line.</p>
+            <figure class="demo">
+                <figcaption>An icon that changes colour</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;a class="heart" href="#"&gt;
+    &lt;svg viewBox="0 0 24 24" width="64" height="64" role="img" aria-label="Add to favourites"&gt;
+        &lt;path d="M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8z"/&gt;
+    &lt;/svg&gt;
+&lt;/a&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.heart svg {
+    fill: white;
+    stroke: #b3202e;
+    stroke-width: 2;
+}
+
+.heart:hover svg,
+.heart:focus-visible svg {
+    fill: #b3202e;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="An icon that changes colour: without this css" height="130" loading="lazy" srcdoc="&lt;a class=&quot;heart&quot; href=&quot;about:srcdoc#&quot;&gt;&#10;    &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;64&quot; height=&quot;64&quot; role=&quot;img&quot; aria-label=&quot;Add to favourites&quot;&gt;&#10;        &lt;path d=&quot;M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8z&quot;/&gt;&#10;    &lt;/svg&gt;&#10;&lt;/a&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="An icon that changes colour: with this css" height="130" loading="lazy" srcdoc="&lt;style&gt;.heart svg {&#10;    fill: white;&#10;    stroke: #b3202e;&#10;    stroke-width: 2;&#10;}&#10;&#10;.heart:hover svg,&#10;.heart:focus-visible svg {&#10;    fill: #b3202e;&#10;}&lt;/style&gt;&lt;a class=&quot;heart&quot; href=&quot;about:srcdoc#&quot;&gt;&#10;    &lt;svg viewBox=&quot;0 0 24 24&quot; width=&quot;64&quot; height=&quot;64&quot; role=&quot;img&quot; aria-label=&quot;Add to favourites&quot;&gt;&#10;        &lt;path d=&quot;M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8z&quot;/&gt;&#10;    &lt;/svg&gt;&#10;&lt;/a&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-svg-icon.html">Open this example</a></p>
+            </figure>
+            <p>With <code>fill: currentColor</code>, an icon takes the colour of the text around it. This is the best default for icons in buttons and links.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">How the SVG is used</th>
+            <th scope="col">Can your page style it?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>&lt;svg&gt;</code> in the HTML</td>
+            <td>Yes, completely</td>
+            </tr>
+            <tr>
+            <td><code>&lt;img src="icon.svg"&gt;</code></td>
+            <td>No. You can only size, filter or mask the whole picture</td>
+            </tr>
+            <tr>
+            <td><code>background-image</code></td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>&lt;use href="#icon"&gt;</code></td>
+            <td>Partly. Inherited values, such as <code>currentColor</code> and variables, reach inside</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="change-styles-from-javascript">Change styles from JavaScript</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>element.classList.<wbr>toggle("open")</code></td>
+            <td>Add or remove a class. The best choice most of the time</td>
+            </tr>
+            <tr>
+            <td><code>element.style.<wbr>setProperty("--x", "10px")</code></td>
+            <td>Change a variable</td>
+            </tr>
+            <tr>
+            <td><code>getComputedStyle<wbr>(element).color</code></td>
+            <td>Read the computed value</td>
+            </tr>
+            <tr>
+            <td><code>matchMedia<wbr>("(width &gt;= 600px)").matches</code></td>
+            <td>Test a media query</td>
+            </tr>
+            <tr>
+            <td><code>CSS.<wbr>supports("display", "grid")</code></td>
+            <td>Test a feature</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Keep the look in the CSS and let the script change only a class, an attribute or a variable:</p>
+            <pre><code>box.addEventListener("pointermove", (event) =&gt; {
+    box.style.setProperty("--x", `${event.offsetX}px`);
+});
+
+.box {
+    background: radial-gradient(circle at var(--x, 50%) 50%, gold, crimson);
+}</code></pre>
+        </section>
+
+        <section>
+            <h2 id="animate-from-one-view-to-the-next">Animate from one view to the next</h2>
+            <p>A <strong>view transition</strong> takes a picture of the page before and after a change, and fades between them. For links between pages of the same site, CSS is enough. Add this to <strong>both</strong> pages:</p>
+            <pre><code>@view-transition { navigation: auto; }
+
+.photo { view-transition-name: photo; }</code></pre>
+            <p>An element with the same name on both pages moves and grows from the old place to the new one. Each name may appear only once on a page.</p>
+            <p>Inside one page, a script starts it:</p>
+            <pre><code>document.startViewTransition(() =&gt; {
+    list.classList.toggle("grid");
+});</code></pre>
+            <p>You can style the pictures with normal animations:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Pseudo-element</th>
+            <th scope="col">Stands for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>::view-transition-group(photo)</code></td>
+            <td>The movement and size</td>
+            </tr>
+            <tr>
+            <td><code>::view-transition-old(photo)</code></td>
+            <td>The picture before</td>
+            </tr>
+            <tr>
+            <td><code>::view-transition-new(photo)</code></td>
+            <td>The picture after</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <pre><code>@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) { animation: none; }
+}</code></pre>
+            <p>Without support, the page changes at once, so you can add this to any site safely.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since October 2025 within a page, and December 2026 between pages. Older versions need a fallback.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>An icon does not change colour:</strong> it is in an <code>&lt;img&gt;</code>, or the SVG file has its own <code>fill</code> attribute on a part that you did not select.</li>
+            <li><strong>Many styles set in JavaScript:</strong> use one class.</li>
+            <li><strong>Two elements with the same <code>view-transition-name</code>:</strong> the transition is skipped.</li>
+            <li><strong>An icon without a name:</strong> a button that contains only an SVG needs <code>aria-label</code>, or hidden text.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Put the heart icon in a paragraph and use <code>currentColor</code>.</li>
+            <li>Add <code>@view-transition</code> to two pages of your own that link to each other.</li>
+            <li>Why does this rule not work?</li>
+            </ol>
+            <pre><code>&lt;img class="icon" src="heart.svg" alt=""&gt;
+
+.icon path { fill: red; }</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>Your page cannot reach inside an SVG that is loaded with <code>&lt;img&gt;</code>. Put the <code>&lt;svg&gt;</code> in the HTML, or use the file as a mask.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What does <code>currentColor</code> mean?</summary>
+                <p>The element's own text colour.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is usually the best way for a script to change the look of an element?</summary>
+                <p>Add or remove a class, and keep the styles in the CSS file.</p>
+            </details>
+            <details class="quiz">
+                <summary>What do people see in a browser without view transitions?</summary>
+                <p>The new view at once, without the animation.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Put icons in the HTML when you want to style them. Let scripts change classes and variables, not single styles. Use view transitions as an extra.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="stylesheets-as-objects">Stylesheets as objects</h3>
+            <p>The browser keeps every stylesheet as objects, called the <strong>CSSOM</strong>. You will rarely edit it, but you will meet its names:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Object</th>
+            <th scope="col">Stands for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>document.styleSheets</code></td>
+            <td>All stylesheets of the page</td>
+            </tr>
+            <tr>
+            <td><code>CSSStyleSheet</code></td>
+            <td>One stylesheet. Has <code>cssRules</code> and <code>insertRule()</code></td>
+            </tr>
+            <tr>
+            <td><code>CSSRule</code></td>
+            <td>One rule. A <code>CSSStyleRule</code> has <code>selectorText</code> and <code>style</code></td>
+            </tr>
+            <tr>
+            <td><code>CSSStyleDeclaration</code></td>
+            <td>A list of declarations, such as <code>element.style</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A script can build a stylesheet and share it with several web components:</p>
+            <pre><code>const sheet = new CSSStyleSheet();
+sheet.replaceSync("p { color: crimson; }");
+document.adoptedStyleSheets.push(sheet);</code></pre>
+            <h3 id="values-as-numbers">Values as numbers</h3>
+            <p>With the <strong>Typed OM</strong>, a script reads numbers and units instead of text: <code>element.computedStyleMap()<wbr>.get("width").value</code>. It is mainly useful in code that changes many values.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since November 2026. Older versions need a fallback.</p>
+            <h3 id="highlight-text-without-extra-elements">Highlight text without extra elements</h3>
+            <p>A script marks a range of text, and CSS styles it. The HTML does not change:</p>
+            <pre><code>const range = new Range();
+range.setStart(textNode, 0);
+range.setEnd(textNode, 5);
+CSS.highlights.set("search", new Highlight(range));
+
+::highlight(search) { background-color: gold; color: black; }</code></pre>
+            <p>Only a few properties work, such as <code>color</code>, <code>background-color</code> and <code>text-decoration</code>.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since March 2026. Older versions need a fallback.</p>
+            <h3 id="style-web-components">Style web components</h3>
+            <p>The styles of a <strong>Shadow DOM</strong> stay inside it, and page styles stay outside. Four things cross the border:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Way</th>
+            <th scope="col">Written in</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Inherited properties and variables</td>
+            <td>Page</td>
+            <td>Fonts, colours, themes</td>
+            </tr>
+            <tr>
+            <td><code>my-card<wbr>::part(title)</code></td>
+            <td>Page</td>
+            <td>A part that the component has opened with <code>part="title"</code></td>
+            </tr>
+            <tr>
+            <td><code>:host</code>, <code>:host(.large)</code></td>
+            <td>Component</td>
+            <td>The component's own outer element</td>
+            </tr>
+            <tr>
+            <td><code>::slotted(p)</code></td>
+            <td>Component</td>
+            <td>Content that the page put inside</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="houdini">Houdini</h3>
+            <p>Houdini is the name for tools that let developers extend CSS.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">API</th>
+            <th scope="col">State at the end of 2026</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Properties and Values, which is <code>@property</code></td>
+            <td>In all browsers. Use it</td>
+            </tr>
+            <tr>
+            <td>Typed OM</td>
+            <td>In all browsers since November 2026</td>
+            </tr>
+            <tr>
+            <td>Paint, which draws backgrounds with JavaScript</td>
+            <td>Chrome and Edge only</td>
+            </tr>
+            <tr>
+            <td>Layout, for your own <code>display</code> modes</td>
+            <td>Experimental. Do not build on it</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="where-to-follow-new-css">Where to follow new CSS</h3>
+            <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">MDN Web Docs</a> for reference</li>
+            <li><a href="https://web.dev/learn/css">web.dev</a> for articles and another free course</li>
+            <li><a href="https://caniuse.com/">Can I use</a> for browser support</li>
+            <li><a href="https://drafts.csswg.org/">CSS Working Group drafts</a> for what may come later</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../28-Anchor-Positioning/index.html">← Previous: Anchor Positioning</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../30-Projects/index.html">Next: Projects →</a>
+        </nav>
+    </footer>
+</body>
+</html>

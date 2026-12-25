@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Move, turn and resize elements, and make changes smooth.">
+    <title>Transforms and Transitions | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html" aria-current="page">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../17-More-Selectors/index.html">← Previous: More Selectors</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../19-Animations/index.html">Next: Animations →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 18 of 29 · Intermediate</p>
+        <h1>Transforms and Transitions</h1>
+        <p class="lead">Move, turn and resize elements, and make changes smooth.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#transforms">Transforms</a></li>
+                <li><a href="#transitions">Transitions</a></li>
+                <li><a href="#timing">Timing</a></li>
+                <li><a href="#less-movement">Less movement</a></li>
+                <li><a href="#what-to-animate">What to animate</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Transform an element without disturbing the layout.</li>
+            <li>Add smooth transitions.</li>
+            <li>Respect people who prefer less movement.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="transforms">Transforms</h2>
+            <p><code>transform</code> changes how an element is drawn. The elements around it do not move.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>translate(20px, 10px)</code></td>
+            <td>Move right and down</td>
+            </tr>
+            <tr>
+            <td><code>rotate(10deg)</code></td>
+            <td>Turn clockwise</td>
+            </tr>
+            <tr>
+            <td><code>scale(1.2)</code></td>
+            <td>Make 20% larger</td>
+            </tr>
+            <tr>
+            <td><code>skew(10deg)</code></td>
+            <td>Slant</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Four transforms</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="box move"&gt;Move&lt;/div&gt;
+&lt;div class="box turn"&gt;Turn&lt;/div&gt;
+&lt;div class="box grow"&gt;Grow&lt;/div&gt;
+&lt;div class="box slant"&gt;Slant&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.box {
+    width: 90px;
+    margin: 10px 30px 24px;
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}
+
+.move {
+    transform: translate(40px, 0);
+}
+
+.turn {
+    transform: rotate(8deg);
+}
+
+.grow {
+    transform: scale(1.25);
+}
+
+.slant {
+    transform: skew(15deg);
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Four transforms: without this css" height="330" loading="lazy" srcdoc="&lt;div class=&quot;box move&quot;&gt;Move&lt;/div&gt;&#10;&lt;div class=&quot;box turn&quot;&gt;Turn&lt;/div&gt;&#10;&lt;div class=&quot;box grow&quot;&gt;Grow&lt;/div&gt;&#10;&lt;div class=&quot;box slant&quot;&gt;Slant&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Four transforms: with this css" height="330" loading="lazy" srcdoc="&lt;style&gt;.box {&#10;    width: 90px;&#10;    margin: 10px 30px 24px;&#10;    padding: 12px;&#10;    background-color: #8b1e2d;&#10;    color: white;&#10;}&#10;&#10;.move {&#10;    transform: translate(40px, 0);&#10;}&#10;&#10;.turn {&#10;    transform: rotate(8deg);&#10;}&#10;&#10;.grow {&#10;    transform: scale(1.25);&#10;}&#10;&#10;.slant {&#10;    transform: skew(15deg);&#10;}&lt;/style&gt;&lt;div class=&quot;box move&quot;&gt;Move&lt;/div&gt;&#10;&lt;div class=&quot;box turn&quot;&gt;Turn&lt;/div&gt;&#10;&lt;div class=&quot;box grow&quot;&gt;Grow&lt;/div&gt;&#10;&lt;div class=&quot;box slant&quot;&gt;Slant&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-transforms.html">Open this example</a></p>
+            </figure>
+            <p>An element turns and grows around its center. Change that point with <code>transform-origin: top left</code>.</p>
+            <p>You can also write <code>translate</code>, <code>rotate</code> and <code>scale</code> as separate properties, such as <code>rotate: 8deg</code>. Then you can change one without repeating the others.</p>
+        </section>
+
+        <section>
+            <h2 id="transitions">Transitions</h2>
+            <p>Without a transition, a change is instant. <code>transition</code> spreads it over time. Put it on the <strong>normal</strong> state, not on <code>:hover</code>, so it works in both directions.</p>
+            <figure class="demo">
+                <figcaption>A smooth button</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;button class="button"&gt;Add to basket&lt;/button&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.button {
+    padding: 12px 20px;
+    border: 0;
+    background-color: #a3192b;
+    color: white;
+    transition: background-color 0.2s ease-out;
+}
+
+.button:hover,
+.button:focus-visible {
+    background-color: #1b1114;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A smooth button: without this css" height="100" loading="lazy" srcdoc="&lt;button class=&quot;button&quot;&gt;Add to basket&lt;/button&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A smooth button: with this css" height="100" loading="lazy" srcdoc="&lt;style&gt;.button {&#10;    padding: 12px 20px;&#10;    border: 0;&#10;    background-color: #a3192b;&#10;    color: white;&#10;    transition: background-color 0.2s ease-out;&#10;}&#10;&#10;.button:hover,&#10;.button:focus-visible {&#10;    background-color: #1b1114;&#10;}&lt;/style&gt;&lt;button class=&quot;button&quot;&gt;Add to basket&lt;/button&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-transition.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Part</th>
+            <th scope="col">In the example</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Property</td>
+            <td><code>background-color</code></td>
+            <td>What to animate</td>
+            </tr>
+            <tr>
+            <td>Duration</td>
+            <td><code>0.2s</code></td>
+            <td>How long it takes</td>
+            </tr>
+            <tr>
+            <td>Timing</td>
+            <td><code>ease-out</code></td>
+            <td>How the speed changes</td>
+            </tr>
+            <tr>
+            <td>Delay</td>
+            <td>not used</td>
+            <td>How long to wait first</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Separate several transitions with commas: <code>transition: color 0.2s, transform 0.3s;</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="timing">Timing</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Feels like</th>
+            <th scope="col">Good for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>ease-out</code></td>
+            <td>Fast start, soft stop</td>
+            <td>Things that appear</td>
+            </tr>
+            <tr>
+            <td><code>ease-in</code></td>
+            <td>Slow start, fast end</td>
+            <td>Things that leave</td>
+            </tr>
+            <tr>
+            <td><code>ease-in-out</code></td>
+            <td>Soft at both ends</td>
+            <td>Moving from place to place</td>
+            </tr>
+            <tr>
+            <td><code>linear</code></td>
+            <td>Constant speed</td>
+            <td>Spinning, progress</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Most interface changes feel right between 0.15 and 0.3 seconds.</p>
+            <figure class="demo">
+                <figcaption>A card that lifts</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;a class="card" href="#"&gt;
+    &lt;strong&gt;Mountain trip&lt;/strong&gt;&lt;br&gt;
+    Three days, two nights
+&lt;/a&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.card {
+    display: block;
+    margin: 16px;
+    padding: 24px;
+    border-radius: 10px;
+    background-color: #fbe3e5;
+    color: #2a1a1d;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.card:hover,
+.card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgb(60 10 20 / 25%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+        transform: none;
+    }
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A card that lifts: without this css" height="210" loading="lazy" srcdoc="&lt;a class=&quot;card&quot; href=&quot;about:srcdoc#&quot;&gt;&#10;    &lt;strong&gt;Mountain trip&lt;/strong&gt;&lt;br&gt;&#10;    Three days, two nights&#10;&lt;/a&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A card that lifts: with this css" height="210" loading="lazy" srcdoc="&lt;style&gt;.card {&#10;    display: block;&#10;    margin: 16px;&#10;    padding: 24px;&#10;    border-radius: 10px;&#10;    background-color: #fbe3e5;&#10;    color: #2a1a1d;&#10;    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;&#10;}&#10;&#10;.card:hover,&#10;.card:focus-visible {&#10;    transform: translateY(-6px);&#10;    box-shadow: 0 10px 20px rgb(60 10 20 / 25%);&#10;}&#10;&#10;@media (prefers-reduced-motion: reduce) {&#10;    .card {&#10;        transition: none;&#10;    }&#10;&#10;    .card:hover,&#10;    .card:focus-visible {&#10;        transform: none;&#10;    }&#10;}&lt;/style&gt;&lt;a class=&quot;card&quot; href=&quot;about:srcdoc#&quot;&gt;&#10;    &lt;strong&gt;Mountain trip&lt;/strong&gt;&lt;br&gt;&#10;    Three days, two nights&#10;&lt;/a&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-card-hover.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="less-movement">Less movement</h2>
+            <p>Movement on a screen can make some people dizzy or ill. They can ask their device for less, and <code>prefers-reduced-motion</code> tells you. Remove large movements and keep small changes such as colour.</p>
+        </section>
+
+        <section>
+            <h2 id="what-to-animate">What to animate</h2>
+            <p><code>transform</code> and <code>opacity</code> are the smoothest, because the browser does not have to calculate the layout again. Avoid transitions on <code>width</code>, <code>height</code>, <code>top</code> or <code>margin</code>.</p>
+            <details class="more">
+                <summary>Going deeper: 3D, custom curves and showing hidden things</summary>
+                <p>For depth, set <code>perspective</code> on the parent and rotate the child:</p>
+                <pre><code>.scene { perspective: 600px; }
+.scene .card:hover { transform: rotateY(25deg); }</code></pre>
+                <p>Order matters in one <code>transform</code>: <code>translate(50px) rotate(45deg)</code> and <code>rotate(45deg) translate(50px)</code> end in different places.</p>
+                <p><code>cubic-bezier(0.2, 0.8, 0.2, 1)</code> makes your own timing curve. The developer tools have an editor for it. <code>steps(4)</code> jumps in four steps.</p>
+                <p><code>display: none</code> cannot normally be animated. Newer browsers can do it with <code>transition-behavior: allow-discrete</code> and a starting state:</p>
+                <pre><code>.message {
+    opacity: 1;
+    transition: opacity 0.3s, display 0.3s allow-discrete;
+}
+
+.message[hidden] {
+    display: none;
+    opacity: 0;
+}
+
+@starting-style {
+    .message { opacity: 0; }
+}</code></pre>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong><code>transition</code> only on <code>:hover</code>:</strong> the change back is sudden.</li>
+            <li><strong><code>transition: all</code>:</strong> it can animate things you did not expect. Name the properties.</li>
+            <li><strong><code>transform</code> on a link or <code>&lt;span&gt;</code>:</strong> inline elements ignore it. Use <code>inline-block</code>.</li>
+            <li><strong>Two <code>transform</code> lines in one rule:</strong> the second replaces the first. Write both functions on one line.</li>
+            <li><strong>Slow transitions:</strong> people have to wait for them.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make a button that changes colour in 0.2 seconds.</li>
+            <li>Make a photo grow slightly on hover, without leaving its frame. Use <code>overflow: hidden</code> on the frame.</li>
+            <li>This card should move and turn, but it only turns. Why?</li>
+            </ol>
+            <pre><code>.card:hover {
+    transform: translateY(-5px);
+    transform: rotate(2deg);
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>The second line replaces the first. Write <code>transform: translateY(-5px) rotate(2deg);</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Does <code>transform: translate()</code> push other elements away?</summary>
+                <p>No. The layout stays the same.</p>
+            </details>
+            <details class="quiz">
+                <summary>Where do you write <code>transition</code>?</summary>
+                <p>On the element's normal state.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which two properties are the smoothest to animate?</summary>
+                <p><code>transform</code> and <code>opacity</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Transforms change the drawing, not the layout. Put transitions on the normal state, keep them short, and reduce movement for people who ask.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="three-properties-instead-of-one">Three properties instead of one</h3>
+            <p><code>translate</code>, <code>rotate</code> and <code>scale</code> also exist as separate properties, so you can change one without repeating the others:</p>
+            <pre><code>.card { rotate: 3deg; transition: scale 0.2s; }
+.card:hover { scale: 1.05; } /* the rotation stays */</code></pre>
+            <p>The browser always applies them in the order translate, rotate, scale, and then <code>transform</code>.</p>
+            <h3 id="working-in-three-dimensions">Working in three dimensions</h3>
+            <p>X goes right, Y goes <strong>down</strong> and Z comes towards you. <code>transform-origin</code> sets the point everything turns around. It is the center by default.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">On</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>perspective</code></td>
+            <td>Parent</td>
+            <td>Depth. A smaller number looks stronger</td>
+            </tr>
+            <tr>
+            <td><code>transform-style: preserve-3d</code></td>
+            <td>Parent</td>
+            <td>Children share one 3D space</td>
+            </tr>
+            <tr>
+            <td><code>backface-visibility: hidden</code></td>
+            <td>Child</td>
+            <td>Hides the element when it faces away</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Together these make a card that turns over. Put the content in the HTML in a sensible order, because screen readers read both sides.</p>
+            <h3 id="easing-reference">Easing reference</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Feels like</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>linear</code></td>
+            <td>A machine. Good for spinners</td>
+            </tr>
+            <tr>
+            <td><code>ease</code>, <code>cubic-bezier(0.25, 0.1, 0.25, 1)</code></td>
+            <td>The default</td>
+            </tr>
+            <tr>
+            <td><code>ease-out</code>, <code>cubic-bezier(0, 0, 0.58, 1)</code></td>
+            <td>Arriving. Good for things that appear</td>
+            </tr>
+            <tr>
+            <td><code>ease-in</code>, <code>cubic-bezier(0.42, 0, 1, 1)</code></td>
+            <td>Leaving. Good for things that disappear</td>
+            </tr>
+            <tr>
+            <td><code>ease-in-out</code>, <code>cubic-bezier(0.42, 0, 0.58, 1)</code></td>
+            <td>Moving from place to place</td>
+            </tr>
+            <tr>
+            <td><code>cubic-bezier(0.3, 1.4, 0.6, 1)</code></td>
+            <td>Goes a little too far, then settles</td>
+            </tr>
+            <tr>
+            <td><code>steps(6, jump-end)</code></td>
+            <td>Jumps, like a clock</td>
+            </tr>
+            <tr>
+            <td><code>linear(0, 0.6, 0.9, 1)</code></td>
+            <td>Your own curve, from as many points as you like</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="different-speed-in-and-out">Different speed in and out</h3>
+            <p>The browser uses the transition of the state it is going <strong>to</strong>. Put the fast one on <code>:hover</code> and the slow one on the normal state, and the effect starts quickly and fades slowly.</p>
+            <h3 id="open-to-an-unknown-height">Open to an unknown height</h3>
+            <p>You cannot normally animate to <code>height: auto</code>. A grid row can do it in every browser:</p>
+            <pre><code>.answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s;
+}
+
+.answer.open { grid-template-rows: 1fr; }
+.answer &gt; div { overflow: hidden; }</code></pre>
+            <p>The closed content is still there for the keyboard and screen readers, so add <code>visibility: hidden</code> to <code>.answer &gt; div</code> while it is closed. <code>interpolate-size: allow-keywords</code> lets you animate <code>height: auto</code> directly, but at the end of 2026 only Chrome and Edge have it.</p>
+            <h3 id="things-that-appear-and-disappear">Things that appear and disappear</h3>
+            <p><code>transition-behavior: allow-discrete</code> and <code>@starting-style</code>, shown above, work in all current browsers.</p>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since August 2024. Older versions need a fallback.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../17-More-Selectors/index.html">← Previous: More Selectors</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../19-Animations/index.html">Next: Animations →</a>
+        </nav>
+    </footer>
+</body>
+</html>

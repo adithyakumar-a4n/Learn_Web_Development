@@ -1,0 +1,12 @@
+.button {
+    padding: 12px 20px;
+    border: 2px solid transparent; /* visible with forced colours */
+    background-color: #a3192b;
+    color: white;
+}
+
+@media (prefers-contrast: more) {
+    .button {
+        background-color: #5c0a17;
+    }
+}

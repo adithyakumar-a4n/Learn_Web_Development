@@ -1,0 +1,22 @@
+.menu {
+    padding: 12px;
+    background-color: #1b1114;
+}
+
+.menu a {
+    color: white;
+}
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    .menu {
+        display: none;
+    }
+
+    .print-only {
+        display: block;
+    }
+}
