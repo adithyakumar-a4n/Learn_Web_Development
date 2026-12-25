@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Accept files, and work with payment, email and other services.">
+    <title>Uploads and Outside Services | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html" aria-current="page">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../70-Securing-a-Server/index.html">← Previous: Securing a Server</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../72-API-Testing/index.html">Next: API Testing →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 71 of 79 · Server · Advanced</p>
+        <h1>Uploads and Outside Services</h1>
+        <p class="lead">Accept files, and work with payment, email and other services.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#receive-a-file">Receive a file</a></li>
+                <li><a href="#where-do-files-live">Where do files live?</a></li>
+                <li><a href="#call-other-services">Call other services</a></li>
+                <li><a href="#webhooks">Webhooks</a></li>
+                <li><a href="#payment">Payment</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Receive files without danger.</li>
+            <li>Decide where files are stored.</li>
+            <li>Call other services reliably.</li>
+            <li>Receive webhooks.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="receive-a-file">Receive a file</h2>
+            <p>An uploaded file is the most dangerous kind of input: large, freely named, with any content. Check the size <strong>while</strong> it arrives, look at the first <a href="../53-Binary-Data/index.html#example-which-file-is-this">bytes</a> instead of the name, and choose the name yourself:</p>
+            <figure class="demo">
+                <figcaption>Upload a picture</figcaption>
+                <p class="label">server.js</p>
+                <pre class="js"><code>import { createServer } from "node:http";
+import { randomUUID } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+
+const MAX_BYTES = 2_000_000;
+const KINDS = [
+    { ending: "png", start: [0x89, 0x50, 0x4e, 0x47] },
+    { ending: "jpg", start: [0xff, 0xd8, 0xff] }
+];
+
+class UploadError extends Error {
+    constructor(status, message) {
+        super(message);
+        this.status = status;
+    }
+}
+
+async function readImage(request) {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of request) {
+        size += chunk.length;
+        if (size &gt; MAX_BYTES) throw new UploadError(413, "At most 2 MB");
+        chunks.push(chunk);
+    }
+    const data = Buffer.concat(chunks);
+    const kind = KINDS.find(({ start }) =&gt; start.every((byte, i) =&gt; data[i] === byte));
+    if (!kind) throw new UploadError(415, "Only PNG and JPEG pictures");
+    return { data, ending: kind.ending };
+}
+
+await mkdir("uploads", { recursive: true });
+
+const server = createServer(async (request, response) =&gt; {
+    const reply = (status, body) =&gt; {
+        response.writeHead(status, { "Content-Type": "application/json" });
+        response.end(JSON.stringify(body));
+    };
+
+    if (request.method !== "POST" || request.url !== "/pictures") return reply(404, { error: "Not found" });
+
+    try {
+        const { data, ending } = await readImage(request);
+        const name = `${randomUUID()}.${ending}`;
+        await writeFile(`uploads/${name}`, data);
+        reply(201, { ending, bytes: data.length });
+    } catch (error) {
+        if (!error.status) console.error(error);
+        reply(error.status ?? 500, { error: error.status ? error.message : "Something went wrong" });
+    }
+});
+
+server.listen(4000, () =&gt; console.log("Ready"));</code></pre>
+                <p class="label">ask.js</p>
+                <pre class="js"><code>async function send(body) {
+    const response = await fetch("http://localhost:4000/pictures", { method: "POST", body });
+    console.log(response.status, await response.json());
+}
+
+const png = new Uint8Array(100);
+png.set([0x89, 0x50, 0x4e, 0x47]);
+
+await send(png);
+await send("&lt;script&gt;alert(1)&lt;/script&gt;");</code></pre>
+                <p class="label">First terminal: <code>node server.js</code></p>
+                <pre class="output">Ready</pre>
+                <p class="label">Second terminal: <code>node ask.js</code></p>
+                <pre class="output">201 { ending: 'png', bytes: 100 }
+415 { error: 'Only PNG and JPEG pictures' }</pre>
+                <p>The files are in <code>examples/01-upload</code>.</p>
+            </figure>
+            <p>The browser sends the file directly: <code>fetch("/pictures", { method: "POST", body: input.files[0] })</code>. Forms with several fields use the format <code>multipart/form-data</code>. Use a package such as <code>multer</code> or <code>busboy</code> for that.</p>
+            <p>More rules:</p>
+            <ul>
+            <li>Never store uploads in a folder from which your server runs code.</li>
+            <li>Deliver foreign files from another address, or with <code>Content-Disposition: attachment</code>.</li>
+            <li>Calculate pictures again with a library such as <code>sharp</code>. This removes hidden content and the place where the photo was taken.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="where-do-files-live">Where do files live?</h2>
+            <p>Not in the database, and not on the disk of the server: with two servers, each would have only half of them, and many hosts delete the disk with each release. Use <strong>object storage</strong> such as Amazon S3, Cloudflare R2 or MinIO. The database keeps only the name, the owner and the size.</p>
+            <p>With large files, the server does not have to pass on the data. It signs a permission, a <strong>presigned URL</strong>, and the browser uploads directly to the storage:</p>
+            <ol>
+            <li>The browser asks: "I would like to upload a picture."</li>
+            <li>The server checks the login and signs an address that is valid for five minutes, for this one file, type and size.</li>
+            <li>The browser uploads there.</li>
+            <li>The server checks the result before it uses the file.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="call-other-services">Call other services</h2>
+            <p>Payment, email, maps: every foreign service will be slow or gone one day. Put each one behind a function of your own, with a time limit, checks and clear errors:</p>
+            <pre><code>export async function sendEmail({ to, subject, text, key }) {
+    const response = await fetch("https://api.mail.example/send", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${config.MAIL_KEY}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": key
+        },
+        body: JSON.stringify({ to, subject, text }),
+        signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) throw new Error(`Email service: ${response.status}`);
+}</code></pre>
+            <ul>
+            <li>Decide what happens when it fails. An order must not fail because an email could not be sent. Put the email into a <a href="../75-Background-Jobs/index.html">queue</a>.</li>
+            <li>Use <a href="../32-Reliable-Requests/index.html#try-again">repeats with pauses</a> and an <code>Idempotency-Key</code>.</li>
+            <li>Do not send emails yourself from your own server. Without a good reputation they end up as spam. Use a service, and set up SPF, DKIM and DMARC for your domain.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="webhooks">Webhooks</h2>
+            <p>Sometimes the other service calls <strong>you</strong>: "payment 81 has arrived". Such a call is a <strong>webhook</strong>. Anybody could send this message to your address, so the service signs it with a shared secret:</p>
+            <figure class="demo">
+                <figcaption>Check the signature</figcaption>
+                <p class="label">signature.js</p>
+                <pre class="js"><code>import { createHmac, timingSafeEqual } from "node:crypto";
+
+export const sign = (body, secret) =&gt; createHmac("sha256", secret).update(body).digest("hex");
+
+export function isGenuine(body, signature, secret) {
+    const expected = Buffer.from(sign(body, secret));
+    const received = Buffer.from(String(signature));
+    return expected.length === received.length &amp;&amp; timingSafeEqual(expected, received);
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { isGenuine, sign } from "./signature.js";
+
+const secret = "from-the-environment";
+const body = JSON.stringify({ id: "evt_81", type: "payment.received", amount: 180 });
+const signature = sign(body, secret);
+
+console.log(isGenuine(body, signature, secret));
+console.log(isGenuine(body.replace("180", "1"), signature, secret));
+
+const seen = new Set();
+
+function handle(event) {
+    if (seen.has(event.id)) return "already done";
+    seen.add(event.id);
+    return "order marked as paid";
+}
+
+console.log(handle(JSON.parse(body)));
+console.log(handle(JSON.parse(body)));</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">true
+false
+order marked as paid
+already done</pre>
+                <p>The files are in <code>examples/02-webhook</code>.</p>
+            </figure>
+            <p>Four rules for webhooks:</p>
+            <ol>
+            <li>Check the signature of the <strong>raw</strong> body, before <code>JSON.parse</code>. In Express, use <code>express.raw({ type: "application/json" })</code> for this route.</li>
+            <li>Expect the same message several times. Remember its id, in the database with <code>UNIQUE</code>.</li>
+            <li>Expect the wrong order. Ask the service for the current state if it matters.</li>
+            <li>Answer quickly with 200 and do the work afterwards, in a queue.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="payment">Payment</h2>
+            <p>Never touch card numbers. Send visitors to the page of a payment service such as Razorpay or Stripe. Two rules protect you:</p>
+            <ul>
+            <li>The <strong>server</strong> calculates the price, never the browser.</li>
+            <li>An order is paid when the <strong>webhook</strong> says so, not when the visitor returns to the thank-you page. Anybody can open that.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Using the original file name in a path:</strong> <code>../../server.js</code> is also a name.</li>
+            <li><strong>Trusting <code>Content-Type</code>:</strong> the visitor sends it.</li>
+            <li><strong>No time limit for foreign services:</strong> their problem becomes yours.</li>
+            <li><strong>Testing with real payments and emails:</strong> every good service has a test mode.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Which checks does a picture upload need? List five.</li>
+            <li>The payment service sends "paid" twice. What happens in your program?</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <ol>
+                <li>Is the visitor logged in and allowed? Is it small enough? Do the first bytes fit an allowed kind? Has the visitor used up their space? Is the name created by the server? A sixth one: can <code>sharp</code> really open it?</li>
+                <li>The first message marks the order as paid and stores the id of the message, both in one <a href="../65-PostgreSQL-in-Practice/index.html#all-or-nothing">transaction</a>. For the second one, the <code>UNIQUE</code> rule reports that the id exists. The program answers 200 and does nothing.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>How do you recognise the real kind of a file?</summary>
+                <p>By its first bytes, not by its name or <code>Content-Type</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does a webhook need a signature?</summary>
+                <p>Otherwise anybody could tell your server that something was paid.</p>
+            </details>
+            <details class="quiz">
+                <summary>Who decides the price of an order?</summary>
+                <p>The server.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Limit and check files, choose names yourself, and use object storage. Give every foreign service a time limit and a plan for failure. Check the signature of webhooks and expect repetitions.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="when-a-service-is-down">When a service is down</h3>
+            <p>If every request waits five seconds for a dead service, your own server stands still. A <strong>circuit breaker</strong> notices many failures in a row and refuses immediately for a while. Then it lets one request through as a test:</p>
+            <figure class="demo">
+                <figcaption>A circuit breaker</figcaption>
+                <p class="label">breaker.js</p>
+                <pre class="js"><code>export function createBreaker(action, { failures = 3, pauseMs = 10_000, now = Date.now } = {}) {
+    let count = 0;
+    let openUntil = 0;
+
+    return async (...values) =&gt; {
+        if (now() &lt; openUntil) throw new Error("Paused: the service is not available");
+        try {
+            const result = await action(...values);
+            count = 0;
+            return result;
+        } catch (error) {
+            count++;
+            if (count &gt;= failures) openUntil = now() + pauseMs;
+            throw error;
+        }
+    };
+}</code></pre>
+                <p class="label">main.js</p>
+                <pre class="js"><code>import { createBreaker } from "./breaker.js";
+
+let time = 0;
+let working = false;
+let calls = 0;
+
+const load = createBreaker(async () =&gt; {
+    calls++;
+    if (!working) throw new Error("No answer");
+    return "Loaded";
+}, { failures: 2, now: () =&gt; time });
+
+for (let i = 0; i &lt; 4; i++) await load().catch((error) =&gt; console.log(error.message));
+console.log("real calls:", calls);
+
+time = 10_000;
+working = true;
+console.log(await load());</code></pre>
+                <p class="label">Terminal: <code>node main.js</code></p>
+                <pre class="output">No answer
+No answer
+Paused: the service is not available
+Paused: the service is not available
+real calls: 2
+Loaded</pre>
+                <p>The files are in <code>examples/03-breaker</code>.</p>
+            </figure>
+            <h3 id="old-messages-again">Old messages again</h3>
+            <p>An attacker could record a genuine webhook and send it later. Good services sign the time as well. Refuse messages that are older than five minutes.</p>
+            <h3 id="viruses">Viruses</h3>
+            <p>If visitors exchange files with each other, let a scanner such as ClamAV check them, and keep them locked until it has finished.</p>
+            <h3 id="compressed-files">Compressed files</h3>
+            <p>A ZIP of 40 KB can contain gigabytes. Limit the unpacked size, the number of files and the depth, and check each path inside.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../70-Securing-a-Server/index.html">← Previous: Securing a Server</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../72-API-Testing/index.html">Next: API Testing →</a>
+        </nav>
+    </footer>
+</body>
+</html>
