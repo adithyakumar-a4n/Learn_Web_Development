@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The skeleton every HTML page needs: doctype, html, head and body.">
+    <title>Document Structure | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html" aria-current="page">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../01-Introduction/index.html">← Previous: Introduction to HTML</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../03-Text-Elements/index.html">Next: Text Elements →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 2 of 16 · Beginner</p>
+        <h1>Document Structure</h1>
+        <p class="lead">The skeleton every HTML page needs: doctype, html, head and body.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#why-structure-matters">Why structure matters</a></li>
+                <li><a href="#standard-html5-document-structure">Standard HTML5 Document Structure</a></li>
+                <li><a href="#doctype-html">&lt;!DOCTYPE html&gt;</a></li>
+                <li><a href="#the-html-element">The &lt;html&gt; Element</a></li>
+                <li><a href="#the-head-element">The &lt;head&gt; Element</a></li>
+                <li><a href="#the-body-element">The &lt;body&gt; Element</a></li>
+                <li><a href="#difference-between-head-and-body">Difference Between &lt;head&gt; and &lt;body&gt;</a></li>
+                <li><a href="#html-comments">HTML Comments</a></li>
+                <li><a href="#html-nesting-and-document-hierarchy">HTML Nesting and Document Hierarchy</a></li>
+                <li><a href="#more-things-you-can-put-in-the-head">More things you can put in the head</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Build a valid HTML document with doctype, html, head, and body.</li>
+        <li>Choose appropriate title, language, viewport, and description metadata.</li>
+        <li>Explain document hierarchy and avoid invalid nesting.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;p&gt;Everything the visitor sees goes in the body.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="70" srcdoc="&lt;!DOCTYPE html&gt;&#10;&lt;html lang=&quot;en&quot;&gt;&#10;&lt;head&gt;&#10;    &lt;meta charset=&quot;UTF-8&quot;&gt;&#10;    &lt;title&gt;My page&lt;/title&gt;&#10;&lt;/head&gt;&#10;&lt;body&gt;&#10;    &lt;p&gt;Everything the visitor sees goes in the body.&lt;/p&gt;&#10;&lt;/body&gt;&#10;&lt;/html&gt;"></iframe>
+            <p><strong>Try it:</strong> Save this as <code>index.html</code>, change the <code>&lt;title&gt;</code>, and watch the browser tab change. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="why-structure-matters">Why structure matters</h2>
+            <p>Every HTML page follows a basic document structure. This structure tells the browser:</p>
+            <ul>
+            <li>To use modern standards mode when displaying the page.</li>
+            <li>Which element contains the entire HTML document.</li>
+            <li>What information belongs in the document metadata.</li>
+            <li>What content should be displayed on the webpage.</li>
+            </ul>
+            <p>Understanding this structure is essential before learning individual HTML elements.</p>
+        </section>
+
+        <section>
+            <h2 id="standard-html5-document-structure">Standard HTML5 Document Structure</h2>
+            <p>A standard HTML5 document looks like this:</p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;My First Webpage&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, World!&lt;/h1&gt;
+    &lt;p&gt;This is my first structured HTML document.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p>Let's understand each part.</p>
+        </section>
+
+        <section>
+            <h2 id="doctype-html"><code>&lt;!DOCTYPE html&gt;</code></h2>
+            <p>The DOCTYPE declaration tells the browser to interpret the document using modern HTML standards.</p>
+            <pre><code>&lt;!DOCTYPE html&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li>It is a declaration, not an HTML element.</li>
+            <li>It does not need a closing tag.</li>
+            <li>It should appear at the beginning of an HTML document.</li>
+            <li>It helps browsers use standards mode instead of quirks mode.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="the-html-element">The <code>&lt;html&gt;</code> Element</h2>
+            <p>The <code>&lt;html&gt;</code> element is the root element of an HTML document.</p>
+            <pre><code>&lt;html lang=&quot;en&quot;&gt;
+    ...
+&lt;/html&gt;</code></pre>
+            <p>Everything in the HTML document, except the DOCTYPE declaration, is contained inside this element.</p>
+            <h3>The <code>lang</code> Attribute</h3>
+            <p>The <code>lang</code> attribute identifies the primary language of the document.</p>
+            <pre><code>&lt;html lang=&quot;en&quot;&gt;</code></pre>
+            <p>Examples:</p>
+            <ul>
+            <li><code>en</code> — English</li>
+            <li><code>hi</code> — Hindi</li>
+            <li><code>fr</code> — French</li>
+            <li><code>de</code> — German</li>
+            </ul>
+            <p>Why is it useful?</p>
+            <ul>
+            <li>Helps screen readers pronounce content correctly.</li>
+            <li>Helps search engines understand the page language.</li>
+            <li>Helps browsers and translation tools process the content.</li>
+            </ul>
+            <p>Use the language code that matches the document's primary language.</p>
+        </section>
+
+        <section>
+            <h2 id="the-head-element">The <code>&lt;head&gt;</code> Element</h2>
+            <p>The <code>&lt;head&gt;</code> element contains metadata and references to resources used by the document.</p>
+            <pre><code>&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;My Webpage&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+            <p>Most content inside <code>&lt;head&gt;</code> is not displayed directly as webpage content.</p>
+            <p>Common elements inside <code>&lt;head&gt;</code> include:</p>
+            <ul>
+            <li><code>&lt;title&gt;</code></li>
+            <li><code>&lt;meta&gt;</code></li>
+            <li><code>&lt;link&gt;</code></li>
+            <li><code>&lt;style&gt;</code></li>
+            <li><code>&lt;script&gt;</code></li>
+            </ul>
+            <h3>The <code>&lt;title&gt;</code> Element</h3>
+            <p>The <code>&lt;title&gt;</code> element defines the document's title.</p>
+            <pre><code>&lt;title&gt;HTML Learning Repository&lt;/title&gt;</code></pre>
+            <p>The title is commonly displayed:</p>
+            <ul>
+            <li>In the browser tab.</li>
+            <li>As the default name when bookmarking a page.</li>
+            <li>As a title that search engines may use in search results.</li>
+            </ul>
+            <p>Each page should have a meaningful and descriptive title.</p>
+            <h3>The <code>&lt;meta&gt;</code> Element</h3>
+            <p>The <code>&lt;meta&gt;</code> element provides metadata about the document.</p>
+            <p>It is a void element, so it does not have a closing tag.</p>
+            <h4>Character Encoding</h4>
+            <pre><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></pre>
+            <p>This declares the character encoding used by the document.</p>
+            <p>UTF-8 supports a wide range of characters, including many languages and symbols.</p>
+            <p>Place this declaration near the beginning of <code>&lt;head&gt;</code>.</p>
+            <h4>Viewport Configuration</h4>
+            <pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></pre>
+            <p>This helps browsers display the page appropriately on different device sizes.</p>
+            <p>Meaning:</p>
+            <ul>
+            <li><code>width=device-width</code>: Set the viewport width to the device's width.</li>
+            <li><code>initial-scale=1.0</code>: Set the initial zoom level to 100%.</li>
+            </ul>
+            <p>This declaration is important for responsive web design.</p>
+            <h4>Description Metadata</h4>
+            <pre><code>&lt;meta name=&quot;description&quot; content=&quot;Learn HTML document structure with practical examples.&quot;&gt;</code></pre>
+            <p>This provides a short description of the page.</p>
+            <p>Search engines may use this description in search result snippets, although they can choose other text.</p>
+        </section>
+
+        <section>
+            <h2 id="the-body-element">The <code>&lt;body&gt;</code> Element</h2>
+            <p>The <code>&lt;body&gt;</code> element contains the document's visible webpage content.</p>
+            <pre><code>&lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;This content appears on the webpage.&lt;/p&gt;
+&lt;/body&gt;</code></pre>
+            <p>Examples of content placed inside <code>&lt;body&gt;</code>:</p>
+            <ul>
+            <li>Headings and paragraphs.</li>
+            <li>Images and links.</li>
+            <li>Lists and tables.</li>
+            <li>Forms.</li>
+            <li>Semantic layout elements.</li>
+            <li>Audio and video elements.</li>
+            </ul>
+            <p>A normal HTML document has one <code>&lt;body&gt;</code> element.</p>
+        </section>
+
+        <section>
+            <h2 id="difference-between-head-and-body">Difference Between <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code></h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"><code>&lt;head&gt;</code></th>
+            <th scope="col"><code>&lt;body&gt;</code></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Contains document metadata and resource references.</td>
+            <td>Contains webpage content.</td>
+            </tr>
+            <tr>
+            <td>Usually not directly displayed.</td>
+            <td>Its content is generally displayed.</td>
+            </tr>
+            <tr>
+            <td>Contains <code>&lt;title&gt;</code>, <code>&lt;meta&gt;</code>, and <code>&lt;link&gt;</code>.</td>
+            <td>Contains headings, paragraphs, images, etc.</td>
+            </tr>
+            <tr>
+            <td>Helps describe and configure the document.</td>
+            <td>Defines the content users interact with.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="html-comments">HTML Comments</h2>
+            <p>Comments allow developers to write notes inside HTML source code.</p>
+            <pre><code>&lt;!-- This is an HTML comment --&gt;
+
+&lt;h1&gt;Welcome&lt;/h1&gt;</code></pre>
+            <p>Important points:</p>
+            <ul>
+            <li>Comments are not displayed as webpage content.</li>
+            <li>They can explain sections of code.</li>
+            <li>They can temporarily hide markup during development.</li>
+            <li>Comments are still visible to anyone who can inspect the page source.</li>
+            </ul>
+            <p>Avoid putting passwords, API keys, or confidential information in comments.</p>
+        </section>
+
+        <section>
+            <h2 id="html-nesting-and-document-hierarchy">HTML Nesting and Document Hierarchy</h2>
+            <p>HTML elements can be nested inside other elements.</p>
+            <p>For example:</p>
+            <pre><code>&lt;html lang=&quot;en&quot;&gt;
+    &lt;head&gt;
+        &lt;title&gt;My Page&lt;/title&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+        &lt;main&gt;
+            &lt;h1&gt;Welcome&lt;/h1&gt;
+            &lt;p&gt;Learning HTML structure.&lt;/p&gt;
+        &lt;/main&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p>The hierarchy is:</p>
+            <pre><code>html
+├── head
+│   └── title
+└── body
+    └── main
+        ├── h1
+        └── p</code></pre>
+            <p>The parent element contains child elements.</p>
+            <p>Proper nesting is important because incorrect nesting can cause unexpected browser behavior and accessibility problems.</p>
+        </section>
+
+        <section>
+            <h2 id="more-things-you-can-put-in-the-head">More things you can put in the head</h2>
+            <h3>Base URL</h3>
+            <p>The optional <code>&lt;base&gt;</code> element sets the base URL used to resolve relative URLs in the document. If used, place it before elements whose URL attributes depend on it. A document should have at most one <code>&lt;base&gt;</code> element.</p>
+            <pre><code>&lt;base href=&quot;https://example.com/docs/&quot;&gt;</code></pre>
+            <h3 id="favicon-and-icons">Favicon and icons</h3>
+            <p>A <strong>favicon</strong> is the small picture in the browser tab. Put the file in your project and link to it:</p>
+            <pre><code>&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;
+&lt;link rel="icon" href="/icon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">File</th>
+            <th scope="col">Used for</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>favicon.ico</code></td>
+            <td>Older browsers and some other programs</td>
+            </tr>
+            <tr>
+            <td><code>icon.svg</code></td>
+            <td>Modern browsers. Stays sharp at every size</td>
+            </tr>
+            <tr>
+            <td><code>apple-touch-icon.png</code>, 180 by 180 pixels</td>
+            <td>The home screen of an iPhone or iPad</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A path that starts with <code>/</code> begins at the root of a website. When you open a file from your own computer, write a relative path, such as <code>icon.svg</code>.</p>
+            <h3 id="a-useful-title-and-description">A useful title and description</h3>
+            <p>Search results usually show the title and often show the description. Neither guarantees a better position. Write them for the person who must decide whether to open your page:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <td></td>
+            <th scope="col">Weak</th>
+            <th scope="col">Better</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Title</td>
+            <td><code>Home</code></td>
+            <td><code>Opening hours | Bridge Bakery</code></td>
+            </tr>
+            <tr>
+            <td>Description</td>
+            <td><code>Welcome to our website</code></td>
+            <td><code>Fresh bread from 7:00, Tuesday to Sunday, beside the old bridge.</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Give every page its own title and description. <code>&lt;meta name="keywords"&gt;</code> has no effect in the large search engines.</p>
+            <h3 id="how-a-shared-link-looks">How a shared link looks</h3>
+            <p>When someone shares your page in a chat, the preview comes from <strong>Open Graph</strong> tags:</p>
+            <pre><code>&lt;meta property="og:title" content="Opening hours at Bridge Bakery"&gt;
+&lt;meta property="og:description" content="Fresh bread from 7:00, Tuesday to Sunday."&gt;
+&lt;meta property="og:type" content="website"&gt;
+&lt;meta property="og:url" content="https://example.com/hours"&gt;
+&lt;meta property="og:image" content="https://example.com/images/share.jpg"&gt;
+&lt;meta property="og:image:alt" content="Loaves of bread on a wooden table"&gt;
+&lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre>
+            <p>These tags use <code>property</code>, not <code>name</code>. The last one is an exception. Write complete addresses for the page and the image, because the preview is made on another computer.</p>
+            <h3 id="one-page-with-several-addresses">One page with several addresses</h3>
+            <p>The same page can often be opened at more than one address, for example with <code>?ref=newsletter</code> at the end. A <strong>canonical</strong> link tells search engines which address is the main one:</p>
+            <pre><code>&lt;link rel="canonical" href="https://example.com/hours"&gt;</code></pre>
+            <p>It is a suggestion to search engines and does not move visitors. Do not point every page to the home page: search engines may then leave the other pages out.</p>
+            <h3 id="what-the-viewport-line-really-does">What the viewport line really does</h3>
+            <p>Without the viewport line, a phone lays out the page as if the screen were about 980 pixels wide, and then shrinks the result. Text becomes tiny, and layouts for small screens never appear. Do not add <code>maximum-scale=1</code> or <code>user-scalable=no</code>, because people need to zoom.</p>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-document-skeleton.html">Basic HTML Document</a></li>
+                <li><a href="examples/02-metadata-example.html">HTML Metadata Demonstration</a></li>
+                <li><a href="examples/03-head-for-publishing.html">A Head Ready for Publishing</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <h3>Mistake 1: Missing DOCTYPE</h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;html&gt;</code></pre>
+            <p>Better:</p>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;</code></pre>
+            <h3>Mistake 2: Placing visible content inside <code>&lt;head&gt;</code></h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;head&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;/head&gt;</code></pre>
+            <p>Better:</p>
+            <pre><code>&lt;head&gt;
+    &lt;title&gt;Welcome Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;/body&gt;</code></pre>
+            <h3>Mistake 3: Missing character encoding</h3>
+            <p>Include:</p>
+            <pre><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></pre>
+            <h3>Mistake 4: Forgetting the viewport declaration</h3>
+            <p>Include the viewport metadata so the page can be displayed appropriately on mobile devices.</p>
+            <h3>Mistake 5: Incorrect nesting</h3>
+            <p>Incorrect:</p>
+            <pre><code>&lt;p&gt;
+    &lt;h1&gt;Heading&lt;/h1&gt;
+&lt;/p&gt;</code></pre>
+            <p>A paragraph cannot contain a heading. Use separate elements instead.</p>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <ol>
+            <li>Start every HTML page with <code>&lt;!DOCTYPE html&gt;</code>.</li>
+            <li>Set an appropriate <code>lang</code> attribute on <code>&lt;html&gt;</code>.</li>
+            <li>Include the UTF-8 character encoding declaration.</li>
+            <li>Include viewport metadata.</li>
+            <li>Give each page a meaningful title.</li>
+            <li>Keep metadata inside <code>&lt;head&gt;</code>.</li>
+            <li>Keep webpage content inside <code>&lt;body&gt;</code>.</li>
+            <li>Use consistent indentation.</li>
+            <li>Close non-void elements correctly.</li>
+            <li>Validate HTML instead of relying only on how it looks in a browser.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Exercise 1 — Basic Document</h3>
+            <p>Create an HTML page containing:</p>
+            <ul>
+            <li>DOCTYPE declaration.</li>
+            <li>HTML root element with a language attribute.</li>
+            <li>Head with character encoding and title.</li>
+            <li>Body with one heading and one paragraph.</li>
+            </ul>
+            <h3>Exercise 2 — Metadata</h3>
+            <p>Create a webpage with:</p>
+            <ul>
+            <li>A descriptive title.</li>
+            <li>UTF-8 character encoding.</li>
+            <li>Viewport configuration.</li>
+            <li>Meta description.</li>
+            </ul>
+            <h3>Exercise 3 — Document Hierarchy</h3>
+            <p>Create a document with the following hierarchy:</p>
+            <pre><code>html
+├── head
+│   ├── title
+│   └── meta
+└── body
+    └── main
+        ├── h1
+        ├── p
+        └── section
+            └── h2</code></pre>
+            <h3>Exercise 4 — Debugging</h3>
+            <p>Find and correct the structural problems in this code:</p>
+            <pre><code>&lt;html&gt;
+&lt;head&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;title&gt;Example&lt;/title&gt;
+    &lt;p&gt;Welcome to my page.
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <details>
+<summary>Show the corrected page</summary>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Example&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+    &lt;p&gt;Welcome to my page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The doctype, language and character encoding were missing, the heading and title were in the wrong places, and the paragraph was not closed.</p>
+</details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the purpose of <code>&lt;!DOCTYPE html&gt;</code>?</summary>
+                <p>It tells the browser to use standards mode, the modern rendering rules.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which element is the root of an HTML document?</summary>
+                <p><code>&lt;html&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>?</summary>
+                <p><code>&lt;head&gt;</code> holds information about the page. <code>&lt;body&gt;</code> holds the content visitors see.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why do we use <code>&lt;meta charset="UTF-8"&gt;</code>?</summary>
+                <p>So the browser decodes the text as UTF-8 and shows characters from every language correctly.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the viewport metadata configure?</summary>
+                <p>How the page fits the screen: its width and starting zoom, which matters most on phones.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the purpose of the <code>lang</code> attribute?</summary>
+                <p>It states the page's language, so screen readers, search engines and translators handle it correctly.</p>
+            </details>
+            <details class="quiz">
+                <summary>Are HTML comments visible on the rendered webpage?</summary>
+                <p>No, but they are visible in the page source.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should we use a meaningful <code>&lt;title&gt;</code>?</summary>
+                <p>It names the browser tab, bookmarks and usually the search result.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the viewport line change on a phone?</summary>
+                <p>The browser uses the real width of the screen. Without it, the page is laid out much wider and shrunk.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does <code>og:image</code> need a complete address?</summary>
+                <p>The preview is made on another computer, which cannot follow a relative path.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does a canonical link do?</summary>
+                <p>It tells search engines which address is the main one when a page has several.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>The basic HTML document structure consists of:</p>
+            <ul>
+            <li><code>&lt;!DOCTYPE html&gt;</code> — declares the document type.</li>
+            <li><code>&lt;html&gt;</code> — root element.</li>
+            <li><code>&lt;head&gt;</code> — metadata and resource references.</li>
+            <li><code>&lt;title&gt;</code> — document title.</li>
+            <li><code>&lt;meta&gt;</code> — document metadata.</li>
+            <li><code>&lt;body&gt;</code> — webpage content.</li>
+            </ul>
+            <p>A correctly structured HTML document provides a reliable foundation for adding styles, scripts, accessibility features, and more complex webpage content.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../01-Introduction/index.html">← Previous: Introduction to HTML</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../03-Text-Elements/index.html">Next: Text Elements →</a>
+        </nav>
+    </footer>
+</body>
+</html>
