@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how the browser places elements before you use any layout tools.">
+    <title>Display and Normal Flow | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html" aria-current="page">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../06-Box-Model/index.html">← Previous: Box Model</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../08-Sizes-Units-and-Overflow/index.html">Next: Sizes, Units and Overflow →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 7 of 29 · Beginner</p>
+        <h1>Display and Normal Flow</h1>
+        <p class="lead">Learn how the browser places elements before you use any layout tools.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#normal-flow">Normal flow</a></li>
+                <li><a href="#change-it-with-display">Change it with <code>display</code></a></li>
+                <li><a href="#center-things">Center things</a></li>
+                <li><a href="#hide-things">Hide things</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Explain block and inline elements.</li>
+            <li>Change how an element is placed with <code>display</code>.</li>
+            <li>Hide elements correctly.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="normal-flow">Normal flow</h2>
+            <p>Without any layout CSS, the browser places elements in <strong>normal flow</strong>. There are two main kinds:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col"></th>
+            <th scope="col">Block</th>
+            <th scope="col">Inline</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Starts on a new line</td>
+            <td>Yes</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td>Width</td>
+            <td>Fills its parent</td>
+            <td>Fits its content</td>
+            </tr>
+            <tr>
+            <td><code>width</code> and <code>height</code></td>
+            <td>Work</td>
+            <td>Ignored</td>
+            </tr>
+            <tr>
+            <td>Top and bottom margin</td>
+            <td>Work</td>
+            <td>Ignored</td>
+            </tr>
+            <tr>
+            <td>Examples</td>
+            <td><code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;div&gt;</code>, <code>&lt;section&gt;</code></td>
+            <td><code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;em&gt;</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Block and inline</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="block"&gt;A paragraph is a block.&lt;/p&gt;
+&lt;p&gt;Text with an &lt;a class="inline" href="#"&gt;inline link&lt;/a&gt; and an &lt;em class="inline"&gt;inline word&lt;/em&gt;.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.block {
+    border: 2px solid crimson;
+}
+
+.inline {
+    border: 2px solid darkblue;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Block and inline: without this css" height="170" loading="lazy" srcdoc="&lt;p class=&quot;block&quot;&gt;A paragraph is a block.&lt;/p&gt;&#10;&lt;p&gt;Text with an &lt;a class=&quot;inline&quot; href=&quot;about:srcdoc#&quot;&gt;inline link&lt;/a&gt; and an &lt;em class=&quot;inline&quot;&gt;inline word&lt;/em&gt;.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Block and inline: with this css" height="170" loading="lazy" srcdoc="&lt;style&gt;.block {&#10;    border: 2px solid crimson;&#10;}&#10;&#10;.inline {&#10;    border: 2px solid darkblue;&#10;}&lt;/style&gt;&lt;p class=&quot;block&quot;&gt;A paragraph is a block.&lt;/p&gt;&#10;&lt;p&gt;Text with an &lt;a class=&quot;inline&quot; href=&quot;about:srcdoc#&quot;&gt;inline link&lt;/a&gt; and an &lt;em class=&quot;inline&quot;&gt;inline word&lt;/em&gt;.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-block-and-inline.html">Open this example</a></p>
+            </figure>
+            <p>Images are inline too, but they do accept a width and height.</p>
+        </section>
+
+        <section>
+            <h2 id="change-it-with-display">Change it with <code>display</code></h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>block</code></td>
+            <td>New line, full width</td>
+            </tr>
+            <tr>
+            <td><code>inline</code></td>
+            <td>Stays in the line of text</td>
+            </tr>
+            <tr>
+            <td><code>inline-block</code></td>
+            <td>Stays in the line, but accepts width, height and margins</td>
+            </tr>
+            <tr>
+            <td><code>none</code></td>
+            <td>Removed from the page</td>
+            </tr>
+            <tr>
+            <td><code>flex</code></td>
+            <td>Arranges children in a row or column. See <a href="../11-Flexbox/index.html">lesson 11</a></td>
+            </tr>
+            <tr>
+            <td><code>grid</code></td>
+            <td>Arranges children in rows and columns. See <a href="../12-Grid/index.html">lesson 12</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Links as buttons</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;a class="button" href="#"&gt;Read more&lt;/a&gt;
+&lt;a class="button" href="#"&gt;Contact us&lt;/a&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.button {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-block: 8px;
+    background-color: #8b1e2d;
+    color: white;
+    text-decoration: none;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Links as buttons: without this css" height="130" loading="lazy" srcdoc="&lt;a class=&quot;button&quot; href=&quot;about:srcdoc#&quot;&gt;Read more&lt;/a&gt;&#10;&lt;a class=&quot;button&quot; href=&quot;about:srcdoc#&quot;&gt;Contact us&lt;/a&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Links as buttons: with this css" height="130" loading="lazy" srcdoc="&lt;style&gt;.button {&#10;    display: inline-block;&#10;    padding: 12px 20px;&#10;    margin-block: 8px;&#10;    background-color: #8b1e2d;&#10;    color: white;&#10;    text-decoration: none;&#10;}&lt;/style&gt;&lt;a class=&quot;button&quot; href=&quot;about:srcdoc#&quot;&gt;Read more&lt;/a&gt;&#10;&lt;a class=&quot;button&quot; href=&quot;about:srcdoc#&quot;&gt;Contact us&lt;/a&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-inline-block.html">Open this example</a></p>
+            </figure>
+            <p>Without <code>inline-block</code>, the padding would overlap the lines above and below.</p>
+            <p><code>display</code> changes only the look. A link shown as a block is still a link to browsers and screen readers. Choose the HTML element for its meaning, then change how it is placed.</p>
+        </section>
+
+        <section>
+            <h2 id="center-things">Center things</h2>
+            <p>Most centering problems need one of these:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">What to center</th>
+            <th scope="col">How</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Text, or inline elements</td>
+            <td><code>text-align: center</code> on the parent</td>
+            </tr>
+            <tr>
+            <td>A block with a width</td>
+            <td><code>margin-inline: auto</code> on the block</td>
+            </tr>
+            <tr>
+            <td>Anything, in both directions</td>
+            <td><code>display: grid; place-content: center;</code> on the parent</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Center in both directions</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="stage"&gt;
+    &lt;p&gt;Right in the middle&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.stage {
+    display: grid;
+    place-content: center;
+    height: 150px;
+    background-color: #1b1114;
+    color: white;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Center in both directions: without this css" height="190" loading="lazy" srcdoc="&lt;div class=&quot;stage&quot;&gt;&#10;    &lt;p&gt;Right in the middle&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Center in both directions: with this css" height="190" loading="lazy" srcdoc="&lt;style&gt;.stage {&#10;    display: grid;&#10;    place-content: center;&#10;    height: 150px;&#10;    background-color: #1b1114;&#10;    color: white;&#10;}&lt;/style&gt;&lt;div class=&quot;stage&quot;&gt;&#10;    &lt;p&gt;Right in the middle&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-centering.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="hide-things">Hide things</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">CSS</th>
+            <th scope="col">Can you see it?</th>
+            <th scope="col">Does it take up space?</th>
+            <th scope="col">Do screen readers read it?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>display: none</code></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>visibility: hidden</code></td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>opacity: 0</code></td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>Three ways to hide</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p&gt;Before&lt;/p&gt;
+&lt;p class="none"&gt;display: none&lt;/p&gt;
+&lt;p&gt;Middle&lt;/p&gt;
+&lt;p class="hidden"&gt;visibility: hidden&lt;/p&gt;
+&lt;p&gt;After the empty space&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.none {
+    display: none;
+}
+
+.hidden {
+    visibility: hidden;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Three ways to hide: without this css" height="260" loading="lazy" srcdoc="&lt;p&gt;Before&lt;/p&gt;&#10;&lt;p class=&quot;none&quot;&gt;display: none&lt;/p&gt;&#10;&lt;p&gt;Middle&lt;/p&gt;&#10;&lt;p class=&quot;hidden&quot;&gt;visibility: hidden&lt;/p&gt;&#10;&lt;p&gt;After the empty space&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Three ways to hide: with this css" height="260" loading="lazy" srcdoc="&lt;style&gt;.none {&#10;    display: none;&#10;}&#10;&#10;.hidden {&#10;    visibility: hidden;&#10;}&lt;/style&gt;&lt;p&gt;Before&lt;/p&gt;&#10;&lt;p class=&quot;none&quot;&gt;display: none&lt;/p&gt;&#10;&lt;p&gt;Middle&lt;/p&gt;&#10;&lt;p class=&quot;hidden&quot;&gt;visibility: hidden&lt;/p&gt;&#10;&lt;p&gt;After the empty space&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-hiding.html">Open this example</a></p>
+            </figure>
+            <p><code>opacity: 0</code> leaves invisible links and buttons that people can still reach and click. Use it only for short effects.</p>
+            <details class="more">
+                <summary>Going deeper: Formatting contexts</summary>
+                <p>A <strong>block formatting context</strong> is a box that keeps its layout to itself. Margins inside it do not escape, and it contains floated children. <code>display: flow-root</code> creates one and has no other effect:</p>
+                <pre><code>.card {
+    display: flow-root; /* a child's top margin now stays inside */
+}</code></pre>
+                <p><code>display: contents</code> removes an element's own box but keeps its children on the page. Avoid it on buttons, tables and other elements with an important role, because some browsers have stopped announcing them correctly.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Setting a width on a link or <code>&lt;span&gt;</code>:</strong> inline elements ignore it. Use <code>inline-block</code>.</li>
+            <li><strong>Expecting <code>text-align: center</code> to move a block:</strong> it centers the text inside it, not the box.</li>
+            <li><strong>Choosing an element for its look:</strong> use a <code>&lt;button&gt;</code> for actions and style it, not a clickable <code>&lt;div&gt;</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Turn a list of links into buttons with <code>inline-block</code>.</li>
+            <li>Center a heading in both directions inside a 200px tall box.</li>
+            <li>Why does this link keep its normal size?</li>
+            </ol>
+            <pre><code>a {
+    width: 200px;
+    height: 50px;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>Links are inline, so <code>width</code> and <code>height</code> are ignored. Add <code>display: inline-block;</code> or <code>display: block;</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>Which elements start on a new line?</summary>
+                <p>Block elements.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>display: none</code> and <code>visibility: hidden</code>?</summary>
+                <p><code>display: none</code> leaves no space. <code>visibility: hidden</code> leaves an empty space.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you center a block that has a width?</summary>
+                <p><code>margin-inline: auto;</code></p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Blocks stack and fill the width. Inline elements flow with text. <code>inline-block</code> mixes both. Remove something fully with <code>display: none</code>.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="the-two-halves-of-display">The two halves of display</h3>
+            <p><code>display</code> answers two questions: how does the box behave <strong>outside</strong>, and how are its children arranged <strong>inside</strong>? You can write both words.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Short</th>
+            <th scope="col">Full</th>
+            <th scope="col">Outside</th>
+            <th scope="col">Inside</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>block</code></td>
+            <td><code>block flow</code></td>
+            <td>New line</td>
+            <td>Normal flow</td>
+            </tr>
+            <tr>
+            <td><code>inline</code></td>
+            <td><code>inline flow</code></td>
+            <td>In the line</td>
+            <td>Normal flow</td>
+            </tr>
+            <tr>
+            <td><code>inline-block</code></td>
+            <td><code>inline flow-root</code></td>
+            <td>In the line</td>
+            <td>Its own block formatting context</td>
+            </tr>
+            <tr>
+            <td><code>flow-root</code></td>
+            <td><code>block flow-root</code></td>
+            <td>New line</td>
+            <td>Its own block formatting context</td>
+            </tr>
+            <tr>
+            <td><code>flex</code></td>
+            <td><code>block flex</code></td>
+            <td>New line</td>
+            <td>Flex</td>
+            </tr>
+            <tr>
+            <td><code>inline-grid</code></td>
+            <td><code>inline grid</code></td>
+            <td>In the line</td>
+            <td>Grid</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="what-creates-a-block-formatting-context">What creates a block formatting context</h3>
+            <ul>
+            <li>the <code>&lt;html&gt;</code> element</li>
+            <li><code>display: flow-root</code>, <code>inline-block</code> or a table cell</li>
+            <li>floats, and <code>position: absolute</code> or <code>fixed</code></li>
+            <li><code>overflow</code> other than <code>visible</code> and <code>clip</code></li>
+            <li>flex and grid items</li>
+            <li>multi-column containers, and <code>contain: layout</code> or <code>paint</code></li>
+            </ul>
+            <p>Such a box contains its floats, stops its children's margins from escaping, and does not flow around floats outside it. Use <code>flow-root</code>, because the others have side effects.</p>
+            <h3 id="lines-of-text-and-the-gap-under-images">Lines of text, and the gap under images</h3>
+            <p>Inline content sits in <strong>line boxes</strong>, and its parts line up on the <strong>baseline</strong>. An image is inline, so the browser leaves room below it for letters such as "g" and "y".</p>
+            <figure class="demo">
+                <figcaption>The gap under an image</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="frame"&gt;
+    &lt;img src="../../assets/city-800.jpg" alt="City lights at night" width="800" height="533"&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.frame {
+    width: 240px;
+    background-color: crimson;
+}
+
+.frame img {
+    display: block; /* removes the gap */
+    width: 100%;
+    height: auto;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="The gap under an image: without this css" height="270" loading="lazy" srcdoc="&lt;div class=&quot;frame&quot;&gt;&#10;    &lt;img src=&quot;../assets/city-800.jpg&quot; alt=&quot;City lights at night&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="The gap under an image: with this css" height="270" loading="lazy" srcdoc="&lt;style&gt;.frame {&#10;    width: 240px;&#10;    background-color: crimson;&#10;}&#10;&#10;.frame img {&#10;    display: block; /* removes the gap */&#10;    width: 100%;&#10;    height: auto;&#10;}&lt;/style&gt;&lt;div class=&quot;frame&quot;&gt;&#10;    &lt;img src=&quot;../assets/city-800.jpg&quot; alt=&quot;City lights at night&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/05-image-gap.html">Open this example</a></p>
+            </figure>
+            <p><code>vertical-align</code> moves inline boxes and table cells within a line: <code>baseline</code>, <code>middle</code>, <code>top</code>, <code>bottom</code>. It does nothing on blocks.</p>
+            <h3 id="boxes-that-have-no-element">Boxes that have no element</h3>
+            <p>If a block contains both text and another block, the browser wraps the loose text in an <strong>anonymous box</strong>. In a flex or grid container, loose text becomes an anonymous item. You cannot select these boxes, so wrap the text in an element when you need to style it.</p>
+            <h3 id="more-ways-to-hide">More ways to hide</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>hidden</code> in HTML</td>
+            <td>The same as <code>display: none</code>. Any <code>display</code> in your CSS overrides it</td>
+            </tr>
+            <tr>
+            <td><code>hidden="until-found"</code></td>
+            <td>Hidden until someone searches the page for the text</td>
+            </tr>
+            <tr>
+            <td><code>visibility: hidden</code></td>
+            <td>Hidden, but a child with <code>visibility: visible</code> appears again</td>
+            </tr>
+            <tr>
+            <td><code>inert</code> in HTML</td>
+            <td>Visible, but cannot be used or reached</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../06-Box-Model/index.html">← Previous: Box Model</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../08-Sizes-Units-and-Overflow/index.html">Next: Sizes, Units and Overflow →</a>
+        </nav>
+    </footer>
+</body>
+</html>
