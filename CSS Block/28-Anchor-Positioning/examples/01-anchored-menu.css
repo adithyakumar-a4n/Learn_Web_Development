@@ -1,0 +1,17 @@
+.options {
+    anchor-name: --options;
+    padding: 10px 16px;
+}
+
+.menu {
+    position-anchor: --options;
+    position-area: bottom span-right; /* below, growing to the right */
+    margin: 4px 0;                    /* replaces the automatic margin */
+    padding: 8px;
+    border: 1px solid #a3192b;
+}
+
+.menu a {
+    display: block;
+    padding: 8px 12px;
+}
