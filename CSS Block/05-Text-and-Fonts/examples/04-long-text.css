@@ -1,0 +1,15 @@
+.box {
+    width: 180px;
+    border: 1px solid crimson;
+    padding: 8px;
+}
+
+.wrap {
+    overflow-wrap: anywhere;
+}
+
+.cut {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

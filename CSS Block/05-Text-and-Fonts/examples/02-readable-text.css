@@ -1,0 +1,11 @@
+.story {
+    font-family: Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    max-width: 50ch;
+}
+
+.story h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
