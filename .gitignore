@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+
+# Secrets and local databases
+.env
+!**/56-Node-Basics/examples/*/.env
+*.db
+*.db-shm
+*.db-wal
