@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Add images people can see, understand and load quickly.">
+    <title>Images and Media | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html" aria-current="page">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../05-Semantic-HTML/index.html">← Previous: Semantic HTML</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../07-Lists/index.html">Next: Lists →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 6 of 16 · Beginner</p>
+        <h1>Images and Media</h1>
+        <p class="lead">Add images people can see, understand and load quickly.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#the-image-element">The Image Element</a></li>
+                <li><a href="#image-formats">Image Formats</a></li>
+                <li><a href="#image-dimensions">Image dimensions</a></li>
+                <li><a href="#figure-and-figcaption">Figure and Figcaption</a></li>
+                <li><a href="#responsive-images">Responsive Images</a></li>
+                <li><a href="#svg-graphics">SVG Graphics</a></li>
+                <li><a href="#image-maps">Image maps</a></li>
+                <li><a href="#audio-and-video">Audio and video</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Build meaningful HTML images with <code>img</code>, <code>src</code>, <code>alt</code>, <code>width</code>, and <code>height</code>.</li>
+        <li>Choose between <code>srcset</code>/<code>sizes</code> and <code>picture</code> for responsive image delivery.</li>
+        <li>Distinguish informative and decorative images, and improve image loading performance.</li>
+        <li>Use <code>figure</code> and <code>figcaption</code> when an image needs an associated caption.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;figure&gt;
+    &lt;img src="assets/mountain-lake-600.jpg" alt="Mountain lake at sunset" width="300" height="200"&gt;
+    &lt;figcaption&gt;Sunset at the lake&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="290" srcdoc="&lt;figure&gt;&#10;    &lt;img src=&quot;assets/mountain-lake-600.jpg&quot; alt=&quot;Mountain lake at sunset&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;&#10;    &lt;figcaption&gt;Sunset at the lake&lt;/figcaption&gt;&#10;&lt;/figure&gt;"></iframe>
+            <p><strong>Try it:</strong> Change the file name to something that does not exist. What does the browser show instead? Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>This lesson is about images: how to describe them, size them and deliver them to different screens. Audio and video have <a href="../12-Audio-and-Video/index.html">their own lesson</a>.</p>
+            <p>Learn them in this order: <code>img</code> with <code>src</code> and <code>alt</code>, then <code>width</code> and <code>height</code>, then captions, and finally responsive images.</p>
+        </section>
+
+        <section>
+            <h2 id="the-image-element">The Image Element</h2>
+            <p>The HTML <code>&lt;img&gt;</code> element embeds an image into a webpage.</p>
+            <h3>Syntax</h3>
+            <pre><code>&lt;img src=&quot;image.jpg&quot; alt=&quot;Description of the image&quot;&gt;</code></pre>
+            <h3>Important attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>src</code></td>
+            <td>Specifies the image location.</td>
+            </tr>
+            <tr>
+            <td><code>alt</code></td>
+            <td>Provides alternative text.</td>
+            </tr>
+            <tr>
+            <td><code>width</code></td>
+            <td>Specifies the image width.</td>
+            </tr>
+            <tr>
+            <td><code>height</code></td>
+            <td>Specifies the image height.</td>
+            </tr>
+            <tr>
+            <td><code>loading</code></td>
+            <td>Controls loading behaviour.</td>
+            </tr>
+            <tr>
+            <td><code>decoding</code></td>
+            <td>Provides an image decoding hint.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>&lt;img
+    src=&quot;assets/mountain-lake-1200.jpg&quot;
+    alt=&quot;Mountain lake at sunset&quot;
+    width=&quot;1200&quot;
+    height=&quot;800&quot;
+    loading=&quot;lazy&quot;
+&gt;</code></pre>
+            <h3>Understanding alt text</h3>
+            <p>Alternative text describes an image when it cannot be displayed and provides information to screen-reader users.</p>
+            <p>Good example:</p>
+            <pre><code>&lt;img
+    src=&quot;assets/code-badge.png&quot;
+    alt=&quot;Blue badge with a code symbol&quot;
+&gt;</code></pre>
+            <p>Decorative images can use an empty alt attribute:</p>
+            <pre><code>&lt;img src=&quot;assets/wave-divider.png&quot; alt=&quot;&quot;&gt;</code></pre>
+            <p>Do not omit the <code>alt</code> attribute. An omitted attribute and an empty <code>alt=""</code> have different meanings.</p>
+            <ul>
+            <li><strong>Informative image:</strong> write concise alternative text that communicates the relevant information or function.</li>
+            <li><strong>Decorative image:</strong> use <code>alt=""</code> when the image adds no information beyond nearby text. The browser can then treat it as decorative for assistive technology.</li>
+            <li><strong>Functional image:</strong> describe the action or destination when the image is the content of a link or button.</li>
+            </ul>
+            <p>Avoid repeating a nearby caption word-for-word when it adds no useful information.</p>
+            <h3 id="decide-on-the-alt-text">Decide on the alt text</h3>
+            <p>Ask what the page would lose without the image.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">The image</th>
+            <th scope="col">Write</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Shows something the text does not say</td>
+            <td>What matters about it here: <code>alt="The entrance is on the left, beside the river"</code></td>
+            </tr>
+            <tr>
+            <td>Is inside a link or button without text</td>
+            <td>Where the link goes: <code>alt="Home page"</code></td>
+            </tr>
+            <tr>
+            <td>Contains words</td>
+            <td>The same words</td>
+            </tr>
+            <tr>
+            <td>Is a chart or map</td>
+            <td>A short summary, with the details in the text or a table nearby</td>
+            </tr>
+            <tr>
+            <td>Repeats the text beside it, or only decorates</td>
+            <td><code>alt=""</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Never leave the attribute out. Without <code>alt</code>, a screen reader may read the file name aloud. Do not begin with "Image of", because screen readers already say that it is an image.</p>
+            <p>The same photo can need different texts. On a page about travel, a mountain might be "Snow on the pass in June". On a page about cameras, "A sharp photo taken in low light".</p>
+        </section>
+
+        <section>
+            <h2 id="image-formats">Image Formats</h2>
+            <p>Different image formats serve different purposes.</p>
+            <h3>JPEG / JPG</h3>
+            <ul>
+            <li>Commonly used for photographs.</li>
+            <li>Uses lossy compression.</li>
+            <li>Usually produces smaller files for photographic images.</li>
+            <li>Does not support transparency.</li>
+            </ul>
+            <h3>PNG</h3>
+            <ul>
+            <li>Supports lossless compression.</li>
+            <li>Supports transparency.</li>
+            <li>Useful for logos, screenshots and graphics.</li>
+            <li>Can produce larger files than JPEG.</li>
+            </ul>
+            <h3>WebP</h3>
+            <ul>
+            <li>Supports lossy and lossless compression.</li>
+            <li>Supports transparency and animation.</li>
+            <li>Often provides smaller files than JPEG or PNG at comparable visual quality.</li>
+            <li>Useful for modern web images.</li>
+            </ul>
+            <h3 id="avif">AVIF</h3>
+            <ul>
+            <li>Usually the smallest files for photos.</li>
+            <li>Supports transparency.</li>
+            <li>All current browsers show it. For older ones, offer another format with <code>picture</code>.</li>
+            </ul>
+            <h3>SVG</h3>
+            <p>SVG stands for Scalable Vector Graphics.</p>
+            <ul>
+            <li>Uses XML-based vector descriptions.</li>
+            <li>Can scale without the pixelation associated with raster images.</li>
+            <li>Suitable for logos, icons and illustrations.</li>
+            <li>Can be styled and manipulated using CSS when embedded appropriately.</li>
+            </ul>
+            <h3>Raster vs Vector</h3>
+            <p>Raster images store visual information as pixels.</p>
+            <p>Examples: JPEG, PNG, WebP and AVIF.</p>
+            <p>Vector graphics describe shapes mathematically.</p>
+            <p>Example: SVG.</p>
+            <h3 id="which-format">Which format?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You have</th>
+            <th scope="col">Choose</th>
+            <th scope="col">Remember</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>A photo</td>
+            <td>AVIF or WebP, with JPEG for old browsers</td>
+            <td>Try a quality of about 60 to 75 and compare</td>
+            </tr>
+            <tr>
+            <td>A logo, icon or simple drawing</td>
+            <td>SVG</td>
+            <td>Sharp at every size, and often tiny</td>
+            </tr>
+            <tr>
+            <td>A screenshot, or sharp edges with transparency</td>
+            <td>WebP or PNG</td>
+            <td>JPEG makes text blurry</td>
+            </tr>
+            <tr>
+            <td>A short animation</td>
+            <td>A silent video</td>
+            <td>Much smaller than a GIF</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Several formats together look like this. The browser takes the <strong>first</strong> one it knows:</p>
+            <pre><code>&lt;picture&gt;
+    &lt;source srcset="lake.avif" type="image/avif"&gt;
+    &lt;source srcset="lake.webp" type="image/webp"&gt;
+    &lt;img src="lake.jpg" alt="Mountain lake at sunset" width="1200" height="800"&gt;
+&lt;/picture&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="image-dimensions">Image dimensions</h2>
+            <p>Provide the image's intrinsic <code>width</code> and <code>height</code> attributes when known. These values let the browser calculate the aspect ratio and reserve the right amount of space before the image finishes loading.</p>
+            <pre><code>&lt;img
+    src=&quot;assets/mountain-lake-1200.jpg&quot;
+    alt=&quot;Mountain lake at sunset&quot;
+    width=&quot;1200&quot;
+    height=&quot;800&quot;
+&gt;</code></pre>
+        </section>
+
+        <details class="optional">
+            <summary>Optional, for after you learn CSS: Resizing images</summary>
+            <p>Images can also be resized using CSS.</p>
+            <p>Example:</p>
+            <pre><code>&lt;img
+    src=&quot;assets/mountain-lake-1200.jpg&quot;
+    alt=&quot;Mountain lake at sunset&quot;
+    width=&quot;1200&quot;
+    height=&quot;800&quot;
+    class=&quot;poster&quot;
+&gt;</code></pre>
+            <pre><code>.poster {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}</code></pre>
+            <h3>object-fit</h3>
+            <p>The <code>object-fit</code> property controls how an image fits inside its specified dimensions.</p>
+            <p>Common values:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Behaviour</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>fill</code></td>
+            <td>Stretches the image to fill the box.</td>
+            </tr>
+            <tr>
+            <td><code>contain</code></td>
+            <td>Shows the complete image without cropping.</td>
+            </tr>
+            <tr>
+            <td><code>cover</code></td>
+            <td>Fills the box, potentially cropping the image.</td>
+            </tr>
+            <tr>
+            <td><code>none</code></td>
+            <td>Keeps its intrinsic size.</td>
+            </tr>
+            <tr>
+            <td><code>scale-down</code></td>
+            <td>Uses the smaller result of <code>none</code> or <code>contain</code>.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>.poster {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+}</code></pre>
+            <p>Use <code>contain</code> when the complete artwork must remain visible.</p>
+            <p>Use <code>cover</code> when filling a fixed-size card is more important than showing the entire image.</p>
+        </details>
+
+        <section>
+            <h2 id="figure-and-figcaption">Figure and Figcaption</h2>
+            <p>The <code>&lt;figure&gt;</code> element represents self-contained content, such as an image, diagram or illustration.</p>
+            <p>The <code>&lt;figcaption&gt;</code> element provides a caption.</p>
+            <p>Example:</p>
+            <pre><code>&lt;figure&gt;
+    &lt;img
+        src=&quot;assets/mountain-lake-1200.jpg&quot;
+        alt=&quot;Mountain lake at sunset&quot;
+        width=&quot;1200&quot;
+        height=&quot;800&quot;
+    &gt;
+
+    &lt;figcaption&gt;
+        A mountain lake at sunset.
+    &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+            <p>These elements improve the semantic structure of media content.</p>
+        </section>
+
+        <section>
+            <h2 id="responsive-images">Responsive Images</h2>
+            <p>Different devices have different screen sizes and image requirements.</p>
+            <p>HTML provides two important approaches.</p>
+            <h3>The srcset attribute</h3>
+            <p>The <code>srcset</code> attribute allows the browser to choose from multiple image sources.</p>
+            <pre><code>&lt;img
+    src=&quot;assets/mountain-lake-600.jpg&quot;
+    srcset=&quot;
+        assets/mountain-lake-600.jpg 600w,
+        assets/mountain-lake-1200.jpg 1200w
+    &quot;
+    sizes=&quot;(max-width: 650px) 100vw, 50vw&quot;
+    alt=&quot;Mountain lake at sunset&quot;
+&gt;</code></pre>
+            <p>Both files are in this lesson's <code>assets</code> folder. A descriptor such as <code>600w</code> is only correct when that file is actually 600 pixels wide.</p>
+            <p>The browser uses <code>srcset</code> and <code>sizes</code> to select an appropriate resource. A width descriptor such as <code>600w</code> states the file's intrinsic pixel width; it must match the actual file. <code>sizes</code> describes the image's expected rendered slot width at different viewport conditions. It is not the image's intrinsic width and does not set CSS layout width. Do not mix differently cropped images in a width-descriptor candidate list; use <code>picture</code> for art direction instead.</p>
+            <p>For example, if the image occupies the full viewport up to 650 CSS pixels and about half the viewport on wider screens, <code>sizes="(max-width: 650px) 100vw, 50vw"</code> describes that layout. The browser combines the slot size, candidate widths, device pixel ratio, and its own selection logic to choose a resource.</p>
+            <h3>Choosing between srcset/sizes and picture</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Requirement</th>
+            <th scope="col">Use</th>
+            <th scope="col">Why</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Same image and crop, several file resolutions</td>
+            <td><code>srcset</code> with width descriptors and <code>sizes</code></td>
+            <td>The browser chooses a resource that suits the expected rendered slot and device.</td>
+            </tr>
+            <tr>
+            <td>A different crop or composition at a breakpoint</td>
+            <td><code>picture</code> with <code>source media</code></td>
+            <td>The browser can select an art-directed image for the viewport.</td>
+            </tr>
+            <tr>
+            <td>Alternative file formats with a fallback</td>
+            <td><code>picture</code> with <code>source type</code> and a nested <code>img</code></td>
+            <td>The browser can choose a supported format while <code>img</code> supplies fallback content and alt text.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Remember:</strong> <code>srcset</code> lists candidate resources; <code>sizes</code> describes the expected CSS slot width; neither replaces CSS layout. The <code>picture</code> element is a source-selection container, and the nested <code>img</code> remains essential.</p>
+            <h3>The picture element</h3>
+            <p>The <code>&lt;picture&gt;</code> element allows different image sources to be selected using conditions such as media queries or supported image formats.</p>
+            <pre><code>&lt;picture&gt;
+    &lt;source
+        media=&quot;(max-width: 650px)&quot;
+        srcset=&quot;assets/mountain-lake-portrait.webp&quot;
+        type=&quot;image/webp&quot;
+    &gt;
+
+    &lt;img
+        src=&quot;assets/mountain-lake-1200.jpg&quot;
+        alt=&quot;Mountain lake at sunset&quot;
+    &gt;
+&lt;/picture&gt;</code></pre>
+            <p>The <code>&lt;img&gt;</code> element is still required as the fallback and provides the alternative text.</p>
+            <p>Use <code>&lt;picture&gt;</code> when art direction or format selection is required. Art direction means choosing a differently composed or cropped image for a viewport, not merely a differently sized copy. Use <code>srcset</code> on <code>&lt;img&gt;</code> for resolution switching when the image content and crop stay the same.</p>
+            <h3 id="image-loading-and-performance">Image loading and performance</h3>
+            <p>Images are often the largest part of a page. Work through these five questions for each one:</p>
+            <ol>
+            <li><strong>Is the file the right size?</strong> A photo shown 600 pixels wide does not need 4000 pixels. Offer sizes with <code>srcset</code>.</li>
+            <li><strong>Is the format right?</strong> See the table above.</li>
+            <li><strong>Is its space reserved?</strong> Always write <code>width</code> and <code>height</code>. The browser works out the shape from them, so the text does not jump when the image arrives. The numbers are the size of the file, and CSS can still change the size on the page.</li>
+            <li><strong>When is it needed?</strong> See the next table.</li>
+            <li><strong>Does it have the right <code>alt</code>?</strong></li>
+            </ol>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Image</th>
+            <th scope="col">Write</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>The main image at the top</td>
+            <td><code>fetchpriority="high"</code>, and no <code>loading="lazy"</code></td>
+            </tr>
+            <tr>
+            <td>Other images visible at once</td>
+            <td>Nothing extra</td>
+            </tr>
+            <tr>
+            <td>Images further down</td>
+            <td><code>loading="lazy"</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>loading="lazy"</code> waits until the person scrolls near the image. On the main image it does harm, because the browser starts the download later.</p>
+            <p><code>decoding</code> says how the browser may turn the file into a picture. <code>async</code> lets it show the text first, <code>sync</code> asks it to show both together, and <code>auto</code>, the default, leaves the choice to the browser. You will rarely notice a difference.</p>
+            <pre><code>&lt;img src="assets/mountain-lake-1200.jpg" alt="Mountain lake at sunset"
+     width="1200" height="800" fetchpriority="high"&gt;
+
+&lt;img src="assets/code-badge.png" alt="Code badge"
+     width="180" height="180" loading="lazy" decoding="async"&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="svg-graphics">SVG Graphics</h2>
+            <p>SVG stands for Scalable Vector Graphics.</p>
+            <p>SVG is useful for:</p>
+            <ul>
+            <li>Logos.</li>
+            <li>Icons.</li>
+            <li>Diagrams.</li>
+            <li>Illustrations.</li>
+            <li>Scalable artwork.</li>
+            </ul>
+            <p>Example:</p>
+            <pre><code>&lt;img
+    src=&quot;assets/code-badge.svg&quot;
+    alt=&quot;Code badge&quot;
+&gt;</code></pre>
+            <p>An external SVG can be displayed using <code>&lt;img&gt;</code> like other images.</p>
+            <p>SVG can also be embedded directly inside HTML:</p>
+            <pre><code>&lt;svg
+    width=&quot;150&quot;
+    height=&quot;150&quot;
+    viewBox=&quot;0 0 150 150&quot;
+    role=&quot;img&quot;
+    aria-label=&quot;Purple circle&quot;
+&gt;
+    &lt;circle
+        cx=&quot;75&quot;
+        cy=&quot;75&quot;
+        r=&quot;55&quot;
+        fill=&quot;purple&quot;
+    /&gt;
+&lt;/svg&gt;</code></pre>
+            <p>The <code>viewBox</code> defines the coordinate system of the SVG.</p>
+        </section>
+
+        <details class="optional">
+            <summary>Optional, for after you learn CSS: Colouring an SVG with a CSS mask</summary>
+            <p>A CSS mask uses the shape of an SVG as a stencil and shows a background through it. This lets you recolour one SVG file in many ways.</p>
+            <pre><code>.badge {
+    width: 180px;
+    height: 180px;
+    background: linear-gradient(to right, crimson, gold);
+    mask: url(&quot;assets/code-badge.svg&quot;) center / contain no-repeat;
+}</code></pre>
+            <p>See the optional masking example at the end of this lesson. Browsers block masks on pages opened straight from your computer, so use a local server to view it.</p>
+        </details>
+
+        <section>
+            <h2 id="image-maps">Image maps</h2>
+            <h3>Image maps: <code>&lt;map&gt;</code> and <code>&lt;area&gt;</code></h3>
+            <p>An image map defines interactive regions over a single image. The image's <code>usemap</code> value references the map name. Each area needs meaningful alternative text. Coordinates depend on the rendered image dimensions, so responsive layouts need special care; ordinary links beside an image are often more robust and accessible.</p>
+            <pre><code>&lt;img src=&quot;campus-map.png&quot; alt=&quot;Campus map with selectable buildings&quot; usemap=&quot;#campus&quot;&gt;
+&lt;map name=&quot;campus&quot;&gt;
+  &lt;area shape=&quot;rect&quot; coords=&quot;20,30,140,110&quot; href=&quot;library.html&quot; alt=&quot;Library&quot;&gt;
+  &lt;area shape=&quot;circle&quot; coords=&quot;220,90,35&quot; href=&quot;lab.html&quot; alt=&quot;Computer laboratory&quot;&gt;
+&lt;/map&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="audio-and-video">Audio and video</h2>
+            <p>HTML also has <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code>. They need controls, captions and transcripts, so they have their own lesson: <a href="../12-Audio-and-Video/index.html">Audio and Video</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-image-formats.html">Image Formats</a></li>
+                <li><a href="examples/02-responsive-images.html">Responsive Images</a></li>
+                <li><a href="examples/03-loading-and-stability.html">Loading and Layout Stability</a></li>
+                <li><a href="examples/04-svg-masking.html">SVG Masking (optional, uses CSS)</a></li>
+            </ol>
+            <p>The masking example needs a local server. See <a href="../00-Getting-Started/index.html#local-server">how to run one</a>.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mistake</th>
+            <th scope="col">Better approach</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Missing image path</td>
+            <td>Verify the relative asset path.</td>
+            </tr>
+            <tr>
+            <td>Missing alt attribute</td>
+            <td>Always include <code>alt</code>.</td>
+            </tr>
+            <tr>
+            <td>Incorrect image format</td>
+            <td>Choose a format suitable for the content.</td>
+            </tr>
+            <tr>
+            <td>Large images load without need</td>
+            <td>Offer smaller files with <code>srcset</code>, and use <code>loading="lazy"</code> further down the page.</td>
+            </tr>
+            <tr>
+            <td>The main image is lazy</td>
+            <td>Remove <code>loading="lazy"</code> from images at the top.</td>
+            </tr>
+            <tr>
+            <td>The page jumps while images load</td>
+            <td>Write <code>width</code> and <code>height</code>.</td>
+            </tr>
+            <tr>
+            <td>Incorrect srcset widths</td>
+            <td>Use the actual intrinsic image widths.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <p>When working with images:</p>
+            <ol>
+            <li>Provide meaningful <code>alt</code> text for informative images.</li>
+            <li>Use empty alt text for decorative images.</li>
+            <li>Write <code>width</code> and <code>height</code> on every image.</li>
+            <li>Load the main image at once, and images further down when they are needed.</li>
+            <li>Offer several sizes of large photos.</li>
+            <li>Avoid communicating important information using colour alone.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Exercise 1 – Image Gallery</h3>
+            <p>Create a gallery containing:</p>
+            <ul>
+            <li>Two PNG images.</li>
+            <li>Two JPEG images.</li>
+            <li>One WebP image.</li>
+            <li>Captions for every image.</li>
+            </ul>
+            <h3>Exercise 2 – Responsive Image Selection</h3>
+            <ol>
+            <li>Build an <code>img</code> element with at least two real versions of the same image in <code>srcset</code>.</li>
+            <li>Use accurate intrinsic width descriptors and write a <code>sizes</code> value that matches your CSS layout.</li>
+            <li>Build a separate <code>picture</code> example that uses a different crop for a narrow viewport.</li>
+            <li>Explain why the first example uses resolution switching and the second uses art direction.</li>
+            </ol>
+            <p>Do not use placeholder filenames as if they were working assets. Verify that every source exists and that each width descriptor matches the actual file.</p>
+            <h3>Exercise 3 – One photo, three pages</h3>
+            <p>Take one photo and write its alt text for three places:</p>
+            <ol>
+            <li>In an article about the place it shows.</li>
+            <li>As a link to a gallery, with no other text in the link.</li>
+            <li>As a decoration beside a text that already describes it.</li>
+            </ol>
+            <h3>Exercise 4 – Find the slow image</h3>
+            <p>This is the large image at the top of a page. Find four problems and repair them.</p>
+            <pre><code>&lt;img src="IMG_4032.png" loading="lazy" alt="Image of IMG_4032"&gt;</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <ol>
+                    <li>A photo saved as PNG is very large. Use AVIF, WebP or JPEG.</li>
+                    <li>The main image should not be lazy. Use <code>fetchpriority="high"</code>.</li>
+                    <li>Without <code>width</code> and <code>height</code>, the page jumps.</li>
+                    <li>The alt text gives a file name. Say what the photo shows.</li>
+                </ol>
+                <p>A <code>srcset</code> with a smaller file would help phones too.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the purpose of the <code>alt</code> attribute?</summary>
+                <p>It describes the image for people who cannot see it, and appears if the image fails to load.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between JPEG and PNG?</summary>
+                <p>JPEG makes small files for photos but has no transparency. PNG keeps every pixel and supports transparency, but files are often larger.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is SVG considered a vector format?</summary>
+                <p>It stores shapes as instructions instead of pixels, so it stays sharp at any size.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>srcset</code> and <code>&lt;picture&gt;</code>?</summary>
+                <p><code>srcset</code> offers different sizes of the same image. <code>&lt;picture&gt;</code> lets you offer a different crop or format.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does the <code>sizes</code> attribute describe?</summary>
+                <p>How wide the image will appear on the page at different screen sizes.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should an image use <code>loading="lazy"</code> and when should it not?</summary>
+                <p>Use it for images further down the page. Do not use it for images visible as the page opens.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should <code>width</code> and <code>height</code> be supplied for images?</summary>
+                <p>So the browser can reserve the right space and the page does not jump as images load.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should an image use an empty <code>alt</code> value?</summary>
+                <p>When the image is decorative and adds no information.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which source does the browser use in a <code>&lt;picture&gt;</code>?</summary>
+                <p>The first one whose <code>media</code> and <code>type</code> it accepts. Otherwise it uses the <code>&lt;img&gt;</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which image should have <code>fetchpriority="high"</code>?</summary>
+                <p>At most the main image at the top of the page.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>In this topic, we learned how to:</p>
+            <ul>
+            <li>Embed images.</li>
+            <li>Understand common image formats.</li>
+            <li>Create image galleries and captions.</li>
+            <li>Serve responsive images.</li>
+            <li>Use SVG graphics.</li>
+            <li>Improve image loading and layout stability.</li>
+            <li>Choose the right alt text.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../05-Semantic-HTML/index.html">← Previous: Semantic HTML</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../07-Lists/index.html">Next: Lists →</a>
+        </nav>
+    </footer>
+</body>
+</html>
