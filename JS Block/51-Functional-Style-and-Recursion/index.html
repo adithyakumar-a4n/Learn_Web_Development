@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Build programs from small, predictable functions, and solve nested problems.">
+    <title>Functional Style and Recursion | Learn JavaScript</title>
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../lesson.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn JavaScript</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Values-and-Variables/index.html">Values and Variables</a></li>
+                <li value="2"><a href="../02-Numbers/index.html">Numbers</a></li>
+                <li value="3"><a href="../03-Strings/index.html">Strings</a></li>
+                <li value="4"><a href="../04-Comparing-and-Converting/index.html">Comparing and Converting</a></li>
+                <li value="5"><a href="../05-Making-Decisions/index.html">Making Decisions</a></li>
+                <li value="6"><a href="../06-Loops/index.html">Loops</a></li>
+                <li value="7"><a href="../07-Functions/index.html">Functions</a></li>
+                <li value="8"><a href="../08-Arrays/index.html">Arrays</a></li>
+                <li value="9"><a href="../09-Objects/index.html">Objects</a></li>
+                <li value="10"><a href="../10-Array-Methods/index.html">Array Methods</a></li>
+                <li value="11"><a href="../11-Copying-Destructuring-and-JSON/index.html">Copying, Destructuring and JSON</a></li>
+                <li value="12"><a href="../12-Scope-and-Closures/index.html">Scope and Closures</a></li>
+                <li value="13"><a href="../13-Errors-and-Debugging/index.html">Errors and Debugging</a></li>
+                <li value="14"><a href="../14-The-this-Keyword/index.html">The this Keyword</a></li>
+                <li value="15"><a href="../15-Classes/index.html">Classes</a></li>
+                <li value="16"><a href="../16-Maps-and-Sets/index.html">Maps and Sets</a></li>
+                <li value="17"><a href="../17-Dates-and-Intl/index.html">Dates and Intl</a></li>
+                <li value="18"><a href="../18-Regular-Expressions/index.html">Regular Expressions</a></li>
+                <li value="19"><a href="../19-Modules/index.html">Modules</a></li>
+                <li value="20"><a href="../20-Promises/index.html">Promises</a></li>
+                <li value="21"><a href="../21-Async-and-Await/index.html">Async and Await</a></li>
+                <li value="22"><a href="../22-npm-and-Code-Quality/index.html">npm and Code Quality</a></li>
+                <li value="23"><a href="../23-Testing/index.html">Testing</a></li>
+                <li value="24"><a href="../24-Select-and-Change/index.html">Select and Change</a></li>
+                <li value="25"><a href="../25-Create-and-Remove/index.html">Create and Remove</a></li>
+                <li value="26"><a href="../26-Events/index.html">Events</a></li>
+                <li value="27"><a href="../27-Bubbling-and-Delegation/index.html">Bubbling and Delegation</a></li>
+                <li value="28"><a href="../28-Forms-and-Validation/index.html">Forms and Validation</a></li>
+                <li value="29"><a href="../29-Storing-Data/index.html">Storing Data</a></li>
+                <li value="30"><a href="../30-State-and-Rendering/index.html">State and Rendering</a></li>
+                <li value="31"><a href="../31-HTTP-and-Fetch/index.html">HTTP and Fetch</a></li>
+                <li value="32"><a href="../32-Reliable-Requests/index.html">Reliable Requests</a></li>
+                <li value="33"><a href="../33-URLs-and-History/index.html">URLs and History</a></li>
+                <li value="34"><a href="../34-Accessible-Interfaces/index.html">Accessible Interfaces</a></li>
+                <li value="35"><a href="../35-Files-and-Device-Features/index.html">Files and Device Features</a></li>
+                <li value="36"><a href="../36-Observers-and-Smooth-Updates/index.html">Observers and Smooth Updates</a></li>
+                <li value="37"><a href="../37-Animation-and-Canvas/index.html">Animation and Canvas</a></li>
+                <li value="38"><a href="../38-Web-Components/index.html">Web Components</a></li>
+                <li value="39"><a href="../39-Offline-Apps/index.html">Offline Apps</a></li>
+                <li value="40"><a href="../40-Workers-and-Tabs/index.html">Workers and Tabs</a></li>
+                <li value="41"><a href="../41-Browser-Security/index.html">Browser Security</a></li>
+                <li value="42"><a href="../42-Performance-and-Memory/index.html">Performance and Memory</a></li>
+                <li value="43"><a href="../43-Build-Tools/index.html">Build Tools</a></li>
+                <li value="44"><a href="../44-Browser-Testing/index.html">Browser Testing</a></li>
+                <li value="45"><a href="../45-Structure-and-Publishing/index.html">Structure and Publishing</a></li>
+                <li value="46"><a href="../46-How-Code-Runs/index.html">How Code Runs</a></li>
+                <li value="47"><a href="../47-Event-Loop/index.html">Event Loop</a></li>
+                <li value="48"><a href="../48-Objects-Up-Close/index.html">Objects Up Close</a></li>
+                <li value="49"><a href="../49-Prototypes/index.html">Prototypes</a></li>
+                <li value="50"><a href="../50-Iterators-and-Generators/index.html">Iterators and Generators</a></li>
+                <li value="51"><a href="../51-Functional-Style-and-Recursion/index.html" aria-current="page">Functional Style and Recursion</a></li>
+                <li value="52"><a href="../52-Proxy-and-Reflect/index.html">Proxy and Reflect</a></li>
+                <li value="53"><a href="../53-Binary-Data/index.html">Binary Data</a></li>
+                <li value="54"><a href="../54-Memory-and-Engines/index.html">Memory and Engines</a></li>
+                <li value="55"><a href="../55-Specification-and-New-Features/index.html">Specification and New Features</a></li>
+                <li value="56"><a href="../56-Node-Basics/index.html">Node Basics</a></li>
+                <li value="57"><a href="../57-Files-and-Paths/index.html">Files and Paths</a></li>
+                <li value="58"><a href="../58-CommonJS-and-ES-Modules/index.html">CommonJS and ES Modules</a></li>
+                <li value="59"><a href="../59-Streams-and-Buffers/index.html">Streams and Buffers</a></li>
+                <li value="60"><a href="../60-HTTP-Server/index.html">HTTP Server</a></li>
+                <li value="61"><a href="../61-Express/index.html">Express</a></li>
+                <li value="62"><a href="../62-REST-API-Design/index.html">REST API Design</a></li>
+                <li value="63"><a href="../63-Validation-and-Errors/index.html">Validation and Errors</a></li>
+                <li value="64"><a href="../64-SQL-Basics/index.html">SQL Basics</a></li>
+                <li value="65"><a href="../65-PostgreSQL-in-Practice/index.html">PostgreSQL in Practice</a></li>
+                <li value="66"><a href="../66-NoSQL-and-ORMs/index.html">NoSQL and ORMs</a></li>
+                <li value="67"><a href="../67-Project-Structure/index.html">Project Structure</a></li>
+                <li value="68"><a href="../68-Passwords-and-Sessions/index.html">Passwords and Sessions</a></li>
+                <li value="69"><a href="../69-Tokens-OAuth-and-Permissions/index.html">Tokens, OAuth and Permissions</a></li>
+                <li value="70"><a href="../70-Securing-a-Server/index.html">Securing a Server</a></li>
+                <li value="71"><a href="../71-Uploads-and-Outside-Services/index.html">Uploads and Outside Services</a></li>
+                <li value="72"><a href="../72-API-Testing/index.html">API Testing</a></li>
+                <li value="73"><a href="../73-Real-Time/index.html">Real Time</a></li>
+                <li value="74"><a href="../74-Caching/index.html">Caching</a></li>
+                <li value="75"><a href="../75-Background-Jobs/index.html">Background Jobs</a></li>
+                <li value="76"><a href="../76-Threads-and-Processes/index.html">Threads and Processes</a></li>
+                <li value="77"><a href="../77-Logging-and-Monitoring/index.html">Logging and Monitoring</a></li>
+                <li value="78"><a href="../78-Deployment/index.html">Deployment</a></li>
+                <li value="79"><a href="../79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a></li>
+                <li value="80"><a href="../80-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../50-Iterators-and-Generators/index.html">← Previous: Iterators and Generators</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../52-Proxy-and-Reflect/index.html">Next: Proxy and Reflect →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 51 of 79 · Language in depth · Advanced</p>
+        <h1>Functional Style and Recursion</h1>
+        <p class="lead">Build programs from small, predictable functions, and solve nested problems.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#pure-functions">Pure functions</a></li>
+                <li><a href="#do-not-change-your-input">Do not change your input</a></li>
+                <li><a href="#functions-that-build-functions">Functions that build functions</a></li>
+                <li><a href="#connect-functions">Connect functions</a></li>
+                <li><a href="#recursion">Recursion</a></li>
+                <li><a href="#loop-or-recursion">Loop or recursion?</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Recognise pure functions and side effects.</li>
+            <li>Combine small functions.</li>
+            <li>Solve nested problems with recursion.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="pure-functions">Pure functions</h2>
+            <p>A <strong>pure</strong> function</p>
+            <ul>
+            <li>returns the same result for the same input, and</li>
+            <li>changes nothing outside.</li>
+            </ul>
+            <figure class="demo" data-run>
+                <figcaption>Pure and impure</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>let total = 0;
+
+function addToTotal(price) {
+    total += price;
+    return total;
+}
+
+const sum = (prices) =&gt; prices.reduce((result, price) =&gt; result + price, 0);
+
+console.log(addToTotal(20), addToTotal(20));
+console.log(sum([20, 20]), sum([20, 20]));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">20 40
+40 40</pre>
+                <p><a href="examples/01-pure.html">Open this example</a></p>
+            </figure>
+            <p><code>addToTotal</code> gives a different answer each time, so you must know its history. <code>sum</code> needs only its input. You can test it in one line and use it anywhere.</p>
+            <p>Changing something outside is called a <strong>side effect</strong>: writing to the page, saving, sending a request, printing. Programs need side effects. The goal is to keep them at the edge, and the calculations in the middle pure.</p>
+        </section>
+
+        <section>
+            <h2 id="do-not-change-your-input">Do not change your input</h2>
+            <figure class="demo" data-run>
+                <figcaption>A hidden change</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const cheapestWrong = (prices) =&gt; prices.sort((a, b) =&gt; a - b)[0];
+const cheapest = (prices) =&gt; prices.toSorted((a, b) =&gt; a - b)[0];
+
+const prices = [60, 20, 40];
+console.log(cheapest(prices), prices);
+console.log(cheapestWrong(prices), prices);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">20 [60, 20, 40]
+20 [20, 40, 60]</pre>
+                <p><a href="examples/02-mutation.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Changes the original</th>
+            <th scope="col">Returns a new one</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>push</code>, <code>unshift</code></td>
+            <td><code>[...list, item]</code>, <code>[item, ...list]</code></td>
+            </tr>
+            <tr>
+            <td><code>splice</code></td>
+            <td><code>toSpliced</code>, <code>filter</code></td>
+            </tr>
+            <tr>
+            <td><code>sort</code>, <code>reverse</code></td>
+            <td><code>toSorted</code>, <code>toReversed</code></td>
+            </tr>
+            <tr>
+            <td><code>list[1] = x</code></td>
+            <td><code>list.with(1, x)</code></td>
+            </tr>
+            <tr>
+            <td><code>object.price = x</code></td>
+            <td><code>{ ...object, price: x }</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Data that is never changed is called <strong>immutable</strong>.</p>
+        </section>
+
+        <section>
+            <h2 id="functions-that-build-functions">Functions that build functions</h2>
+            <p>A function can return another one with some values already filled in:</p>
+            <figure class="demo" data-run>
+                <figcaption>Prepare a function</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const hasMinimum = (minimum) =&gt; (dish) =&gt; dish.price &gt;= minimum;
+const byPrice = (a, b) =&gt; a.price - b.price;
+const getName = (dish) =&gt; dish.name;
+
+const dishes = [{ name: "Dosa", price: 60 }, { name: "Tea", price: 20 }, { name: "Vada", price: 45 }];
+
+console.log(dishes.filter(hasMinimum(40)).toSorted(byPrice).map(getName));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">["Vada", "Dosa"]</pre>
+                <p><a href="examples/03-factory.html">Open this example</a></p>
+            </figure>
+            <p>The last line reads almost like a sentence. Each part has a name and can be tested alone.</p>
+        </section>
+
+        <section>
+            <h2 id="connect-functions">Connect functions</h2>
+            <p><code>pipe</code> passes a value through several functions, one after another:</p>
+            <figure class="demo" data-run>
+                <figcaption>A pipe</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const pipe = (...steps) =&gt; (value) =&gt; steps.reduce((result, step) =&gt; step(result), value);
+
+const toSlug = pipe(
+    (text) =&gt; text.trim(),
+    (text) =&gt; text.toLowerCase(),
+    (text) =&gt; text.replaceAll(" ", "-")
+);
+
+console.log(toSlug("  Masala Dosa Special "));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">masala-dosa-special</pre>
+                <p><a href="examples/04-pipe.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="recursion">Recursion</h2>
+            <p>A <strong>recursive</strong> function calls itself. It suits data that contains more of the same kind: folders in folders, answers to answers, menus with submenus.</p>
+            <figure class="demo" data-run>
+                <figcaption>Count nested files</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>const folder = {
+    name: "photos",
+    files: 2,
+    folders: [
+        { name: "2025", files: 10, folders: [] },
+        { name: "2026", files: 5, folders: [{ name: "June", files: 3, folders: [] }] }
+    ]
+};
+
+function countFiles(folder) {
+    return folder.files + folder.folders.reduce((sum, inner) =&gt; sum + countFiles(inner), 0);
+}
+
+console.log(countFiles(folder));</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">20</pre>
+                <p><a href="examples/05-tree.html">Open this example</a></p>
+            </figure>
+            <p>Every recursion has two parts:</p>
+            <ol>
+            <li><strong>An end:</strong> a case that needs no further call. Here it is a folder without inner folders.</li>
+            <li><strong>A smaller step:</strong> each call works on a smaller part.</li>
+            </ol>
+            <p>Trust the function while you write it. Assume that <code>countFiles</code> already works for the inner folders, and ask only what is left to do for this one.</p>
+        </section>
+
+        <section>
+            <h2 id="loop-or-recursion">Loop or recursion?</h2>
+            <p>For a simple list, a loop is clearer and faster. Each call needs a place on the <a href="../46-How-Code-Runs/index.html">stack</a>, and after roughly ten thousand calls it is full. Use recursion for nested data, where a loop would need its own list of open places.</p>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>No end:</strong> "Maximum call stack size exceeded".</li>
+            <li><strong>Forgetting <code>return</code> in front of the recursive call:</strong> the result is <code>undefined</code>.</li>
+            <li><strong>Chaining everything into one line:</strong> a loop with clear names is better than a puzzle.</li>
+            <li><strong>Copying large data in every round of a loop:</strong> inside a function you may change your own new array. Nobody outside notices.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make this function pure: <code>function rename(user) { user.name = user.name.trim(); return user; }</code></li>
+            <li>Write <code>flatten(list)</code> for <code>[1, [2, [3, 4]], 5]</code> with recursion.</li>
+            <li>Write <code>factorial(5)</code>, which is 5 × 4 × 3 × 2 × 1.</li>
+            </ol>
+            <details class="answer">
+                <summary>Show the answers</summary>
+                <figure class="demo" data-run>
+                    <figcaption>Practice answers</figcaption>
+                    <p class="label">JavaScript</p>
+                    <pre class="js"><code>const rename = (user) =&gt; ({ ...user, name: user.name.trim() });
+console.log(rename({ name: " Adithya " }));
+
+function flatten(list) {
+    const result = [];
+    for (const item of list) {
+        if (Array.isArray(item)) result.push(...flatten(item));
+        else result.push(item);
+    }
+    return result;
+}
+console.log(flatten([1, [2, [3, 4]], 5]));
+
+const factorial = (n) =&gt; n &lt;= 1 ? 1 : n * factorial(n - 1);
+console.log(factorial(5));</code></pre>
+                    <p class="label">Output</p>
+                    <pre class="output">{ name: "Adithya" }
+[1, 2, 3, 4, 5]
+120</pre>
+                    <p><a href="examples/06-practice.html">Open this example</a></p>
+                </figure>
+                <p>The built-in way for task 2 is <code>list.flat(Infinity)</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What are the two rules of a pure function?</summary>
+                <p>Same input, same result. And nothing outside changes.</p>
+            </details>
+            <details class="quiz">
+                <summary>Which two parts does every recursion need?</summary>
+                <p>An end, and a step that makes the problem smaller.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is <code>toSorted</code> often better than <code>sort</code>?</summary>
+                <p>It returns a new array and does not change the original.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Keep calculations pure and side effects at the edge. Build larger functions from small ones. Use recursion for nested data, with a clear end.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="currying">Currying</h3>
+            <p>A function with three parameters can become three functions with one each: <code>add(1)(2)(3)</code>. This is called <strong>currying</strong>. <code>hasMinimum</code> above is a small example. <code>fn.bind(null, firstValue)</code> also fills in values in advance.</p>
+            <h3 id="remember-results">Remember results</h3>
+            <p>A pure function can store earlier results, because they never change. This is called <strong>memoization</strong>:</p>
+            <figure class="demo" data-run>
+                <figcaption>Remember results</figcaption>
+                <p class="label">JavaScript</p>
+                <pre class="js"><code>function memoize(action) {
+    const results = new Map();
+    return (value) =&gt; {
+        if (!results.has(value)) results.set(value, action(value));
+        return results.get(value);
+    };
+}
+
+let calls = 0;
+const slowSquare = memoize((n) =&gt; {
+    calls++;
+    return n * n;
+});
+
+console.log(slowSquare(9), slowSquare(9), calls);</code></pre>
+                <p class="label">Output</p>
+                <pre class="output">81 81 1</pre>
+                <p><a href="examples/07-memoize.html">Open this example</a></p>
+            </figure>
+            <p>The store grows for ever. Set a limit for programs that run for a long time.</p>
+            <h3 id="tail-calls">Tail calls</h3>
+            <p>The standard describes how a call at the very end of a function could reuse its place on the stack. Only Safari does this. Do not depend on it.</p>
+            <h3 id="a-stack-of-your-own">A stack of your own</h3>
+            <p>Very deep data needs a loop with a list of open work: <code>const open = [folder]; while (open.length) { const next = open.pop(); … }</code>. It has no limit except memory.</p>
+            <h3 id="shared-parts">Shared parts</h3>
+            <p><code>{ ...state, filter: "all" }</code> copies only the first level. All unchanged parts are shared by the old and the new object. This is cheap, and it lets a program see quickly what changed: a different reference means different content.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../50-Iterators-and-Generators/index.html">← Previous: Iterators and Generators</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../52-Proxy-and-Reflect/index.html">Next: Proxy and Reflect →</a>
+        </nav>
+    </footer>
+</body>
+</html>
