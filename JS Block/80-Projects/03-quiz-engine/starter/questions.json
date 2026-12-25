@@ -1,0 +1,17 @@
+[
+    {
+        "text": "Which keyword creates a name that cannot be assigned again?",
+        "options": ["let", "const", "var"],
+        "answer": 1
+    },
+    {
+        "text": "What does [1, 2, 3].map((n) => n * 2) return?",
+        "options": ["[1, 2, 3]", "[2, 4, 6]", "12"],
+        "answer": 1
+    },
+    {
+        "text": "What does an async function always return?",
+        "options": ["A promise", "undefined", "A callback"],
+        "answer": 0
+    }
+]

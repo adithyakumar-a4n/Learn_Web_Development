@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <main>
+        <h1 tabindex="-1">Tasks</h1>
+        <form id="add">
+            <label for="text">New task</label>
+            <div class="row">
+                <input id="text" name="text" required maxlength="120" autocomplete="off">
+                <button class="main">Add</button>
+            </div>
+        </form>
+        <nav id="filters" aria-label="Filter">
+            <a href="?show=all" data-filter="all">All</a>
+            <a href="?show=open" data-filter="open">Open</a>
+            <a href="?show=done" data-filter="done">Done</a>
+        </nav>
+        <ul id="tasks"></ul>
+        <p id="summary"></p>
+        <p><button type="button" id="undo" hidden>Undo removing</button></p>
+        <p id="status" role="status"></p>
+    </main>
+    <template id="task">
+        <li>
+            <label><input type="checkbox"> <span></span></label>
+            <button type="button">Remove</button>
+        </li>
+    </template>
+</body>
+</html>
