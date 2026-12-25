@@ -1,0 +1,10 @@
+.news {
+    columns: 2 180px; /* up to two, each at least 180px */
+    column-gap: 32px;
+    column-rule: 1px solid #ddb5ba;
+}
+
+.news h2 {
+    column-span: all; /* across every column */
+    margin-top: 0;
+}
