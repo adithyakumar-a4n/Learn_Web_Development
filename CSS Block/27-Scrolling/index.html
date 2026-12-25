@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Make scrolling smooth, precise and comfortable, without JavaScript.">
+    <title>Scrolling | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html" aria-current="page">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../26-Floats-and-Columns/index.html">← Previous: Floats and Columns</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../28-Anchor-Positioning/index.html">Next: Anchor Positioning →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 27 of 29 · Advanced</p>
+        <h1>Scrolling</h1>
+        <p class="lead">Make scrolling smooth, precise and comfortable, without JavaScript.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#what-makes-a-box-scroll">What makes a box scroll</a></li>
+                <li><a href="#scroll-to-a-section">Scroll to a section</a></li>
+                <li><a href="#snap-into-place">Snap into place</a></li>
+                <li><a href="#at-the-end-of-a-box">At the end of a box</a></li>
+                <li><a href="#scrollbars">Scrollbars</a></li>
+                <li><a href="#sticky-inside-a-scroll-container">Sticky inside a scroll container</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Scroll smoothly to a section, without a sticky header covering it.</li>
+            <li>Build a row that snaps into place.</li>
+            <li>Control what happens at the end of a scrolling box.</li>
+            <li>Style scrollbars and avoid jumps.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="what-makes-a-box-scroll">What makes a box scroll</h2>
+            <p>A box scrolls when it has a limited size, content that does not fit, and <code>overflow: auto</code> or <code>scroll</code>. It is then called a <strong>scroll container</strong>. The browser window is one too.</p>
+            <p>Prefer <code>auto</code> to <code>scroll</code>, so that a scrollbar appears only when it is needed. Keyboard users must be able to reach the box. If it contains no links or buttons, add <code>tabindex="0"</code>, a <code>role</code> and a label in the HTML, as in the examples here.</p>
+        </section>
+
+        <section>
+            <h2 id="scroll-to-a-section">Scroll to a section</h2>
+            <p>Three properties make links inside a page feel right:</p>
+            <figure class="demo">
+                <figcaption>A menu that stays above its sections</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="page" tabindex="0" role="region" aria-label="Menu page"&gt;
+    &lt;nav&gt;&lt;a href="#bread"&gt;Bread&lt;/a&gt; &lt;a href="#cakes"&gt;Cakes&lt;/a&gt; &lt;a href="#coffee"&gt;Coffee&lt;/a&gt;&lt;/nav&gt;
+    &lt;h2 id="bread"&gt;Bread&lt;/h2&gt;
+    &lt;p&gt;Sourdough, rye and rolls.&lt;/p&gt;
+    &lt;h2 id="cakes"&gt;Cakes&lt;/h2&gt;
+    &lt;p&gt;Chocolate, lemon and carrot.&lt;/p&gt;
+    &lt;h2 id="coffee"&gt;Coffee&lt;/h2&gt;
+    &lt;p&gt;Espresso, filter and iced.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.page {
+    height: 220px;
+    overflow: auto;
+    scroll-padding-top: 60px; /* room for the menu */
+    border: 1px solid #ddb5ba;
+}
+
+.page nav {
+    position: sticky;
+    top: 0;
+    padding: 12px;
+    background-color: #8b1e2d;
+}
+
+.page nav a { color: white; }
+.page h2, .page p { margin: 0; padding: 12px 12px 60px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .page { scroll-behavior: smooth; }
+}</code></pre>
+                <div class="results wide">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A menu that stays above its sections: without this css" height="300" loading="lazy" srcdoc="&lt;div class=&quot;page&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Menu page&quot;&gt;&#10;    &lt;nav&gt;&lt;a href=&quot;about:srcdoc#bread&quot;&gt;Bread&lt;/a&gt; &lt;a href=&quot;about:srcdoc#cakes&quot;&gt;Cakes&lt;/a&gt; &lt;a href=&quot;about:srcdoc#coffee&quot;&gt;Coffee&lt;/a&gt;&lt;/nav&gt;&#10;    &lt;h2 id=&quot;bread&quot;&gt;Bread&lt;/h2&gt;&#10;    &lt;p&gt;Sourdough, rye and rolls.&lt;/p&gt;&#10;    &lt;h2 id=&quot;cakes&quot;&gt;Cakes&lt;/h2&gt;&#10;    &lt;p&gt;Chocolate, lemon and carrot.&lt;/p&gt;&#10;    &lt;h2 id=&quot;coffee&quot;&gt;Coffee&lt;/h2&gt;&#10;    &lt;p&gt;Espresso, filter and iced.&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A menu that stays above its sections: with this css" height="300" loading="lazy" srcdoc="&lt;style&gt;.page {&#10;    height: 220px;&#10;    overflow: auto;&#10;    scroll-padding-top: 60px; /* room for the menu */&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.page nav {&#10;    position: sticky;&#10;    top: 0;&#10;    padding: 12px;&#10;    background-color: #8b1e2d;&#10;}&#10;&#10;.page nav a { color: white; }&#10;.page h2, .page p { margin: 0; padding: 12px 12px 60px; }&#10;&#10;@media (prefers-reduced-motion: no-preference) {&#10;    .page { scroll-behavior: smooth; }&#10;}&lt;/style&gt;&lt;div class=&quot;page&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Menu page&quot;&gt;&#10;    &lt;nav&gt;&lt;a href=&quot;about:srcdoc#bread&quot;&gt;Bread&lt;/a&gt; &lt;a href=&quot;about:srcdoc#cakes&quot;&gt;Cakes&lt;/a&gt; &lt;a href=&quot;about:srcdoc#coffee&quot;&gt;Coffee&lt;/a&gt;&lt;/nav&gt;&#10;    &lt;h2 id=&quot;bread&quot;&gt;Bread&lt;/h2&gt;&#10;    &lt;p&gt;Sourdough, rye and rolls.&lt;/p&gt;&#10;    &lt;h2 id=&quot;cakes&quot;&gt;Cakes&lt;/h2&gt;&#10;    &lt;p&gt;Chocolate, lemon and carrot.&lt;/p&gt;&#10;    &lt;h2 id=&quot;coffee&quot;&gt;Coffee&lt;/h2&gt;&#10;    &lt;p&gt;Espresso, filter and iced.&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-smooth-scroll.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Goes on</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>scroll-behavior: smooth</code></td>
+            <td>The scroll container, or <code>html</code></td>
+            <td>Links scroll smoothly</td>
+            </tr>
+            <tr>
+            <td><code>scroll-padding-top</code></td>
+            <td>The scroll container, or <code>html</code></td>
+            <td>Leaves room for a sticky header</td>
+            </tr>
+            <tr>
+            <td><code>scroll-margin-top</code></td>
+            <td>One target</td>
+            <td>The same, for a single element</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="snap-into-place">Snap into place</h2>
+            <p>With scroll snapping, a row of photos stops neatly at each one.</p>
+            <figure class="demo">
+                <figcaption>A row that snaps</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="slides" tabindex="0" role="region" aria-label="Photos"&gt;
+    &lt;img src="../../assets/mountain-800.jpg" alt="Snowy peak at sunset" width="800" height="533"&gt;
+    &lt;img src="../../assets/city-800.jpg" alt="City lights at night" width="800" height="533"&gt;
+    &lt;img src="../../assets/stars-800.jpg" alt="Night sky full of stars" width="800" height="534"&gt;
+    &lt;img src="../../assets/forest-800.jpg" alt="Path through a foggy forest" width="800" height="533"&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.slides {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.slides img {
+    flex: none;
+    width: 240px;
+    height: 160px;
+    object-fit: cover;
+    scroll-snap-align: start;
+}</code></pre>
+                <div class="results wide">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A row that snaps: without this css" height="230" loading="lazy" srcdoc="&lt;div class=&quot;slides&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Photos&quot;&gt;&#10;    &lt;img src=&quot;../assets/mountain-800.jpg&quot; alt=&quot;Snowy peak at sunset&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;    &lt;img src=&quot;../assets/city-800.jpg&quot; alt=&quot;City lights at night&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;    &lt;img src=&quot;../assets/stars-800.jpg&quot; alt=&quot;Night sky full of stars&quot; width=&quot;800&quot; height=&quot;534&quot;&gt;&#10;    &lt;img src=&quot;../assets/forest-800.jpg&quot; alt=&quot;Path through a foggy forest&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A row that snaps: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;.slides {&#10;    display: flex;&#10;    gap: 12px;&#10;    overflow-x: auto;&#10;    scroll-snap-type: x mandatory;&#10;}&#10;&#10;.slides img {&#10;    flex: none;&#10;    width: 240px;&#10;    height: 160px;&#10;    object-fit: cover;&#10;    scroll-snap-align: start;&#10;}&lt;/style&gt;&lt;div class=&quot;slides&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Photos&quot;&gt;&#10;    &lt;img src=&quot;../assets/mountain-800.jpg&quot; alt=&quot;Snowy peak at sunset&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;    &lt;img src=&quot;../assets/city-800.jpg&quot; alt=&quot;City lights at night&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;    &lt;img src=&quot;../assets/stars-800.jpg&quot; alt=&quot;Night sky full of stars&quot; width=&quot;800&quot; height=&quot;534&quot;&gt;&#10;    &lt;img src=&quot;../assets/forest-800.jpg&quot; alt=&quot;Path through a foggy forest&quot; width=&quot;800&quot; height=&quot;533&quot;&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-scroll-snap.html">Open this example</a></p>
+            </figure>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>scroll-snap-type: x mandatory</code></td>
+            <td>Always stops at an item</td>
+            </tr>
+            <tr>
+            <td><code>scroll-snap-type: x proximity</code></td>
+            <td>Stops only when an item is near</td>
+            </tr>
+            <tr>
+            <td><code>scroll-snap-align: start</code>, <code>center</code>, <code>end</code></td>
+            <td>Which part of the item lines up</td>
+            </tr>
+            <tr>
+            <td><code>scroll-snap-stop: always</code></td>
+            <td>A fast swipe cannot jump over items</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Do not use <code>mandatory</code> when an item can be larger than the box. People could never read its middle.</p>
+        </section>
+
+        <section>
+            <h2 id="at-the-end-of-a-box">At the end of a box</h2>
+            <p>When a box reaches its end, the page behind it starts to scroll. For a chat window or a menu, that is annoying:</p>
+            <pre><code>.menu {
+    overflow: auto;
+    overscroll-behavior: contain;
+}</code></pre>
+            <p><code>contain</code> keeps the scrolling inside. <code>none</code> also removes effects such as "pull to refresh".</p>
+        </section>
+
+        <section>
+            <h2 id="scrollbars">Scrollbars</h2>
+            <figure class="demo">
+                <figcaption>A scrollbar that fits the design</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="list" tabindex="0" role="region" aria-label="Stations"&gt;
+    &lt;p&gt;Harbour&lt;/p&gt;
+    &lt;p&gt;Old Town&lt;/p&gt;
+    &lt;p&gt;Market Square&lt;/p&gt;
+    &lt;p&gt;University&lt;/p&gt;
+    &lt;p&gt;Hospital&lt;/p&gt;
+    &lt;p&gt;Airport&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.list {
+    height: 130px;
+    overflow: auto;
+    padding: 0 12px;
+    background-color: #1b1114;
+    color: white;
+    scrollbar-color: #ff8a80 #3a2226; /* thumb, then track */
+    scrollbar-width: thin;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A scrollbar that fits the design: without this css" height="190" loading="lazy" srcdoc="&lt;div class=&quot;list&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Stations&quot;&gt;&#10;    &lt;p&gt;Harbour&lt;/p&gt;&#10;    &lt;p&gt;Old Town&lt;/p&gt;&#10;    &lt;p&gt;Market Square&lt;/p&gt;&#10;    &lt;p&gt;University&lt;/p&gt;&#10;    &lt;p&gt;Hospital&lt;/p&gt;&#10;    &lt;p&gt;Airport&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A scrollbar that fits the design: with this css" height="190" loading="lazy" srcdoc="&lt;style&gt;.list {&#10;    height: 130px;&#10;    overflow: auto;&#10;    padding: 0 12px;&#10;    background-color: #1b1114;&#10;    color: white;&#10;    scrollbar-color: #ff8a80 #3a2226; /* thumb, then track */&#10;    scrollbar-width: thin;&#10;}&lt;/style&gt;&lt;div class=&quot;list&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Stations&quot;&gt;&#10;    &lt;p&gt;Harbour&lt;/p&gt;&#10;    &lt;p&gt;Old Town&lt;/p&gt;&#10;    &lt;p&gt;Market Square&lt;/p&gt;&#10;    &lt;p&gt;University&lt;/p&gt;&#10;    &lt;p&gt;Hospital&lt;/p&gt;&#10;    &lt;p&gt;Airport&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-scrollbar.html">Open this example</a></p>
+            </figure>
+            <p>Keep enough contrast between the thumb and the track. Do not hide a scrollbar with <code>scrollbar-width: none</code> unless something else shows that there is more to see. <code>thin</code> is harder to grab, so use it only for small boxes.</p>
+            <p>Where a scrollbar takes up space, the page jumps sideways when one appears. <code>scrollbar-gutter: stable</code> on <code>html</code> keeps the space free.</p>
+        </section>
+
+        <section>
+            <h2 id="sticky-inside-a-scroll-container">Sticky inside a scroll container</h2>
+            <p>A sticky element sticks to its <strong>nearest</strong> scroll container, and only while its parent is visible. If it does not stick, check:</p>
+            <ol>
+            <li>Is <code>top</code> or another side set?</li>
+            <li>Does an ancestor have <code>overflow: hidden</code>, <code>auto</code> or <code>scroll</code>? Use <code>overflow: clip</code> instead of <code>hidden</code>.</li>
+            <li>Is the parent taller than the sticky element? In a flex or grid row, add <code>align-self: start</code>.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Smooth scrolling for everyone:</strong> large movement makes some people ill. Put it inside a <code>prefers-reduced-motion: no-preference</code> query.</li>
+            <li><strong>Boxes that scroll inside boxes that scroll:</strong> hard to use, especially with a finger. Keep one main scroll direction.</li>
+            <li><strong>A box that the keyboard cannot reach:</strong> add <code>tabindex="0"</code> and a label.</li>
+            <li><strong><code>100vw</code> in a page with a scrollbar:</strong> it includes the scrollbar, so the page scrolls sideways. Use <code>100%</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Add <code>scroll-padding-top</code> to a page with a sticky header.</li>
+            <li>Change the photo row so that each photo stops in the center.</li>
+            <li>This header does not stick. Why?</li>
+            </ol>
+            <pre><code>.page { overflow: hidden; }
+.page header { position: sticky; top: 0; }</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><code>overflow: hidden</code> makes <code>.page</code> the scroll container, but it does not scroll. Use <code>overflow: clip</code>, or remove the line.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What is the difference between <code>scroll-padding</code> and <code>scroll-margin</code>?</summary>
+                <p><code>scroll-padding</code> goes on the container and applies to every target. <code>scroll-margin</code> goes on one target.</p>
+            </details>
+            <details class="quiz">
+                <summary>When is <code>mandatory</code> snapping a bad idea?</summary>
+                <p>When an item can be larger than the scroll container.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>overscroll-behavior: contain</code> prevent?</summary>
+                <p>The page behind from scrolling when a box reaches its end.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>scrollbar-gutter: stable</code> do?</summary>
+                <p>It keeps space for the scrollbar, so the page does not jump when it appears.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Leave room for sticky headers with <code>scroll-padding</code>, use snapping for rows of equal items, and keep scrolling inside a box with <code>overscroll-behavior</code>. Respect reduced motion, and make every scrolling box work with the keyboard.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="scroll-anchoring">Scroll anchoring</h3>
+            <p>When something loads above the part you are reading, the browser moves the scroll position to match, so the text stays still. This is <strong>scroll anchoring</strong>, and it is on by default. If it causes trouble in a live list, switch it off for that part with <code>overflow-anchor: none</code>.</p>
+            <p>A chat window that stays at the newest message can use it:</p>
+            <pre><code>.messages * { overflow-anchor: none; }
+.messages .end { overflow-anchor: auto; height: 1px; }</code></pre>
+            <p class="support"><strong>Newly available:</strong> works in the current version of every major browser since September 2026. Older versions need a fallback.</p>
+            <h3 id="the-old-way-to-style-scrollbars">The old way to style scrollbars</h3>
+            <p>Chrome, Edge and Safari also know <code>::-webkit-scrollbar</code>, <code>::-webkit-scrollbar-thumb</code> and <code>::-webkit-scrollbar-track</code>. Where <code>scrollbar-color</code> or <code>scrollbar-width</code> is set, current versions ignore the old pseudo-elements. Use the standard properties.</p>
+            <h3 id="which-box-scrolls-the-page">Which box scrolls the page?</h3>
+            <p>If <code>&lt;html&gt;</code> has no <code>overflow</code> of its own, the browser moves the value from <code>&lt;body&gt;</code> to the window. So <code>overflow: hidden</code> on <code>&lt;body&gt;</code> stops the whole page. This is the usual way to lock the page behind a dialog. A shorter way is <code>body:has(dialog[open]) { overflow: hidden; }</code>.</p>
+            <h3 id="touch-gestures">Touch gestures</h3>
+            <p><code>touch-action</code> says which gestures the browser handles: <code>pan-y</code> allows only vertical scrolling, and <code>manipulation</code> allows scrolling and pinch zoom but not double-tap zoom. Never use <code>none</code> on a large area, because people could not scroll or zoom there.</p>
+            <h3 id="carousels-in-css-alone">Carousels in CSS alone</h3>
+            <p><code>::scroll-button()</code> and <code>::scroll-marker</code> add buttons and dots to a scroll container.</p>
+            <p class="support"><strong>Limited support:</strong> At the end of 2026 only Chrome and Edge have them. Elsewhere people still get a row that scrolls.</p>
+            <p><a href="../19-Animations/index.html#in-depth">Lesson 19</a> shows how an animation can follow the scroll position.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../26-Floats-and-Columns/index.html">← Previous: Floats and Columns</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../28-Anchor-Positioning/index.html">Next: Anchor Positioning →</a>
+        </nav>
+    </footer>
+</body>
+</html>
