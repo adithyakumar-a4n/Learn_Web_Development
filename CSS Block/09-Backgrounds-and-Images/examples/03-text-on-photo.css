@@ -1,0 +1,10 @@
+.hero {
+    background-color: black;
+    background-image:
+        linear-gradient(rgb(0 0 0 / 40%), rgb(0 0 0 / 80%)),
+        url("../../assets/city-800.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 60px 16px 16px;
+    color: white;
+}

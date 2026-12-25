@@ -1,0 +1,17 @@
+.swatch {
+    height: 80px;
+    color: white;
+    padding: 8px;
+}
+
+.linear {
+    background: linear-gradient(to right, #1b1114, #b3202e);
+}
+
+.radial {
+    background: radial-gradient(circle, #b3202e, #1b1114);
+}
+
+.conic {
+    background: conic-gradient(#1b1114, #b3202e, #1b1114);
+}
