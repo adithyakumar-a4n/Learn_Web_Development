@@ -1,0 +1,10 @@
+.title {
+    max-width: 320px;
+}
+
+@supports (text-wrap: balance) {
+    .title {
+        text-wrap: balance;
+        color: #a3192b; /* red shows that the test passed */
+    }
+}

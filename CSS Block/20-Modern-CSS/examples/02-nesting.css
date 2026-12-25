@@ -1,0 +1,19 @@
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: #a3192b;
+    color: white;
+
+    &:hover {
+        background-color: #1b1114;
+    }
+
+    &:focus-visible {
+        outline: 3px solid #1b1114;
+        outline-offset: 3px;
+    }
+
+    @media (width >= 600px) {
+        padding: 16px 28px;
+    }
+}
