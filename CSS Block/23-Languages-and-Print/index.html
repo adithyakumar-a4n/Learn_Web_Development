@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Make layouts that work in every language, and pages that print well.">
+    <title>Languages and Print | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html" aria-current="page">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../22-Visual-Effects/index.html">← Previous: Visual Effects</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../24-Accessibility/index.html">Next: Accessibility →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 23 of 29 · Advanced</p>
+        <h1>Languages and Print</h1>
+        <p class="lead">Make layouts that work in every language, and pages that print well.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#left-is-not-always-the-start">Left is not always the start</a></li>
+                <li><a href="#set-the-direction-in-html">Set the direction in HTML</a></li>
+                <li><a href="#leave-room-for-other-languages">Leave room for other languages</a></li>
+                <li><a href="#vertical-text">Vertical text</a></li>
+                <li><a href="#print-styles">Print styles</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Use directions that follow the language.</li>
+            <li>Support right-to-left text.</li>
+            <li>Write styles for paper.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="left-is-not-always-the-start">Left is not always the start</h2>
+            <p>English runs from left to right. Arabic, Hebrew and Urdu run from right to left, and the whole layout is mirrored. <strong>Logical properties</strong> use <em>start</em> and <em>end</em> instead of <em>left</em> and <em>right</em>, so one stylesheet works for both.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Physical</th>
+            <th scope="col">Logical</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>margin-left</code></td>
+            <td><code>margin-inline-start</code></td>
+            </tr>
+            <tr>
+            <td><code>padding-right</code></td>
+            <td><code>padding-inline-end</code></td>
+            </tr>
+            <tr>
+            <td><code>margin-top</code></td>
+            <td><code>margin-block-start</code></td>
+            </tr>
+            <tr>
+            <td><code>width</code></td>
+            <td><code>inline-size</code></td>
+            </tr>
+            <tr>
+            <td><code>height</code></td>
+            <td><code>block-size</code></td>
+            </tr>
+            <tr>
+            <td><code>left: 0</code></td>
+            <td><code>inset-inline-start: 0</code></td>
+            </tr>
+            <tr>
+            <td><code>text-align: left</code></td>
+            <td><code>text-align: start</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <ul>
+            <li><strong>Inline</strong> is the direction of the text.</li>
+            <li><strong>Block</strong> is the direction in which paragraphs stack.</li>
+            </ul>
+            <p><code>margin-inline</code> sets both inline sides, and <code>padding-block</code> sets both block sides.</p>
+            <figure class="demo">
+                <figcaption>One style, two directions</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="note"&gt;Remember your ticket.&lt;/p&gt;
+&lt;p class="note" lang="ar" dir="rtl"&gt;تذكر تذكرتك.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.note {
+    padding: 12px;
+    padding-inline-start: 20px;
+    border-inline-start: 6px solid #b3202e;
+    background-color: #fbe3e5;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="One style, two directions: without this css" height="230" loading="lazy" srcdoc="&lt;p class=&quot;note&quot;&gt;Remember your ticket.&lt;/p&gt;&#10;&lt;p class=&quot;note&quot; lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;تذكر تذكرتك.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="One style, two directions: with this css" height="230" loading="lazy" srcdoc="&lt;style&gt;.note {&#10;    padding: 12px;&#10;    padding-inline-start: 20px;&#10;    border-inline-start: 6px solid #b3202e;&#10;    background-color: #fbe3e5;&#10;}&lt;/style&gt;&lt;p class=&quot;note&quot;&gt;Remember your ticket.&lt;/p&gt;&#10;&lt;p class=&quot;note&quot; lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;تذكر تذكرتك.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-logical.html">Open this example</a></p>
+            </figure>
+            <p>The line moves to the right for Arabic without any extra CSS.</p>
+        </section>
+
+        <section>
+            <h2 id="set-the-direction-in-html">Set the direction in HTML</h2>
+            <p>Write <code>&lt;html lang="ar" dir="rtl"&gt;</code>. Direction is part of the content, so it belongs in the HTML, not in the CSS <code>direction</code> property. Flexbox and grid follow it automatically.</p>
+            <p>Mirror icons that show direction, such as a "next" arrow. Do not mirror logos, photos or a play button.</p>
+        </section>
+
+        <section>
+            <h2 id="leave-room-for-other-languages">Leave room for other languages</h2>
+            <ul>
+            <li>German and Finnish words can be long. Do not give buttons a fixed width.</li>
+            <li>Hindi, Thai and Arabic letters can be taller. Do not make <code>line-height</code> too tight.</li>
+            <li>Use fonts that contain the letters you need.</li>
+            <li>Add <code>lang</code> to text in another language. <code>hyphens: auto</code> needs it.</li>
+            </ul>
+            <figure class="demo">
+                <figcaption>Hyphens need a language</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;p class="narrow" lang="en"&gt;Internationalization makes communication considerably easier.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.narrow {
+    width: 130px;
+    padding: 8px;
+    border: 1px solid #ddb5ba;
+    hyphens: auto;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Hyphens need a language: without this css" height="210" loading="lazy" srcdoc="&lt;p class=&quot;narrow&quot; lang=&quot;en&quot;&gt;Internationalization makes communication considerably easier.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Hyphens need a language: with this css" height="210" loading="lazy" srcdoc="&lt;style&gt;.narrow {&#10;    width: 130px;&#10;    padding: 8px;&#10;    border: 1px solid #ddb5ba;&#10;    hyphens: auto;&#10;}&lt;/style&gt;&lt;p class=&quot;narrow&quot; lang=&quot;en&quot;&gt;Internationalization makes communication considerably easier.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-hyphens.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="vertical-text">Vertical text</h2>
+            <p><code>writing-mode</code> changes the direction of lines. Traditional Chinese and Japanese can be written vertically, and you can use it for a side label.</p>
+            <figure class="demo">
+                <figcaption>Vertical text</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;div class="event"&gt;
+    &lt;p class="event-date"&gt;24 December&lt;/p&gt;
+    &lt;p&gt;Winter concert, 7 pm&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.event {
+    display: flex;
+    gap: 16px;
+    border: 1px solid #ddb5ba;
+}
+
+.event-date {
+    writing-mode: vertical-rl;
+    margin: 0;
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Vertical text: without this css" height="200" loading="lazy" srcdoc="&lt;div class=&quot;event&quot;&gt;&#10;    &lt;p class=&quot;event-date&quot;&gt;24 December&lt;/p&gt;&#10;    &lt;p&gt;Winter concert, 7 pm&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Vertical text: with this css" height="200" loading="lazy" srcdoc="&lt;style&gt;.event {&#10;    display: flex;&#10;    gap: 16px;&#10;    border: 1px solid #ddb5ba;&#10;}&#10;&#10;.event-date {&#10;    writing-mode: vertical-rl;&#10;    margin: 0;&#10;    padding: 12px;&#10;    background-color: #8b1e2d;&#10;    color: white;&#10;}&lt;/style&gt;&lt;div class=&quot;event&quot;&gt;&#10;    &lt;p class=&quot;event-date&quot;&gt;24 December&lt;/p&gt;&#10;    &lt;p&gt;Winter concert, 7 pm&lt;/p&gt;&#10;&lt;/div&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-vertical.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="print-styles">Print styles</h2>
+            <p>People print recipes, tickets and invoices, or save them as PDF. Put print rules in <code>@media print</code>.</p>
+            <pre><code>@media print {
+    /* remove what is useless on paper */
+    nav, video, .share-buttons {
+        display: none;
+    }
+
+    body {
+        color: black;
+        background: white;
+        font-size: 11pt;
+    }
+
+    /* show where links go */
+    main a[href^=&quot;http&quot;]::after {
+        content: &quot; (&quot; attr(href) &quot;)&quot;;
+    }
+
+    /* keep things together */
+    h2 {
+        break-after: avoid;
+    }
+
+    figure, tr {
+        break-inside: avoid;
+    }
+}
+
+@page {
+    size: A4;
+    margin: 2cm;
+}</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>break-before: page</code></td>
+            <td>Start on a new page</td>
+            </tr>
+            <tr>
+            <td><code>break-inside: avoid</code></td>
+            <td>Do not split this box</td>
+            </tr>
+            <tr>
+            <td><code>break-after: avoid</code></td>
+            <td>Keep with what follows</td>
+            </tr>
+            <tr>
+            <td><code>orphans</code>, <code>widows</code></td>
+            <td>Fewest lines left at the bottom or top of a page</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Browsers usually leave out background colours to save ink. Do not depend on them.</p>
+            <p><strong>Test it:</strong> open the example below and choose Print. In Chrome, you can also open the Rendering panel in the developer tools and emulate print.</p>
+            <figure class="demo">
+                <figcaption>A page with print styles</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;nav class="menu"&gt;&lt;a href="#"&gt;Home&lt;/a&gt; &lt;a href="#"&gt;Recipes&lt;/a&gt;&lt;/nav&gt;
+&lt;h2&gt;Simple bread&lt;/h2&gt;
+&lt;p&gt;Flour, water, salt and yeast. Mix, wait and bake.&lt;/p&gt;
+&lt;p class="print-only"&gt;Printed from Sunrise Bakery&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.menu {
+    padding: 12px;
+    background-color: #1b1114;
+}
+
+.menu a {
+    color: white;
+}
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    .menu {
+        display: none;
+    }
+
+    .print-only {
+        display: block;
+    }
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="A page with print styles: without this css" height="200" loading="lazy" srcdoc="&lt;nav class=&quot;menu&quot;&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Home&lt;/a&gt; &lt;a href=&quot;about:srcdoc#&quot;&gt;Recipes&lt;/a&gt;&lt;/nav&gt;&#10;&lt;h2&gt;Simple bread&lt;/h2&gt;&#10;&lt;p&gt;Flour, water, salt and yeast. Mix, wait and bake.&lt;/p&gt;&#10;&lt;p class=&quot;print-only&quot;&gt;Printed from Sunrise Bakery&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="A page with print styles: with this css" height="200" loading="lazy" srcdoc="&lt;style&gt;.menu {&#10;    padding: 12px;&#10;    background-color: #1b1114;&#10;}&#10;&#10;.menu a {&#10;    color: white;&#10;}&#10;&#10;.print-only {&#10;    display: none;&#10;}&#10;&#10;@media print {&#10;    .menu {&#10;        display: none;&#10;    }&#10;&#10;    .print-only {&#10;        display: block;&#10;    }&#10;}&lt;/style&gt;&lt;nav class=&quot;menu&quot;&gt;&lt;a href=&quot;about:srcdoc#&quot;&gt;Home&lt;/a&gt; &lt;a href=&quot;about:srcdoc#&quot;&gt;Recipes&lt;/a&gt;&lt;/nav&gt;&#10;&lt;h2&gt;Simple bread&lt;/h2&gt;&#10;&lt;p&gt;Flour, water, salt and yeast. Mix, wait and bake.&lt;/p&gt;&#10;&lt;p class=&quot;print-only&quot;&gt;Printed from Sunrise Bakery&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/04-print.html">Open this example</a></p>
+            </figure>
+            <details class="more">
+                <summary>Going deeper: Mixed directions and page numbers</summary>
+                <p>For a name whose direction you do not know, use the HTML element <code>&lt;bdi&gt;</code>. It stops the name from disturbing the text around it.</p>
+                <p><code>@page</code> can add page numbers in its margins:</p>
+                <pre><code>@page {
+    @bottom-right {
+        content: counter(page);
+    }
+}</code></pre>
+                <p>Support for margin boxes differs between browsers. Special tools for making books and PDF files support much more.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Mixing <code>margin-left</code> and <code>margin-inline-start</code>:</strong> choose one way for the whole project.</li>
+            <li><strong>Forgetting <code>dir="rtl"</code>:</strong> logical properties need to know the direction.</li>
+            <li><strong>Printing a dark theme:</strong> set dark text on white in the print styles.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Replace every <code>left</code> and <code>right</code> in one of your components with logical properties. Test it with <code>dir="rtl"</code>.</li>
+            <li>Write print styles for an article that hide the menu.</li>
+            <li>Which side does this affect in an Arabic page?</li>
+            </ol>
+            <pre><code>.icon {
+    margin-inline-end: 8px;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p>The left side. In right-to-left text, the end of the line is on the left.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What does <code>margin-inline</code> set?</summary>
+                <p>The margins at the start and end of the text direction: left and right in English.</p>
+            </details>
+            <details class="quiz">
+                <summary>Where should you set the direction of a page?</summary>
+                <p>In the HTML, with the <code>dir</code> attribute.</p>
+            </details>
+            <details class="quiz">
+                <summary>How do you stop a table row from being split across two pages?</summary>
+                <p><code>break-inside: avoid</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>Think in <em>start</em> and <em>end</em>. Set <code>lang</code> and <code>dir</code> in the HTML, avoid fixed sizes for text, and add a short <code>@media print</code> block to pages people print.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="from-physical-to-logical">From physical to logical</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Physical, left to right</th>
+            <th scope="col">Logical</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>width</code>, <code>height</code></td>
+            <td><code>inline-size</code>, <code>block-size</code></td>
+            </tr>
+            <tr>
+            <td><code>margin-left</code>, <code>margin-right</code></td>
+            <td><code>margin-inline-start</code>, <code>margin-inline-end</code></td>
+            </tr>
+            <tr>
+            <td><code>padding-top</code>, <code>padding-bottom</code></td>
+            <td><code>padding-block-start</code>, <code>padding-block-end</code></td>
+            </tr>
+            <tr>
+            <td><code>border-left</code></td>
+            <td><code>border-inline-start</code></td>
+            </tr>
+            <tr>
+            <td><code>left</code>, <code>top</code></td>
+            <td><code>inset-inline-start</code>, <code>inset-block-start</code></td>
+            </tr>
+            <tr>
+            <td><code>border-top-left-radius</code></td>
+            <td><code>border-start-start-radius</code></td>
+            </tr>
+            <tr>
+            <td><code>text-align: left</code></td>
+            <td><code>text-align: start</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Inline</strong> is the direction of a line of text. <strong>Block</strong> is the direction in which lines follow each other. Flexbox and grid already work this way.</p>
+            <p>Some things have no logical form: <code>transform</code>, <code>box-shadow</code> and gradients. Turn them around with <code>:dir(rtl)</code>:</p>
+            <pre><code>.arrow:dir(rtl) { scale: -1 1; }</code></pre>
+            <h3 id="vertical-writing">Vertical writing</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Property</th>
+            <th scope="col">Values</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>writing-mode</code></td>
+            <td><code>horizontal-tb</code>, <code>vertical-rl</code> for Japanese and Chinese, <code>vertical-lr</code> for Mongolian</td>
+            </tr>
+            <tr>
+            <td><code>text-orientation</code></td>
+            <td><code>mixed</code>, or <code>upright</code> for upright Latin letters</td>
+            </tr>
+            <tr>
+            <td><code>text-combine-upright: all</code></td>
+            <td>Puts a short number upright in one space</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="control-page-breaks">Control page breaks</h3>
+            <p><strong>Fragmentation</strong> means splitting content over pages or columns.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Effect</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>break-before: page</code></td>
+            <td>Start on a new page</td>
+            </tr>
+            <tr>
+            <td><code>break-after: avoid</code></td>
+            <td>Keep a heading with the text that follows</td>
+            </tr>
+            <tr>
+            <td><code>break-inside: avoid</code></td>
+            <td>Keep a card or table row in one piece</td>
+            </tr>
+            <tr>
+            <td><code>orphans: 3</code>, <code>widows: 3</code></td>
+            <td>At least three lines before and after a break. Not in Firefox</td>
+            </tr>
+            <tr>
+            <td><code>box-decoration-break: clone</code></td>
+            <td>Repeat padding and borders on each piece</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Old code writes <code>page-break-before</code> and similar. Browsers treat them as the same.</p>
+            <h3 id="set-up-the-paper">Set up the paper</h3>
+            <pre><code>@page {
+    size: A4 portrait;
+    margin: 2cm;
+}
+
+@page :first { margin-top: 5cm; }
+
+@page wide { size: A4 landscape; }
+.big-table { page: wide; }</code></pre>
+            <p>Support for named pages and <code>:left</code> and <code>:right</code> differs, and people can change the paper in the print window. Check with the print preview and by saving a PDF.</p>
+            <h3 id="a-useful-print-stylesheet">A useful print stylesheet</h3>
+            <pre><code>@media print {
+    nav, .no-print, video { display: none; }
+    body { font-size: 11pt; color: black; background: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; }
+    h2, h3 { break-after: avoid; }
+    figure, tr { break-inside: avoid; }
+}</code></pre>
+            <p>Browsers do not print backgrounds unless the person allows it. If a colour carries meaning, add text, or use <code>print-color-adjust: exact</code> for that element.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../22-Visual-Effects/index.html">← Previous: Visual Effects</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../24-Accessibility/index.html">Next: Accessibility →</a>
+        </nav>
+    </footer>
+</body>
+</html>
