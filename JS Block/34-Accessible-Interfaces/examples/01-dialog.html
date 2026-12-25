@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask before deleting</title>
+    <script src="01-dialog.js" defer></script>
+</head>
+<body>
+    <button id="open">Delete the list</button>
+    <p id="result" role="status"></p>
+    <dialog aria-labelledby="title">
+        <form method="dialog">
+            <h2 id="title">Delete the list?</h2>
+            <button value="cancel">Cancel</button>
+            <button value="delete">Delete</button>
+        </form>
+    </dialog>
+
+    <footer>
+        <hr>
+        <a href="../index.html">Back to the lesson</a> | <a href="02-expanded.html">Next example</a>
+    </footer>
+</body>
+</html>
