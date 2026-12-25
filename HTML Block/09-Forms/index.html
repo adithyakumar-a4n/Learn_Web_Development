@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Collect information with inputs, labels and built-in validation.">
+    <title>Forms | Learn HTML</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn HTML</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction/index.html">Introduction to HTML</a></li>
+                <li value="2"><a href="../02-Document-Structure/index.html">Document Structure</a></li>
+                <li value="3"><a href="../03-Text-Elements/index.html">Text Elements</a></li>
+                <li value="4"><a href="../04-Links-and-Navigation/index.html">Links and Navigation</a></li>
+                <li value="5"><a href="../05-Semantic-HTML/index.html">Semantic HTML</a></li>
+                <li value="6"><a href="../06-Images-and-Media/index.html">Images and Media</a></li>
+                <li value="7"><a href="../07-Lists/index.html">Lists</a></li>
+                <li value="8"><a href="../08-Tables/index.html">Tables</a></li>
+                <li value="9"><a href="../09-Forms/index.html" aria-current="page">Forms</a></li>
+                <li value="10"><a href="../10-Attributes-and-Global-Attributes/index.html">Attributes and Global Attributes</a></li>
+                <li value="11"><a href="../11-Entities-and-Symbols/index.html">Entities and Symbols</a></li>
+                <li value="12"><a href="../12-Audio-and-Video/index.html">Audio and Video</a></li>
+                <li value="13"><a href="../13-Embedded-Content-and-SVG/index.html">Embedded Content and SVG</a></li>
+                <li value="14"><a href="../14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a></li>
+                <li value="15"><a href="../15-Accessibility/index.html">Accessibility</a></li>
+                <li value="16"><a href="../16-Exercises/index.html">Exercises and Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../08-Tables/index.html">← Previous: Tables</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../10-Attributes-and-Global-Attributes/index.html">Next: Attributes and Global Attributes →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 9 of 16 · Intermediate</p>
+        <h1>Forms</h1>
+        <p class="lead">Collect information with inputs, labels and built-in validation.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#smallest-example">Smallest example</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#the-form-element">The &lt;form&gt; element</a></li>
+                <li><a href="#the-input-element">The &lt;input&gt; element</a></li>
+                <li><a href="#labels-ids-and-names">Labels, IDs, and names</a></li>
+                <li><a href="#placeholder-and-value">Placeholder and value</a></li>
+                <li><a href="#radio-buttons">Radio buttons</a></li>
+                <li><a href="#checkboxes">Checkboxes</a></li>
+                <li><a href="#select-dropdown">Select dropdown</a></li>
+                <li><a href="#textarea">Textarea</a></li>
+                <li><a href="#buttons">Buttons</a></li>
+                <li><a href="#html-form-validation">HTML form validation</a></li>
+                <li><a href="#fieldset-and-legend">Fieldset and legend</a></li>
+                <li><a href="#file-upload">File upload</a></li>
+                <li><a href="#important-form-attributes">Important form attributes</a></li>
+                <li><a href="#more-form-elements">More form elements</a></li>
+                <li><a href="#what-the-browser-sends">What the browser sends</a></li>
+                <li><a href="#help-people-fill-in-the-form">Help people fill in the form</a></li>
+                <li><a href="#examples-to-open">Examples to open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#good-habits">Good habits</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+            </ul>
+        </details>
+
+        <h2>What you will learn</h2>
+        <ul>
+        <li>Build forms with labels, appropriate input types, and names.</li>
+        <li>Use native validation and form attributes appropriately.</li>
+        <li>Explain how form controls submit data and how users interact with them.</li>
+        </ul>
+
+        <section>
+            <h2 id="smallest-example">Smallest example</h2>
+            <pre><code>&lt;form&gt;
+    &lt;label for="name"&gt;Your name&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p class="label">Result in the browser:</p>
+            <iframe class="result" title="Result of the smallest example" height="80" srcdoc="&lt;form&gt;&#10;    &lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;&#10;    &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;&#10;    &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;&#10;&lt;/form&gt;"></iframe>
+            <p><strong>Try it:</strong> Press Send while the box is empty. Then remove <code>required</code> and try again. Use the <a href="../index.html#playground">playground</a> or your own file.</p>
+        </section>
+
+        <section>
+            <h2 id="introduction">Introduction</h2>
+            <p>An HTML form collects information from users and submits it for processing.</p>
+            <p>Common examples include:</p>
+            <ul>
+            <li>Login and registration forms</li>
+            <li>Search boxes</li>
+            <li>Contact and feedback forms</li>
+            <li>Online application forms</li>
+            <li>Product checkout forms</li>
+            </ul>
+            <p>HTML provides the structure and built-in validation for forms. CSS controls their appearance. JavaScript can add client-side behavior, while a backend receives, validates, and processes submitted information.</p>
+            <p><strong>Important:</strong> HTML alone cannot create accounts, authenticate users, store records in a database, or send emails. Those operations require backend services.</p>
+        </section>
+
+        <section>
+            <h2 id="the-form-element">The <code>&lt;form&gt;</code> element</h2>
+            <p>The <code>&lt;form&gt;</code> element groups controls and defines how their data is submitted. When a user submits a valid form, the browser constructs form data from eligible controls and sends a request to the destination.</p>
+            <h3>The four submission attributes — keep their jobs separate</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Question it answers</th>
+            <th scope="col">What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>action</code></td>
+            <td><strong>Where?</strong></td>
+            <td>Identifies the URL (submission destination) that receives the form request. If omitted or empty, the current document URL is used.</td>
+            </tr>
+            <tr>
+            <td><code>method</code></td>
+            <td><strong>How?</strong></td>
+            <td>Selects the HTTP method, normally <code>get</code> or <code>post</code>.</td>
+            </tr>
+            <tr>
+            <td><code>name</code></td>
+            <td><strong>Which field?</strong></td>
+            <td>Gives an eligible form control its key in the submitted name/value data. It belongs on the controls, not as a substitute for the form's <code>id</code>.</td>
+            </tr>
+            <tr>
+            <td><code>required</code></td>
+            <td><strong>Must it have a value?</strong></td>
+            <td>Adds a browser-side constraint. A normal submission is blocked while a required control is empty or otherwise invalid.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <pre><code>&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
+    &lt;input
+        type=&quot;email&quot;
+        id=&quot;email&quot;
+        name=&quot;email&quot;
+        required
+    &gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>Read the example as four separate instructions:</p>
+            <ol>
+            <li><code>action="/register"</code>: send the request to the <code>/register</code> URL.</li>
+            <li><code>method="post"</code>: send the form using HTTP POST.</li>
+            <li><code>name="email"</code>: if this control is eligible for submission, its value is sent under the key <code>email</code>.</li>
+            <li><code>required</code>: the browser checks that a valid value is present before normal submission.</li>
+            </ol>
+            <p>The <code>id="email"</code> connects the label to the control; it does <strong>not</strong> determine the submitted field name. The <code>name</code> does that. A control with no <code>name</code> is not included in the submitted form data. Disabled controls are also omitted.</p>
+            <p>The endpoint above is illustrative. A static HTML file does not provide a <code>/register</code> server route by itself.</p>
+            <p><strong>Submission mental model:</strong> the form's <code>action</code> says where the browser sends the request, <code>method</code> says whether it uses GET or POST, each successful control's <code>name</code> supplies a submitted key, and <code>required</code> participates in the browser's constraint checks before the normal request is sent. These attributes have separate jobs; none of them creates a backend.</p>
+            <h3>Important attributes</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>action</code></td>
+            <td>URL where the form data is submitted</td>
+            </tr>
+            <tr>
+            <td><code>method</code></td>
+            <td>HTTP method used to submit the data</td>
+            </tr>
+            <tr>
+            <td><code>enctype</code></td>
+            <td>Encoding used for submitted data</td>
+            </tr>
+            <tr>
+            <td><code>autocomplete</code></td>
+            <td>Controls browser autofill behavior</td>
+            </tr>
+            <tr>
+            <td><code>target</code></td>
+            <td>Specifies where the response is displayed</td>
+            </tr>
+            <tr>
+            <td><code>novalidate</code></td>
+            <td>Disables the browser's built-in validation during submission</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3>GET and POST</h3>
+            <p><strong>GET</strong></p>
+            <ul>
+            <li>Commonly used for search and retrieval operations.</li>
+            <li>Form values are added to the URL as query parameters.</li>
+            <li>URLs can be bookmarked and shared.</li>
+            <li>Do not use GET for passwords or sensitive submissions.</li>
+            </ul>
+            <pre><code>&lt;form action=&quot;/search&quot; method=&quot;get&quot;&gt;
+    &lt;label for=&quot;query&quot;&gt;Search:&lt;/label&gt;
+    &lt;input type=&quot;search&quot; id=&quot;query&quot; name=&quot;q&quot;&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p><strong>POST</strong></p>
+            <ul>
+            <li>Commonly used to submit information for processing or changes.</li>
+            <li>Form data is sent in the request body rather than appended to the URL.</li>
+            <li>Appropriate for operations such as creating a registration record.</li>
+            <li>POST does not automatically encrypt information. Use HTTPS to protect data in transit.</li>
+            </ul>
+            <pre><code>&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+    &lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot;&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Register&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>The URLs above are illustrative backend endpoints, not services provided by these static examples.</p>
+            <h3>What happens when a form is submitted?</h3>
+            <ol>
+            <li>The user activates a submit button (or another supported submission action).</li>
+            <li>The browser checks applicable constraints, including <code>required</code>, input types, <code>min</code>, <code>max</code>, <code>pattern</code>, and length limits. If a constraint fails, the browser normally blocks submission and reports the problem to the user.</li>
+            <li>If validation succeeds, the browser collects successful controls as name/value pairs. A control needs a <code>name</code>; disabled controls and unchecked checkboxes/radio buttons are not submitted.</li>
+            <li>The browser sends the request to the URL in <code>action</code>, using the HTTP method in <code>method</code>.</li>
+            <li>A server endpoint must independently validate and process the request. Client-side validation can be bypassed and is not a security boundary.</li>
+            </ol>
+            <p>In the examples, <code>action="#"</code> and <code>method="get"</code> are used only to make browser behaviour observable in a static page. They do not connect to a real application backend.</p>
+        </section>
+
+        <section>
+            <h2 id="the-input-element">The <code>&lt;input&gt;</code> element</h2>
+            <p>The <code>&lt;input&gt;</code> element creates an interactive form control. Its <code>type</code> attribute determines what kind of control the browser displays.</p>
+            <h3>Common input types</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>text</code></td>
+            <td>Single-line text</td>
+            </tr>
+            <tr>
+            <td><code>password</code></td>
+            <td>Password entry with concealed characters</td>
+            </tr>
+            <tr>
+            <td><code>email</code></td>
+            <td>Email address input</td>
+            </tr>
+            <tr>
+            <td><code>number</code></td>
+            <td>Numeric input</td>
+            </tr>
+            <tr>
+            <td><code>tel</code></td>
+            <td>Telephone number input</td>
+            </tr>
+            <tr>
+            <td><code>url</code></td>
+            <td>Web address input</td>
+            </tr>
+            <tr>
+            <td><code>date</code></td>
+            <td>Date picker</td>
+            </tr>
+            <tr>
+            <td><code>time</code></td>
+            <td>Time input</td>
+            </tr>
+            <tr>
+            <td><code>datetime-local</code></td>
+            <td>Date and time together</td>
+            </tr>
+            <tr>
+            <td><code>month</code></td>
+            <td>Month and year (support varies)</td>
+            </tr>
+            <tr>
+            <td><code>week</code></td>
+            <td>Week and year (support varies)</td>
+            </tr>
+            <tr>
+            <td><code>search</code></td>
+            <td>Search field</td>
+            </tr>
+            <tr>
+            <td><code>file</code></td>
+            <td>File selection</td>
+            </tr>
+            <tr>
+            <td><code>checkbox</code></td>
+            <td>Independent selection</td>
+            </tr>
+            <tr>
+            <td><code>radio</code></td>
+            <td>Selection from a group</td>
+            </tr>
+            <tr>
+            <td><code>range</code></td>
+            <td>Slider</td>
+            </tr>
+            <tr>
+            <td><code>color</code></td>
+            <td>Color picker</td>
+            </tr>
+            <tr>
+            <td><code>hidden</code></td>
+            <td>Hidden form value</td>
+            </tr>
+            <tr>
+            <td><code>submit</code></td>
+            <td>Submit control</td>
+            </tr>
+            <tr>
+            <td><code>reset</code></td>
+            <td>Reset control</td>
+            </tr>
+            <tr>
+            <td><code>button</code></td>
+            <td>General-purpose button</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>&lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;</code></pre>
+            <p>The browser may provide specialized controls and basic validation depending on the input type.</p>
+        </section>
+
+        <section>
+            <h2 id="labels-ids-and-names">Labels, IDs, and names</h2>
+            <p>These three attributes have different responsibilities.</p>
+            <h3><code>id</code></h3>
+            <p>Identifies an element in the document. It must be unique within the page.</p>
+            <h3><code>for</code></h3>
+            <p>The <code>for</code> attribute on a <code>&lt;label&gt;</code> connects that label to the input with the matching <code>id</code>.</p>
+            <pre><code>&lt;label for=&quot;full-name&quot;&gt;Full Name:&lt;/label&gt;
+&lt;input type=&quot;text&quot; id=&quot;full-name&quot; name=&quot;fullName&quot;&gt;</code></pre>
+            <p>Clicking the label focuses its associated input.</p>
+            <h3><code>name</code></h3>
+            <p>The <code>name</code> attribute identifies the field in submitted form data.</p>
+            <p>For example:</p>
+            <pre><code>&lt;input type=&quot;text&quot; name=&quot;username&quot; value=&quot;Nani&quot;&gt;</code></pre>
+            <p>The submitted field is represented as:</p>
+            <pre><code>username=Nani</code></pre>
+            <p>An input without a <code>name</code> is not included in the submitted form data.</p>
+            <p><strong>Remember:</strong></p>
+            <ul>
+            <li><code>id</code> identifies an element.</li>
+            <li><code>for</code> associates a label with an element.</li>
+            <li><code>name</code> identifies a submitted field.</li>
+            </ul>
+            <p>Always provide meaningful labels. A placeholder is not a replacement for a label.</p>
+        </section>
+
+        <section>
+            <h2 id="placeholder-and-value">Placeholder and value</h2>
+            <h3>Placeholder</h3>
+            <p>Displays a hint inside an empty control.</p>
+            <pre><code>&lt;input
+    type=&quot;text&quot;
+    id=&quot;city&quot;
+    name=&quot;city&quot;
+    placeholder=&quot;Enter your city&quot;&gt;</code></pre>
+            <h3>Value</h3>
+            <p>Sets the current or initial value of a control.</p>
+            <pre><code>&lt;input
+    type=&quot;text&quot;
+    id=&quot;username&quot;
+    name=&quot;username&quot;
+    value=&quot;Adithya&quot;&gt;</code></pre>
+            <p>A placeholder is guidance. A value is actual input data.</p>
+        </section>
+
+        <section>
+            <h2 id="radio-buttons">Radio buttons</h2>
+            <p>Radio buttons allow the user to select one option from a group.</p>
+            <p>Radio inputs belong to the same group when they share the same <code>name</code>.</p>
+            <pre><code>&lt;p&gt;Select your learning level:&lt;/p&gt;
+
+&lt;input type=&quot;radio&quot; id=&quot;beginner&quot; name=&quot;level&quot; value=&quot;beginner&quot;&gt;
+&lt;label for=&quot;beginner&quot;&gt;Beginner&lt;/label&gt;
+
+&lt;input type=&quot;radio&quot; id=&quot;intermediate&quot; name=&quot;level&quot; value=&quot;intermediate&quot;&gt;
+&lt;label for=&quot;intermediate&quot;&gt;Intermediate&lt;/label&gt;
+
+&lt;input type=&quot;radio&quot; id=&quot;advanced&quot; name=&quot;level&quot; value=&quot;advanced&quot;&gt;
+&lt;label for=&quot;advanced&quot;&gt;Advanced&lt;/label&gt;</code></pre>
+            <p>Only one radio button in this group can be selected at a time.</p>
+        </section>
+
+        <section>
+            <h2 id="checkboxes">Checkboxes</h2>
+            <p>Checkboxes allow independent selections. Users can select none, one, or multiple options.</p>
+            <pre><code>&lt;p&gt;Select your interests:&lt;/p&gt;
+
+&lt;input type=&quot;checkbox&quot; id=&quot;html&quot; name=&quot;interests&quot; value=&quot;html&quot;&gt;
+&lt;label for=&quot;html&quot;&gt;HTML&lt;/label&gt;
+
+&lt;input type=&quot;checkbox&quot; id=&quot;css&quot; name=&quot;interests&quot; value=&quot;css&quot;&gt;
+&lt;label for=&quot;css&quot;&gt;CSS&lt;/label&gt;
+
+&lt;input type=&quot;checkbox&quot; id=&quot;javascript&quot; name=&quot;interests&quot; value=&quot;javascript&quot;&gt;
+&lt;label for=&quot;javascript&quot;&gt;JavaScript&lt;/label&gt;</code></pre>
+            <p>If multiple checkboxes are selected, their values can be submitted under the same field name.</p>
+        </section>
+
+        <section>
+            <h2 id="select-dropdown">Select dropdown</h2>
+            <p>The <code>&lt;select&gt;</code> element provides a dropdown list.</p>
+            <pre><code>&lt;label for=&quot;course&quot;&gt;Choose a course:&lt;/label&gt;
+
+&lt;select id=&quot;course&quot; name=&quot;course&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;Select a course&lt;/option&gt;
+    &lt;option value=&quot;html&quot;&gt;HTML&lt;/option&gt;
+    &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+    &lt;option value=&quot;javascript&quot;&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            <h3>Important elements and attributes</h3>
+            <ul>
+            <li><code>&lt;select&gt;</code> creates the dropdown.</li>
+            <li><code>&lt;option&gt;</code> defines an option.</li>
+            <li><code>value</code> defines the submitted value.</li>
+            <li><code>selected</code> specifies the initially selected option.</li>
+            <li><code>disabled</code> prevents an option from being selected.</li>
+            <li><code>multiple</code> allows multiple selections.</li>
+            </ul>
+            <h3>Grouping options</h3>
+            <p>Use <code>&lt;optgroup&gt;</code> to organize related options.</p>
+            <pre><code>&lt;select name=&quot;course&quot; id=&quot;course&quot;&gt;
+    &lt;optgroup label=&quot;Frontend&quot;&gt;
+        &lt;option value=&quot;html&quot;&gt;HTML&lt;/option&gt;
+        &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+    &lt;/optgroup&gt;
+
+    &lt;optgroup label=&quot;Programming&quot;&gt;
+        &lt;option value=&quot;javascript&quot;&gt;JavaScript&lt;/option&gt;
+        &lt;option value=&quot;python&quot;&gt;Python&lt;/option&gt;
+    &lt;/optgroup&gt;
+&lt;/select&gt;</code></pre>
+        </section>
+
+        <section>
+            <h2 id="textarea">Textarea</h2>
+            <p>Use <code>&lt;textarea&gt;</code> when users need to enter multiple lines of text.</p>
+            <pre><code>&lt;label for=&quot;message&quot;&gt;Your Message:&lt;/label&gt;
+
+&lt;textarea
+    id=&quot;message&quot;
+    name=&quot;message&quot;
+    rows=&quot;5&quot;
+    cols=&quot;40&quot;
+    placeholder=&quot;Write your message here&quot;&gt;&lt;/textarea&gt;</code></pre>
+            <p>Important attributes:</p>
+            <ul>
+            <li><code>rows</code>: visible text rows.</li>
+            <li><code>cols</code>: approximate visible character width.</li>
+            <li><code>maxlength</code>: maximum number of characters.</li>
+            <li><code>minlength</code>: minimum number of characters.</li>
+            </ul>
+            <p>Unlike <code>&lt;input&gt;</code>, the initial content of a textarea is placed between its opening and closing tags.</p>
+        </section>
+
+        <section>
+            <h2 id="buttons">Buttons</h2>
+            <p>The <code>&lt;button&gt;</code> element creates a clickable button.</p>
+            <pre><code>&lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+&lt;button type=&quot;reset&quot;&gt;Reset&lt;/button&gt;
+&lt;button type=&quot;button&quot;&gt;Normal Button&lt;/button&gt;</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Behavior</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>submit</code></td>
+            <td>Submits the associated form</td>
+            </tr>
+            <tr>
+            <td><code>reset</code></td>
+            <td>Resets form controls to their initial values</td>
+            </tr>
+            <tr>
+            <td><code>button</code></td>
+            <td>Has no default form-submission behavior</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Always specify the button type when using a button inside a form.</p>
+        </section>
+
+        <section>
+            <h2 id="html-form-validation">HTML form validation</h2>
+            <p>HTML provides built-in validation attributes.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Purpose</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>required</code></td>
+            <td>Requires a value</td>
+            </tr>
+            <tr>
+            <td><code>minlength</code></td>
+            <td>Minimum text length</td>
+            </tr>
+            <tr>
+            <td><code>maxlength</code></td>
+            <td>Maximum text length</td>
+            </tr>
+            <tr>
+            <td><code>min</code></td>
+            <td>Minimum numeric or date value</td>
+            </tr>
+            <tr>
+            <td><code>max</code></td>
+            <td>Maximum numeric or date value</td>
+            </tr>
+            <tr>
+            <td><code>step</code></td>
+            <td>Allowed increment for numeric values</td>
+            </tr>
+            <tr>
+            <td><code>pattern</code></td>
+            <td>Regular expression pattern for text values</td>
+            </tr>
+            <tr>
+            <td><code>multiple</code></td>
+            <td>Allows multiple values for supported controls</td>
+            </tr>
+            <tr>
+            <td><code>accept</code></td>
+            <td>Suggests accepted file types for file inputs</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Example:</p>
+            <pre><code>&lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
+    &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+
+    &lt;input
+        type=&quot;email&quot;
+        id=&quot;email&quot;
+        name=&quot;email&quot;
+        required&gt;
+
+    &lt;label for=&quot;age&quot;&gt;Age:&lt;/label&gt;
+
+    &lt;input
+        type=&quot;number&quot;
+        id=&quot;age&quot;
+        name=&quot;age&quot;
+        min=&quot;18&quot;
+        max=&quot;60&quot;
+        required&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>The browser checks these constraints when the form is submitted. In this example, <code>required</code> means the email and age controls must pass their applicable constraints before the browser proceeds. It does not mean that the server has received the data, and it does not replace server-side validation.</p>
+            <h3>Pattern example</h3>
+            <pre><code>&lt;label for=&quot;postal-code&quot;&gt;Postal Code:&lt;/label&gt;
+
+&lt;input
+    type=&quot;text&quot;
+    id=&quot;postal-code&quot;
+    name=&quot;postalCode&quot;
+    pattern=&quot;[0-9]{6}&quot;
+    maxlength=&quot;6&quot;
+    required&gt;</code></pre>
+            <p>This example expects six digits.</p>
+            <p>A postal code should generally be treated as text rather than a number because it is an identifier, not a quantity. Text also preserves leading zeros.</p>
+            <p><strong>Security note:</strong> Browser-side validation improves usability, but it is not a security boundary. A backend must validate submitted data independently.</p>
+            <h3 id="limits-for-numbers-dates-and-text">Limits for numbers, dates and text</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Write</th>
+            <th scope="col">Works on</th>
+            <th scope="col">Remember</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>min</code>, <code>max</code></td>
+            <td><code>number</code>, <code>range</code>, dates and times</td>
+            <td>Dates are written <code>2026-12-31</code></td>
+            </tr>
+            <tr>
+            <td><code>step</code></td>
+            <td>The same types</td>
+            <td>Counted from <code>min</code>. With <code>min="5" step="10"</code>, 15 and 25 are allowed, but 20 is not</td>
+            </tr>
+            <tr>
+            <td><code>step="any"</code></td>
+            <td>The same types</td>
+            <td>Allows any decimal. Without <code>step</code>, a number field accepts only whole numbers</td>
+            </tr>
+            <tr>
+            <td><code>maxlength</code></td>
+            <td>Text fields and <code>textarea</code></td>
+            <td>The browser stops people from typing more, so a long pasted text is cut</td>
+            </tr>
+            <tr>
+            <td><code>minlength</code></td>
+            <td>Text fields and <code>textarea</code></td>
+            <td>An empty field is still allowed. Add <code>required</code></td>
+            </tr>
+            <tr>
+            <td><code>pattern</code></td>
+            <td>Text fields, not <code>textarea</code></td>
+            <td>The <strong>whole</strong> value must match. Explain the format in visible text</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <pre><code>&lt;label for="price"&gt;Price, in steps of 0.50&lt;/label&gt;
+&lt;input type="number" id="price" name="price" min="0" max="20" step="0.5"&gt;</code></pre>
+            <p><code>type="email"</code> checks only the shape of an address. It cannot know whether the address exists. An empty field passes every check except <code>required</code>.</p>
+            <h3 id="browser-checks-and-server-checks">Browser checks and server checks</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <td></td>
+            <th scope="col">In the browser</th>
+            <th scope="col">On the server</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Purpose</td>
+            <td>Quick help for the person</td>
+            <td>Protects the data</td>
+            </tr>
+            <tr>
+            <td>Can it be skipped?</td>
+            <td>Yes, by editing the page or sending a request without it</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td>Can check</td>
+            <td>Format, length, limits</td>
+            <td>Everything, for example whether an email is already registered</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Use both. Attributes such as <code>required</code> make a form pleasant. Only the server can make it safe.</p>
+        </section>
+
+        <section>
+            <h2 id="fieldset-and-legend">Fieldset and legend</h2>
+            <p><code>&lt;fieldset&gt;</code> groups related form controls.</p>
+            <p><code>&lt;legend&gt;</code> provides a caption for that group.</p>
+            <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Account Information&lt;/legend&gt;
+
+    &lt;label for=&quot;username&quot;&gt;Username:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;username&quot; name=&quot;username&quot;&gt;
+
+    &lt;label for=&quot;email&quot;&gt;Email:&lt;/label&gt;
+    &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+&lt;/fieldset&gt;</code></pre>
+            <p>These elements improve the structure and accessibility of longer forms.</p>
+        </section>
+
+        <section>
+            <h2 id="file-upload">File upload</h2>
+            <p>The <code>file</code> input allows a user to select a file.</p>
+            <pre><code>&lt;form
+    action=&quot;/upload&quot;
+    method=&quot;post&quot;
+    enctype=&quot;multipart/form-data&quot;&gt;
+
+    &lt;label for=&quot;document&quot;&gt;Select a document:&lt;/label&gt;
+
+    &lt;input
+        type=&quot;file&quot;
+        id=&quot;document&quot;
+        name=&quot;document&quot;
+        accept=&quot;.pdf,.doc,.docx&quot;&gt;
+
+    &lt;button type=&quot;submit&quot;&gt;Upload&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>Important:</p>
+            <ul>
+            <li>File uploads generally require <code>method="post"</code>.</li>
+            <li>Use <code>enctype="multipart/form-data"</code>.</li>
+            <li><code>accept</code> guides the file picker but does not guarantee file safety.</li>
+            <li>The backend must validate file type, size, and content.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="important-form-attributes">Important form attributes</h2>
+            <h3><code>autocomplete</code></h3>
+            <p>Allows the browser to suggest previously entered information.</p>
+            <pre><code>&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
+            <h3><code>readonly</code></h3>
+            <p>The value cannot normally be edited by the user, but it can still be submitted.</p>
+            <pre><code>&lt;input type=&quot;text&quot; name=&quot;reference&quot; value=&quot;REF-101&quot; readonly&gt;</code></pre>
+            <h3><code>disabled</code></h3>
+            <p>The control is unavailable for interaction and is not included in normal form submission.</p>
+            <pre><code>&lt;input type=&quot;text&quot; name=&quot;account&quot; value=&quot;Unavailable&quot; disabled&gt;</code></pre>
+            <h3><code>checked</code></h3>
+            <p>Preselects a checkbox or radio button.</p>
+            <pre><code>&lt;input type=&quot;checkbox&quot; id=&quot;updates&quot; name=&quot;updates&quot; value=&quot;yes&quot; checked&gt;
+&lt;label for=&quot;updates&quot;&gt;Receive updates&lt;/label&gt;</code></pre>
+            <h3><code>multiple</code></h3>
+            <p>Allows multiple selections where supported, such as file inputs and certain select controls.</p>
+        </section>
+
+        <section>
+            <h2 id="more-form-elements">More form elements</h2>
+            <h3><code>&lt;datalist&gt;</code> — suggestions for an input</h3>
+            <p>A datalist supplies suggestions but does not restrict the user to those values. Connect it to an input using the matching <code>list</code> and <code>id</code>.</p>
+            <pre><code>&lt;label for=&quot;browser&quot;&gt;Choose a browser:&lt;/label&gt;
+&lt;input id=&quot;browser&quot; name=&quot;browser&quot; list=&quot;browser-options&quot;&gt;
+&lt;datalist id=&quot;browser-options&quot;&gt;
+  &lt;option value=&quot;Firefox&quot;&gt;
+  &lt;option value=&quot;Chrome&quot;&gt;
+  &lt;option value=&quot;Safari&quot;&gt;
+&lt;/datalist&gt;</code></pre>
+            <h3><code>&lt;output&gt;</code> — calculated result</h3>
+            <p>Use <code>output</code> to represent the result of a calculation or user action. Associate it with relevant controls using <code>for</code> when appropriate.</p>
+            <pre><code>&lt;form oninput=&quot;total.value = Number(quantity.value) * Number(price.value)&quot;&gt;
+  &lt;label&gt;Quantity &lt;input id=&quot;quantity&quot; type=&quot;number&quot; value=&quot;1&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Unit price &lt;input id=&quot;price&quot; type=&quot;number&quot; value=&quot;10&quot;&gt;&lt;/label&gt;
+  &lt;p&gt;Total: &lt;output name=&quot;total&quot; for=&quot;quantity price&quot;&gt;10&lt;/output&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+            <p>The calculation inside <code>oninput</code> is JavaScript. You do not need to understand it yet; notice only where the result appears.</p>
+            <h3><code>&lt;progress&gt;</code> — task completion</h3>
+            <p>Use <code>progress</code> for completion of a task. Its value is between zero and max.</p>
+            <pre><code>&lt;label for=&quot;upload&quot;&gt;Upload progress&lt;/label&gt;
+&lt;progress id=&quot;upload&quot; value=&quot;65&quot; max=&quot;100&quot;&gt;65%&lt;/progress&gt;</code></pre>
+            <h3><code>&lt;meter&gt;</code> — measurement within a known range</h3>
+            <p>Use <code>meter</code> for a scalar measurement such as storage usage or a score, not for task progress.</p>
+            <pre><code>&lt;label for=&quot;storage&quot;&gt;Storage used&lt;/label&gt;
+&lt;meter id=&quot;storage&quot; min=&quot;0&quot; max=&quot;100&quot; low=&quot;40&quot; high=&quot;80&quot; optimum=&quot;20&quot; value=&quot;72&quot;&gt;72%&lt;/meter&gt;</code></pre>
+            <p>Remember: <code>progress</code> describes how much of a task is complete; <code>meter</code> describes a measurement in a defined range.</p>
+        </section>
+
+        <section>
+            <h2 id="what-the-browser-sends">What the browser sends</h2>
+            <p>When a form is submitted, the browser goes through its controls from top to bottom and makes a list of <strong>name and value pairs</strong>. A control that is included is called a <strong>successful control</strong>.</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Control</th>
+            <th scope="col">Is it sent?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Text field with a <code>name</code></td>
+            <td>Yes, even when it is empty</td>
+            </tr>
+            <tr>
+            <td>Any control without a <code>name</code></td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>disabled</code> control, or one inside a disabled <code>fieldset</code></td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>readonly</code> field</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Ticked checkbox</td>
+            <td>Yes. Without a <code>value</code>, it sends <code>on</code></td>
+            </tr>
+            <tr>
+            <td>Unticked checkbox</td>
+            <td>No. Nothing tells the server that it existed</td>
+            </tr>
+            <tr>
+            <td>Radio group</td>
+            <td>Only the selected option</td>
+            </tr>
+            <tr>
+            <td><code>select</code></td>
+            <td>The <code>value</code> of the selected option, or its text if it has no <code>value</code></td>
+            </tr>
+            <tr>
+            <td><code>type="hidden"</code></td>
+            <td>Yes. People can still see and change it with the developer tools</td>
+            </tr>
+            <tr>
+            <td>Submit button with a <code>name</code></td>
+            <td>Only the button that was pressed</td>
+            </tr>
+            <tr>
+            <td>Reset button, <code>type="button"</code></td>
+            <td>No</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="follow-one-form">Follow one form</h3>
+            <p>Someone types <code>Mia Chen</code>, ticks two boxes and presses Send:</p>
+            <pre><code>&lt;form action="/signup" method="get"&gt;
+    &lt;input type="text" id="full-name" name="visitor"&gt;
+    &lt;input type="checkbox" name="topic" value="html" checked&gt;
+    &lt;input type="checkbox" name="topic" value="css" checked&gt;
+    &lt;input type="checkbox" name="topic" value="js"&gt;
+    &lt;input type="text" id="nickname"&gt;
+    &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <p>The browser opens this address:</p>
+            <pre><code>/signup?visitor=Mia+Chen&amp;topic=html&amp;topic=css</code></pre>
+            <ul>
+            <li>The key is <code>visitor</code>, from <code>name</code>. The <code>id</code> is not sent.</li>
+            <li><code>topic</code> appears twice, once for each ticked box.</li>
+            <li><code>js</code> is missing because its box is not ticked, and the nickname is missing because it has no <code>name</code>.</li>
+            <li><code>?</code> starts the data, <code>&amp;</code> separates the pairs and <code>+</code> stands for a space. Other special characters become codes, such as <code>%26</code> for <code>&amp;</code>.</li>
+            </ul>
+            <p>Labels are left out here to keep the example short. Real forms need them.</p>
+            <h3 id="get-or-post">GET or POST?</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <td></td>
+            <th scope="col">GET</th>
+            <th scope="col">POST</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Where is the data?</td>
+            <td>In the address</td>
+            <td>In the body of the request</td>
+            </tr>
+            <tr>
+            <td>Can you bookmark or share it?</td>
+            <td>Yes</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td>When you reload</td>
+            <td>The page simply loads again</td>
+            <td>The browser asks before it sends again</td>
+            </tr>
+            <tr>
+            <td>Amount of data</td>
+            <td>Small, because addresses have limits</td>
+            <td>Large, and files too</td>
+            </tr>
+            <tr>
+            <td>Use it for</td>
+            <td>Searching and filtering</td>
+            <td>Signing up, ordering, sending a message</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>A simple rule: use GET when submitting only <strong>reads</strong> something, and POST when it <strong>changes</strong> something.</p>
+            <h3 id="three-ways-to-pack-the-data">Three ways to pack the data</h3>
+            <p><code>enctype</code> works only with POST:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Use</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>application/x-www-form-urlencoded</code></td>
+            <td>The default. The same format as in the address above</td>
+            </tr>
+            <tr>
+            <td><code>multipart/form-data</code></td>
+            <td>Needed for files</td>
+            </tr>
+            <tr>
+            <td><code>text/plain</code></td>
+            <td>Only for testing</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Without <code>multipart/form-data</code>, a file field sends only the name of the file.</p>
+        </section>
+
+        <section>
+            <h2 id="help-people-fill-in-the-form">Help people fill in the form</h2>
+            <p>Three attributes do different jobs. Use them together:</p>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Attribute</th>
+            <th scope="col">Job</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>type</code></td>
+            <td>What kind of value it is. Decides the control and the checks</td>
+            </tr>
+            <tr>
+            <td><code>inputmode</code></td>
+            <td>Which keyboard a phone shows. It checks nothing</td>
+            </tr>
+            <tr>
+            <td><code>autocomplete</code></td>
+            <td>What the browser can fill in for the person</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <pre><code>&lt;label for="card-code"&gt;Code from your message&lt;/label&gt;
+&lt;input type="text" id="card-code" name="code" inputmode="numeric" autocomplete="one-time-code"&gt;</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You ask for</th>
+            <th scope="col">Write</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Name</td>
+            <td><code>type="text" autocomplete="name"</code></td>
+            </tr>
+            <tr>
+            <td>Email address</td>
+            <td><code>type="email" autocomplete="email"</code></td>
+            </tr>
+            <tr>
+            <td>Phone number</td>
+            <td><code>type="tel" autocomplete="tel"</code></td>
+            </tr>
+            <tr>
+            <td>Postal code</td>
+            <td><code>type="text" autocomplete="postal-code"</code>. Add <code>inputmode="numeric"</code> only if codes in that country have no letters</td>
+            </tr>
+            <tr>
+            <td>New password</td>
+            <td><code>type="password" autocomplete="new-password"</code></td>
+            </tr>
+            <tr>
+            <td>Existing password</td>
+            <td><code>type="password" autocomplete="current-password"</code></td>
+            </tr>
+            <tr>
+            <td>Amount with decimals</td>
+            <td><code>type="text" inputmode="decimal"</code>, or <code>type="number"</code> with a <code>step</code></td>
+            </tr>
+            <tr>
+            <td>Quantity</td>
+            <td><code>type="number" min="1"</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><code>type="number"</code> is for amounts. For codes, card numbers and phone numbers, use text. A number field can remove zeros at the start, and scrolling can change the value by accident.</p>
+            <p>Good <code>autocomplete</code> values save time for everyone, and they matter most for people who find typing or remembering difficult.</p>
+        </section>
+
+        <details class="optional">
+            <summary>Optional, for after you learn JavaScript: Read a form with FormData</summary>
+            <p><code>FormData</code> makes the same list of names and values that the browser would send. It follows the same rules, so a control without a <code>name</code> is missing here too.</p>
+            <pre><code>const form = document.querySelector("form");
+
+form.addEventListener("submit", (event) =&gt; {
+    event.preventDefault(); // stay on this page
+
+    const data = new FormData(form);
+    console.log(data.get("visitor"));   // one value
+    console.log(data.getAll("topic"));  // every value with this name
+
+    for (const [name, value] of data) {
+        console.log(name, value);
+    }
+});</code></pre>
+            <p>The <code>submit</code> event happens only after the browser's checks have passed. To send the data without leaving the page, scripts use <code>fetch("/signup", { method: "POST", body: data })</code>. The server must still check everything.</p>
+        </details>
+
+        <section>
+            <h2 id="examples-to-open">Examples to open</h2>
+            <p>Open each page, then use your browser's “View page source” to read the HTML. The examples use plain HTML, so they look simple on purpose.</p>
+            <ol>
+                <li><a href="examples/01-basic-form.html">Basic HTML Form</a></li>
+                <li><a href="examples/02-input-types.html">HTML Input Types</a></li>
+                <li><a href="examples/03-labels-and-placeholders.html">Labels and Placeholders</a></li>
+                <li><a href="examples/04-radio-and-checkbox.html">Radio and Checkbox</a></li>
+                <li><a href="examples/05-select-and-textarea.html">Select and Textarea</a></li>
+                <li><a href="examples/06-form-validation.html">Form Validation</a></li>
+                <li><a href="examples/07-fieldset-and-legend.html">Fieldset and Legend</a></li>
+                <li><a href="examples/08-complete-registration-form.html">Complete Registration Form Structure</a></li>
+                <li><a href="examples/09-what-the-browser-sends.html">What the Browser Sends</a></li>
+                <li><a href="examples/10-validation-limits.html">Validation Limits</a></li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mistake</th>
+            <th scope="col">Better approach</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Missing <code>name</code></td>
+            <td>Add a meaningful <code>name</code> to submitted controls</td>
+            </tr>
+            <tr>
+            <td>Missing label</td>
+            <td>Associate a <code>&lt;label&gt;</code> with each control</td>
+            </tr>
+            <tr>
+            <td>Duplicate IDs</td>
+            <td>Use unique IDs</td>
+            </tr>
+            <tr>
+            <td>Different names for radio options in one group</td>
+            <td>Give them the same <code>name</code></td>
+            </tr>
+            <tr>
+            <td>Placeholder used as a label</td>
+            <td>Provide a proper <code>&lt;label&gt;</code></td>
+            </tr>
+            <tr>
+            <td>GET used for sensitive data</td>
+            <td>Use POST over HTTPS</td>
+            </tr>
+            <tr>
+            <td>Assuming HTML saves information</td>
+            <td>Connect a backend</td>
+            </tr>
+            <tr>
+            <td>Trusting browser validation for security</td>
+            <td>Validate on the server</td>
+            </tr>
+            <tr>
+            <td>Missing multipart encoding for file upload</td>
+            <td>Add <code>enctype="multipart/form-data"</code></td>
+            </tr>
+            <tr>
+            <td>Using <code>type="number"</code> for postal codes</td>
+            <td>Use text with suitable constraints</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2 id="good-habits">Good habits</h2>
+            <ol>
+            <li>Associate every input with a meaningful label.</li>
+            <li>Use unique IDs.</li>
+            <li>Give form controls meaningful <code>name</code> attributes.</li>
+            <li>Group related radio buttons using the same <code>name</code>.</li>
+            <li>Use fieldsets and legends for related control groups.</li>
+            <li>Use the correct input type.</li>
+            <li>Do not use placeholders as the only labels.</li>
+            <li>Make required fields clear to users.</li>
+            <li>Keep validation messages understandable.</li>
+            <li>Do not rely exclusively on browser validation.</li>
+            <li>Use HTTPS for real submissions.</li>
+            <li>Validate all data on the server.</li>
+            <li>Avoid collecting unnecessary information.</li>
+            <li>Use <code>button type="button"</code> for buttons that should not submit a form.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <h3>Beginner</h3>
+            <ol>
+            <li>Create a form with name, email, and password.</li>
+            <li>Add a submit button and a reset button.</li>
+            <li>Create a dropdown containing five programming languages.</li>
+            <li>Create three radio buttons for learning level.</li>
+            <li>Create checkboxes for HTML, CSS, and JavaScript.</li>
+            </ol>
+            <h3>Intermediate</h3>
+            <ol>
+            <li>Create a feedback form with a textarea.</li>
+            <li>Add required validation to name and email.</li>
+            <li>Restrict a postal-code input to six digits.</li>
+            <li>Create a form with fieldsets for personal and account information.</li>
+            <li>Create a file-upload form.</li>
+            <li>Write a form for ordering 1 to 12 eggs, in steps of 6. Which <code>min</code> do you need, and why?</li>
+            <li>Give every field of your registration form a suitable <code>type</code>, <code>inputmode</code> and <code>autocomplete</code>.</li>
+            </ol>
+            <h3>Predict what is sent</h3>
+            <p>Write down the address that this form opens when someone types <code>tea</code> and presses Search. Then build it and check.</p>
+            <pre><code>&lt;form action="/find" method="get"&gt;
+    &lt;label for="word"&gt;Search&lt;/label&gt;
+    &lt;input type="search" id="word" name="q"&gt;
+    &lt;input type="hidden" name="lang" value="en"&gt;
+    &lt;label&gt;&lt;input type="checkbox" name="exact"&gt; Exact word&lt;/label&gt;
+    &lt;input type="text" name="old" value="1" disabled aria-label="Old search"&gt;
+    &lt;button type="submit" name="go" value="yes"&gt;Search&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            <details class="answer">
+                <summary>Show the answer</summary>
+                <p><code>/find?q=tea&amp;lang=en&amp;go=yes</code>. The box is not ticked and the last text field is disabled, so neither is sent. The pressed button is.</p>
+            </details>
+            <h3>Challenge</h3>
+            <p>Build a complete registration form containing:</p>
+            <ul>
+            <li>Name</li>
+            <li>Email</li>
+            <li>Password</li>
+            <li>Age</li>
+            <li>Learning level</li>
+            <li>Course selection</li>
+            <li>Skills checkboxes</li>
+            <li>A short introduction</li>
+            <li>Terms and conditions checkbox</li>
+            <li>Submit and reset buttons</li>
+            </ul>
+            <p>Use labels, meaningful names, appropriate input types, and validation.</p>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>What does <code>action</code> identify, and what happens if it is omitted?</summary>
+                <p>Where the data is sent. If you leave it out, the form submits to the current page.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>method</code> determine, and how do GET and POST differ?</summary>
+                <p>How the data is sent. GET puts it in the URL. POST puts it in the body of the request.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does a control's <code>name</code> contribute to submitted form data?</summary>
+                <p>It is the key the value is sent under. A control with no <code>name</code> is not sent.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does <code>required</code> ask the browser to check before normal submission?</summary>
+                <p>That the field has a value.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is <code>id</code> not a replacement for <code>name</code>?</summary>
+                <p><code>id</code> connects the control to its label. Only <code>name</code> is used when the data is sent.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why do radio buttons in one group share the same name?</summary>
+                <p>So the browser treats them as one group and allows only one choice.</p>
+            </details>
+            <details class="quiz">
+                <summary>When should you use a textarea?</summary>
+                <p>When the answer may need more than one line.</p>
+            </details>
+            <details class="quiz">
+                <summary>Does disabled input data get submitted?</summary>
+                <p>No.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is server-side validation necessary?</summary>
+                <p>Anyone can bypass checks in the browser, so the server must check the data again.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does a file upload form need <code>multipart/form-data</code>?</summary>
+                <p>It is the encoding that can carry the contents of a file.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does an unticked checkbox send?</summary>
+                <p>Nothing. The server must treat a missing name as "not ticked".</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>type</code> and <code>inputmode</code>?</summary>
+                <p><code>type</code> decides the control and its checks. <code>inputmode</code> only suggests a keyboard for phones.</p>
+            </details>
+            <details class="quiz">
+                <summary>With <code>min="5"</code> and <code>step="10"</code>, is 20 allowed?</summary>
+                <p>No. Steps are counted from 5, so 15 and 25 are allowed.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is an empty field stopped by <code>minlength="3"</code>?</summary>
+                <p>No. Add <code>required</code> if the field must be filled in.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <ul>
+            <li><code>&lt;form&gt;</code> groups controls and defines the submission process.</li>
+            <li><code>action</code> identifies the submission destination.</li>
+            <li><code>method</code> determines the HTTP method (GET or POST).</li>
+            <li><code>name</code> identifies each submitted field.</li>
+            <li><code>required</code> participates in browser-side constraint validation; it does not validate data on the server.</li>
+            <li><code>&lt;input&gt;</code> creates different types of controls.</li>
+            <li><code>&lt;label&gt;</code> makes controls easier to identify and use.</li>
+            <li><code>name</code> identifies submitted values.</li>
+            <li>Radio buttons provide a single choice within a group.</li>
+            <li>Checkboxes provide independent choices.</li>
+            <li><code>&lt;select&gt;</code> creates dropdowns.</li>
+            <li><code>&lt;textarea&gt;</code> accepts multi-line text.</li>
+            <li><code>&lt;button&gt;</code> creates form actions.</li>
+            <li>Validation attributes provide browser-side checks.</li>
+            <li><code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> group related controls.</li>
+            <li>Real processing and secure validation require a backend.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../08-Tables/index.html">← Previous: Tables</a>
+            <a href="../index.html">All lessons</a>
+            <a rel="next" href="../10-Attributes-and-Global-Attributes/index.html">Next: Attributes and Global Attributes →</a>
+        </nav>
+    </footer>
+</body>
+</html>

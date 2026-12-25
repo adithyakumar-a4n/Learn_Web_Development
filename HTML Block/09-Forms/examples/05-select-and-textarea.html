@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select and Textarea</title>
+  </head>
+  <body>
+    <main>
+      <h1>Select and Textarea</h1>
+      <p>Working with dropdowns and multi-line text.</p>
+
+      <section>
+        <form action="#" method="get">
+          <p>
+            <label for="course">Choose a Course</label>
+
+            <select id="course" name="course" required>
+              <option value="">Select a course</option>
+
+              <optgroup label="Frontend">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+              </optgroup>
+
+              <optgroup label="Programming">
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+              </optgroup>
+            </select>
+          </p>
+
+          <p>
+            <label for="feedback">Your Feedback</label>
+
+            <textarea
+              id="feedback"
+              name="feedback"
+              rows="6"
+              maxlength="500"
+              placeholder="Write your feedback here"
+            ></textarea>
+          </p>
+
+          <button type="submit">Submit Feedback</button>
+        </form>
+      </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-radio-and-checkbox.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="06-form-validation.html">Next example →</a>
+    </nav>
+</body>
+</html>
