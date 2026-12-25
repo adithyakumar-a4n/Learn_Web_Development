@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What CSS is, how a rule is written, and the three places CSS can live.">
+    <title>Introduction and Syntax | Learn CSS</title>
+    <link rel="stylesheet" href="../lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header>
+        <nav class="course" aria-label="Course">
+            <a href="../index.html">Learn CSS</a>
+            <a href="../index.html#playground">Playground</a>
+            <a href="../cheat-sheet.html">Cheat sheet</a>
+            <a href="../glossary.html">Glossary</a>
+            <a href="../revise.html">Revise</a>
+        </nav>
+        <details class="menu">
+            <summary>Jump to a lesson</summary>
+            <ol>
+                <li value="0"><a href="../00-Getting-Started/index.html">Getting Started</a></li>
+                <li value="1"><a href="../01-Introduction-and-Syntax/index.html" aria-current="page">Introduction and Syntax</a></li>
+                <li value="2"><a href="../02-Basic-Selectors/index.html">Basic Selectors</a></li>
+                <li value="3"><a href="../03-Cascade-and-Inheritance/index.html">Cascade and Inheritance</a></li>
+                <li value="4"><a href="../04-Colours/index.html">Colours</a></li>
+                <li value="5"><a href="../05-Text-and-Fonts/index.html">Text and Fonts</a></li>
+                <li value="6"><a href="../06-Box-Model/index.html">Box Model</a></li>
+                <li value="7"><a href="../07-Display-and-Normal-Flow/index.html">Display and Normal Flow</a></li>
+                <li value="8"><a href="../08-Sizes-Units-and-Overflow/index.html">Sizes, Units and Overflow</a></li>
+                <li value="9"><a href="../09-Backgrounds-and-Images/index.html">Backgrounds and Images</a></li>
+                <li value="10"><a href="../10-Links-Lists-and-Generated-Content/index.html">Links, Lists and Generated Content</a></li>
+                <li value="11"><a href="../11-Flexbox/index.html">Flexbox</a></li>
+                <li value="12"><a href="../12-Grid/index.html">Grid</a></li>
+                <li value="13"><a href="../13-Positioning-and-Stacking/index.html">Positioning and Stacking</a></li>
+                <li value="14"><a href="../14-Responsive-Design/index.html">Responsive Design</a></li>
+                <li value="15"><a href="../15-Custom-Properties/index.html">Custom Properties</a></li>
+                <li value="16"><a href="../16-Tables-and-Forms/index.html">Tables and Forms</a></li>
+                <li value="17"><a href="../17-More-Selectors/index.html">More Selectors</a></li>
+                <li value="18"><a href="../18-Transforms-and-Transitions/index.html">Transforms and Transitions</a></li>
+                <li value="19"><a href="../19-Animations/index.html">Animations</a></li>
+                <li value="20"><a href="../20-Modern-CSS/index.html">Modern CSS</a></li>
+                <li value="21"><a href="../21-Organising-CSS/index.html">Organising CSS</a></li>
+                <li value="22"><a href="../22-Visual-Effects/index.html">Visual Effects</a></li>
+                <li value="23"><a href="../23-Languages-and-Print/index.html">Languages and Print</a></li>
+                <li value="24"><a href="../24-Accessibility/index.html">Accessibility</a></li>
+                <li value="25"><a href="../25-Debugging-and-Performance/index.html">Debugging and Performance</a></li>
+                <li value="26"><a href="../26-Floats-and-Columns/index.html">Floats and Columns</a></li>
+                <li value="27"><a href="../27-Scrolling/index.html">Scrolling</a></li>
+                <li value="28"><a href="../28-Anchor-Positioning/index.html">Anchor Positioning</a></li>
+                <li value="29"><a href="../29-CSS-with-SVG-and-JavaScript/index.html">CSS with SVG and JavaScript</a></li>
+                <li value="30"><a href="../30-Projects/index.html">Projects</a></li>
+            </ol>
+        </details>
+        <nav class="pager" aria-label="Previous and next lesson, top">
+            <a rel="prev" href="../00-Getting-Started/index.html">← Previous: Getting Started</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../02-Basic-Selectors/index.html">Next: Basic Selectors →</a>
+        </nav>
+    </header>
+
+    <main id="content">
+        <p class="meta">Lesson 1 of 29 · Beginner</p>
+        <h1>Introduction and Syntax</h1>
+        <p class="lead">What CSS is, how a rule is written, and the three places CSS can live.</p>
+
+        <details class="toc">
+            <summary>On this page</summary>
+            <ul>
+                <li><a href="#what-you-will-learn">What you will learn</a></li>
+                <li><a href="#what-css-does">What CSS does</a></li>
+                <li><a href="#the-parts-of-a-rule">The parts of a rule</a></li>
+                <li><a href="#three-places-to-write-css">Three places to write CSS</a></li>
+                <li><a href="#comments">Comments</a></li>
+                <li><a href="#when-css-is-wrong">When CSS is wrong</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <section>
+            <h2 id="what-you-will-learn">What you will learn</h2>
+            <ul>
+            <li>Explain what CSS does and how it works with HTML.</li>
+            <li>Name the parts of a CSS rule.</li>
+            <li>Choose the right place to write CSS.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="what-css-does">What CSS does</h2>
+            <p>HTML says what things are. CSS says how they look.</p>
+            <ul>
+            <li><strong>HTML:</strong> this is a heading, this is a paragraph.</li>
+            <li><strong>CSS:</strong> headings are red, paragraphs have space between them.</li>
+            </ul>
+            <p>CSS stands for <strong>Cascading Style Sheets</strong>. "Cascading" describes how the browser chooses between rules that disagree. <a href="../03-Cascade-and-Inheritance/index.html">Lesson 3</a> covers it.</p>
+            <figure class="demo">
+                <figcaption>One rule</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h1&gt;Welcome&lt;/h1&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>h1 {
+    color: crimson;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="One rule: without this css" height="100" loading="lazy" srcdoc="&lt;h1&gt;Welcome&lt;/h1&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="One rule: with this css" height="100" loading="lazy" srcdoc="&lt;style&gt;h1 {&#10;    color: crimson;&#10;}&lt;/style&gt;&lt;h1&gt;Welcome&lt;/h1&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/01-first-rule.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="the-parts-of-a-rule">The parts of a rule</h2>
+            <pre><code>h1 {
+    color: crimson;
+    font-size: 40px;
+}</code></pre>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Part</th>
+            <th scope="col">In this example</th>
+            <th scope="col">What it does</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Selector</td>
+            <td><code>h1</code></td>
+            <td>Chooses the elements to style</td>
+            </tr>
+            <tr>
+            <td>Declaration block</td>
+            <td><code>{ ... }</code></td>
+            <td>Holds the declarations</td>
+            </tr>
+            <tr>
+            <td>Property</td>
+            <td><code>color</code></td>
+            <td>Names what to change</td>
+            </tr>
+            <tr>
+            <td>Value</td>
+            <td><code>crimson</code></td>
+            <td>Says what to change it to</td>
+            </tr>
+            <tr>
+            <td>Declaration</td>
+            <td><code>color: crimson;</code></td>
+            <td>One property with its value</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p>Put a colon between the property and the value, and a semicolon after each declaration.</p>
+            <figure class="demo">
+                <figcaption>Several declarations</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;h1&gt;Today's menu&lt;/h1&gt;
+&lt;p&gt;Soup, bread and fruit.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>h1 {
+    color: crimson;
+    font-size: 28px;
+    text-align: center;
+}
+
+p {
+    color: dimgray;
+    text-align: center;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="Several declarations: without this css" height="130" loading="lazy" srcdoc="&lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;&#10;&lt;p&gt;Soup, bread and fruit.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="Several declarations: with this css" height="130" loading="lazy" srcdoc="&lt;style&gt;h1 {&#10;    color: crimson;&#10;    font-size: 28px;&#10;    text-align: center;&#10;}&#10;&#10;p {&#10;    color: dimgray;&#10;    text-align: center;&#10;}&lt;/style&gt;&lt;h1&gt;Today&#x27;s menu&lt;/h1&gt;&#10;&lt;p&gt;Soup, bread and fruit.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/02-several-declarations.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="three-places-to-write-css">Three places to write CSS</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Place</th>
+            <th scope="col">Example</th>
+            <th scope="col">When to use it</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>External file</td>
+            <td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td>
+            <td>Almost always. One file can style many pages.</td>
+            </tr>
+            <tr>
+            <td><code>&lt;style&gt;</code> element</td>
+            <td><code>&lt;style&gt; h1 { color: crimson; } &lt;/style&gt;</code> in <code>&lt;head&gt;</code></td>
+            <td>A quick test or a single page</td>
+            </tr>
+            <tr>
+            <td><code>style</code> attribute</td>
+            <td><code>&lt;h1 style="color: crimson"&gt;</code></td>
+            <td>Rarely. It styles one element and is hard to override.</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <figure class="demo">
+                <figcaption>All three together</figcaption>
+                <p class="label">HTML</p>
+                <pre><code>&lt;!-- A real page should use only the external file. --&gt;
+&lt;style&gt;
+    .internal { color: darkgreen; }
+&lt;/style&gt;
+&lt;p class="external"&gt;Styled by an external file.&lt;/p&gt;
+&lt;p class="internal"&gt;Styled by a style element.&lt;/p&gt;
+&lt;p style="color: darkblue"&gt;Styled by a style attribute.&lt;/p&gt;</code></pre>
+                <p class="label">CSS</p>
+                <pre class="css"><code>.external {
+    color: crimson;
+}</code></pre>
+                <div class="results">
+                    <div>
+                        <p class="label">Without this CSS</p>
+                        <iframe title="All three together: without this css" height="170" loading="lazy" srcdoc="&lt;!-- A real page should use only the external file. --&gt;&#10;&lt;style&gt;&#10;    .internal { color: darkgreen; }&#10;&lt;/style&gt;&#10;&lt;p class=&quot;external&quot;&gt;Styled by an external file.&lt;/p&gt;&#10;&lt;p class=&quot;internal&quot;&gt;Styled by a style element.&lt;/p&gt;&#10;&lt;p style=&quot;color: darkblue&quot;&gt;Styled by a style attribute.&lt;/p&gt;"></iframe>
+                    </div>
+                    <div>
+                        <p class="label">With this CSS</p>
+                        <iframe title="All three together: with this css" height="170" loading="lazy" srcdoc="&lt;style&gt;.external {&#10;    color: crimson;&#10;}&lt;/style&gt;&lt;!-- A real page should use only the external file. --&gt;&#10;&lt;style&gt;&#10;    .internal { color: darkgreen; }&#10;&lt;/style&gt;&#10;&lt;p class=&quot;external&quot;&gt;Styled by an external file.&lt;/p&gt;&#10;&lt;p class=&quot;internal&quot;&gt;Styled by a style element.&lt;/p&gt;&#10;&lt;p style=&quot;color: darkblue&quot;&gt;Styled by a style attribute.&lt;/p&gt;"></iframe>
+                    </div>
+                </div>
+                <p><a href="examples/03-three-places.html">Open this example</a></p>
+            </figure>
+        </section>
+
+        <section>
+            <h2 id="comments">Comments</h2>
+            <p>A comment is a note for people. The browser ignores it.</p>
+            <pre><code>/* Main heading */
+h1 {
+    color: crimson; /* matches the logo */
+}</code></pre>
+            <p>HTML comments (<code>&lt;!-- --&gt;</code>) and <code>//</code> do not work in CSS.</p>
+        </section>
+
+        <section>
+            <h2 id="when-css-is-wrong">When CSS is wrong</h2>
+            <p>CSS does not show an error message. The browser skips what it does not understand and continues.</p>
+            <pre><code>p {
+    colour: red;       /* skipped: the property is spelled color */
+    color: rainbow;    /* skipped: not a real colour */
+    font-size: 20px;   /* works */
+}</code></pre>
+            <p>This is also why old browsers can ignore new features safely. In the developer tools, skipped lines have a warning icon and are crossed out.</p>
+            <details class="more">
+                <summary>Going deeper: Shorthand properties</summary>
+                <p>Some properties set several others at once. <code>margin: 10px 20px;</code> sets all four margins. A shorthand also <strong>resets</strong> anything you leave out, so put it before the individual properties:</p>
+                <pre><code>.box {
+    margin: 10px;
+    margin-top: 40px; /* must come after the shorthand */
+}</code></pre>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="common-mistakes">Common mistakes</h2>
+            <ul>
+            <li><strong>Missing semicolon:</strong> the browser joins two lines together and skips both.</li>
+            <li><strong>Missing closing brace:</strong> every rule after it can break.</li>
+            <li><strong>A space before the unit:</strong> <code>20 px</code> does not work. Write <code>20px</code>.</li>
+            <li><strong>British spelling:</strong> the property is <code>color</code>, not <code>colour</code>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="practice">Practice</h2>
+            <ol>
+            <li>Make all paragraphs <code>darkslateblue</code>.</li>
+            <li>Add a comment above your rule that says what it does.</li>
+            <li>Fix this code:</li>
+            </ol>
+            <pre><code>h1
+    color crimson
+    text-align: centre;
+}</code></pre>
+            <details class="answer">
+                <summary>Show the corrected code</summary>
+                <pre><code>h1 {
+    color: crimson;
+    text-align: center;
+}</code></pre>
+                <p>The opening brace, a colon and a semicolon were missing, and the value is spelled <code>center</code>.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="quiz">Quiz</h2>
+            <p>Answer each question yourself, then open it to check.</p>
+            <details class="quiz">
+                <summary>In <code>p { color: navy; }</code>, which part is the selector?</summary>
+                <p><code>p</code>. The property is <code>color</code> and the value is <code>navy</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why is an external file usually the best choice?</summary>
+                <p>One file can style every page, so you change a design in one place.</p>
+            </details>
+            <details class="quiz">
+                <summary>What does a browser do with a declaration it does not understand?</summary>
+                <p>It skips that declaration and carries on.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="recap">Recap</h2>
+            <p>A rule is a selector and a block of declarations. Each declaration is a property, a colon, a value and a semicolon. Keep your rules in an external file.</p>
+        </section>
+
+        <section>
+            <h2 id="in-depth">In depth</h2>
+            <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+            <h3 id="how-the-browser-uses-your-css">How the browser uses your CSS</h3>
+            <ol>
+            <li>It reads the HTML and builds a tree of elements, the <strong>DOM</strong>.</li>
+            <li>It reads the CSS and builds a list of rules, the <strong>CSSOM</strong>.</li>
+            <li>For each element, it decides which declarations win. This is the cascade, in <a href="../03-Cascade-and-Inheritance/index.html">lesson 3</a>.</li>
+            <li><strong>Layout</strong> works out the size and place of every box.</li>
+            <li><strong>Paint</strong> draws text, colours and shadows, and <strong>compositing</strong> puts the layers together on the screen.</li>
+            </ol>
+            <p>The browser waits for the stylesheets in <code>&lt;head&gt;</code> before it draws, so that people never see an unstyled page.</p>
+            <h3 id="what-the-browser-skips">What the browser skips</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Mistake</th>
+            <th scope="col">What is lost</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Unknown property or wrong value</td>
+            <td>That one declaration</td>
+            </tr>
+            <tr>
+            <td>Missing semicolon</td>
+            <td>That declaration and the next one</td>
+            </tr>
+            <tr>
+            <td>One invalid selector in a list, such as <code>h1, p::wrong</code></td>
+            <td>The whole rule</td>
+            </tr>
+            <tr>
+            <td>Missing closing brace</td>
+            <td>Usually everything until the next brace that fits</td>
+            </tr>
+            <tr>
+            <td>Unknown at-rule</td>
+            <td>The at-rule and its block</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="several-stylesheets">Several stylesheets</h3>
+            <p>Files load in the order of their <code>&lt;link&gt;</code> elements, and later files win ties. The <code>media</code> attribute limits when a file applies:</p>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="stylesheet" href="print.css" media="print"&gt;</code></pre>
+            <p><code>@import</code> loads one stylesheet from another. It must come before all other rules, except <code>@charset</code> and <code>@layer</code> lists. Each import waits for the file before it, so prefer several <code>&lt;link&gt;</code> elements.</p>
+            <h3 id="at-rules-in-this-course">At-rules in this course</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Rule</th>
+            <th scope="col">What it does</th>
+            <th scope="col">Lesson</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>@media</code>, <code>@container</code></td>
+            <td>Apply rules when a condition is true</td>
+            <td>14, 20</td>
+            </tr>
+            <tr>
+            <td><code>@supports</code></td>
+            <td>Test a feature</td>
+            <td>20</td>
+            </tr>
+            <tr>
+            <td><code>@layer</code>, <code>@scope</code></td>
+            <td>Control which rules win, and where</td>
+            <td>21</td>
+            </tr>
+            <tr>
+            <td><code>@font-face</code></td>
+            <td>Load a font</td>
+            <td>5</td>
+            </tr>
+            <tr>
+            <td><code>@keyframes</code></td>
+            <td>Describe an animation</td>
+            <td>19</td>
+            </tr>
+            <tr>
+            <td><code>@property</code></td>
+            <td>Give a variable a type</td>
+            <td>15</td>
+            </tr>
+            <tr>
+            <td><code>@page</code></td>
+            <td>Set up printed pages</td>
+            <td>23</td>
+            </tr>
+            <tr>
+            <td><code>@counter-style</code></td>
+            <td>Make your own list numbers</td>
+            <td>10</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <h3 id="versions-of-css">Versions of CSS</h3>
+            <p>CSS1 appeared in 1996 and CSS2 in 1998. Since then CSS has been split into <strong>modules</strong>, such as Grid or Color, and each one has its own level. There is no "CSS4". To know whether you can use a feature, look at its browser support, not a version number.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <nav class="pager" aria-label="Previous and next lesson, bottom">
+            <a rel="prev" href="../00-Getting-Started/index.html">← Previous: Getting Started</a>
+            <a href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../02-Basic-Selectors/index.html">Next: Basic Selectors →</a>
+        </nav>
+    </footer>
+</body>
+</html>
