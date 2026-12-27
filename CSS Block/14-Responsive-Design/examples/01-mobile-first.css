@@ -1,0 +1,17 @@
+/* small screens: one column */
+.layout {
+    display: grid;
+    gap: 12px;
+}
+
+.layout > * {
+    padding: 20px;
+    background-color: #fbe3e5;
+}
+
+/* 600px and wider: two columns */
+@media (width >= 600px) {
+    .layout {
+        grid-template-columns: 2fr 1fr;
+    }
+}
