@@ -1,0 +1,15 @@
+.search {
+    display: flex;
+    gap: 8px;
+}
+
+.search input {
+    flex: 1;      /* take the spare space */
+    min-width: 0; /* allow it to get very narrow */
+    padding: 10px;
+}
+
+.search button {
+    flex: none;   /* keep its own width */
+    padding: 10px 16px;
+}
