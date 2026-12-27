@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Watch text turn into a tree, then into boxes, then into pixels.">
+    <title>How a Browser Shows a Page | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page" aria-current="page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html" aria-current="page">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../06-Cookies-and-Caching/index.html">Previous: Cookies and Caching</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../08-Putting-a-Site-Online/index.html">Next: Putting a Site Online</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>How a Browser Shows a Page</h1>
+            <p class="lead">Watch text turn into a tree, then into boxes, then into pixels.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What does a browser do?</a></li>
+                <li><a href="#why">Why does the browser have to build it?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#what-makes-a-page-wait">What makes a page wait?</a></li>
+                <li><a href="#build-it">Build it: from your text to a tree</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What does a browser do?</h2>
+                <p>A server does not send a picture of a page. It sends <strong>text</strong>: HTML, CSS and JavaScript. The browser reads this text and draws the page. This work is called <strong>rendering</strong>.</p>
+                <p>Each of the three languages has its own job, as when you build a house:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/houses.webp" alt="The same house three times: plain white, then painted, then with lights on, smoke from the chimney and a visitor." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>HTML</strong> <span>What is there</span></li>
+                        <li><strong>+ CSS</strong> <span>How it looks</span></li>
+                        <li><strong>+ JavaScript</strong> <span>What it can do</span></li>
+                    </ul>
+                </figure>
+            </section>
+
+            <section>
+                <h2 id="why">Why does the browser have to build it?</h2>
+                <ul>
+                <li><strong>Every screen is different.</strong> A finished picture would be too wide for a phone and too small for a television. Text can be arranged again for each size.</li>
+                <li><strong>People need different things.</strong> Some enlarge the text, and some let the page be read aloud. That works with text and structure, not with a picture.</li>
+                <li><strong>Pages change.</strong> When you open a menu, the browser draws only what is different.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Follow a small page from text to pixels:</p>
+                <figure class="flow" id="render" data-question="Choose a story">
+                    <figcaption>From text to pixels</figcaption>
+                    <svg class="picture" viewBox="0 0 640 300" role="img" aria-label="On the left, the code that arrives. On the right, what the browser makes of it, step by step.">
+                        <rect x="14" y="16" width="272" height="268" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="330" y="16" width="296" height="268" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/><path d="M294 150h24" stroke="#00756b" stroke-width="4"/><path d="M314 141l14 9-14 9z" class="request-ink"/>
+                        <text x="28" y="46" style="font: 600 16px Consolas, Menlo, monospace; fill: #0f172a; text-anchor: start; white-space: pre">&lt;body&gt;</text>
+                        <text x="28" y="68" style="font: 600 16px Consolas, Menlo, monospace; fill: #0f172a; text-anchor: start; white-space: pre">  &lt;h1&gt;Menu&lt;/h1&gt;</text>
+                        <text x="28" y="90" style="font: 600 16px Consolas, Menlo, monospace; fill: #0f172a; text-anchor: start; white-space: pre">  &lt;p&gt;Latte: 160&lt;/p&gt;</text>
+                        <text x="28" y="112" style="font: 600 16px Consolas, Menlo, monospace; fill: #0f172a; text-anchor: start; white-space: pre">  &lt;button&gt;Order&lt;/button&gt;</text>
+                        <text x="28" y="134" style="font: 600 16px Consolas, Menlo, monospace; fill: #0f172a; text-anchor: start; white-space: pre">&lt;/body&gt;</text>
+                        <g data-on="3-6"><text x="28" y="176" style="font: 600 16px Consolas, Menlo, monospace; fill: #b4540a; text-anchor: start; white-space: pre">h1 { color: white;</text><text x="28" y="198" style="font: 600 16px Consolas, Menlo, monospace; fill: #b4540a; text-anchor: start; white-space: pre">     background: brown }</text><text x="28" y="220" style="font: 600 16px Consolas, Menlo, monospace; fill: #b4540a; text-anchor: start; white-space: pre">button { background:</text><text x="28" y="242" style="font: 600 16px Consolas, Menlo, monospace; fill: #b4540a; text-anchor: start; white-space: pre">         green }</text></g>
+                        <g data-on="1"><text x="478" y="140" style="font: 600 18px Consolas, monospace; fill: #64748b">3c 62 6f 64 79 3e</text><text x="478" y="168" style="font: 600 18px Consolas, monospace; fill: #64748b">3c 68 31 3e 4d …</text></g>
+                        <g data-on="2-3"><path d="M470 76v26M470 102H390v22M470 102v22M470 102h80v22" fill="none" stroke="#64748b" stroke-width="2.5"/><g transform="translate(470 60)"><rect x="-38" y="-16" width="76" height="32" rx="5" fill="#fff" stroke="#00756b" stroke-width="2.5"/><text dy="0.35em" style="font-size: 16px; fill: #0f172a">body</text></g><g transform="translate(390 140)"><rect x="-38" y="-16" width="76" height="32" rx="5" fill="#fff" stroke="#00756b" stroke-width="2.5"/><text dy="0.35em" style="font-size: 16px; fill: #0f172a">h1</text></g><g transform="translate(470 140)"><rect x="-38" y="-16" width="76" height="32" rx="5" fill="#fff" stroke="#00756b" stroke-width="2.5"/><text dy="0.35em" style="font-size: 16px; fill: #0f172a">p</text></g><g transform="translate(550 140)"><rect x="-38" y="-16" width="76" height="32" rx="5" fill="#fff" stroke="#00756b" stroke-width="2.5"/><text dy="0.35em" style="font-size: 16px; fill: #0f172a">button</text></g></g>
+                        <g data-on="3"><path d="M390 158v34M550 158v34" stroke="#b4540a" stroke-width="2.5"/><rect x="345" y="192" width="90" height="34" rx="5" fill="#7a4d30"/><text x="390" y="214" style="fill: #fff; font-size: 15px">brown</text><rect x="505" y="192" width="90" height="34" rx="5" fill="#00756b"/><text x="550" y="214" style="fill: #fff; font-size: 15px">green</text></g>
+                        <g data-on="4" fill="none" stroke="#00756b" stroke-width="2.5" stroke-dasharray="7 5"><path d="M350 40h256v220H350zM362 52h232v52H362zM362 122h232v36H362zM362 178h96v44h-96z"/></g><g data-on="4"><text x="478" y="84" style="font-size: 15px">h1: 232 × 52</text><text x="478" y="146" style="font-size: 15px">p: 232 × 36</text><text x="530" y="206" style="font-size: 15px">96 × 44</text></g>
+                        <g data-on="5-6"><path d="M362 52h232v52H362z" fill="#7a4d30"/><text x="376" y="86" style="font-size: 24px; fill: #fff; text-anchor: start">Menu</text></g>
+                        <g data-on="5"><text x="376" y="146" style="font-size: 18px; text-anchor: start">Latte: 160</text></g><g data-on="6"><text x="376" y="146" style="font-size: 18px; text-anchor: start">Latte: ordered!</text></g>
+                        <g data-on="5-6"><rect x="362" y="178" width="96" height="44" rx="6" fill="#00756b"/><text x="410" y="206" style="font-size: 18px; fill: #fff">Order</text></g>
+                        <path data-on="6" d="M432 208l4 40 9-10 9 17 8-4-9-17 13-2z" fill="#fff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                        <g class="messages"></g>
+                    </svg>
+                    <ol class="told" data-story="page" data-title="A small page">
+                        <li data-busy="">
+                            <p><strong>Bytes arrive.</strong> The browser receives numbers and turns them into text. It does not wait for the end of the file.</p>
+                        </li>
+                        <li data-busy="">
+                            <p><strong>The tree.</strong> The browser reads the tags and builds a tree of elements, the <strong>DOM</strong> (Document Object Model). <code>h1</code>, <code>p</code> and <code>button</code> are children of <code>body</code>.</p>
+                        </li>
+                        <li data-busy="">
+                            <p><strong>The styles.</strong> It reads the CSS and finds out which rules belong to which element.</p>
+                        </li>
+                        <li data-busy="">
+                            <p><strong>The layout.</strong> It calculates the size and position of every box, for exactly this window. Make the window smaller, and this step runs again.</p>
+                        </li>
+                        <li data-busy="">
+                            <p><strong>The paint.</strong> It fills the boxes with colours, letters and pictures. Now you see something.</p>
+                        </li>
+                        <li data-busy="">
+                            <p><strong>A change.</strong> You press the button. JavaScript changes the DOM, and the browser repeats only the steps that it needs.</p>
+                            <pre><code>document.querySelector("p").textContent = "Latte: ordered!";</code></pre>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-13">the browser builds the page</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="what-makes-a-page-wait">What makes a page wait?</h2>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">File</th>
+                <th scope="col">What the browser does</th>
+                <th scope="col">Why</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>CSS in the <code>&lt;head&gt;</code></td>
+                <td>Waits with painting</td>
+                <td>Otherwise you would see the page without its design for a moment</td>
+                </tr>
+                <tr>
+                <td>A normal <code>&lt;script&gt;</code></td>
+                <td>Stops reading the HTML, loads and runs it</td>
+                <td>The script could change what follows</td>
+                </tr>
+                <tr>
+                <td><code>&lt;script defer&gt;</code></td>
+                <td>Continues reading, runs the script at the end</td>
+                <td>You promise that the script can wait</td>
+                </tr>
+                <tr>
+                <td>Pictures</td>
+                <td>Continues, and paints them when they arrive</td>
+                <td>The text is useful without them</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>So put your styles in the <code>&lt;head&gt;</code>, and add <code>defer</code> to your scripts. Give pictures a <code>width</code> and a <code>height</code>. Then the browser keeps the place free, and the text does not jump. The details are in <a href="../../HTML%20Block/14-Scripts-and-HTML-Resources/index.html">Scripts and HTML Resources</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: from your text to a tree</h2>
+                <p>Change the HTML or the CSS. You see the tree that the browser builds, and the page that it paints:</p>
+                <div class="build" id="builder">
+                    <div class="two">
+                        <div>
+                            <label for="builder-html">HTML</label>
+                            <textarea id="builder-html" rows="7" spellcheck="false" autocapitalize="off">&lt;h1&gt;Menu&lt;/h1&gt;
+&lt;ul&gt;
+  &lt;li&gt;Latte&lt;/li&gt;
+  &lt;li&gt;Espresso&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+                            <label for="builder-css">CSS</label>
+                            <textarea id="builder-css" rows="4" spellcheck="false" autocapitalize="off">h1 { color: brown; }
+li { font-size: 20px; }</textarea>
+                        </div>
+                        <div>
+                            <p class="label">The tree (DOM)</p>
+                            <pre id="builder-tree"></pre>
+                            <p class="label">The page</p>
+                            <iframe id="builder-page" title="Your page" sandbox></iframe>
+                        </div>
+                    </div>
+                </div>
+                <ol>
+                <li>Add a third drink to the list. Where does it appear in the tree?</li>
+                <li>Remove the last <code>&lt;/ul&gt;</code>. Does the page break?</li>
+                <li>Remove <strong>all</strong> the CSS. What stays?</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <ol>
+                    <li>As another <code>li</code> below <code>ul</code>, next to the first two.</li>
+                    <li>No. The browser repairs many mistakes and closes the list itself. Do not rely on it, because it sometimes guesses differently from you.</li>
+                    <li>The tree and the content stay. Only the looks change, and the browser uses its own simple styles.</li>
+                    </ol>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <ol>
+                <li>Open any page, and press <kbd>F12</kbd>. The tab <strong>Elements</strong> (or <strong>Inspector</strong>) shows the DOM.</li>
+                <li>Double-click some text there and change it. The page changes at once, but only for you. Reload, and it is back.</li>
+                <li>Open <strong>Network</strong>, choose a slow connection such as <strong>3G</strong> instead of <strong>No throttling</strong>, and reload. Watch the order in which things appear.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"The DOM is my HTML file":</strong> the DOM is the living tree in the memory. Scripts and repairs can make it different from the file.</li>
+                <li><strong>A script cannot find an element:</strong> it ran before the element existed. Use <code>defer</code>.</li>
+                <li><strong>Text that jumps while the page loads:</strong> the pictures have no <code>width</code> and <code>height</code>.</li>
+                <li><strong>"I changed the page in the developer tools, so I hacked the site":</strong> you only changed your own copy.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>Put in order: paint, DOM, layout, styles.</summary>
+                    <p>DOM, styles, layout, paint.</p>
+                </details>
+                <details class="quiz">
+                    <summary>You turn your phone sideways. Which steps must run again?</summary>
+                    <p>Layout and paint, and often the styles, because other rules can apply at another width. The HTML is not read again.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why is CSS in the <code>&lt;head&gt;</code> loaded before anything is painted?</summary>
+                    <p>So that you do not see the page without its design first.</p>
+                </details>
+                <details class="quiz">
+                    <summary>What does JavaScript change, the HTML file or the DOM?</summary>
+                    <p>The DOM. The file on the server stays the same.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> Rendering turns text into a page. <strong>Why?</strong> Every screen and every person is different, and pages change. <strong>How?</strong> The browser builds the DOM, adds the styles, calculates the layout and paints.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="the-critical-rendering-path">The critical rendering path</h3>
+                <p>In interviews, you often hear the steps with these names:</p>
+                <ol>
+                <li>HTML → <strong>DOM</strong></li>
+                <li>CSS → <strong>CSSOM</strong>, the tree of styles</li>
+                <li>DOM + CSSOM → <strong>render tree</strong>, without invisible parts such as <code>display: none</code></li>
+                <li><strong>Layout</strong>, also called reflow</li>
+                <li><strong>Paint</strong>, into one or more layers</li>
+                <li><strong>Composite</strong>: the graphics processor puts the layers together</li>
+                </ol>
+                <h3 id="cheap-and-expensive-changes">Cheap and expensive changes</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">You change</th>
+                <th scope="col">The browser repeats</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>width</code>, <code>font-size</code>, text</td>
+                <td>Layout, paint, composite</td>
+                </tr>
+                <tr>
+                <td><code>color</code>, <code>background</code></td>
+                <td>Paint, composite</td>
+                </tr>
+                <tr>
+                <td><code>transform</code>, <code>opacity</code></td>
+                <td>Often only composite</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>For smooth movement, animate <code>transform</code> and <code>opacity</code>. See <a href="../../CSS%20Block/25-Debugging-and-Performance/index.html">Debugging and Performance</a> in the CSS course.</p>
+                <h3 id="one-thread-for-everything">One thread for everything</h3>
+                <p>JavaScript, layout and most of the painting share one thread. While a long script runs, the page cannot react to a click. At 60 pictures per second, there are about 16 milliseconds for everything. How to stay within this time is part of <a href="../../JS%20Block/42-Performance-and-Memory/index.html">Performance and Memory</a>.</p>
+                <h3 id="how-fast-is-a-page-for-people">How fast is a page for people?</h3>
+                <p>Google measures three things, the <strong>Core Web Vitals</strong>:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Question</th>
+                <th scope="col">Good</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>LCP, Largest Contentful Paint</td>
+                <td>When do I see the main content?</td>
+                <td>Up to 2.5 seconds</td>
+                </tr>
+                <tr>
+                <td>INP, Interaction to Next Paint</td>
+                <td>How fast does it react?</td>
+                <td>Up to 200 milliseconds</td>
+                </tr>
+                <tr>
+                <td>CLS, Cumulative Layout Shift</td>
+                <td>Does the content jump?</td>
+                <td>Up to 0.1</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="different-engines">Different engines</h3>
+                <p>Chrome and Edge use <strong>Blink</strong>, Safari uses <strong>WebKit</strong>, and Firefox uses <strong>Gecko</strong>. All follow the same standards, but new features arrive at different times. So test your pages in more than one browser.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../06-Cookies-and-Caching/index.html"><span>Previous lesson</span> Cookies and Caching</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../08-Putting-a-Site-Online/index.html"><span>Next lesson</span> Putting a Site Online</a>
+        </nav>
+    </footer>
+</body>
+</html>
