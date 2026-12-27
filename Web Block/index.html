@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A free course about how the internet and the web work: short lessons with 3D models, things to build and quizzes. No code needed.">
+    <title>How the Web Works</title>
+    <meta name="theme-color" content="#e6edee">
+    <link rel="icon" href="../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/cup-180.png">
+    <!-- The preview when someone shares a link to this page. It needs complete addresses. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://adithyakumar-a4n.github.io/Learn_Web_Development/Web%20Block/index.html">
+    <meta property="og:title" content="How the Web Works">
+    <meta property="og:description" content="A free course about how the internet and the web work: short lessons with 3D models, things to build and quizzes. No code needed.">
+    <meta property="og:image" content="https://adithyakumar-a4n.github.io/Learn_Web_Development/assets/previews/web.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A 3D model of a desk, the internet and a data centre, next to the words: See how the web works">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="lesson.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="course.js" defer></script>
+    <script src="cafe-server.js" defer></script>
+    <script src="hub.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="courses" aria-label="Courses">
+                <a class="home" href="../index.html">Home</a>
+                <a class="web" href="index.html" aria-current="page">Web</a>
+                <a class="html" href="../HTML%20Block/index.html">HTML</a>
+                <a class="css" href="../CSS%20Block/index.html">CSS</a>
+                <a class="js" href="../JS%20Block/index.html">JavaScript</a>
+            </nav>
+            <nav class="course" aria-label="Main">
+                <a href="#lessons">Lessons</a>
+                <a href="walkthrough.html">Walkthrough</a>
+                <a href="#playground">Playground</a>
+                <a href="cheat-sheet.html">Cheat sheet</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="revise.html">Revise</a>
+            </nav>
+        </div>
+        <div class="hero">
+            <div>
+                <h1>See how the web works</h1>
+                <p class="lead">You type an address, and a page appears. Walk through everything that happens in between, on a model that you control. No code needed.</p>
+                <p class="ways">
+                    <a class="button" href="walkthrough.html">Take the walkthrough</a>
+                    <a id="start" href="00-The-Internet-and-the-Web/index.html">Start with lesson 0</a>
+                </p>
+            </div>
+            <a class="world-picture" href="walkthrough.html" tabindex="-1" aria-hidden="true"><img src="assets/pictures/world.webp" alt="" width="1500" height="900"></a>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="lessons" id="lessons" aria-labelledby="lessons-title">
+            <div class="lessons-top">
+                <h2 id="lessons-title">Nine lessons, from the cable to the page</h2>
+                <div class="progress" id="progress" hidden>
+                    <label for="bar" id="progress-text">0 of 9 done</label>
+                    <progress id="bar" max="9" value="0"></progress>
+                    <button type="button" id="reset">Clear progress</button>
+                </div>
+            </div>
+
+            <section class="part" aria-labelledby="network">
+                <div class="part-title">
+                    <h3 id="network">The network</h3>
+                    <p>From your device to the right computer.</p>
+                    <p class="count"></p>
+                </div>
+                <ol>
+                    <li value="0" data-lesson="0">
+                        <img src="assets/pictures/road.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></h4>
+                        <p>See what each of them is, and why they are not the same.</p>
+                    </li>
+                    <li value="1" data-lesson="1">
+                        <img src="assets/pictures/packets.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="01-How-Data-Travels/index.html">How Data Travels</a></h4>
+                        <p>Follow a photo through cables and routers, in small numbered pieces.</p>
+                    </li>
+                    <li value="2" data-lesson="2">
+                        <img src="assets/pictures/address.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="02-Addresses-and-DNS/index.html">Addresses and DNS</a></h4>
+                        <p>Read any web address, and see how a name leads to the right computer.</p>
+                    </li>
+                    <li value="3" data-lesson="3">
+                        <img src="assets/pictures/restaurant.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="03-Clients-and-Servers/index.html">Clients and Servers</a></h4>
+                        <p>Learn who asks, who answers, and where the work happens.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="part" aria-labelledby="messages">
+                <div class="part-title">
+                    <h3 id="messages">The messages</h3>
+                    <p>What both sides say, hide and remember.</p>
+                    <p class="count"></p>
+                </div>
+                <ol>
+                    <li value="4" data-lesson="4">
+                        <img src="assets/pictures/order.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="04-Request-and-Response/index.html">Request and Response</a></h4>
+                        <p>See what a browser asks, what a server answers, and how to read both messages.</p>
+                    </li>
+                    <li value="5" data-lesson="5">
+                        <img src="assets/pictures/postcard.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></h4>
+                        <p>Find out what strangers can read, how encryption stops them, and what it cannot do.</p>
+                    </li>
+                    <li value="6" data-lesson="6">
+                        <img src="assets/pictures/ticket.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="06-Cookies-and-Caching/index.html">Cookies and Caching</a></h4>
+                        <p>See how a site remembers you, and why the second visit is faster.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="part" aria-labelledby="page">
+                <div class="part-title">
+                    <h3 id="page">The page</h3>
+                    <p>From text to your screen, and online.</p>
+                    <p class="count"></p>
+                </div>
+                <ol>
+                    <li value="7" data-lesson="7">
+                        <img src="assets/pictures/houses.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></h4>
+                        <p>Watch text turn into a tree, then into boxes, then into pixels.</p>
+                    </li>
+                    <li value="8" data-lesson="8">
+                        <img src="assets/pictures/shop.webp" alt="" width="1760" height="760" loading="lazy">
+                        <h4><a href="08-Putting-a-Site-Online/index.html">Putting a Site Online</a></h4>
+                        <p>Bring your own page to the internet, and put the whole journey together.</p>
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+        <section class="playground" id="playground" aria-labelledby="playground-title">
+            <div class="inside">
+                <h2 id="playground-title">Playground: be the browser</h2>
+                <p>Write a request to a pretend café, send it, and read the answer. Nothing leaves this page.</p>
+                <div class="controls" id="cafe-presets"></div>
+                <div class="panes">
+                    <div>
+                        <label for="cafe-request">Your request</label>
+                        <textarea id="cafe-request" spellcheck="false" autocapitalize="off" rows="8">GET /menu HTTP/1.1
+Host: cafe.example</textarea>
+                        <div class="controls" id="playground-buttons" hidden>
+                            <button type="button" class="main" id="cafe-send">Send the request</button>
+                        </div>
+                    </div>
+                    <div>
+                        <p>The response</p>
+                        <pre id="cafe-response" role="status"></pre>
+                    </div>
+                    <div>
+                        <p>What the browser shows</p>
+                        <iframe id="cafe-page" title="Answer of the café as a page" sandbox></iframe>
+                    </div>
+                </div>
+                <div id="explorer" hidden>
+                    <label for="address">Take an address apart</label>
+                    <input type="text" id="address" spellcheck="false" autocapitalize="off" value="https://cafe.example/menu?size=large#cold">
+                    <ul class="address-parts"></ul>
+                </div>
+                <noscript><p>The playground needs JavaScript. The lessons can be read without it.</p></noscript>
+            </div>
+        </section>
+
+        <section class="after" aria-labelledby="after-title">
+            <h2 id="after-title">Where to go next</h2>
+            <dl>
+                <div>
+                    <dt>You want to write code</dt>
+                    <dd>Make your own pages in the <a href="../HTML%20Block/index.html">HTML course</a>. You can start there at any time.</dd>
+                </div>
+                <div>
+                    <dt>You are revising</dt>
+                    <dd>Search every topic and test yourself in <a href="revise.html">Revise</a>. Each lesson also ends with an “In depth” section.</dd>
+                </div>
+                <div>
+                    <dt>You forgot a word</dt>
+                    <dd>Look it up in the <a href="glossary.html">glossary</a>, or keep the <a href="cheat-sheet.html">cheat sheet</a> open.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="creator" aria-labelledby="creator-title">
+            <img src="assets/adithya-kumar.webp" alt="Portrait of Adithya Kumar" width="400" height="400" loading="lazy">
+            <div>
+                <h2 id="creator-title">Created by Adithya Kumar</h2>
+                <p>I'm a Computer Science Engineering student specialising in AI and Machine Learning. I'm also interested in data science, software development and 3D animation, and I enjoy turning ideas into practical solutions.</p>
+                <p class="links"><a href="https://github.com/adithyakumar-a4n">GitHub</a> <a href="https://www.linkedin.com/in/adithyakumar07/">LinkedIn</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Found a mistake? <a href="https://github.com/adithyakumar-a4n/Learn_Web_Development/issues">Report it on GitHub</a>.</p>
+    </footer>
+</body>
+</html>
