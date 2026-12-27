@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Responsive HTML Table</title>
+    <style>
+        .table-wrapper { overflow-x: auto; }
+        th, td { min-width: 9rem; padding: 0.5rem; border: 1px solid; }
+    </style>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Responsive Table (optional, uses CSS)</h1>
+      <p>Handling wide tables on smaller screens.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Project Tracking Table</h2>
+
+        <p>
+          Resize your browser or open this page on a mobile device. The table
+          can be scrolled horizontally.
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <caption>
+              Project Development Status
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Technology</th>
+                <th scope="col">Status</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Progress</th>
+                <th scope="col">Next Step</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <th scope="row">Portfolio</th>
+                <td>HTML, CSS, JS</td>
+                <td>Planning</td>
+                <td>High</td>
+                <td>Not started</td>
+                <td>Define structure</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Task Manager</th>
+                <td>JavaScript</td>
+                <td>Development</td>
+                <td>Medium</td>
+                <td>In progress</td>
+                <td>Implement tasks</td>
+              </tr>
+
+              <tr>
+                <th scope="row">API Explorer</th>
+                <td>JavaScript, API</td>
+                <td>Planning</td>
+                <td>Medium</td>
+                <td>Not started</td>
+                <td>Study API basics</td>
+              </tr>
+
+              <tr>
+                <th scope="row">Dashboard</th>
+                <td>HTML, CSS</td>
+                <td>Research</td>
+                <td>Low</td>
+                <td>Not started</td>
+                <td>Design layout</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How the responsiveness works</h3>
+
+        <p>
+          The table is placed inside a container with
+          <code>overflow-x: auto</code>.
+        </p>
+
+        <p>
+          The table can keep its required width while the container provides
+          horizontal scrolling when necessary.
+        </p>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Responsive Table Example</p>
+    </footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="06-product-comparison.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>
