@@ -1,0 +1,13 @@
+.event {
+    display: flex;
+    gap: 16px;
+    border: 1px solid #ddb5ba;
+}
+
+.event-date {
+    writing-mode: vertical-rl;
+    margin: 0;
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}
