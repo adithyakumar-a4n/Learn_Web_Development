@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See what a browser asks, what a server answers, and how to read both messages.">
+    <title>Request and Response | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="../cafe-server.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response" aria-current="page">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html" aria-current="page">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../03-Clients-and-Servers/index.html">Previous: Clients and Servers</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../05-HTTPS-and-Safety/index.html">Next: HTTPS and Safety</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>Request and Response</h1>
+            <p class="lead">See what a browser asks, what a server answers, and how to read both messages.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What are they?</a></li>
+                <li><a href="#why">Why does the web need them?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#inside-a-request">Inside a request</a></li>
+                <li><a href="#inside-a-response">Inside a response</a></li>
+                <li><a href="#status-codes">Status codes</a></li>
+                <li><a href="#build-it">Build it: write requests by hand</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#practice">Practice</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What are they?</h2>
+                <p>A <strong>request</strong> is a message that asks for something. A <strong>response</strong> is the message that answers it. Your browser sends requests, and a <strong>server</strong>, a computer that waits for them, sends responses.</p>
+                <p>It is like ordering in a café:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/order.webp" alt="A wooden customer stands at a counter. On the counter are an order slip that says “1 latte, please” and a finished latte. A barista stands behind them, next to a coffee machine." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Customer</strong> <span>Browser</span></li>
+                        <li><strong>Order</strong> <span>Request</span></li>
+                        <li><strong>Coffee</strong> <span>Response</span></li>
+                        <li><strong>Barista</strong> <span>Server</span></li>
+                    </ul>
+                </figure>
+                <p>The rules for writing these messages are called <strong>HTTP</strong>. That is the <code>http</code> at the start of web addresses.</p>
+            </section>
+
+            <section>
+                <h2 id="why">Why does the web need them?</h2>
+                <ul>
+                <li><strong>The page is on another computer.</strong> Your browser does not have it, so it must ask.</li>
+                <li><strong>Everyone needs the same rules.</strong> Because of HTTP, any browser can talk to any server, whoever made them.</li>
+                <li><strong>Both sides must know what happened.</strong> A response always says whether the request worked, so the browser never has to guess.</li>
+                </ul>
+                <p>For you as a developer, this is how you find out why something does not load. The answer is usually in one of these two messages.</p>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Follow one visit to a café's website. Try every situation, and watch what changes in the messages.</p>
+                <figure class="flow" id="journey" data-question="What happens?">
+                    <figcaption>From click to page</figcaption>
+                    <svg class="picture" viewBox="0 0 640 270" role="img" aria-label="A browser on the left and a server on the right. Messages travel between them.">
+                        <path class="cable" d="M150 125H490"/>
+                        <g data-name="you" transform="translate(85 120)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="server" transform="translate(545 123)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <text x="85" y="205">Browser</text>
+                        <text x="545" y="205">Server</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- Open the menu -->
+                    <ol class="told" data-story="page" data-title="Open the menu">
+                        <li data-busy="you">
+                            <p>The browser writes a <strong>request</strong>.</p>
+                            <pre><code>GET /menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The request travels to the server.</p>
+                            <pre><code>GET /menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server finds the menu page.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The <strong>response</strong> travels back.</p>
+                            <pre class="answer"><code>HTTP/1.1 200 OK
+Content-Type: text/html
+
+&lt;h1&gt;Menu&lt;/h1&gt;
+&lt;p&gt;Latte: ₹160&lt;/p&gt;</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser draws the menu. Everything worked.</p>
+                        </li>
+                    </ol>
+                    <!-- Wrong address -->
+                    <ol class="told" data-story="missing" data-title="Wrong address">
+                        <li data-busy="you">
+                            <p>The browser writes a <strong>request</strong>.</p>
+                            <pre><code>GET /pizza HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The request travels to the server.</p>
+                            <pre><code>GET /pizza HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server looks for <code>/pizza</code>, but there is no such page.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The <strong>response</strong> travels back.</p>
+                            <pre class="answer"><code>HTTP/1.1 404 Not Found
+Content-Type: text/html
+
+&lt;h1&gt;Page not found&lt;/h1&gt;</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser shows the error page that the server sent. The connection worked, but the address was wrong.</p>
+                        </li>
+                    </ol>
+                    <!-- The page has moved -->
+                    <ol class="told" data-story="moved" data-title="The page has moved">
+                        <li data-busy="you">
+                            <p>The browser writes a <strong>request</strong>.</p>
+                            <pre><code>GET /old-menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The request travels to the server.</p>
+                            <pre><code>GET /old-menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server knows that this page has a new address.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The <strong>response</strong> travels back.</p>
+                            <pre class="answer"><code>HTTP/1.1 301 Moved Permanently
+Location: /menu</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser reads the <code>Location</code> header and sends a second request, to <code>/menu</code>. You only notice that the address changes.</p>
+                        </li>
+                    </ol>
+                    <!-- Send an order -->
+                    <ol class="told" data-story="form" data-title="Send an order">
+                        <li data-busy="you">
+                            <p>The browser writes a <strong>request</strong>.</p>
+                            <pre><code>POST /orders HTTP/1.1
+Host: cafe.example
+Accept: text/html
+Content-Type: application/x-www-form-urlencoded
+
+drink=latte&amp;size=large</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The request travels to the server.</p>
+                            <pre><code>POST /orders HTTP/1.1
+Host: cafe.example
+Accept: text/html
+Content-Type: application/x-www-form-urlencoded
+
+drink=latte&amp;size=large</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server reads the body and saves the order.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The <strong>response</strong> travels back.</p>
+                            <pre class="answer"><code>HTTP/1.1 201 Created
+Content-Type: text/html
+
+&lt;h1&gt;Thank you!&lt;/h1&gt;</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser shows the thank-you page. The order now exists on the server.</p>
+                        </li>
+                    </ol>
+                    <!-- The server fails -->
+                    <ol class="told" data-story="broken" data-title="The server fails">
+                        <li data-busy="you">
+                            <p>The browser writes a <strong>request</strong>.</p>
+                            <pre><code>GET /menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The request travels to the server.</p>
+                            <pre><code>GET /menu HTTP/1.1
+Host: cafe.example
+Accept: text/html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The program on the server crashes. Your request was fine.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The <strong>response</strong> travels back.</p>
+                            <pre class="answer"><code>HTTP/1.1 500 Internal Server Error
+Content-Type: text/html
+
+&lt;h1&gt;Something went wrong&lt;/h1&gt;</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser shows the error page. Only the owner of the site can repair this.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-7">the request travels</a>.</p>
+                <p>One page usually needs many of these trips. The HTML arrives first. Then the browser asks for each stylesheet, picture and script that the HTML mentions.</p>
+            </section>
+
+            <section>
+                <h2 id="inside-a-request">Inside a request</h2>
+                <p>A request is only text with a fixed order. Open each part:</p>
+                <div class="parts">
+                    <details open>
+                        <summary><code>POST</code> · the method</summary>
+                        <div>
+                            <p><strong>What?</strong> The action that you want.</p>
+                            <p><strong>Why?</strong> The same address can be read or changed. The method says which one you mean.</p>
+                            <p><strong>How?</strong> <code>GET</code> reads. <code>POST</code> sends something new. <code>PUT</code> replaces, <code>PATCH</code> changes a part, and <code>DELETE</code> removes. Links use <code>GET</code>.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><code>/orders</code> · the path</summary>
+                        <div>
+                            <p><strong>What?</strong> The part of the address after the domain name.</p>
+                            <p><strong>Why?</strong> One server has many pages, so it must know which one you want.</p>
+                            <p><strong>How?</strong> For <code>https://cafe.example/orders</code>, the browser sends <code>/orders</code>.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><code>Host: cafe.example</code> · a header</summary>
+                        <div>
+                            <p><strong>What?</strong> Extra information, written as a name and a value.</p>
+                            <p><strong>Why?</strong> The server needs to know more than the path. One server can hold many websites, and <code>Host</code> says which one you want.</p>
+                            <p><strong>How?</strong> The browser adds headers for you. Others say which language you prefer or which formats the browser accepts.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><code>drink=latte&amp;size=large</code> · the body</summary>
+                        <div>
+                            <p><strong>What?</strong> The data that you send.</p>
+                            <p><strong>Why?</strong> An order is useless without the drink.</p>
+                            <p><strong>How?</strong> It comes after an empty line. A <code>GET</code> request normally has no body.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="inside-a-response">Inside a response</h2>
+                <div class="parts response">
+                    <details open>
+                        <summary><code>201 Created</code> · the status</summary>
+                        <div>
+                            <p><strong>What?</strong> A number that says what happened, often with a short text.</p>
+                            <p><strong>Why?</strong> Programs can check a number quickly. They do not have to understand a sentence.</p>
+                            <p><strong>How?</strong> Look at the first digit. The <a href="#status-codes">next section</a> explains it.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><code>Content-Type: text/html</code> · a header</summary>
+                        <div>
+                            <p><strong>What?</strong> Information about the answer.</p>
+                            <p><strong>Why?</strong> A page, a picture and a song all arrive as bytes. This header says which one it is.</p>
+                            <p><strong>How?</strong> With <code>text/html</code>, the browser draws a page. With <code>image/png</code>, it shows a picture.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><code>&lt;h1&gt;Thank you!&lt;/h1&gt;</code> · the body</summary>
+                        <div>
+                            <p><strong>What?</strong> The thing that you asked for.</p>
+                            <p><strong>Why?</strong> This is the reason for the whole trip.</p>
+                            <p><strong>How?</strong> It can be HTML, CSS, a picture or data. Some responses have no body, for example <code>204 No Content</code>.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="status-codes">Status codes</h2>
+                <p>You do not have to learn them all. The first digit tells you most of it:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Starts with</th>
+                <th scope="col">Meaning</th>
+                <th scope="col">In the café</th>
+                <th scope="col">You will often see</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <th scope="row">1</th>
+                <td>Please wait</td>
+                <td>“Keep going, I am listening.”</td>
+                <td>Rarely seen</td>
+                </tr>
+                <tr>
+                <th scope="row">2</th>
+                <td>It worked</td>
+                <td>“Here is your coffee.”</td>
+                <td><code>200</code> OK</td>
+                </tr>
+                <tr>
+                <th scope="row">3</th>
+                <td>Look somewhere else</td>
+                <td>“We have moved next door.”</td>
+                <td><code>301</code> Moved Permanently</td>
+                </tr>
+                <tr>
+                <th scope="row">4</th>
+                <td>The request has a problem</td>
+                <td>“We do not sell pizza.”</td>
+                <td><code>404</code> Not Found</td>
+                </tr>
+                <tr>
+                <th scope="row">5</th>
+                <td>The server has a problem</td>
+                <td>“Our machine is broken.”</td>
+                <td><code>500</code> Internal Server Error</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: write requests by hand</h2>
+                <p>This pretend café understands real HTTP. Nothing leaves this page. Choose a request or write your own, and send it:</p>
+                <div class="build" id="cafe">
+                    <div class="controls" id="cafe-presets"></div>
+                    <div class="two">
+                        <div>
+                            <label for="cafe-request">Request</label>
+                            <textarea id="cafe-request" rows="8" spellcheck="false" autocapitalize="off">GET /menu HTTP/1.1
+Host: cafe.example</textarea>
+                            <div class="controls"><button type="button" class="main" id="cafe-send">Send</button></div>
+                        </div>
+                        <div>
+                            <p class="label">Response</p>
+                            <pre id="cafe-response" role="status"></pre>
+                            <p class="label">What the browser shows</p>
+                            <iframe id="cafe-page" title="Answer of the café as a page" sandbox></iframe>
+                        </div>
+                    </div>
+                </div>
+                <p>Can you get each of these answers?</p>
+                <ol>
+                <li><code>201</code>, with an espresso</li>
+                <li><code>204</code>, by cancelling that order</li>
+                <li><code>405</code>, by deleting the menu</li>
+                <li><code>400</code>, by leaving something out</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <p>1. Choose <strong>Order a latte</strong>, and change <code>latte</code> to <code>espresso</code>.</p>
+                    <p>2. Send <code>DELETE</code> to the address in the <code>Location</code> header, for example <code>/orders/1</code>.</p>
+                    <p>3. <code>DELETE /menu HTTP/1.1</code>. The header <code>Allow</code> says what is possible.</p>
+                    <p>4. For example, remove the <code>Host</code> line, or the drink from the body.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <p>Your browser can show every request that it sends. On a computer:</p>
+                <ol>
+                <li>Open any website, and press <kbd>F12</kbd>. On a Mac, press <kbd>Option</kbd> + <kbd>Command</kbd> + <kbd>I</kbd>.</li>
+                <li>Choose <strong>Network</strong>, and reload the page.</li>
+                <li>Each row is one request with its response. Find the <strong>Status</strong> column.</li>
+                <li>Select the first row, and look at <strong>Headers</strong>. Find the method, the status and <code>Content-Type</code>.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"404 means that the website is down":</strong> no. The server answered. Only this address does not exist.</li>
+                <li><strong>"One page is one request":</strong> most pages need many, one for each file.</li>
+                <li><strong>"The server sends pages by itself":</strong> in normal HTTP, the browser always asks first.</li>
+                <li><strong>Confusing 4 and 5:</strong> with 4, check the request. With 5, check the server.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="practice">Practice</h2>
+                <ol>
+                <li>Open a website with the Network tab open. How many requests does it need?</li>
+                <li>Add <code>/this-page-does-not-exist</code> to the address of a website. Which status do you get?</li>
+                <li>Which method fits: reading an article, sending a comment, removing a photo?</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <p>1. It depends on the site. Simple pages need a few, and large ones can need more than a hundred.</p>
+                    <p>2. Usually <code>404</code>. Some sites send you to another page or answer <code>200</code> with an error text.</p>
+                    <p>3. <code>GET</code>, <code>POST</code> and <code>DELETE</code>.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>What is the difference between a request and a response?</summary>
+                    <p>A request asks for something. A response answers it.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why does a response have a status code?</summary>
+                    <p>So that the browser knows what happened without reading the body.</p>
+                </details>
+                <details class="quiz">
+                    <summary>How does a browser know that a file is a picture?</summary>
+                    <p>From the <code>Content-Type</code> header, for example <code>image/png</code>.</p>
+                </details>
+                <details class="quiz">
+                    <summary>You get a 503. Is your address wrong?</summary>
+                    <p>No. It starts with 5, so the server has the problem. 503 means that it is not available at the moment.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> A request asks, and a response answers. <strong>Why?</strong> The page is on another computer, and both sides need the same rules. <strong>How?</strong> The browser sends a method, a path and headers. The server answers with a status, headers and usually a body.</p>
+                <p>To send requests from your own code, continue with <a href="../../JS%20Block/31-HTTP-and-Fetch/index.html">HTTP and Fetch</a> in the JavaScript course. To answer them, see <a href="../../JS%20Block/60-HTTP-Server/index.html">HTTP Server</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="http-forgets">HTTP forgets</h3>
+                <p>HTTP is <strong>stateless</strong>: each request stands alone, and the server does not remember the one before. This keeps servers simple, and any server in a group can answer. Sites use <a href="../06-Cookies-and-Caching/index.html">cookies</a> to recognise you again, for example after a login.</p>
+                <h3 id="safe-and-repeatable">Safe and repeatable methods</h3>
+                <p>A <strong>safe</strong> method only reads. An <strong>idempotent</strong> method has the same effect on the server whether you send it once or several times.</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Safe</th>
+                <th scope="col">Idempotent</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td><code>GET</code>, <code>HEAD</code></td><td>Yes</td><td>Yes</td></tr>
+                <tr><td><code>PUT</code>, <code>DELETE</code></td><td>No</td><td>Yes</td></tr>
+                <tr><td><code>POST</code></td><td>No</td><td>No</td></tr>
+                <tr><td><code>PATCH</code></td><td>No</td><td>Not guaranteed</td></tr>
+                </tbody>
+                </table>
+                </div>
+                <p>This is why a browser asks before it sends a form a second time: a repeated <code>POST</code> could create a second order.</p>
+                <h3 id="redirects">Four kinds of redirect</h3>
+                <p><code>301</code> and <code>308</code> are permanent. <code>302</code> and <code>307</code> are temporary. <code>307</code> and <code>308</code> keep the method, while browsers usually turn a <code>POST</code> into a <code>GET</code> after <code>301</code> or <code>302</code>. <code>303</code> always continues with <code>GET</code>, which fits well after a form.</p>
+                <h3 id="versions">HTTP/1.1, HTTP/2 and HTTP/3</h3>
+                <p>The meaning of methods, headers and status codes is the same in all three. What changes is how they travel:</p>
+                <ul>
+                <li><strong>HTTP/1.1</strong> sends text, as shown in this lesson. A connection handles one answer after another.</li>
+                <li><strong>HTTP/2</strong> sends binary data, and many requests share one connection at the same time.</li>
+                <li><strong>HTTP/3</strong> uses QUIC, which runs on UDP instead of TCP. A lost packet does not hold up the other files.</li>
+                </ul>
+                <h3 id="compression">Smaller on the way</h3>
+                <p>Text such as HTML, CSS and JavaScript can be packed before it travels. The browser says which methods it knows: <code>Accept-Encoding: gzip, br</code>. The server packs the file and names the method: <code>Content-Encoding: gzip</code>. The browser unpacks it, and you notice only that the page loads faster. Photos such as JPEG are already packed.</p>
+                <h3 id="real-time">When the server has news</h3>
+                <p>In HTTP, the browser asks first. A chat or a live score needs news without a new question each time. A <strong>WebSocket</strong> keeps one connection open, and both sides can send at any time. Build one in <a href="../../JS%20Block/73-Real-Time/index.html">Real Time</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../03-Clients-and-Servers/index.html"><span>Previous lesson</span> Clients and Servers</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../05-HTTPS-and-Safety/index.html"><span>Next lesson</span> HTTPS and Safety</a>
+        </nav>
+    </footer>
+</body>
+</html>
