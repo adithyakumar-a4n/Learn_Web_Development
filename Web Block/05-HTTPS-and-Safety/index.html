@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find out what strangers can read, how encryption stops them, and what it cannot do.">
+    <title>HTTPS and Safety | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety" aria-current="page">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html" aria-current="page">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../04-Request-and-Response/index.html">Previous: Request and Response</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../06-Cookies-and-Caching/index.html">Next: Cookies and Caching</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>HTTPS and Safety</h1>
+            <p class="lead">Find out what strangers can read, how encryption stops them, and what it cannot do.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What is HTTPS?</a></li>
+                <li><a href="#why">Why do we need it?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#limits">What it promises, and what it does not</a></li>
+                <li><a href="#build-it">Build it: a secret message</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What is HTTPS?</h2>
+                <p><strong>HTTP</strong> is the language of the web. <strong>HTTPS</strong> is the same language inside a protected tunnel. The tunnel is made by <strong>TLS</strong>, and it does three things:</p>
+                <ul>
+                <li><strong>Secret:</strong> nobody on the way can read the messages.</li>
+                <li><strong>Unchanged:</strong> nobody can alter them without being noticed.</li>
+                <li><strong>Genuine:</strong> you are talking to the real owner of the address.</li>
+                </ul>
+                <p>HTTP is like a postcard. HTTPS is like a letter in a locked box:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/postcard.webp" alt="A postcard on which everybody can read “My password is tea123”, next to a chest with a padlock." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>HTTP</strong> <span>Everybody on the way can read it</span></li>
+                        <li><strong>HTTPS</strong> <span>Only you and the site have the key</span></li>
+                    </ul>
+                </figure>
+            </section>
+
+            <section>
+                <h2 id="why">Why do we need it?</h2>
+                <p>Your data passes many machines that belong to others: the Wi-Fi of a café, your provider, and routers in several countries. Without encryption, each of them could read your passwords or change a page.</p>
+                <p>This is not only about banks. An ordinary page without HTTPS can be changed on the way too, for example with advertising or a dangerous download. Browsers therefore mark such pages as <strong>Not secure</strong>.</p>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>You sit in a café, and a stranger uses the same Wi-Fi. Compare what the stranger learns:</p>
+                <figure class="flow" id="spy" data-question="Which connection?">
+                    <figcaption>The stranger in the café</figcaption>
+                    <svg class="picture" viewBox="0 0 640 320" role="img" aria-label="A laptop is connected to a website through the café’s Wi-Fi. A stranger sits near the Wi-Fi and listens.">
+                        <path d="M132 105L250 105 520 105" fill="none" stroke="#5eead4" stroke-width="20" stroke-linecap="round" opacity="0.55" data-on="https:2-4 fake:2-3"/>
+                        <path class="cable" d="M130 105H520"/>
+                        <path d="M250 130v56" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 6"/>
+                        <g data-name="you" transform="translate(70 100) scale(0.95)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="wifi" transform="translate(250 105)"><rect class="glow" x="-38" y="-34" width="76" height="58" rx="9"/><path d="M-22 0v-24M22 0v-24" stroke="#334155" stroke-width="4" stroke-linecap="round"/><rect x="-30" y="-6" width="60" height="24" rx="5" fill="#334155"/><path d="M-17 6h.1M-6 6h.1M5 6h.1" stroke="#5eead4" stroke-width="5" stroke-linecap="round"/></g>
+                        <g data-name="server" transform="translate(560 103)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="stranger" transform="translate(250 236) scale(0.9)"><rect class="glow" x="-42" y="-58" width="84" height="116" rx="12"/><path d="M-32 52V20a32 32 0 0 1 64 0v32z" fill="#1e293b"/><path d="M-25-24a25 28 0 0 1 50 0c0 18-10 28-25 28s-25-10-25-28z" fill="#1e293b"/><ellipse cy="-24" rx="16" ry="17" fill="#475569"/><path d="M-8-26h5M4-26h5" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+                        <g data-on="https:2-4 fake:2-3" transform="translate(385 60)"><path d="M-9-3v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#0f766e" stroke-width="4"/><rect x="-14" y="-3" width="28" height="22" rx="3" fill="#0f766e"/><circle cy="7" r="3.5" fill="#fff"/></g>
+                        <text x="70" y="180">You</text>
+                        <text x="250" y="58">Café Wi-Fi</text>
+                        <text x="560" y="180">Website</text>
+                        <text x="355" y="250">Stranger</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- With HTTP -->
+                    <ol class="told" data-story="http" data-title="With HTTP">
+                        <li data-busy="you">
+                            <p>You log in on a page without encryption.</p>
+                            <pre><code>POST /login
+user=me&amp;password=tea123</code></pre>
+                        </li>
+                        <li data-busy="wifi">
+                            <p>The message crosses the café’s Wi-Fi as normal text.</p>
+                        </li>
+                        <li data-busy="stranger">
+                            <p>The stranger can read it, and can log in as you tomorrow.</p>
+                            <pre><code>The stranger sees:
+POST /login
+user=me&amp;password=tea123</code></pre>
+                        </li>
+                    </ol>
+                    <!-- With HTTPS -->
+                    <ol class="told" data-story="https" data-title="With HTTPS">
+                        <li data-busy="server">
+                            <p>Before anything else, the website shows its <strong>certificate</strong>. Your browser checks who signed it, for which name, and until when.</p>
+                            <pre><code>For:        cafe.example
+Signed by:  an authority that your browser trusts
+Valid:      yes</code></pre>
+                        </li>
+                        <li data-busy="you server">
+                            <p>Both sides agree on secret keys. They do it so cleverly that a listener cannot work out the keys, even when every message is heard.</p>
+                        </li>
+                        <li data-busy="wifi">
+                            <p>You log in. The message is encrypted before it leaves your laptop.</p>
+                        </li>
+                        <li data-busy="stranger">
+                            <p>The stranger receives only noise. Even so, it is visible <strong>that</strong> you visit this site, and roughly how much data you exchange.</p>
+                            <pre><code>The stranger sees:
+To: 203.0.113.10  (usually also the name cafe.example)
+8f 1c a9 04 7e d2 55 b0 3a 91 …</code></pre>
+                        </li>
+                    </ol>
+                    <!-- A fake site -->
+                    <ol class="told" data-story="fake" data-title="A fake site">
+                        <li data-busy="you">
+                            <p>An email leads you to <code>cafe-example.test</code>. It looks like your café, but it belongs to a thief.</p>
+                            <pre><code>Address: https://cafe-example.test/login</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The thief has a real certificate, for the thief’s own name. The connection is encrypted, and your browser shows no warning.</p>
+                            <pre><code>For:    cafe-example.test
+Valid:  yes</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>Your password travels safely, straight to the thief. <strong>HTTPS protects the way, not your trust in the person at the end.</strong> So read the name in the address.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-8">a hacker is listening</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="limits">What it promises, and what it does not</h2>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">HTTPS promises</th>
+                <th scope="col">HTTPS does not promise</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Nobody on the way can read or change the messages</td>
+                <td>The owner of the site is honest</td>
+                </tr>
+                <tr>
+                <td>The site really controls this address</td>
+                <td>The site stores your data safely</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>Nobody knows that you visited the site</td>
+                </tr>
+                <tr>
+                <td></td>
+                <td>There are no viruses in a download</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p><strong>Five habits that protect you:</strong></p>
+                <ol>
+                <li>Read the domain before you type a password. The part directly before the ending counts.</li>
+                <li>Never ignore a certificate warning on a page where you log in or pay.</li>
+                <li>Use a different password for every site. A password manager remembers them for you.</li>
+                <li>Switch on two-step login for your email and other important accounts.</li>
+                <li>Do not open a login page from an email. Type the address yourself.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: a secret message</h2>
+                <p>This is one of the oldest ciphers. The key says how many places each letter moves in the alphabet:</p>
+                <div class="build" id="cipher">
+                    <label for="cipher-text">Your message</label>
+                    <input type="text" id="cipher-text" value="Meet me at the cafe" maxlength="80" autocomplete="off">
+                    <p><label for="cipher-key">Key: <output id="cipher-value">3</output></label>
+                    <input type="range" id="cipher-key" min="1" max="25" value="3"></p>
+                    <p class="label">What travels</p>
+                    <pre id="cipher-result" role="status"></pre>
+                    <div class="controls">
+                        <button type="button" class="main" id="cipher-break">Be the stranger: try every key</button>
+                    </div>
+                    <pre id="cipher-all" hidden></pre>
+                </div>
+                <ol>
+                <li>Encrypt a message, and send it to a friend with the key. Can your friend read it?</li>
+                <li>Now be the stranger. How long does it take to find the message <strong>without</strong> the key?</li>
+                </ol>
+                <p>There are only 25 keys, so this cipher is a toy. The keys of TLS have so many possibilities that trying them all would take far longer than the age of the universe. Never use a cipher that you invented for real secrets.</p>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <ol>
+                <li>Open any site with <code>https://</code>, and select the symbol to the left of the address.</li>
+                <li>Look for a line such as <strong>Connection is secure</strong>, and open the certificate.</li>
+                <li>Find three things: the name, who issued it, and when it ends.</li>
+                <li>Visit <code>http://example.com</code> with only <code>http</code>. Does your browser change it to <code>https</code>, or does it show a warning?</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"The padlock means that a site is safe":</strong> it only means that the connection is protected. Thieves have certificates too.</li>
+                <li><strong>"My site has no login, so it needs no HTTPS":</strong> without it, pages can be changed on the way, and many browser features do not work.</li>
+                <li><strong>"HTTPS is slow and expensive":</strong> certificates are free, and the extra time is tiny.</li>
+                <li><strong>"HTTPS hides which site I visit":</strong> the name of the site can usually still be seen. The page and its content cannot.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>What are the three promises of HTTPS?</summary>
+                    <p>The messages are secret, unchanged, and come from the real owner of the address.</p>
+                </details>
+                <details class="quiz">
+                    <summary>What does a certificate prove?</summary>
+                    <p>That the site controls the domain name. It does not say whether the owner is honest.</p>
+                </details>
+                <details class="quiz">
+                    <summary>You use public Wi-Fi and a site with HTTPS. Can others read your password?</summary>
+                    <p>No. They only see that you are connected to the site.</p>
+                </details>
+                <details class="quiz">
+                    <summary>A page looks like your bank and has a padlock. What do you check?</summary>
+                    <p>The domain in the address.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> HTTPS is HTTP inside an encrypted tunnel. <strong>Why?</strong> Your messages cross machines that you do not know. <strong>How?</strong> The site proves its name with a certificate, both sides agree on keys, and then everything is encrypted.</p>
+                <p>Next, developers need to protect the page itself. See <a href="../../JS%20Block/41-Browser-Security/index.html">Browser Security</a> in the JavaScript course.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="two-kinds-of-keys">Two kinds of keys</h3>
+                <ul>
+                <li><strong>Symmetric:</strong> the same key locks and unlocks. It is fast, but how do you give the key to the other side while strangers listen?</li>
+                <li><strong>Asymmetric:</strong> there is a pair of keys. The <strong>public key</strong> may be known by everybody. The <strong>private key</strong> stays secret. A signature made with the private key can be checked with the public one.</li>
+                </ul>
+                <p>TLS uses both. Asymmetric methods prove who the server is and help to agree on a key. The fast symmetric key then protects the data.</p>
+                <h3 id="the-tls-1-3-handshake">The TLS 1.3 handshake</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Step</th>
+                <th scope="col">Who</th>
+                <th scope="col">What</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>1</td>
+                <td>Browser</td>
+                <td>"Hello. I know these methods. Here is my half of the key exchange."</td>
+                </tr>
+                <tr>
+                <td>2</td>
+                <td>Server</td>
+                <td>"Hello. We use this method. Here is my half."</td>
+                </tr>
+                <tr>
+                <td>3</td>
+                <td>Server</td>
+                <td>Certificate and a signature, already encrypted</td>
+                </tr>
+                <tr>
+                <td>4</td>
+                <td>Browser</td>
+                <td>Checks everything, confirms, and sends the first request</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>This takes one trip there and back. After an earlier visit, the browser can even send data in the first message.</p>
+                <h3 id="why-do-we-trust-a-certificate">Why do we trust a certificate?</h3>
+                <p>Your browser or system has a list of trusted <strong>certificate authorities</strong>. An authority signs the certificate of a site after a test, for example: "Put this text on your server." The browser checks the chain of signatures up to an authority on its list. Let's Encrypt does this for free and automatically.</p>
+                <h3 id="vpn-proxy-and-firewall">VPN, proxy and firewall</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Name</th>
+                <th scope="col">What it does</th>
+                <th scope="col">What it does not do</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>VPN</strong></td>
+                <td>Sends your traffic through an encrypted tunnel to another computer first. The Wi-Fi then sees only the tunnel, and sites see the address of the VPN</td>
+                <td>It does not make you anonymous. The VPN company now sees which sites you visit</td>
+                </tr>
+                <tr>
+                <td><strong>Proxy</strong></td>
+                <td>Asks in your place and passes the answer on</td>
+                <td>It does not always encrypt</td>
+                </tr>
+                <tr>
+                <td><strong>Firewall</strong></td>
+                <td>Lets connections in or out by rules, for example "only port 443"</td>
+                <td>It does not check whether an allowed site is honest</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="forward-secrecy">Forward secrecy</h3>
+                <p>The keys for the data are new for each connection and are thrown away later. If somebody records your traffic today and steals the server's private key next year, the old messages stay secret.</p>
+                <h3 id="hsts">HSTS</h3>
+                <p>With the header <code>Strict-Transport-Security</code>, a site tells the browser: "Use only HTTPS with me from now on." The browser then never tries the unprotected way again. More headers for your own server are in <a href="../../JS%20Block/70-Securing-a-Server/index.html">Securing a Server</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../04-Request-and-Response/index.html"><span>Previous lesson</span> Request and Response</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../06-Cookies-and-Caching/index.html"><span>Next lesson</span> Cookies and Caching</a>
+        </nav>
+    </footer>
+</body>
+</html>
