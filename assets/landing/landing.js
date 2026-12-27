@@ -7,7 +7,7 @@ for (const note of document.querySelectorAll("[data-course]")) {
         // Lessons are numbered from 0, and the projects come after the last one. Count only lessons.
         const lessons = parseInt(note.textContent);
         const count = JSON.parse(localStorage.getItem(note.dataset.course)).filter((id) => id < lessons).length;
-        if (count > 0) note.textContent = `${count} of ${lessons} done`;
+        if (count > 0) note.textContent = `${count}\u00a0of\u00a0${lessons} done`;
     } catch {
         // Nothing saved, or storage is blocked.
     }

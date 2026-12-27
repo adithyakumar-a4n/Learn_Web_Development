@@ -95,3 +95,21 @@ h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin: 0; }
     .creator img { width: 12rem; }
 }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+/* Phones: each menu is one row, and everything is large enough for a thumb. */
+@media (max-width: 40rem) {
+    .masthead .bar { padding-top: 0.8rem; padding-bottom: 0; }
+    .courses { flex-wrap: nowrap; gap: 0.25rem; width: 100%; }
+    .courses a { flex: 1 1 auto; padding: 0.65rem 0.15rem 0.5rem; font-size: 0.95rem; text-align: center; white-space: nowrap; }
+    .courses .home::after { display: none; }
+    .hero { padding-top: 1rem; }
+    .ways a:not(.button) { padding-block: 0.6rem; }
+    .part li label { margin-top: 0.45rem; padding: 0.6rem 0 0.6rem 1rem; }
+    .links a, .site-footer a { display: inline-block; padding-block: 0.6rem; }
+}
+
+/* The narrowest phones */
+@media (max-width: 22rem) {
+    .courses a { padding-inline: 0; font-size: 0.82rem; }
+    .courses .home::before { margin-right: 0.2em; }
+}

@@ -76,3 +76,31 @@ summary { cursor: pointer; }
     .home:is(:hover, :focus-visible)::after { animation: steam 1.1s ease-in-out infinite alternate; }
     @keyframes steam { from { transform: translateY(0.1em); opacity: 0.45; } to { transform: translateY(-0.12em); opacity: 1; } }
 }
+
+/* Phones: the links stay on one row that slides sideways, and everything is large enough for a thumb. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, summary, .editor { touch-action: manipulation; }
+
+@media (max-width: 40rem) {
+    .course { flex-wrap: nowrap; gap: 0; margin: -1rem -1rem 0.5rem; padding-inline: 0.4rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 1px solid #e2e8f0; }
+    .course::-webkit-scrollbar { display: none; }
+    .course a { flex: none; padding: 0.7rem 0.6rem; }
+    .course .home { --cup: 0.6rem; }
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .pager a { padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; }
+    .pager [rel="next"] { grid-column: 2; text-align: right; }
+    .pager a:not([rel]) { grid-area: 2 / 1 / 3 / 3; text-align: center; }
+    header .pager a:not([rel]) { display: none; }
+    summary { padding-block: 0.5rem; }
+    .menu ol { columns: auto; }
+    .menu li a, .toc li a, nav:not(.course, .pager) li a { display: block; padding-block: 0.5rem; }
+    .index td:last-child a { display: inline-block; padding-block: 0.4rem; }
+    nav:not(.course, .pager) ul { columns: 9.5rem 2; padding-left: 1.2rem; }
+    nav:not(.course, .pager) li { break-inside: avoid; }
+}
+
+/* An iPhone zooms into boxes whose text is smaller than 16 pixels. */
+@media (pointer: coarse) {
+    .editor, input, select, textarea { font-size: max(1rem, 16px) !important; }
+    .run button { min-height: 2.75rem; }
+}

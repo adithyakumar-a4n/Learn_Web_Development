@@ -231,3 +231,34 @@ button.main { font-weight: bold; color: var(--on-band); background: var(--band);
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 }
+
+/* Phones: each menu is one row, and everything is large enough for a thumb. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, summary { touch-action: manipulation; }
+
+@media (max-width: 40rem) {
+    .site { gap: 0.4rem; padding-block: 0.8rem 0; }
+    .site .courses { flex-wrap: nowrap; gap: 0.25rem; width: 100%; }
+    .courses a { flex: 1 1 auto; padding: 0.55rem 0.15rem; font-size: 0.95rem; text-align: center; white-space: nowrap; }
+    .courses .home::after { display: none; }
+    .site nav:not(.courses) { flex-wrap: nowrap; gap: 0; width: 100vw; margin-inline: -1.25rem; padding-inline: 0.65rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .site nav:not(.courses)::-webkit-scrollbar { display: none; }
+    .site nav:not(.courses) a { flex: none; padding: 0.7rem 0.6rem; }
+    .intro { gap: 2rem; padding-block: 1.75rem 2.5rem; }
+    .stage li { padding: 0.5rem 1rem; }
+    .stage li a { padding-block: 0.45rem; }
+    .stage li label { padding: 0.65rem 0 0.65rem 1rem; }
+    .links a, .site-footer a { display: inline-block; padding-block: 0.6rem; }
+}
+
+/* The narrowest phones */
+@media (max-width: 22rem) {
+    .courses a { padding-inline: 0; font-size: 0.82rem; }
+    .courses .home::before { margin-right: 0.2em; }
+    .intro h1 { font-size: 2.5rem; }
+}
+
+@media (pointer: coarse) {
+    button { min-height: 2.75rem; }
+    textarea { font-size: max(1rem, 16px); }
+}

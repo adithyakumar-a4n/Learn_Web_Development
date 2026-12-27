@@ -210,15 +210,34 @@ html.walking { background: #0a1b24; }
 /* Small windows: during a step, name only the things that take part in it. */
 @media (max-width: 36rem) {
     .walking .walk { grid-template-rows: auto 40dvh auto 1fr; }
-    .route > ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0; }
+    /* The 16 steps in two even rows. Each one reacts to a touch anywhere in its cell. */
+    .route > ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
     .route > ol > li { font-size: 0; }
-    .route ol ol { margin: 0; }
+    .route ol ol { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; margin: 0; }
     .route ol ol::before { inset-inline: 0; }
-    .route button { min-width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    .route li li { display: grid; place-items: center; width: 100%; height: 2.3rem; }
+    .route li li, .route li li button { touch-action: manipulation; }
+    .route li li { position: relative; }
+    .route li li button { position: static; }
+    .route li li button::after { content: ""; position: absolute; inset: 0; }
+    .route button { min-width: 1.7rem; height: 1.7rem; font-size: 0.82rem; }
+    .walk-bar nav > :is(a, details > summary), .walk-bar summary { padding-block: 0.55rem; }
+    #play { min-height: 2.6rem; }
+    .tools :is(button, a) { height: 2.6rem; }
     .caption { bottom: 0.4rem; padding: 0.35rem 0.7rem 0.25rem; font-size: 0.92rem; background: #06141b; }
     .walking .model-message { font-size: 0.85rem; }
     .walking .model-sign { padding: 0.12rem 0.25rem 0.05rem; font-size: 0.7rem; }
     .walk:has(.story > li:not([hidden]), .practice:not([hidden]) .race) .model-name:not(.busy, .short) { display: none; }
+}
+
+/* The narrowest phones */
+@media (max-width: 22rem) {
+    .walking .walk-bar { gap: 0.3rem; padding-inline: 0.7rem; }
+    .walking .walk-bar nav { gap: 0.55rem; font-size: 0.85rem; }
+    #play { padding-inline: 0.6rem; }
+    .tools { gap: 0.25rem; }
+    .tools :is(button, a) { min-width: 2.3rem; padding-inline: 0.35rem; }
+    .tools :is(#reset, #more, a) { font-size: 0.82rem; }
 }
 
 /* Very low windows, such as a phone on its side: let the page scroll. */

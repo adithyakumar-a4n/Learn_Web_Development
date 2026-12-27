@@ -471,7 +471,7 @@ function show(index) {
     refresh();
     model?.setView(step.view);
     if (step.say) say(step.say);
-    if (index === 0 && model) say("Drag to move. Scroll or pinch to zoom.");
+    if (index === 0 && model) say(matchMedia("(pointer: coarse)").matches ? "Drag to move. Pinch to zoom." : "Drag to move. Scroll or pinch to zoom.");
     step.run?.();
 
     back.disabled = index === 0;

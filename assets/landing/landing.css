@@ -202,9 +202,21 @@ button, select, [type="radio"], [type="range"] { cursor: pointer; }
     [data-part="2"] .shade { background: linear-gradient(rgb(238 240 242 / 95%), rgb(238 240 242 / 75%) 13%, transparent 30%); }
     [data-part="5"] .shade { background: linear-gradient(rgb(20 14 10 / 85%), transparent 26%, transparent calc(100% - 19rem), rgb(20 14 10 / 88%) calc(100% - 15.5rem)); }
     .live .site { padding-block: 0.9rem; }
-    .menu a { grid-template-columns: 1fr; align-content: start; padding: 0.8rem 0.5rem 0.5rem 0; }
+    /* The courses as four buttons, in the same colours as on the course pages */
+    .menu { grid-template-columns: 1fr 1fr 1fr 1.4fr; align-content: center; gap: 0.4rem; height: var(--menu); padding-inline: 0.75rem; }
+    .menu a { grid-template-columns: 1fr; align-content: center; justify-items: center; min-height: 4.2rem; padding: 0.3rem 0.1rem; text-align: center; border-radius: 6px; }
+    .menu a:active { transform: scale(0.96); }
+    .menu a:focus-visible { outline-color: #fff; outline-offset: 2px; }
+    .menu .web { color: #fff; background: #0f766e; }
+    .menu .html { color: #1d0a04; background: #f16529; }
+    .menu .css { color: #fff; background: #1572b6; }
+    .menu .js { color: #1c1a12; background: #f7df1e; }
+    .menu a :is(strong, [data-course]) { color: inherit; }
     .menu strong { font-size: 1.2rem; margin-bottom: 0.1rem; }
     .menu span:not([data-course]) { display: none; }
+    .menu [data-course] { font-size: 0.85rem; line-height: 1.25; text-wrap: balance; }
+    /* A still picture of the counter, until the 3D counter is ready */
+    .live[data-part="0"] .stage { background: url("counter-phone.webp") center / cover; }
     .live .hero { height: 100svh; margin-bottom: calc(100vh - 100svh); }
     .live .hero .text { justify-content: flex-start; padding-block: 4.4rem 0; }
     .live .hero h1 { max-width: 14ch; font-size: clamp(2.1rem, 9.6vw, 4.6rem); }
@@ -224,7 +236,7 @@ button, select, [type="radio"], [type="range"] { cursor: pointer; }
     [type="radio"]:checked { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--css); }
     .live .sheet [type="range"] { width: 6.4rem; }
     .live .console { min-height: 4em; margin-top: 0.5rem; padding: 0.35rem 0.6rem; }
-    .live .run { margin-top: 0.3rem; padding-block: 0.3rem; }
+    .live .run { margin-top: 0.3rem; padding-block: 0.5rem; }
     .live .button { padding: 0.6rem 1.1rem; }
     .live .begin dl { gap: 0.7rem; }
     .begin dt { font-size: 1.1rem; }
@@ -234,6 +246,16 @@ button, select, [type="radio"], [type="range"] { cursor: pointer; }
 @media (max-width: 55rem) and (max-aspect-ratio: 23/20) and (max-height: 45rem) {
     .live .extra, .live .css .hint { display: none; }
     .live .css .sheet legend { width: 100%; }
+}
+
+@media (max-width: 24rem) {
+    .menu strong { font-size: 1.05rem; }
+}
+
+@media (max-width: 22rem) {
+    .menu { gap: 0.25rem; padding-inline: 0.5rem; }
+    .menu strong { font-size: 0.95rem; }
+    .menu [data-course] { font-size: 0.8rem; }
 }
 
 @media (max-width: 26rem) {
@@ -259,7 +281,10 @@ button, select, [type="radio"], [type="range"] { cursor: pointer; }
     :root { --menu: 3.4rem; }
     .site { padding-block: 0.6rem; }
     .live .site nav { display: none; }
-    .menu a { grid-template-columns: auto 1fr; align-items: baseline; padding-block: 0.4rem; }
+    .menu { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+    .menu a { grid-template-columns: auto 1fr; align-items: baseline; padding: 0.4rem 0; }
+    .menu [data-course] { font-size: 0.9rem; }
+    .live .hero .text p:not(.actions) { max-width: 44vw; }
     .menu strong { grid-column: auto; margin: 0; font-size: 1.2rem; }
     .menu span:not([data-course]) { display: none; }
     .live .hero { min-height: 0; }
@@ -277,6 +302,16 @@ button, select, [type="radio"], [type="range"] { cursor: pointer; }
     .live .button { padding: 0.4rem 1rem; }
     .live .begin dl { gap: 0.35rem; }
     .begin dt { font-size: 1rem; }
+}
+
+/* Fingers: larger targets, and no zoom on iPhones, which zoom into text under 16 pixels */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, select, .button { touch-action: manipulation; }
+@media (pointer: coarse) {
+    .sheet select { min-height: 2.2rem; font-size: 16px; }
+    .brand, .site nav a { position: relative; }
+    .brand::after, .site nav a::after { content: ""; position: absolute; inset: -0.6rem -0.3rem; }
+    .maker a, footer a { padding-block: 0.6rem; }
 }
 
 /* Move smoothly between the pages, where the browser can */
