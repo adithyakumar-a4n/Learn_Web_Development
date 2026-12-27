@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object Element</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Object Element</h1>
+
+            <p>
+                The object element represents an external resource.
+                It can also provide fallback HTML content.
+            </p>
+
+            <h2>PDF Demonstration</h2>
+
+            <object
+                data="../assets/sample.pdf"
+                type="application/pdf"
+                width="700"
+                height="450">
+
+                <p>
+                    Your browser cannot display this PDF.
+                    <a
+                        href="../assets/sample.pdf">
+                        Open the PDF directly.
+                    </a>
+                </p>
+
+            </object>
+
+            <h2>Important Attributes</h2>
+
+            <ul>
+                <li><strong>data:</strong> External resource URL.</li>
+                <li><strong>type:</strong> Resource MIME type.</li>
+                <li><strong>width:</strong> Display width.</li>
+                <li><strong>height:</strong> Display height.</li>
+            </ul>
+
+            <p>
+                Fallback content is useful when the resource
+                cannot be displayed. Always provide a usable
+                alternative link for important documents.
+            </p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-embed-element.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="06-inline-svg-basics.html">Next example →</a>
+    </nav>
+</body>
+</html>

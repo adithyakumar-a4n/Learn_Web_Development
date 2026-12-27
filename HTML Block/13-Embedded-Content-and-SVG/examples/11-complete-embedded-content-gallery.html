@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Embedded Content and SVG Gallery</title>
+</head>
+<body>
+    <main>
+
+        <section>
+            <h1>Embedded Content and SVG Gallery</h1>
+
+            <p>
+                A practical demonstration combining
+                iframe, external resources and SVG graphics.
+            </p>
+        </section>
+
+        <section>
+            <h2>1. Embedded Website</h2>
+
+            <iframe
+                src="https://example.com"
+                title="Example website embedded in the gallery"
+                width="800"
+                height="400"
+                loading="lazy">
+            </iframe>
+
+            <a
+                href="https://example.com"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Example Website
+            </a>
+        </section>
+
+        <section>
+            <h2>2. External Document</h2>
+
+            <object
+                data="../assets/sample.pdf"
+                type="application/pdf"
+                width="700"
+                height="400">
+
+                <p>
+                    Document unavailable.
+                    <a
+                        href="../assets/sample.pdf">
+                        Open PDF
+                    </a>
+                </p>
+
+            </object>
+        </section>
+
+        <section>
+            <h2>3. Inline SVG Reactor</h2>
+
+            <svg
+                viewBox="0 0 220 220"
+                role="img"
+                aria-labelledby="gallery-reactor-title">
+
+                <title id="gallery-reactor-title">
+                    Stylized glowing reactor
+                </title>
+
+                <circle
+                    cx="110"
+                    cy="110"
+                    r="100"
+                    fill="#111827"
+                    stroke="#9ca3af"
+                    stroke-width="8">
+                </circle>
+
+                <circle
+                    cx="110"
+                    cy="110"
+                    r="72"
+                    fill="#075985"
+                    stroke="#67e8f9"
+                    stroke-width="10">
+                </circle>
+
+                <path
+                    d="M 110 45 L 145 110 L 110 175 L 75 110 Z"
+                    fill="#67e8f9"
+                    stroke="white"
+                    stroke-width="4">
+                </path>
+
+                <circle
+                    cx="110"
+                    cy="110"
+                    r="20"
+                    fill="white">
+                </circle>
+
+            </svg>
+        </section>
+
+        <section>
+            <h2>4. External SVG</h2>
+
+            <img
+                src="../assets/svg/reactor.svg"
+                alt="Stylized circular reactor illustration">
+
+        </section>
+
+        <section>
+            <h2>5. What We Learned</h2>
+
+            <ul>
+                <li>Iframe embeds another browsing context.</li>
+                <li>Embed inserts an external resource.</li>
+                <li>Object supports fallback content.</li>
+                <li>SVG creates scalable vector graphics.</li>
+                <li>ViewBox defines an SVG coordinate system.</li>
+                <li>SVG can be written inline or stored externally.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="10-external-svg.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a>
+    </nav>
+</body>
+</html>
