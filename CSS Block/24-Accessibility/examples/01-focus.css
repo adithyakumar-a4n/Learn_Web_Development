@@ -1,0 +1,17 @@
+.light, .dark {
+    padding: 16px;
+}
+
+.dark {
+    background-color: #1b1114;
+}
+
+.dark a {
+    color: white;
+}
+
+a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px black; /* one of the two always shows */
+}
