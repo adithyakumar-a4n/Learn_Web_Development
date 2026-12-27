@@ -1,0 +1,32 @@
+.check input {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0 8px 0 0;
+    border: 2px solid #7a5a5e;
+    border-radius: 6px;
+    vertical-align: middle;
+}
+
+.check input::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #a3192b;
+    transform: scale(0);
+}
+
+.check input:checked::before {
+    transform: scale(1);
+}
+
+.check input:focus-visible {
+    outline: 3px solid #1b1114;
+    outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+    .check input::before { background-color: Highlight; }
+}

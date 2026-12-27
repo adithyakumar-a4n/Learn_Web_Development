@@ -1,0 +1,23 @@
+.form input {
+    padding: 10px;
+    border: 2px solid #7a5a5e;
+}
+
+.form input:focus-visible {
+    outline: 3px solid #1b1114;
+    outline-offset: 2px;
+}
+
+.form input:user-invalid {
+    border-color: #c4162c;
+}
+
+.form input:user-invalid + .help {
+    color: #a3192b;
+    font-weight: bold;
+}
+
+.form button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
