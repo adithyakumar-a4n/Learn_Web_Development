@@ -1,0 +1,20 @@
+.page {
+    height: 220px;
+    overflow: auto;
+    scroll-padding-top: 60px; /* room for the menu */
+    border: 1px solid #ddb5ba;
+}
+
+.page nav {
+    position: sticky;
+    top: 0;
+    padding: 12px;
+    background-color: #8b1e2d;
+}
+
+.page nav a { color: white; }
+.page h2, .page p { margin: 0; padding: 12px 12px 60px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .page { scroll-behavior: smooth; }
+}

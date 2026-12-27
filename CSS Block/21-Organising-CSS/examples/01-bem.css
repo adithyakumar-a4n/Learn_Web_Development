@@ -1,0 +1,20 @@
+.card {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border: 2px solid #ddb5ba;
+}
+
+.card__title {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.card__price {
+    margin: 4px 0 0;
+}
+
+.card--featured {
+    border-color: #1b1114;
+    background-color: #1b1114;
+    color: white;
+}

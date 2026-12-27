@@ -1,0 +1,7 @@
+.box {
+    width: 160px;
+    margin-inline: auto;
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}

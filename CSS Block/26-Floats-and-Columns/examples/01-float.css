@@ -1,0 +1,10 @@
+.left {
+    float: left;
+    width: 180px;
+    height: auto;
+    margin: 0 16px 8px 0;
+}
+
+.after {
+    clear: both;
+}

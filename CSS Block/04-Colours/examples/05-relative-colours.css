@@ -1,0 +1,14 @@
+:root {
+    --brand: #b3202e;
+}
+
+p {
+    margin: 0;
+    padding: 12px;
+    color: white;
+    background-color: var(--brand);
+}
+
+.light { background-color: oklch(from var(--brand) calc(l + 0.08) c h); }
+.dark  { background-color: oklch(from var(--brand) calc(l - 0.2) c h); }
+.soft  { background-color: color-mix(in oklab, var(--brand) 15%, white); color: black; }

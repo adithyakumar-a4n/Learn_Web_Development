@@ -1,0 +1,210 @@
+/* Landing page: one possible solution */
+
+/* 1. Variables and base */
+:root {
+    --night: #1b1114;
+    --accent: #a3192b;
+    --tint: #fbeeef;
+    --text: #2a1a1d;
+    --page: 68rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: white;
+}
+
+h1, h2, h3 {
+    line-height: 1.15;
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+.skip {
+    position: absolute;
+    left: -999rem;
+}
+
+.skip:focus {
+    left: 16px;
+    top: 16px;
+    padding: 8px 16px;
+    color: var(--text);
+    background-color: white;
+}
+
+/* 2. Hero: small screens first */
+.hero {
+    color: white;
+    background-color: var(--night);
+    background-image:
+        linear-gradient(rgb(20 8 11 / 55%), rgb(20 8 11 / 85%)),
+        url("images/mountain.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    max-width: var(--page);
+    margin-inline: auto;
+    padding: 16px;
+}
+
+.logo {
+    font-size: 1.25rem;
+}
+
+.menu-links {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-links a {
+    display: block;
+    padding: 8px 0;
+    color: white;
+}
+
+.hero-text {
+    max-width: var(--page);
+    margin-inline: auto;
+    padding: clamp(3rem, 12vw, 8rem) 16px;
+}
+
+.hero-text h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 4.5rem);
+}
+
+.hero-text p {
+    max-width: 40ch;
+    font-size: 1.2rem;
+}
+
+/* 3. Button */
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    background-color: var(--accent);
+    text-decoration: none;
+    transition: background-color 0.2s ease-out;
+}
+
+.button:hover {
+    background-color: #7d1220;
+}
+
+/* 4. Sections and cards */
+.section {
+    max-width: var(--page);
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4.5rem) 16px;
+}
+
+.section h2 {
+    margin-top: 0;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+}
+
+.card {
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--tint);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.3s ease-out;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card-text {
+    padding: 20px;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.price {
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* 5. Questions */
+.questions details {
+    max-width: 44rem;
+    border-bottom: 1px solid #ddb5ba;
+}
+
+.questions summary {
+    padding-block: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 6. Footer */
+.footer {
+    padding: 16px;
+    text-align: center;
+    color: white;
+    background-color: var(--night);
+}
+
+/* 7. Wider screens */
+@media (width >= 700px) {
+    .menu-links {
+        gap: 32px;
+    }
+}
+
+/* 8. Less movement */
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .card img {
+        transition: none;
+    }
+
+    .card:hover img {
+        transform: none;
+    }
+}

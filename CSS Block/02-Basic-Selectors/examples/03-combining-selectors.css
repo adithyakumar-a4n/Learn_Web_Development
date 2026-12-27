@@ -1,0 +1,14 @@
+/* paragraphs inside the card */
+.card p {
+    color: #444;
+}
+
+/* the paragraph right after the heading */
+.card h2 + p {
+    font-size: 1.2em;
+}
+
+/* bold text inside the card */
+.card strong {
+    color: crimson;
+}

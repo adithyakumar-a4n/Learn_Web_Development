@@ -1,0 +1,12 @@
+.button {
+    padding: 12px 20px;
+    border: 0;
+    background-color: #a3192b;
+    color: white;
+    transition: background-color 0.2s ease-out;
+}
+
+.button:hover,
+.button:focus-visible {
+    background-color: #1b1114;
+}

@@ -1,0 +1,9 @@
+.hero {
+    background-color: #3b2430; /* shows while the photo loads */
+    background-image: url("../../assets/mountain-800.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 180px;
+    color: white;
+    text-align: center;
+}

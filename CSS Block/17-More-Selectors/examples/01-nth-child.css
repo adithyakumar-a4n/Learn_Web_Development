@@ -1,0 +1,11 @@
+.list li {
+    padding: 6px;
+}
+
+.list li:nth-child(odd) {
+    background-color: #fbe3e5;
+}
+
+.list li:first-child {
+    font-weight: bold;
+}

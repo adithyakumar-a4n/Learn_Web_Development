@@ -1,0 +1,26 @@
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+.list {
+    padding: 0;
+    list-style: none;
+}
+
+.list li {
+    margin-bottom: 8px;
+    padding: 10px;
+    background-color: #fbe3e5;
+    animation: rise 0.4s ease-out both;
+}
+
+.list li:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.list li:nth-child(3) {
+    animation-delay: 0.3s;
+}

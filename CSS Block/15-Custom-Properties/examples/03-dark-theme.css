@@ -1,0 +1,21 @@
+:root {
+    --surface: #ffffff;
+    --text: #2a1a1d;
+    --accent: #a3192b;
+}
+
+.dark {
+    --surface: #1b1114;
+    --text: #f8eeea;
+    --accent: #ff9a8a;
+}
+
+.panel {
+    padding: 8px 16px;
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.panel h2 {
+    color: var(--accent);
+}

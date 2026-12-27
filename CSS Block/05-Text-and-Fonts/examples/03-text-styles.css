@@ -1,0 +1,19 @@
+.title {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.price {
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.price s {
+    color: #666;
+}
+
+.terms {
+    text-align: center;
+    font-style: italic;
+}

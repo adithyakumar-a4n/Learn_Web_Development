@@ -1,0 +1,15 @@
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.cards article {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    padding: 16px;
+    background-color: #fbe3e5;
+}
+
+.cards h2 { margin: 0; font-size: 1.2rem; }

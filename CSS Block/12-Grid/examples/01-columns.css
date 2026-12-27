@@ -1,0 +1,11 @@
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+.grid div {
+    padding: 16px;
+    background-color: #8b1e2d;
+    color: white;
+}

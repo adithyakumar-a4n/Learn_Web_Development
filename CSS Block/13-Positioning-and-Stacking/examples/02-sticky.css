@@ -1,0 +1,18 @@
+.list {
+    height: 180px;
+    overflow: auto;
+    border: 1px solid #ddb5ba;
+}
+
+.list h2 {
+    position: sticky;
+    top: 0; /* required */
+    margin: 0;
+    padding: 8px;
+    background-color: #8b1e2d;
+    color: white;
+}
+
+.list p {
+    padding: 8px;
+}

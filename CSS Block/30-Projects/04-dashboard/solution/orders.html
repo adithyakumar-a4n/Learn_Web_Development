@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Bakery dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <p class="topbar__title">Bakery dashboard</p>
+        <p class="topbar__date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+
+    <div class="layout">
+        <nav class="sidebar" aria-label="Main">
+            <ul class="sidebar__list">
+                <li><a class="sidebar__link" href="index.html">Today</a></li>
+                <li><a class="sidebar__link" href="orders.html" aria-current="page">Orders</a></li>
+                <li><a class="sidebar__link" href="products.html">Products</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <h1 class="content__title">Orders</h1>
+
+            <section class="panel orders">
+                <h2 class="panel__title">Open orders</h2>
+                <fieldset class="filter">
+                    <legend class="filter__title">Show</legend>
+                    <label class="filter__option"><input type="radio" name="status" value="all" checked> All (8)</label>
+                    <label class="filter__option"><input type="radio" name="status" value="baking"> Baking (5)</label>
+                    <label class="filter__option"><input type="radio" name="status" value="ready"> Ready (3)</label>
+                </fieldset>
+                <div class="panel__scroll" tabindex="0" role="region" aria-label="Open orders table">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Order</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Item</th>
+                                <th scope="col">Status</th>
+                                <th class="table__number" scope="col">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-status="ready">
+                                <th scope="row">1057</th>
+                                <td>Nani</td>
+                                <td>Birthday cake</td>
+                                <td><span class="badge badge--done">Ready</span></td>
+                                <td class="table__number">₹1,450</td>
+                            </tr>
+                            <tr data-status="baking">
+                                <th scope="row">1058</th>
+                                <td>Nithya</td>
+                                <td>Bread basket</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹520</td>
+                            </tr>
+                            <tr data-status="ready">
+                                <th scope="row">1059</th>
+                                <td>Gowri</td>
+                                <td>Croissants</td>
+                                <td><span class="badge badge--done">Ready</span></td>
+                                <td class="table__number">₹360</td>
+                            </tr>
+                            <tr data-status="baking">
+                                <th scope="row">1060</th>
+                                <td>Adithya</td>
+                                <td>Garlic bread</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹240</td>
+                            </tr>
+                            <tr data-status="baking">
+                                <th scope="row">1061</th>
+                                <td>Nani</td>
+                                <td>Muffins</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹280</td>
+                            </tr>
+                            <tr data-status="ready">
+                                <th scope="row">1062</th>
+                                <td>Gowri</td>
+                                <td>Sourdough loaf</td>
+                                <td><span class="badge badge--done">Ready</span></td>
+                                <td class="table__number">₹180</td>
+                            </tr>
+                            <tr data-status="baking">
+                                <th scope="row">1063</th>
+                                <td>Nithya</td>
+                                <td>Chocolate cake</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹950</td>
+                            </tr>
+                            <tr data-status="baking">
+                                <th scope="row">1064</th>
+                                <td>Adithya</td>
+                                <td>Croissants</td>
+                                <td><span class="badge badge--wait">Baking</span></td>
+                                <td class="table__number">₹180</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

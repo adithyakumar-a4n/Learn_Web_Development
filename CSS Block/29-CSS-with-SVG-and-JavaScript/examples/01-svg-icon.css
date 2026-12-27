@@ -1,0 +1,10 @@
+.heart svg {
+    fill: white;
+    stroke: #b3202e;
+    stroke-width: 2;
+}
+
+.heart:hover svg,
+.heart:focus-visible svg {
+    fill: #b3202e;
+}

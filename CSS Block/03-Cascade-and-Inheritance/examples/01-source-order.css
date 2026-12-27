@@ -1,0 +1,7 @@
+p {
+    color: gray;
+}
+
+p {
+    color: crimson; /* same selector, later: wins */
+}

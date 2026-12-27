@@ -1,0 +1,22 @@
+.form {
+    display: grid;
+    gap: 8px;
+    max-width: 300px;
+    font-family: sans-serif;
+}
+
+.form input,
+.form select,
+.form button {
+    padding: 10px 12px;
+    font: inherit; /* use the page's font */
+    border: 1px solid #7a5a5e;
+    border-radius: 6px;
+}
+
+.form button {
+    margin-top: 8px;
+    border-color: #a3192b;
+    background-color: #a3192b;
+    color: white;
+}

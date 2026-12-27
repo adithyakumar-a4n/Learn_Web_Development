@@ -1,0 +1,8 @@
+p {
+    color: gray;
+    font-size: 24px; /* nothing disagrees, so this is kept */
+}
+
+.notice {
+    color: crimson;
+}

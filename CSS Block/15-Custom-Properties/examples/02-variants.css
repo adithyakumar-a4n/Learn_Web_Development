@@ -1,0 +1,15 @@
+.alert {
+    --tone: #1e4e8c;
+    padding: 12px;
+    border-left: 6px solid var(--tone);
+    color: var(--tone);
+    background-color: color-mix(in srgb, var(--tone) 10%, white);
+}
+
+.success {
+    --tone: #1c6b3a;
+}
+
+.danger {
+    --tone: #a3192b;
+}

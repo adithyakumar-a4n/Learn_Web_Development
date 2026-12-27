@@ -1,0 +1,23 @@
+.box {
+    width: 90px;
+    margin: 10px 30px 24px;
+    padding: 12px;
+    background-color: #8b1e2d;
+    color: white;
+}
+
+.move {
+    transform: translate(40px, 0);
+}
+
+.turn {
+    transform: rotate(8deg);
+}
+
+.grow {
+    transform: scale(1.25);
+}
+
+.slant {
+    transform: skew(15deg);
+}

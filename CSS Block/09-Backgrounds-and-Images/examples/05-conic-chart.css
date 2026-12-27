@@ -1,0 +1,10 @@
+.chart {
+    width: 180px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-image: conic-gradient(
+        #8b1e2d 50%,
+        #e0a030 50% 80%,
+        #1b1114 80%
+    );
+}

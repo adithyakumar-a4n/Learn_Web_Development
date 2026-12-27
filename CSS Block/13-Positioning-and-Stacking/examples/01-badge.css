@@ -1,0 +1,14 @@
+.card {
+    position: relative; /* the badge is placed inside this box */
+    padding: 20px;
+    border: 1px solid #ddb5ba;
+}
+
+.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 4px 12px;
+    background-color: #b3202e;
+    color: white;
+}

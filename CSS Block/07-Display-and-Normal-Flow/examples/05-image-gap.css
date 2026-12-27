@@ -1,0 +1,10 @@
+.frame {
+    width: 240px;
+    background-color: crimson;
+}
+
+.frame img {
+    display: block; /* removes the gap */
+    width: 100%;
+    height: auto;
+}

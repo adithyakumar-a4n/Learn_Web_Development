@@ -1,0 +1,12 @@
+.card {
+    display: flow-root; /* the box now surrounds the photo */
+    padding: 12px;
+    border: 2px solid crimson;
+}
+
+.card img {
+    float: left;
+    width: 150px;
+    height: auto;
+    margin-right: 12px;
+}

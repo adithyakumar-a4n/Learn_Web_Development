@@ -1,0 +1,18 @@
+.shade {
+    padding: 12px;
+    margin: 0;
+}
+
+.light {
+    background-color: hsl(350 70% 85%);
+}
+
+.middle {
+    background-color: hsl(350 70% 45%);
+    color: white;
+}
+
+.dark {
+    background-color: hsl(350 70% 20%);
+    color: white;
+}

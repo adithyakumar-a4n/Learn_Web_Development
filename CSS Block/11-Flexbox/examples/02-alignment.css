@@ -1,0 +1,14 @@
+.bar {
+    display: flex;
+    justify-content: space-between; /* apart, along the row */
+    align-items: center;            /* middle, across the row */
+    padding: 20px;
+    background-color: #1b1114;
+    color: white;
+}
+
+.bar a {
+    padding: 10px 16px;
+    background-color: #b3202e;
+    color: white;
+}

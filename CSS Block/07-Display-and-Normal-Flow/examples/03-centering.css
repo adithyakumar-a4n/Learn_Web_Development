@@ -1,0 +1,7 @@
+.stage {
+    display: grid;
+    place-content: center;
+    height: 150px;
+    background-color: #1b1114;
+    color: white;
+}

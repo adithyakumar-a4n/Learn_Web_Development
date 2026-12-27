@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Sky Weekend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <a class="logo" href="#">Dark Sky Weekend</a>
+        <nav class="menu" aria-label="Main">
+            <a href="#programme">Programme</a>
+            <a href="#places">Places</a>
+            <a href="#register">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <p class="date">14 to 16 August</p>
+                <h1>Three nights under a truly dark sky</h1>
+                <p class="intro">Leave the city lights behind. Bring a blanket, borrow a telescope and stay up late.</p>
+                <a class="button" href="#register">Save a place</a>
+            </div>
+            <img src="images/stars.jpg" alt="Night sky full of stars" width="800" height="534">
+        </section>
+
+        <section class="programme" id="programme">
+            <h2>Programme</h2>
+            <ol class="nights">
+                <li>
+                    <h3>Friday</h3>
+                    <p>Find your way with five bright constellations.</p>
+                    <p class="hour">21:30</p>
+                </li>
+                <li>
+                    <h3>Saturday</h3>
+                    <p>Look at Saturn through a large telescope.</p>
+                    <p class="hour">22:00</p>
+                </li>
+                <li>
+                    <h3>Sunday</h3>
+                    <p>Photograph the Milky Way with your own camera.</p>
+                    <p class="hour">23:00</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="places" id="places">
+            <h2>Places</h2>
+            <dl>
+                <div><dt>Meadow camp</dt><dd>120 tents</dd></div>
+                <div><dt>Forest cabins</dt><dd>18 rooms</dd></div>
+                <div><dt>Village inn</dt><dd>9 rooms</dd></div>
+            </dl>
+        </section>
+
+        <section class="register" id="register">
+            <h2>Register</h2>
+            <form action="#" method="get">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+                <button class="button" type="submit">Send me the details</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bottom">
+        <p>Please use red lights after sunset.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.menu {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background-color: #fbe3e5;
+}
+
+.last {
+    margin-left: auto;
+}
