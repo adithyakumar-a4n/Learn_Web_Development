@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages beside the fields</title>
+    <link rel="stylesheet" href="03-messages.css">
+    <script src="03-messages.js" defer></script>
+</head>
+<body>
+    <form novalidate>
+        <p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required aria-describedby="email-error">
+            <span id="email-error" class="error"></span>
+        </p>
+        <button>Send</button>
+    </form>
+    <p id="status" role="status"></p>
+
+    <footer>
+        <hr>
+        <a href="../index.html">Back to the lesson</a> | <a href="04-practice.html">Next example</a>
+    </footer>
+</body>
+</html>
