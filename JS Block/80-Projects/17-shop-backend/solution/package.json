@@ -1,0 +1,16 @@
+{
+    "private": true,
+    "type": "module",
+    "engines": { "node": ">=24" },
+    "scripts": {
+        "start": "node --env-file=.env src/server.js",
+        "dev": "node --watch --env-file=.env src/server.js",
+        "worker": "node --env-file=.env src/worker.js",
+        "test": "node --env-file-if-exists=.env --test"
+    },
+    "dependencies": {
+        "express": "^5.0.0",
+        "pg": "^8.0.0",
+        "zod": "^4.0.0"
+    }
+}
