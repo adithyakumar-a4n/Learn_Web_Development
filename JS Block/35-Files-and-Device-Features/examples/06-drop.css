@@ -1,0 +1,6 @@
+#drop {
+    padding: 30px;
+    border: 2px dashed #64748b;
+}
+
+#drop.over { background: gold; }

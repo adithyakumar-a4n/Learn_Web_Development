@@ -1,0 +1,7 @@
+#square {
+    width: 60px;
+    height: 60px;
+    background: gold;
+    touch-action: none;
+    cursor: grab;
+}

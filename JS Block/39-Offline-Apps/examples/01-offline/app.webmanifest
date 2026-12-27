@@ -1,0 +1,9 @@
+{
+    "name": "Offline page",
+    "short_name": "Offline",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#f7df1e",
+    "theme_color": "#f7df1e",
+    "icons": []
+}

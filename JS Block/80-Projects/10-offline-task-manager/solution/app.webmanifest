@@ -1,0 +1,14 @@
+{
+    "name": "Offline Task Manager",
+    "short_name": "Tasks",
+    "description": "A task list that works without a network.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#f7df1e",
+    "icons": [
+        { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    ]
+}
