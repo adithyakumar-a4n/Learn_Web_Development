@@ -1,0 +1,14 @@
+.slides {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.slides img {
+    flex: none;
+    width: 240px;
+    height: 160px;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
