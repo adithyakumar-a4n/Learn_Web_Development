@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See how a site remembers you, and why the second visit is faster.">
+    <title>Cookies and Caching | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching" aria-current="page">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html" aria-current="page">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../05-HTTPS-and-Safety/index.html">Previous: HTTPS and Safety</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../07-How-a-Browser-Shows-a-Page/index.html">Next: How a Browser Shows a Page</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>Cookies and Caching</h1>
+            <p class="lead">See how a site remembers you, and why the second visit is faster.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What are they?</a></li>
+                <li><a href="#why">Why do we need them?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#tracking">Good cookies and tracking cookies</a></li>
+                <li><a href="#build-it">Build it: run a small browser</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What are they?</h2>
+                <p>Both are small stores in your browser, but for different jobs:</p>
+                <ul>
+                <li>A <strong>cookie</strong> is a short note from a site. Your browser shows it to this site again with every request.</li>
+                <li>The <strong>cache</strong> keeps copies of files, so that they do not have to be loaded again.</li>
+                </ul>
+                <figure class="photo">
+                    <img src="../assets/pictures/ticket.webp" alt="A suitcase with the number 27, a ticket with the same number, and a cupboard with boxes labelled html, css, png and logo." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Cookie</strong> <span>A ticket: “That bag is mine”</span></li>
+                        <li><strong>Cache</strong> <span>A cupboard: no trip to the shop</span></li>
+                    </ul>
+                </figure>
+            </section>
+
+            <section>
+                <h2 id="why">Why do we need them?</h2>
+                <ul>
+                <li><strong>HTTP forgets.</strong> Each <a href="../04-Request-and-Response/index.html#http-forgets">request</a> stands alone. Without a note, a shop would forget your basket with every click, and you would log in on every page.</li>
+                <li><strong>Most files do not change.</strong> A logo is the same today and tomorrow. Loading it again wastes time, data and battery.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Choose a store, and watch what the browser keeps:</p>
+                <figure class="flow" id="memory" data-question="What should it remember?">
+                    <figcaption>What the browser remembers</figcaption>
+                    <svg class="picture" viewBox="0 0 640 310" role="img" aria-label="A laptop with two stores below it, one for cookies and one for the cache. A server is on the right.">
+                        <path class="cable" d="M150 110H500"/>
+                        <g data-name="you" transform="translate(85 105)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="server" transform="translate(545 108)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <rect x="20" y="205" width="150" height="64" rx="6" fill="#fff" stroke="#c3d0d1" stroke-width="2"/><rect x="190" y="205" width="150" height="64" rx="6" fill="#fff" stroke="#c3d0d1" stroke-width="2"/>
+                        <g data-name="cookie" data-on="login:3-5" transform="translate(95 237)"><rect class="glow" x="-30" y="-30" width="60" height="60" rx="8"/><circle r="21" fill="#c98f4e"/><path d="M-8-9h.1M7-6h.1M-3 7h.1M10 8h.1M-13 3h.1" stroke="#5b3518" stroke-width="7" stroke-linecap="round"/></g>
+                        <g data-name="cache" data-on="files:2-5" transform="translate(265 237)"><rect class="glow" x="-34" y="-30" width="68" height="60" rx="8"/><path d="M-26-22h52v44h-52z" fill="#fdf3e4" stroke="#8a5a3a" stroke-width="4"/><path d="M-26 0h52" stroke="#8a5a3a" stroke-width="4"/><path d="M-16-17v15M-7-17v15M4-14v12M-14 5v15M0 5v15M10 8v12" stroke="#00756b" stroke-width="6"/></g>
+                        <text x="95" y="297">Cookies</text>
+                        <text x="265" y="297">Cache</text>
+                        <text x="545" y="190">Server</text>
+                        <g data-on="login:2-5"><rect x="440" y="215" width="190" height="42" rx="5" fill="#fff" stroke="#94a3b8" stroke-width="2"/><text x="535" y="242">k7x2 = you</text></g>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- A login -->
+                    <ol class="told" data-story="login" data-title="A login">
+                        <li data-busy="you">
+                            <p>You log in with your name and password.</p>
+                            <pre><code>POST /login</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server checks them. It invents a random number and remembers that this number is you.</p>
+                        </li>
+                        <li data-busy="cookie">
+                            <p>It sends the number as a cookie, and your browser stores it.</p>
+                            <pre><code>HTTP/1.1 200 OK
+Set-Cookie: session=k7x2; Secure; HttpOnly</code></pre>
+                        </li>
+                        <li data-busy="you cookie">
+                            <p>You open another page. The browser adds the cookie by itself.</p>
+                            <pre><code>GET /my-orders
+Cookie: session=k7x2</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server recognises the number and shows <strong>your</strong> orders. When you log out, it forgets the number.</p>
+                        </li>
+                    </ol>
+                    <!-- A picture -->
+                    <ol class="told" data-story="files" data-title="A picture">
+                        <li data-busy="you">
+                            <p>The page needs the logo. The cupboard is empty, so the browser asks for it.</p>
+                            <pre><code>GET /logo.png</code></pre>
+                        </li>
+                        <li data-busy="cache">
+                            <p>The answer says how long the picture stays fresh: 86,400 seconds, one day. The browser saves a copy.</p>
+                            <pre><code>HTTP/1.1 200 OK
+Cache-Control: max-age=86400
+ETag: "v1"
+
+(the picture, 40 KB)</code></pre>
+                        </li>
+                        <li data-busy="cache">
+                            <p>One hour later, you need the logo again. The copy is fresh, so there is <strong>no request at all</strong>.</p>
+                            <pre><code>From the cache: 0 KB, almost no time</code></pre>
+                        </li>
+                        <li data-busy="you cache">
+                            <p>Two days later, the copy is too old. The browser asks: is version 1 still right?</p>
+                            <pre><code>GET /logo.png
+If-None-Match: "v1"</code></pre>
+                        </li>
+                        <li data-busy="cache">
+                            <p>Nothing has changed, so the server answers without sending the picture. The copy is fresh for another day.</p>
+                            <pre><code>HTTP/1.1 304 Not Modified</code></pre>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-15">you come back</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="tracking">Good cookies and tracking cookies</h2>
+                <p>A cookie is only text. It cannot start a program or read your files. What matters is who uses it:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col"></th>
+                <th scope="col">First-party cookie</th>
+                <th scope="col">Third-party cookie</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>From</strong></td>
+                <td>The site that you visit</td>
+                <td>Another company, whose content is built into the page</td>
+                </tr>
+                <tr>
+                <td><strong>Used for</strong></td>
+                <td>Login, basket, language</td>
+                <td>Often to recognise you on many different sites</td>
+                </tr>
+                <tr>
+                <td><strong>Without it</strong></td>
+                <td>The site forgets you</td>
+                <td>Usually nothing breaks</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>If the same advertising company is built into a thousand sites, its cookie can connect your visits. Several browsers therefore block third-party cookies, and many countries require sites to ask you first.</p>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: run a small browser</h2>
+                <p>This browser visits a café. Before each press, predict: what does it ask for, and how much does it load?</p>
+                <div class="build" id="browser">
+                    <div class="controls" id="browser-actions"></div>
+                    <div class="two">
+                        <div>
+                            <p class="label">In the browser</p>
+                            <pre id="browser-store" role="status"></pre>
+                        </div>
+                        <div>
+                            <p class="label">Requests of the last visit</p>
+                            <pre id="browser-log"></pre>
+                        </div>
+                    </div>
+                </div>
+                <ol>
+                <li>Visit the café twice. How much does the second visit load?</li>
+                <li>Log in and visit. Then delete the cookies, and visit again. What does the café know?</li>
+                <li>Wait two days, and visit. What does <code>304</code> save?</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <ol>
+                    <li>Only the page itself, 5 KB instead of 65 KB. The other files come from the cache.</li>
+                    <li>After you delete the cookies, the café does not recognise you. The files in the cache are not affected.</li>
+                    <li>The browser asks about both files, but nobody sends them again. It saves 60 KB.</li>
+                    </ol>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <ol>
+                <li>Open a site where you are logged in, and press <kbd>F12</kbd>.</li>
+                <li>In Chrome and Edge, open <strong>Application → Cookies</strong>. In Firefox, open <strong>Storage → Cookies</strong>.</li>
+                <li>Delete the cookies of this site, and reload. You are logged out.</li>
+                <li>Open <strong>Network</strong> and reload twice. In the column <strong>Size</strong>, look for files that came from the cache.</li>
+                </ol>
+                <p>To reload a page without the cache, press <kbd>Ctrl</kbd> + <kbd>F5</kbd>, or <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> on a Mac.</p>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"I changed my CSS, and nothing happens":</strong> you may see the old copy. Reload without the cache.</li>
+                <li><strong>"Cookies are viruses":</strong> they are text and cannot do anything by themselves.</li>
+                <li><strong>"Deleting the cache logs me out":</strong> the cookies do that. They are two different stores.</li>
+                <li><strong>Showing a session cookie to others:</strong> whoever has the number can use your account. Never paste it anywhere.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>Why does a site need a cookie after you log in?</summary>
+                    <p>HTTP forgets every request. The cookie shows the server that it is still you.</p>
+                </details>
+                <details class="quiz">
+                    <summary>What does <code>max-age=3600</code> mean?</summary>
+                    <p>The copy may be used for one hour without asking.</p>
+                </details>
+                <details class="quiz">
+                    <summary>What is the difference between "from the cache" and <code>304</code>?</summary>
+                    <p>From the cache: no request at all. With 304, the browser asks, and the server says that the copy is still right.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Is your password stored in the cookie?</summary>
+                    <p>It should not be. Good sites store only a random number that means nothing to others.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> Cookies are notes that go back to the site. The cache keeps copies of files. <strong>Why?</strong> HTTP forgets, and loading the same file twice is a waste. <strong>How?</strong> The server decides with headers: <code>Set-Cookie</code> for notes, and <code>Cache-Control</code> for copies.</p>
+                <p>To store data from your own code, see <a href="../../JS%20Block/29-Storing-Data/index.html">Storing Data</a>. To build a login, see <a href="../../JS%20Block/68-Passwords-and-Sessions/index.html">Passwords and Sessions</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="settings-of-a-cookie">Settings of a cookie</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Setting</th>
+                <th scope="col">Meaning</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>Secure</code></td>
+                <td>Send it only over HTTPS</td>
+                </tr>
+                <tr>
+                <td><code>HttpOnly</code></td>
+                <td>JavaScript in the page cannot read it, so injected code cannot steal it</td>
+                </tr>
+                <tr>
+                <td><code>SameSite=Lax</code></td>
+                <td>Do not send it with most requests that start on other sites</td>
+                </tr>
+                <tr>
+                <td><code>Max-Age=3600</code></td>
+                <td>Delete it after an hour. Without this or <code>Expires</code>, it is a session cookie and ends with the browser session</td>
+                </tr>
+                <tr>
+                <td><code>Domain</code>, <code>Path</code></td>
+                <td>Where it is sent</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="other-places-to-remember-things">Other places to remember things</h3>
+                <p>A page can also keep data in <strong>localStorage</strong>. It stays in the browser and is not sent with requests, unlike a cookie. Scripts of the page can read it, so it is no place for passwords. Use it in <a href="../../JS%20Block/29-Storing-Data/index.html">JavaScript</a>.</p>
+                <h3 id="what-a-private-window-does">What a private window does</h3>
+                <p>A private window starts without your usual cookies. When you close all private windows, the browser forgets their cookies and history. Files you downloaded stay. The sites, your network and your provider can still see your visit.</p>
+                <h3 id="rules-for-the-cache">Rules for the cache</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col"><code>Cache-Control</code></th>
+                <th scope="col">Meaning</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>max-age=600</code></td>
+                <td>Fresh for ten minutes</td>
+                </tr>
+                <tr>
+                <td><code>no-cache</code></td>
+                <td>Save it, but ask before every use</td>
+                </tr>
+                <tr>
+                <td><code>no-store</code></td>
+                <td>Do not save it at all, for example a bank statement</td>
+                </tr>
+                <tr>
+                <td><code>private</code></td>
+                <td>Only the visitor's own browser may save it</td>
+                </tr>
+                <tr>
+                <td><code>immutable</code></td>
+                <td>It never changes while it is fresh</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>A common trick: give a file a new name when it changes, such as <code>style.8f1c.css</code>. Then it can stay in the cache for a year, and a new version is loaded at once.</p>
+                <h3 id="copies-in-between">Copies in between</h3>
+                <p>A <strong>CDN</strong> is a network of servers in many cities. It keeps copies of files near the visitors. This shortens the way, which <a href="../01-How-Data-Travels/index.html#why-distance-costs-time">no faster cable can do</a>, and protects the main server from too many requests.</p>
+                <h3 id="who-remembers-what">Who remembers what?</h3>
+                <p>On one visit, you meet many caches: the browser, the system for DNS answers, the DNS resolver, the CDN and the server itself. When something looks old, ask yourself which of them still has the old copy. On the server side, continue with <a href="../../JS%20Block/74-Caching/index.html">Caching</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../05-HTTPS-and-Safety/index.html"><span>Previous lesson</span> HTTPS and Safety</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../07-How-a-Browser-Shows-a-Page/index.html"><span>Next lesson</span> How a Browser Shows a Page</a>
+        </nav>
+    </footer>
+</body>
+</html>
