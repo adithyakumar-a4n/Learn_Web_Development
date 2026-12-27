@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <main>
+        <h1 tabindex="-1">Expenses</h1>
+        <form>
+            <p><label>What for? <input name="title" required maxlength="60"></label></p>
+            <p><label>Amount in ₹ <input name="amount" inputmode="decimal" required></label></p>
+            <p><label>Category
+                <select name="category">
+                    <option value="food">Food</option>
+                    <option value="travel">Travel</option>
+                    <option value="home">Home</option>
+                    <option value="fun">Fun</option>
+                </select>
+            </label></p>
+            <p><label>Date <input name="date" type="date" required></label></p>
+            <p><button class="main">Add</button></p>
+        </form>
+        <p id="status" role="status"></p>
+        <p><label>Month <input id="month" type="month" required></label></p>
+        <h2>Total: <span id="total"></span></h2>
+        <ul id="chart"></ul>
+        <div class="scroll">
+            <table>
+                <thead><tr><th scope="col">Date</th><th scope="col">What for</th><th scope="col">Amount</th><th scope="col">Action</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <p><button type="button" id="export">Download this month as CSV</button></p>
+    </main>
+</body>
+</html>
