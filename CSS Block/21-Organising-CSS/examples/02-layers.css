@@ -1,0 +1,13 @@
+@layer base, components; /* the order: components wins */
+
+@layer base {
+    #menu a {
+        color: gray; /* a strong selector, but an earlier layer */
+    }
+}
+
+@layer components {
+    .button {
+        color: crimson; /* wins */
+    }
+}
