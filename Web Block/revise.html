@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search every topic of the course, choose the right tool, and test yourself.">
+    <title>Revise | How the Web Works</title>
+    <link rel="icon" href="../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="lesson.css">
+    <script src="revise.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../index.html">Home</a>
+                <a class="here" href="index.html">How the Web Works</a>
+                <a href="walkthrough.html">Walkthrough</a>
+                <a href="cheat-sheet.html">Cheat sheet</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="revise.html" aria-current="page">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+        </div>
+        <div class="title">
+            <h1>Revise how the web works</h1>
+            <p class="lead">For people who know some of this already. Search for a topic, choose the right tool, or test yourself.</p>
+        </div>
+    </header>
+
+    <main class="page" id="content">
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#find-a-topic">Find a topic</a></li>
+                <li><a href="#which-tool">What do I need?</a></li>
+                <li><a href="#test-yourself">Test yourself</a></li>
+            </ul>
+        </nav>
+        <p>For codes and names alone, use the <a href="cheat-sheet.html">cheat sheet</a>. For the whole story in one picture, open the <a href="walkthrough.html">walkthrough</a>.</p>
+
+        <h2 id="find-a-topic">Find a topic</h2>
+        <div class="search" id="search-box" hidden>
+            <label for="search">Search the topics</label>
+            <input type="search" id="search" autocomplete="off" spellcheck="false" aria-describedby="search-help">
+            <p id="search-help">Press Enter to open the first result, or use the arrow keys to choose one.</p>
+            <p id="count" role="status"></p>
+            <ul id="results" hidden></ul>
+        </div>
+        <section class="index">
+            <h3 id="network">Network</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Internet and web</td>
+            <td>The network, and one service on it</td>
+            <td><a href="00-The-Internet-and-the-Web/index.html#what">Lesson 0</a></td>
+            </tr>
+            <tr>
+            <td>Browser, website, search engine</td>
+            <td>A program, a group of pages, a site that finds others</td>
+            <td><a href="00-The-Internet-and-the-Web/index.html#words">Lesson 0</a></td>
+            </tr>
+            <tr>
+            <td>History of the web</td>
+            <td>ARPANET 1969, TCP/IP 1983, web 1989 to 1993</td>
+            <td><a href="00-The-Internet-and-the-Web/index.html#history">Lesson 0</a></td>
+            </tr>
+            <tr>
+            <td>Who runs the internet</td>
+            <td>Nobody alone. IETF, ICANN, WHATWG, W3C</td>
+            <td><a href="00-The-Internet-and-the-Web/index.html#who-runs-the-internet">Lesson 0</a></td>
+            </tr>
+            <tr>
+            <td>Packets</td>
+            <td>Small numbered pieces with an address</td>
+            <td><a href="01-How-Data-Travels/index.html#what">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>TCP and UDP</td>
+            <td>Complete and in order, or fast without checks</td>
+            <td><a href="01-How-Data-Travels/index.html#how">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Bandwidth and latency</td>
+            <td>How much at once, and how long the way takes</td>
+            <td><a href="01-How-Data-Travels/index.html#speed">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>IPv4 and IPv6, NAT</td>
+            <td>4.3 billion addresses are not enough. Home devices share one</td>
+            <td><a href="01-How-Data-Travels/index.html#ipv4-and-ipv6">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Ports</td>
+            <td>The door of a service: 443 for HTTPS</td>
+            <td><a href="01-How-Data-Travels/index.html#ports">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Layers and the OSI model</td>
+            <td>Application, transport, internet, link</td>
+            <td><a href="01-How-Data-Travels/index.html#the-layers">Lesson 1</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="addresses">Addresses</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Parts of a URL</td>
+            <td>Scheme, host, port, path, query, fragment</td>
+            <td><a href="02-Addresses-and-DNS/index.html#what">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>DNS lookup</td>
+            <td>Resolver, root, ending, domain</td>
+            <td><a href="02-Addresses-and-DNS/index.html#how">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Domain and subdomain</td>
+            <td>Read from right to left. The part before the ending is the owner</td>
+            <td><a href="02-Addresses-and-DNS/index.html#reading-a-domain">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>DNS records</td>
+            <td>A, AAAA, CNAME, MX, TXT, NS</td>
+            <td><a href="02-Addresses-and-DNS/index.html#dns-records">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>TTL</td>
+            <td>How long an answer may be remembered</td>
+            <td><a href="02-Addresses-and-DNS/index.html#ttl">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Origin</td>
+            <td>Scheme, host and port together</td>
+            <td><a href="02-Addresses-and-DNS/index.html#origin">Lesson 2</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="servers">Clients and servers</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Client and server</td>
+            <td>One asks, one answers</td>
+            <td><a href="03-Clients-and-Servers/index.html#what">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Static, dynamic, app</td>
+            <td>A finished file, a page made for you, data for JavaScript</td>
+            <td><a href="03-Clients-and-Servers/index.html#how">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Front end and back end</td>
+            <td>Never trust a check that runs only in the browser</td>
+            <td><a href="03-Clients-and-Servers/index.html#sort">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>SSG, SSR, CSR</td>
+            <td>HTML made before, on request, or in the browser</td>
+            <td><a href="03-Clients-and-Servers/index.html#where-is-the-page-put-together">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Load balancer</td>
+            <td>Gives each request to a free server</td>
+            <td><a href="03-Clients-and-Servers/index.html#one-server-is-not-enough">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Local server</td>
+            <td><code>python -m http.server</code></td>
+            <td><a href="03-Clients-and-Servers/index.html#build-it">Lesson 3</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="http">HTTP</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Request</td>
+            <td>Method, path, headers, sometimes a body</td>
+            <td><a href="04-Request-and-Response/index.html#inside-a-request">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Response</td>
+            <td>Status, headers, usually a body</td>
+            <td><a href="04-Request-and-Response/index.html#inside-a-response">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Status codes</td>
+            <td>2 worked, 3 elsewhere, 4 your request, 5 the server</td>
+            <td><a href="04-Request-and-Response/index.html#status-codes">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Stateless</td>
+            <td>Each request stands alone</td>
+            <td><a href="04-Request-and-Response/index.html#http-forgets">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Safe and idempotent</td>
+            <td>Only reads, or has the same effect when repeated</td>
+            <td><a href="04-Request-and-Response/index.html#safe-and-repeatable">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Redirects</td>
+            <td>301 and 308 for good, 302 and 307 for now, 303 with GET</td>
+            <td><a href="04-Request-and-Response/index.html#redirects">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>HTTP/1.1, HTTP/2, HTTP/3</td>
+            <td>Text, shared connection, QUIC over UDP</td>
+            <td><a href="04-Request-and-Response/index.html#versions">Lesson 4</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="safety">Safety</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>HTTPS</td>
+            <td>Secret, unchanged, genuine</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#what">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Limits of the padlock</td>
+            <td>The way is protected. The owner can still be a thief</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#limits">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Symmetric and asymmetric keys</td>
+            <td>One shared key, or a public and a private one</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#two-kinds-of-keys">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>TLS handshake</td>
+            <td>One trip there and back in TLS 1.3</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#the-tls-1-3-handshake">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Certificate authority</td>
+            <td>Signs certificates after a test</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#why-do-we-trust-a-certificate">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Forward secrecy and HSTS</td>
+            <td>New keys each time. Only HTTPS from now on</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#forward-secrecy">Lesson 5</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="memory">Cookies and cache</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Cookies and sessions</td>
+            <td>A random number that means you</td>
+            <td><a href="06-Cookies-and-Caching/index.html#how">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Third-party cookies and tracking</td>
+            <td>The same company on many sites</td>
+            <td><a href="06-Cookies-and-Caching/index.html#tracking">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Cookie settings</td>
+            <td>Secure, HttpOnly, SameSite, Max-Age</td>
+            <td><a href="06-Cookies-and-Caching/index.html#settings-of-a-cookie">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>Cache-Control</td>
+            <td>max-age, no-cache, no-store</td>
+            <td><a href="06-Cookies-and-Caching/index.html#rules-for-the-cache">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>304 and ETag</td>
+            <td>Ask whether the copy is still right</td>
+            <td><a href="06-Cookies-and-Caching/index.html#how">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>CDN</td>
+            <td>Copies near the visitors</td>
+            <td><a href="06-Cookies-and-Caching/index.html#copies-in-between">Lesson 6</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="index">
+            <h3 id="page-and-publishing">Page and publishing</h3>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Topic</th>
+            <th scope="col">Remember</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Rendering steps</td>
+            <td>DOM, styles, layout, paint</td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#how">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Critical rendering path</td>
+            <td>DOM + CSSOM, render tree, layout, paint, composite</td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#the-critical-rendering-path">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>What blocks a page</td>
+            <td>CSS stops painting, scripts stop reading. Use <code>defer</code></td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#what-makes-a-page-wait">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Reflow and repaint</td>
+            <td><code>transform</code> and <code>opacity</code> are cheap</td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#cheap-and-expensive-changes">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Core Web Vitals</td>
+            <td>LCP 2.5 s, INP 200 ms, CLS 0.1</td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#how-fast-is-a-page-for-people">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Domain, hosting, deployment</td>
+            <td>Name, place, bringing the files there</td>
+            <td><a href="08-Putting-a-Site-Online/index.html#what">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td>Publish with GitHub Pages</td>
+            <td><code>index.html</code> in a public repository</td>
+            <td><a href="08-Putting-a-Site-Online/index.html#build-it">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td>Find the failing step</td>
+            <td>Name, connection, certificate, status, cache</td>
+            <td><a href="08-Putting-a-Site-Online/index.html#when-it-fails">Lesson 8</a></td>
+            </tr>
+            <tr>
+            <td>CI/CD and environments</td>
+            <td>Development, staging, production</td>
+            <td><a href="08-Putting-a-Site-Online/index.html#automatic-deployment">Lesson 8</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section class="tools">
+            <h2 id="which-tool">What do I need?</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">You want to</th>
+            <th scope="col">Use</th>
+            <th scope="col">Read more</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Know the address of a name</td>
+            <td><code>nslookup</code></td>
+            <td><a href="02-Addresses-and-DNS/index.html#see-it-yourself">Lesson 2</a></td>
+            </tr>
+            <tr>
+            <td>Find out where the way ends</td>
+            <td><code>tracert</code> or <code>traceroute</code></td>
+            <td><a href="01-How-Data-Travels/index.html#see-it-yourself">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>See every request of a page</td>
+            <td>The Network tab</td>
+            <td><a href="04-Request-and-Response/index.html#see-it-yourself">Lesson 4</a></td>
+            </tr>
+            <tr>
+            <td>Read a certificate</td>
+            <td>The symbol next to the address</td>
+            <td><a href="05-HTTPS-and-Safety/index.html#see-it-yourself">Lesson 5</a></td>
+            </tr>
+            <tr>
+            <td>Delete a login</td>
+            <td>Application or Storage, then Cookies</td>
+            <td><a href="06-Cookies-and-Caching/index.html#see-it-yourself">Lesson 6</a></td>
+            </tr>
+            <tr>
+            <td>See the living tree of a page</td>
+            <td>The Elements tab</td>
+            <td><a href="07-How-a-Browser-Shows-a-Page/index.html#see-it-yourself">Lesson 7</a></td>
+            </tr>
+            <tr>
+            <td>Deliver everything in order</td>
+            <td>TCP</td>
+            <td><a href="01-How-Data-Travels/index.html#how">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Deliver at once, even with gaps</td>
+            <td>UDP</td>
+            <td><a href="01-How-Data-Travels/index.html#how">Lesson 1</a></td>
+            </tr>
+            <tr>
+            <td>Show the same page to everybody</td>
+            <td>A static site</td>
+            <td><a href="03-Clients-and-Servers/index.html#how">Lesson 3</a></td>
+            </tr>
+            <tr>
+            <td>Show each visitor something different</td>
+            <td>A dynamic site or an API</td>
+            <td><a href="03-Clients-and-Servers/index.html#how">Lesson 3</a></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+        <section>
+            <h2 id="test-yourself">Test yourself</h2>
+            <p>Harder questions, as in an interview. Answer aloud before you open them.</p>
+            <details class="quiz">
+                <summary>What happens when you type an address and press Enter? Answer in one minute.</summary>
+                <p>URL, cache, DNS, TCP, TLS, request, server, response, more files, rendering. Practise it with the <a href="walkthrough.html">walkthrough</a>.</p>
+            </details>
+            <details class="quiz">
+                <summary>A site works with its IP address but not with its name. What is broken?</summary>
+                <p>DNS. The server and the network are fine.</p>
+            </details>
+            <details class="quiz">
+                <summary>The first visit takes three seconds and the second one half a second. Name three reasons.</summary>
+                <p>The DNS answer is remembered, the connection may still be open, and files come from the cache.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why can a visitor in Australia find your site slow, although your server is hardly busy?</summary>
+                <p>Latency. Each trip to the server and back costs time. A CDN brings copies closer.</p>
+            </details>
+            <details class="quiz">
+                <summary>A form was sent twice, and there are two orders. Which property does <code>POST</code> not have?</summary>
+                <p>It is not idempotent. The server can use a unique number for each order to notice the repetition.</p>
+            </details>
+            <details class="quiz">
+                <summary>What is the difference between <code>401</code> and <code>403</code>?</summary>
+                <p>401: the server does not know who you are. 403: it knows, and you still may not.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why does TLS use two kinds of keys?</summary>
+                <p>Asymmetric keys solve the problem of agreeing on a secret in public. Symmetric keys are much faster for the data.</p>
+            </details>
+            <details class="quiz">
+                <summary>A server sends <code>Cache-Control: no-cache</code>. Is the file saved?</summary>
+                <p>Yes. The browser must ask before each use. To forbid saving, use <code>no-store</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Somebody steals a session cookie. Does the thief need the password?</summary>
+                <p>No. That is why <code>HttpOnly</code>, <code>Secure</code> and a real logout on the server matter.</p>
+            </details>
+            <details class="quiz">
+                <summary>You published a new <code>style.css</code>, but some visitors see the old one. What do you do next time?</summary>
+                <p>Give the file a new name for each version, such as <code>style.8f1c.css</code>.</p>
+            </details>
+            <details class="quiz">
+                <summary>Why should you not animate <code>width</code>?</summary>
+                <p>It repeats layout and paint for every picture. <code>transform</code> can often skip both.</p>
+            </details>
+            <details class="quiz">
+                <summary>You change the DNS of a site on Friday evening. What should you have done on Thursday?</summary>
+                <p>Lowered the TTL, so that the old answer disappears quickly.</p>
+            </details>
+            <details class="quiz">
+                <summary>HTTP/2 already shares one connection. What does HTTP/3 improve?</summary>
+                <p>It uses QUIC over UDP. A lost packet holds up only its own file, and the connection starts faster.</p>
+            </details>
+            <details class="quiz">
+                <summary>Is a check in the browser useless, if the server checks again?</summary>
+                <p>No. It helps the visitor at once. The check on the server protects the data.</p>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

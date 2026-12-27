@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The words, codes and numbers of the web on one page, for quick revision.">
+    <title>Cheat Sheet | How the Web Works</title>
+    <link rel="icon" href="../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../index.html">Home</a>
+                <a class="here" href="index.html">How the Web Works</a>
+                <a href="walkthrough.html">Walkthrough</a>
+                <a href="cheat-sheet.html" aria-current="page">Cheat sheet</a>
+                <a href="glossary.html">Glossary</a>
+                <a href="revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+        </div>
+        <div class="title">
+            <h1>Cheat Sheet</h1>
+            <p class="lead">The words, codes and numbers of the web on one page, for quick revision.</p>
+        </div>
+    </header>
+
+    <main class="page" id="content">
+        <nav aria-label="Sections">
+            <ul>
+                <li><a href="#the-journey">The journey of a page</a></li>
+                <li><a href="#parts-of-a-url">Parts of a URL</a></li>
+                <li><a href="#methods">Methods</a></li>
+                <li><a href="#status-codes">Status codes</a></li>
+                <li><a href="#headers">Headers</a></li>
+                <li><a href="#ports">Ports</a></li>
+                <li><a href="#dns-records">DNS records</a></li>
+                <li><a href="#https">HTTPS</a></li>
+                <li><a href="#cache-control">Cache rules</a></li>
+                <li><a href="#commands">Commands to try</a></li>
+            </ul>
+        </nav>
+        <section>
+            <h2 id="the-journey">The journey of a page</h2>
+            <ol>
+            <li><strong>Address:</strong> the browser takes the URL apart.</li>
+            <li><strong>Cache:</strong> is there a fresh copy?</li>
+            <li><strong>DNS:</strong> the name becomes an IP address.</li>
+            <li><strong>TCP:</strong> both sides connect.</li>
+            <li><strong>TLS:</strong> certificate and keys.</li>
+            <li><strong>Request:</strong> method, path, headers.</li>
+            <li><strong>Server:</strong> finds a file or builds the page.</li>
+            <li><strong>Response:</strong> status, headers, body.</li>
+            <li><strong>More files:</strong> CSS, scripts, pictures.</li>
+            <li><strong>Rendering:</strong> DOM, styles, layout, paint.</li>
+            </ol>
+            <p><a href="walkthrough.html">Watch it in the walkthrough</a></p>
+        </section>
+        <section>
+            <h2 id="parts-of-a-url">Parts of a URL</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Part</th>
+            <th scope="col">Example</th>
+            <th scope="col">Sent to the server?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Scheme</td>
+            <td><code>https://</code></td>
+            <td>No, it decides how to connect</td>
+            </tr>
+            <tr>
+            <td>Host</td>
+            <td><code>cafe.example</code></td>
+            <td>Yes, in the header <code>Host</code></td>
+            </tr>
+            <tr>
+            <td>Port</td>
+            <td><code>:443</code></td>
+            <td>Only if it is not the usual one</td>
+            </tr>
+            <tr>
+            <td>Path</td>
+            <td><code>/menu</code></td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Query</td>
+            <td><code>?size=large</code></td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td>Fragment</td>
+            <td><code>#cold</code></td>
+            <td><strong>No</strong></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="02-Addresses-and-DNS/index.html">Lesson 2: Addresses and DNS</a></p>
+        </section>
+        <section>
+            <h2 id="methods">Methods</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Use</th>
+            <th scope="col">Safe</th>
+            <th scope="col">Idempotent</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>GET</code></td>
+            <td>Read</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td><code>HEAD</code></td>
+            <td>Read only the headers</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td><code>POST</code></td>
+            <td>Send something new</td>
+            <td>No</td>
+            <td>No</td>
+            </tr>
+            <tr>
+            <td><code>PUT</code></td>
+            <td>Replace</td>
+            <td>No</td>
+            <td>Yes</td>
+            </tr>
+            <tr>
+            <td><code>PATCH</code></td>
+            <td>Change a part</td>
+            <td>No</td>
+            <td>Not guaranteed</td>
+            </tr>
+            <tr>
+            <td><code>DELETE</code></td>
+            <td>Remove</td>
+            <td>No</td>
+            <td>Yes</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="04-Request-and-Response/index.html">Lesson 4: Request and Response</a></p>
+        </section>
+        <section>
+            <h2 id="status-codes">Status codes</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>200</code> OK</td>
+            <td>It worked</td>
+            </tr>
+            <tr>
+            <td><code>201</code> Created</td>
+            <td>Something new exists</td>
+            </tr>
+            <tr>
+            <td><code>204</code> No Content</td>
+            <td>It worked, and there is nothing to show</td>
+            </tr>
+            <tr>
+            <td><code>301</code> / <code>302</code></td>
+            <td>Moved for good / for now</td>
+            </tr>
+            <tr>
+            <td><code>304</code> Not Modified</td>
+            <td>Your copy is still right</td>
+            </tr>
+            <tr>
+            <td><code>400</code> Bad Request</td>
+            <td>The server does not understand the request</td>
+            </tr>
+            <tr>
+            <td><code>401</code> / <code>403</code></td>
+            <td>Log in first / you may not</td>
+            </tr>
+            <tr>
+            <td><code>404</code> Not Found</td>
+            <td>This address does not exist</td>
+            </tr>
+            <tr>
+            <td><code>405</code> Method Not Allowed</td>
+            <td>Not with this method</td>
+            </tr>
+            <tr>
+            <td><code>429</code> Too Many Requests</td>
+            <td>Slow down</td>
+            </tr>
+            <tr>
+            <td><code>500</code> / <code>503</code></td>
+            <td>The server has an error / is not available</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="04-Request-and-Response/index.html">Lesson 4: Request and Response</a></p>
+        </section>
+        <section>
+            <h2 id="headers">Headers</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Header</th>
+            <th scope="col">In</th>
+            <th scope="col">Says</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>Host</code></td>
+            <td>Request</td>
+            <td>Which site</td>
+            </tr>
+            <tr>
+            <td><code>Accept</code></td>
+            <td>Request</td>
+            <td>Which formats are welcome</td>
+            </tr>
+            <tr>
+            <td><code>Cookie</code></td>
+            <td>Request</td>
+            <td>The notes from this site</td>
+            </tr>
+            <tr>
+            <td><code>If-None-Match</code></td>
+            <td>Request</td>
+            <td>Is my copy still right?</td>
+            </tr>
+            <tr>
+            <td><code>Content-Type</code></td>
+            <td>Both</td>
+            <td>What the body is</td>
+            </tr>
+            <tr>
+            <td><code>Set-Cookie</code></td>
+            <td>Response</td>
+            <td>Keep this note</td>
+            </tr>
+            <tr>
+            <td><code>Cache-Control</code></td>
+            <td>Response</td>
+            <td>How long a copy is fresh</td>
+            </tr>
+            <tr>
+            <td><code>Location</code></td>
+            <td>Response</td>
+            <td>The new address</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="04-Request-and-Response/index.html">Lesson 4: Request and Response</a></p>
+        </section>
+        <section>
+            <h2 id="ports">Ports</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Port</th>
+            <th scope="col">Service</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>443</td>
+            <td>HTTPS</td>
+            </tr>
+            <tr>
+            <td>80</td>
+            <td>HTTP</td>
+            </tr>
+            <tr>
+            <td>53</td>
+            <td>DNS</td>
+            </tr>
+            <tr>
+            <td>22</td>
+            <td>SSH, to manage a server</td>
+            </tr>
+            <tr>
+            <td>587</td>
+            <td>Sending email</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="01-How-Data-Travels/index.html">Lesson 1: How Data Travels</a></p>
+        </section>
+        <section>
+            <h2 id="dns-records">DNS records</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Says</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>A</code> / <code>AAAA</code></td>
+            <td>The IPv4 / IPv6 address</td>
+            </tr>
+            <tr>
+            <td><code>CNAME</code></td>
+            <td>Same as this other name</td>
+            </tr>
+            <tr>
+            <td><code>MX</code></td>
+            <td>Where email goes</td>
+            </tr>
+            <tr>
+            <td><code>TXT</code></td>
+            <td>Text, often a proof of ownership</td>
+            </tr>
+            <tr>
+            <td><code>NS</code></td>
+            <td>Which servers know this domain</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="02-Addresses-and-DNS/index.html">Lesson 2: Addresses and DNS</a></p>
+        </section>
+        <section>
+            <h2 id="https">HTTPS</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">It promises</th>
+            <th scope="col">It does not promise</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Secret on the way</td>
+            <td>An honest owner</td>
+            </tr>
+            <tr>
+            <td>Not changed on the way</td>
+            <td>A safe download</td>
+            </tr>
+            <tr>
+            <td>The real owner of this address</td>
+            <td>That nobody knows you were there</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="05-HTTPS-and-Safety/index.html">Lesson 5: HTTPS and Safety</a></p>
+        </section>
+        <section>
+            <h2 id="cache-control">Cache rules</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Value</th>
+            <th scope="col">Meaning</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>max-age=600</code></td>
+            <td>Fresh for ten minutes</td>
+            </tr>
+            <tr>
+            <td><code>no-cache</code></td>
+            <td>Save, but ask before every use</td>
+            </tr>
+            <tr>
+            <td><code>no-store</code></td>
+            <td>Never save</td>
+            </tr>
+            <tr>
+            <td><code>private</code></td>
+            <td>Only in the visitor's browser</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><a href="06-Cookies-and-Caching/index.html">Lesson 6: Cookies and Caching</a></p>
+        </section>
+        <section>
+            <h2 id="commands">Commands to try</h2>
+            <div class="scroll">
+            <table>
+            <thead>
+            <tr>
+            <th scope="col">Command</th>
+            <th scope="col">Shows</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td><code>ping example.com</code></td>
+            <td>Does it answer, and how fast? Some servers do not answer to <code>ping</code></td>
+            </tr>
+            <tr>
+            <td><code>nslookup example.com</code></td>
+            <td>The IP address of a name</td>
+            </tr>
+            <tr>
+            <td><code>tracert example.com</code></td>
+            <td>The routers on the way. On a Mac: <code>traceroute</code></td>
+            </tr>
+            <tr>
+            <td><code>curl -I https://example.com</code></td>
+            <td>Status and headers of a page. In Windows PowerShell, write <code>curl.exe</code></td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
