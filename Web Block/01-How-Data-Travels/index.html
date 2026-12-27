@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow a photo through cables and routers, in small numbered pieces.">
+    <title>How Data Travels | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels" aria-current="page">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html" aria-current="page">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../00-The-Internet-and-the-Web/index.html">Previous: The Internet and the Web</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../02-Addresses-and-DNS/index.html">Next: Addresses and DNS</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>How Data Travels</h1>
+            <p class="lead">Follow a photo through cables and routers, in small numbered pieces.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What travels?</a></li>
+                <li><a href="#why">Why cut it into pieces?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#speed">Two kinds of speed</a></li>
+                <li><a href="#build-it">Build it: a network that survives</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What travels?</h2>
+                <p>Everything on a computer is stored as numbers: text, photos, sound and films. To send something, your device cuts it into small pieces, called <strong>packets</strong>. A packet holds up to about 1,500 bytes, so one photo needs hundreds or thousands of them.</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/packets.webp" alt="A photo stands next to four numbered parcels. Each parcel holds one quarter of the photo and has a label with an address." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Photo</strong> <span>What you send</span></li>
+                        <li><strong>Packets</strong> <span>A number and an address on each</span></li>
+                    </ul>
+                </figure>
+                <ul>
+                <li>An <strong>IP address</strong> is the number of a device on the network, such as <code>203.0.113.10</code>. Every packet carries the address of the receiver and of the sender.</li>
+                <li>A <strong>router</strong> is a machine that receives packets and passes them on, one step closer to their goal.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="why">Why cut it into pieces?</h2>
+                <ul>
+                <li><strong>Sharing:</strong> many people use the same cable. Small pieces take turns, so your film does not block your neighbour's message.</li>
+                <li><strong>Repairing:</strong> if something is damaged on the way, only one small piece is sent again.</li>
+                <li><strong>Finding another way:</strong> if a cable breaks, the next packets can use a different route.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Send a photo, then make a call. Watch what happens when packet 3 gets lost:</p>
+                <figure class="flow" id="packets" data-question="What do you send?">
+                    <figcaption>From phone to phone</figcaption>
+                    <svg class="picture" viewBox="0 0 640 300" role="img" aria-label="Two phones with three routers between them. Packets travel from the left phone to the right phone.">
+                        <path class="cloud" transform="translate(320 150) scale(1.05)" d="M-120 40c-45-8-45-70 0-76 4-50 70-70 100-32 32-32 92-16 92 28 50-6 74 56 34 78 0 40-50 52-76 28-26 28-74 24-88-4-24 10-52 2-62-22z"/>
+                        <path class="cable" d="M100 150H215M215 150L320 80 425 150M215 150L320 220 425 150M425 150H540"/>
+                        <g data-name="you" transform="translate(65 145) scale(0.95)"><rect class="glow" x="-31" y="-51" width="62" height="102" rx="12"/><rect x="-24" y="-44" width="48" height="88" rx="8" fill="#334155"/><path d="M-19-35h38v66h-38z" fill="#fff"/><path d="M-5 37H5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></g>
+                        <g data-name="a" transform="translate(215 150)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="b" transform="translate(320 80)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="c" transform="translate(320 220)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="d" transform="translate(425 150)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="friend" transform="translate(575 145) scale(0.95)"><rect class="glow" x="-31" y="-51" width="62" height="102" rx="12"/><rect x="-24" y="-44" width="48" height="88" rx="8" fill="#334155"/><path d="M-19-35h38v66h-38z" fill="#fff"/><path d="M-5 37H5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></g>
+                        <g data-on="photo:1-2" transform="translate(47 129)"><rect x="-17" y="-15" width="34" height="30" rx="3" fill="#00756b"/><text dy="0.35em" style="fill: #fff; font-size: 15px">1</text></g>
+                        <g data-on="photo:1-2" transform="translate(83 129)"><rect x="-17" y="-15" width="34" height="30" rx="3" fill="#00756b"/><text dy="0.35em" style="fill: #fff; font-size: 15px">2</text></g>
+                        <g data-on="photo:1-2" transform="translate(47 161)"><rect x="-17" y="-15" width="34" height="30" rx="3" fill="#00756b"/><text dy="0.35em" style="fill: #fff; font-size: 15px">3</text></g>
+                        <g data-on="photo:1-2" transform="translate(83 161)"><rect x="-17" y="-15" width="34" height="30" rx="3" fill="#00756b"/><text dy="0.35em" style="fill: #fff; font-size: 15px">4</text></g>
+                        <g data-on="photo:6"><g transform="translate(575 143) scale(0.46)"><path d="M-40-30h80v60h-80z" fill="#bae6fd"/><circle cx="18" cy="-13" r="8" fill="#f59e0b"/><path d="M-40 30v-14l24-24 20 20 12-10 24 22v6z" fill="#00756b"/></g></g>
+                        <text x="65" y="222">You</text>
+                        <text x="575" y="222">Friend</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- Send a photo -->
+                    <ol class="told" data-story="photo" data-title="Send a photo">
+                        <li data-busy="you">
+                            <p>Your phone cuts the photo into numbered packets. Here there are only four.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>Each packet gets an address label, like a parcel.</p>
+                            <pre><code>From:    198.51.100.7
+To:      203.0.113.10
+Packet:  1 of 4</code></pre>
+                        </li>
+                        <li data-busy="a b c d">
+                            <p>Routers pass the packets on. Each router looks at the address and chooses the next step.</p>
+                        </li>
+                        <li data-busy="c">
+                            <p>One router has too much to do, and packet 3 is lost. This happens every day.</p>
+                        </li>
+                        <li data-busy="friend">
+                            <p>Your friend’s phone confirms what arrived. Packet 3 is missing, so your phone sends it <strong>again</strong>.</p>
+                            <pre><code>Received: 1, 2, 4
+Missing:  3  → send again</code></pre>
+                        </li>
+                        <li data-busy="friend">
+                            <p>All packets are there. The phone puts them in the right order, and the photo is complete. The rules that do this are called <strong>TCP</strong>.</p>
+                        </li>
+                    </ol>
+                    <!-- Make a call -->
+                    <ol class="told" data-story="call" data-title="Make a call">
+                        <li data-busy="you">
+                            <p>Your voice becomes small packets too, many each second.</p>
+                        </li>
+                        <li data-busy="c">
+                            <p>They are sent at once. One of them is lost.</p>
+                        </li>
+                        <li data-busy="friend">
+                            <p>Nobody sends it again. A sound that arrives late is useless, so the call simply goes on. You hear a tiny gap. The rules for this are called <strong>UDP</strong>.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-10">packets, and one that gets lost</a>.</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col"></th>
+                <th scope="col">TCP</th>
+                <th scope="col">UDP</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>What?</strong></td>
+                <td>Checks that everything arrives, in order</td>
+                <td>Sends and does not check</td>
+                </tr>
+                <tr>
+                <td><strong>Why?</strong></td>
+                <td>One missing piece would spoil a page or a file</td>
+                <td>Speed matters more than one lost piece</td>
+                </tr>
+                <tr>
+                <td><strong>Used for</strong></td>
+                <td>Web pages, email, downloads</td>
+                <td>Calls, live video, games, DNS</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="speed">Two kinds of speed</h2>
+                <ul>
+                <li><strong>Bandwidth</strong> is how much fits through at the same time, like the number of lanes on a road. It is measured in megabits per second (Mbps).</li>
+                <li><strong>Latency</strong> is how long one packet needs, like the length of the road. It is measured in milliseconds (ms).</li>
+                </ul>
+                <p>A film needs bandwidth. A game or a call needs low latency. A page with many small files suffers from high latency, even on a fast connection.</p>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: a network that survives</h2>
+                <p>Select a cable to cut it, and again to repair it. Then send a message from you to the café.</p>
+                <div class="build" id="network">
+                    <svg class="picture" viewBox="0 0 640 300" role="group" aria-label="A network with you, four routers and the café">
+                    <g class="wire" data-from="you" data-to="a" role="button" tabindex="0" aria-pressed="true" aria-label="Cable You to A"><path d="M70 150L215 65"/><path d="M70 150L215 65"/></g>
+                    <g class="wire" data-from="you" data-to="b" role="button" tabindex="0" aria-pressed="true" aria-label="Cable You to B"><path d="M70 150L215 235"/><path d="M70 150L215 235"/></g>
+                    <g class="wire" data-from="a" data-to="b" role="button" tabindex="0" aria-pressed="true" aria-label="Cable A to B"><path d="M215 65L215 235"/><path d="M215 65L215 235"/></g>
+                    <g class="wire" data-from="a" data-to="c" role="button" tabindex="0" aria-pressed="true" aria-label="Cable A to C"><path d="M215 65L400 65"/><path d="M215 65L400 65"/></g>
+                    <g class="wire" data-from="b" data-to="d" role="button" tabindex="0" aria-pressed="true" aria-label="Cable B to D"><path d="M215 235L400 235"/><path d="M215 235L400 235"/></g>
+                    <g class="wire" data-from="c" data-to="b" role="button" tabindex="0" aria-pressed="true" aria-label="Cable C to B"><path d="M400 65L215 235"/><path d="M400 65L215 235"/></g>
+                    <g class="wire" data-from="c" data-to="d" role="button" tabindex="0" aria-pressed="true" aria-label="Cable C to D"><path d="M400 65L400 235"/><path d="M400 65L400 235"/></g>
+                    <g class="wire" data-from="c" data-to="cafe" role="button" tabindex="0" aria-pressed="true" aria-label="Cable C to Café"><path d="M400 65L560 150"/><path d="M400 65L560 150"/></g>
+                    <g class="wire" data-from="d" data-to="cafe" role="button" tabindex="0" aria-pressed="true" aria-label="Cable D to Café"><path d="M400 235L560 150"/><path d="M400 235L560 150"/></g>
+                    <g data-name="you" transform="translate(70 150) scale(0.75)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                    <g data-name="a" transform="translate(215 65)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                    <g data-name="b" transform="translate(215 235)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                    <g data-name="c" transform="translate(400 65)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                    <g data-name="d" transform="translate(400 235)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                    <g data-name="cafe" transform="translate(560 150) scale(0.8)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                    <text x="70" y="205">You</text>
+                    <text x="560" y="210">Café</text>
+                    <text x="215" y="30">A</text>
+                    <text x="215" y="285">B</text>
+                    <text x="400" y="30">C</text>
+                    <text x="400" y="285">D</text>
+                    <g class="messages"></g>
+                    </svg>
+                    <div class="controls">
+                        <button type="button" class="main" id="network-send">Send a message</button>
+                        <button type="button" id="network-repair">Repair everything</button>
+                    </div>
+                    <p class="now" id="network-result" role="status">All cables work. Send a message.</p>
+                </div>
+                <p>Try these three tasks:</p>
+                <ol>
+                <li>Send a message, and cut one cable on its way. Does the next message still arrive?</li>
+                <li>Make the message pass <strong>all four</strong> routers.</li>
+                <li>What is the smallest number of cables that you must cut so that nothing arrives?</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <ol>
+                    <li>Yes. The routers find another way.</li>
+                    <li>For example, cut You–B, A–C, B–D and C–Café. The message then goes You, A, B, C, D, Café.</li>
+                    <li>Two: both cables at your computer, or both at the café. Important places therefore have several connections.</li>
+                    </ol>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <p>Follow the route from your computer to a website. Open a terminal and type:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">System</th>
+                <th scope="col">Command</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Windows</td>
+                <td><code>tracert example.com</code></td>
+                </tr>
+                <tr>
+                <td>Mac</td>
+                <td><code>traceroute example.com</code></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Each line is one router, with the time that a packet needed. The first line is usually your own router. A line with stars is a router that does not want to answer, and that is normal.</p>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"My data goes straight to the other computer":</strong> it passes many machines that belong to others. That is why <a href="../05-HTTPS-and-Safety/index.html">HTTPS</a> matters.</li>
+                <li><strong>"A lost packet means that something is broken":</strong> some loss is normal, and TCP repairs it.</li>
+                <li><strong>"More Mbps makes everything faster":</strong> it does not shorten the way. For calls and games, look at the latency.</li>
+                <li><strong>Mixing up bits and bytes:</strong> a byte is 8 bits. With 100 megabits per second, you download about 12 megabytes per second.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>What does a router look at to decide where a packet goes?</summary>
+                    <p>The IP address of the receiver.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why do packets have numbers?</summary>
+                    <p>So that the receiver can put them in order and notice a missing one.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Which one fits a live call better, TCP or UDP? Why?</summary>
+                    <p>UDP. A piece that arrives late is useless, so waiting for it only does harm.</p>
+                </details>
+                <details class="quiz">
+                    <summary>A server is on the other side of the world. Which grows, bandwidth or latency?</summary>
+                    <p>Latency. The way is longer.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> Data travels in small packets with an address and a number. <strong>Why?</strong> Pieces can share cables, be repeated and take another way. <strong>How?</strong> Routers pass them on, and TCP puts them together again. UDP skips the checks to save time.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="ipv4-and-ipv6">IPv4 and IPv6</h3>
+                <p>An IPv4 address has four numbers from 0 to 255. That allows about 4.3 billion addresses, which is not enough. <strong>IPv6</strong> addresses are much longer, such as <code>2001:db8::10</code>, and there are more than enough of them. Both are in use today.</p>
+                <p>At home, all your devices usually share one public IPv4 address. Your router remembers which answer belongs to which device. This is called <strong>NAT</strong>.</p>
+                <h3 id="how-a-new-device-joins-a-network">How a new device joins a network</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Name</th>
+                <th scope="col">What it does</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>DHCP</strong></td>
+                <td>Your router lends the new device an IP address and tells it where the DNS server is</td>
+                </tr>
+                <tr>
+                <td><strong>MAC address</strong></td>
+                <td>The number of the network hardware itself. It is used only inside your own network, not on the way through the internet</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="the-first-kilometre">The first kilometre</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Connection</th>
+                <th scope="col">How it reaches you</th>
+                <th scope="col">Good to know</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Fibre</td>
+                <td>Light in glass</td>
+                <td>Fast, with little delay</td>
+                </tr>
+                <tr>
+                <td>Copper or TV cable</td>
+                <td>Electricity in metal</td>
+                <td>Often slower, above all for sending</td>
+                </tr>
+                <tr>
+                <td>Mobile network, 4G or 5G</td>
+                <td>Radio from your phone to a cell tower. Behind the tower, the data usually continues in cables</td>
+                <td>Changes with distance and with the number of people nearby</td>
+                </tr>
+                <tr>
+                <td>Satellite</td>
+                <td>Radio to a satellite and back to the ground</td>
+                <td>Works far from cities. The higher the satellite, the longer the delay</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Wi-Fi is only the last few metres, from your router to your device. If the Wi-Fi signal is strong and pages still do not load, the problem may be behind the router.</p>
+                <h3 id="ports">Ports</h3>
+                <p>One computer can offer several services. A <strong>port</strong> is a number that says which one you want, like the door of a flat in a building. HTTPS uses port 443, HTTP uses 80, and email often uses 587.</p>
+                <h3 id="the-layers">The layers</h3>
+                <p>Each layer does one job and trusts the one below. In interviews you may hear of the <strong>OSI model</strong> with seven layers. In practice, four are enough:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Layer</th>
+                <th scope="col">Job</th>
+                <th scope="col">Examples</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Application</td>
+                <td>What the programs say to each other</td>
+                <td>HTTP, DNS, SMTP</td>
+                </tr>
+                <tr>
+                <td>Transport</td>
+                <td>From program to program, complete or fast</td>
+                <td>TCP, UDP, QUIC</td>
+                </tr>
+                <tr>
+                <td>Internet</td>
+                <td>From network to network</td>
+                <td>IP</td>
+                </tr>
+                <tr>
+                <td>Link</td>
+                <td>From device to device</td>
+                <td>Wi-Fi, Ethernet</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="why-distance-costs-time">Why distance costs time</h3>
+                <p>Light in glass fibre covers about 200,000 kilometres per second. For 10,000 kilometres, it needs about 50 ms, and the answer needs another 50 ms. No contract with your provider can change that. Large sites therefore keep copies near their visitors, in a <a href="../06-Cookies-and-Caching/index.html#copies-in-between">CDN</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../00-The-Internet-and-the-Web/index.html"><span>Previous lesson</span> The Internet and the Web</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../02-Addresses-and-DNS/index.html"><span>Next lesson</span> Addresses and DNS</a>
+        </nav>
+    </footer>
+</body>
+</html>
