@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="This page does not exist. Find your way back to the courses." />
+    <title>Page not found | Learn Web Development</title>
+    <!-- GitHub Pages shows this file for every wrong address, in any folder.
+         So the links start from the folder of the site. Change it if the repository gets another name. -->
+    <base href="/Learn_Web_Development/" />
+    <meta name="theme-color" content="#20140f" />
+    <link rel="icon" href="assets/icons/cup-96.png" sizes="96x96" type="image/png" />
+    <link rel="icon" href="assets/icons/cup.svg" sizes="any" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: "Young Serif";
+        src: url("assets/fonts/young-serif.woff2") format("woff2");
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.25rem max(1.25rem, 50% - 34rem) 3rem;
+        font: 1.1rem/1.55 "Segoe UI", system-ui, sans-serif;
+        color: #fff;
+        background: #20140f;
+      }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid currentcolor; outline-offset: 3px; }
+      .brand { justify-self: start; font-weight: 600; text-decoration: none; }
+      main { display: grid; grid-template-columns: 1fr minmax(0, 25rem); gap: 2rem 5rem; align-items: center; }
+      h1 { margin: 0; font: 400 clamp(2.4rem, 6vw, 4rem)/1.04 "Young Serif", Georgia, serif; text-wrap: balance; }
+      .text p { max-width: 34rem; margin: 1.25rem 0; }
+      .button { display: inline-block; padding: 0.75rem 1.3rem; font-weight: 600; text-decoration: none; color: #1a1512; background: #fff; border-radius: 4px; }
+      .button:hover { text-decoration: underline; }
+      nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+      /* The order slip, like the one on the first page */
+      .slip { padding: 1.5rem 1.6rem 1.7rem; font: 1rem/1.75 Consolas, Menlo, monospace; color: #1a1512; background: #fff; border-radius: 4px; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 60%); rotate: 2deg; }
+      .slip p { margin: 0; overflow-wrap: anywhere; }
+      .slip h2 { margin: 0; font: 600 1rem/1.75 "Segoe UI", system-ui, sans-serif; }
+      .slip b { font-weight: 400; color: #0f6b62; }
+      .slip .answer { margin-top: 1rem; padding-top: 1rem; border-top: 2px dashed #cfc6bf; }
+      .slip .status { color: #a3101a; }
+      .slip svg { display: block; width: 9rem; margin: 1.2rem auto 0; }
+
+      @media (max-width: 50rem) {
+        main { grid-template-columns: minmax(0, 1fr); align-content: center; padding-top: 2rem; }
+        .slip { max-width: 25rem; rotate: 1deg; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="brand" href="index.html">Learn Web Development</a>
+
+    <main>
+      <div class="text">
+        <h1>This page is not on the menu</h1>
+        <p>
+          The address may have a typing mistake, or the page may have moved.
+          Check the address, or choose a course.
+        </p>
+        <p><a class="button" href="index.html">Go to the home page</a></p>
+        <nav aria-label="Courses">
+          <a href="Web%20Block/index.html">Web</a>
+          <a href="HTML%20Block/index.html">HTML</a>
+          <a href="CSS%20Block/index.html">CSS</a>
+          <a href="JS%20Block/index.html">JavaScript</a>
+        </nav>
+        <p>
+          Curious what 404 means? Read about
+          <a href="Web%20Block/04-Request-and-Response/index.html#status-codes">status codes</a>.
+        </p>
+      </div>
+
+      <div class="slip">
+        <h2>Your request</h2>
+        <p><b>GET</b> <span id="path">/this-page</span></p>
+        <div class="answer">
+          <h2>Our response</h2>
+          <p class="status">404 Not Found</p>
+        </div>
+        <!-- An empty cup, lying on its side -->
+        <svg viewBox="0 0 144 84" aria-hidden="true">
+          <path d="M8 78h128" stroke="#cfc6bf" stroke-width="3" stroke-linecap="round" />
+          <g transform="rotate(-78 62 50)">
+            <path d="M34 26h56v22a26 26 0 0 1-26 26h-4a26 26 0 0 1-26-26z" fill="#20140f" />
+            <path d="M90 34h4a11 11 0 0 1 0 22h-6" fill="none" stroke="#20140f" stroke-width="7" />
+            <ellipse cx="62" cy="26" rx="28" ry="7" fill="#f8ecd8" stroke="#20140f" stroke-width="3" />
+          </g>
+          <circle cx="116" cy="73" r="3.5" fill="#7a4a26" />
+        </svg>
+      </div>
+    </main>
+
+    <script>
+      // Show the address that was not found.
+      try {
+        document.getElementById("path").textContent = decodeURI(location.pathname);
+      } catch {
+        document.getElementById("path").textContent = location.pathname;
+      }
+    </script>
+  </body>
+</html>
