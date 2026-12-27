@@ -1,0 +1,9 @@
+.card {
+    color: crimson;
+    border: 2px solid crimson;
+    padding: 12px;
+}
+
+.card a {
+    color: inherit; /* use the parent's colour */
+}
