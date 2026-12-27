@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Media</title>
+</head>
+<body>
+    <main>
+        <h1>Accessible Media</h1>
+
+        <h2>Video with captions</h2>
+        <video controls preload="metadata" width="640" height="360" poster="../../12-Audio-and-Video/media/video/poster.jpg">
+            <source src="../../12-Audio-and-Video/media/video/three-steps.mp4" type="video/mp4">
+            <track src="../../12-Audio-and-Video/captions/three-steps-en.vtt" kind="captions" srclang="en" label="English" default>
+            Your browser does not support video.
+        </video>
+        <p>Captions appear when the page is viewed through a <a href="../../00-Getting-Started/index.html#local-server">local server</a>.</p>
+
+        <h2>Transcript</h2>
+        <p>The transcript gives the same information as text, so nobody has to play the video.</p>
+        <ol>
+            <li>A chime plays. The screen shows “Step 1: Write your HTML” and the code <code>&lt;h1&gt;Hello&lt;/h1&gt;</code> is typed.</li>
+            <li>A chime plays. The screen shows “Step 2: Save the file” and the name <code>index.html</code>.</li>
+            <li>A chime plays. The screen shows “Step 3: Refresh the browser” and a page with the heading “Hello”.</li>
+        </ol>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="08-accessible-data-tables.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="10-accessibility-best-practices.html">Next example →</a>
+    </nav>
+</body>
+</html>

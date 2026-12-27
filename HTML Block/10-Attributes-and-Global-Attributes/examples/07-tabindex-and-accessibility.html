@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabindex and Accessibility</title>
+</head>
+<body>
+
+    <main>
+
+        <h1>Tabindex and Accessibility</h1>
+
+        <section>
+
+            <h2>Normal Keyboard Navigation</h2>
+
+            <p>
+                Use the Tab key to move between the following controls.
+            </p>
+
+            <a href="#focus-demo">Example Link</a>
+
+            <br><br>
+
+            <button type="button">
+                First Button
+            </button>
+
+            <button type="button">
+                Second Button
+            </button>
+
+            <input
+                type="text"
+                placeholder="Focusable input"
+                aria-label="Focusable demonstration input">
+
+        </section>
+
+        <section>
+
+            <h2>Tabindex Zero</h2>
+
+            <div
+                tabindex="0"
+                id="focus-demo">
+
+                This ordinary div can now receive sequential keyboard focus.
+            </div>
+
+            <h2>Tabindex Negative One</h2>
+
+            <div
+                tabindex="-1">
+
+                This element can receive programmatic focus but is
+                not part of normal sequential Tab navigation.
+            </div>
+
+            <h2>Positive Tabindex</h2>
+
+            <p>
+                Positive tabindex values can create confusing keyboard
+                navigation sequences. Prefer tabindex="0" and native
+                interactive elements.
+            </p>
+
+            <h2>Important Accessibility Rule</h2>
+
+            <p>
+                Making an element focusable does not automatically
+                make it behave like a button. Native buttons and links
+                already provide useful keyboard and accessibility behavior.
+            </p>
+
+        </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="06-global-attributes.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="08-practical-attributes.html">Next example →</a>
+    </nav>
+</body>
+</html>

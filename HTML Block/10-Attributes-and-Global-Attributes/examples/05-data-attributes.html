@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Attributes</title>
+  </head>
+  <body>
+    <main>
+
+      <h1>Custom Data Attributes</h1>
+
+      <section>
+        <h2>Product Information</h2>
+
+        <article
+          class="product-card"
+          data-product-id="101"
+          data-category="electronics"
+          data-price="45000"
+        >
+          <h3>Example Laptop</h3>
+
+          <p>Product ID: 101</p>
+          <p>Category: Electronics</p>
+          <p>Price: 45000</p>
+        </article>
+
+        <article
+          class="product-card"
+          data-product-id="102"
+          data-category="accessories"
+          data-price="1500"
+        >
+          <h3>Example Keyboard</h3>
+
+          <p>Product ID: 102</p>
+          <p>Category: Accessories</p>
+          <p>Price: 1500</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Inspecting Data Attributes</h2>
+
+        <p>
+          Open your browser's developer tools and inspect the product articles.
+        </p>
+
+        <p>Look for data-product-id, data-category and data-price.</p>
+
+        <h2>JavaScript Access Example</h2>
+
+        <pre><code>const product = document.querySelector(".product-card");
+
+console.log(product.dataset.productId);
+console.log(product.dataset.category);
+console.log(product.dataset.price);</code></pre>
+
+        <p>
+          The dataset property is a JavaScript API. It converts hyphenated data
+          attribute names into camelCase property names.
+        </p>
+      </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-boolean-attributes.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="06-global-attributes.html">Next example →</a>
+    </nav>
+</body>
+</html>

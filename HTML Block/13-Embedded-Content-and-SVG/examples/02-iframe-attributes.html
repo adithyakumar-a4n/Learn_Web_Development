@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Attributes</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Iframe Attributes</h1>
+
+            <h2>1. Source and Title</h2>
+
+            <iframe
+                src="../../01-Introduction/examples/01-basic-elements.html"
+                title="Basic HTML elements example"
+                width="700"
+                height="350">
+            </iframe>
+
+            <h2>2. Lazy Loading</h2>
+
+            <p>
+                The browser can defer loading an iframe
+                until it approaches the visible area.
+            </p>
+
+            <iframe
+                src="../../01-Introduction/examples/01-basic-elements.html"
+                title="Basic HTML elements example, loaded lazily"
+                width="700"
+                height="350"
+                loading="lazy">
+            </iframe>
+
+            <h2>3. Referrer Policy</h2>
+
+            <iframe
+                src="../../01-Introduction/examples/01-basic-elements.html"
+                title="Basic HTML elements example with a referrer policy"
+                width="700"
+                height="350"
+                referrerpolicy="no-referrer">
+            </iframe>
+
+            <h2>4. Important Attributes</h2>
+
+            <ul>
+                <li><strong>src:</strong> Embedded document URL.</li>
+                <li><strong>title:</strong> Accessible frame description.</li>
+                <li><strong>width:</strong> Frame width.</li>
+                <li><strong>height:</strong> Frame height.</li>
+                <li><strong>loading:</strong> Loading behavior.</li>
+                <li><strong>referrerpolicy:</strong> Referrer information policy.</li>
+            </ul>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="01-basic-iframe.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="03-iframe-security-and-sandbox.html">Next example →</a>
+    </nav>
+</body>
+</html>

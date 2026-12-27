@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Table Caption and Scope</title>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Table Caption and Scope</h1>
+      <p>Making table relationships easier to understand.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Student Marks</h2>
+
+        <table>
+          <caption>
+            Subject-wise Student Performance
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Student</th>
+              <th scope="col">HTML</th>
+              <th scope="col">CSS</th>
+              <th scope="col">JavaScript</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Nani</th>
+              <td>85</td>
+              <td>90</td>
+              <td>88</td>
+              <td>263</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Nithya</th>
+              <td>92</td>
+              <td>87</td>
+              <td>91</td>
+              <td>270</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Gowri</th>
+              <td>89</td>
+              <td>94</td>
+              <td>86</td>
+              <td>269</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Adithya</th>
+              <td>95</td>
+              <td>91</td>
+              <td>96</td>
+              <td>282</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>What to observe</h3>
+
+        <ul>
+          <li>The caption identifies the table.</li>
+          <li>Column headers use scope="col".</li>
+          <li>Student names use scope="row".</li>
+          <li>Header relationships are explicit.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Caption and Scope Example</p>
+    </footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="02-table-head-body-foot.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="04-colspan-and-rowspan.html">Next example →</a>
+    </nav>
+</body>
+</html>

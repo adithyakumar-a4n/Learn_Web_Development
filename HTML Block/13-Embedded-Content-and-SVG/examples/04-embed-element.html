@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embed Element</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Embed Element</h1>
+
+            <p>
+                The embed element inserts an external resource
+                into the current document.
+            </p>
+
+            <h2>PDF Demonstration</h2>
+
+            <embed
+                src="../assets/sample.pdf"
+                type="application/pdf"
+                width="700"
+                height="450">
+
+            <p>
+                If the embedded PDF is unavailable,
+                use the direct link:
+            </p>
+
+            <a
+                href="../assets/sample.pdf"
+                target="_blank"
+                rel="noopener noreferrer">
+                Open Demonstration PDF
+            </a>
+
+            <h2>Important Attributes</h2>
+
+            <ul>
+                <li><strong>src:</strong> External resource location.</li>
+                <li><strong>type:</strong> MIME type of the resource.</li>
+                <li><strong>width:</strong> Display width.</li>
+                <li><strong>height:</strong> Display height.</li>
+            </ul>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="03-iframe-security-and-sandbox.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="05-object-element.html">Next example →</a>
+    </nav>
+</body>
+</html>

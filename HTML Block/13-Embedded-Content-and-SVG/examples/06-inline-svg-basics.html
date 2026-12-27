@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inline SVG Basics</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Inline SVG Basics</h1>
+
+            <p>
+                SVG graphics can be written directly
+                inside an HTML document.
+            </p>
+
+            <h2>1. Basic Circle</h2>
+
+            <svg
+                viewBox="0 0 200 200"
+                role="img"
+                aria-labelledby="circle-title"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <title id="circle-title">Gold circle</title>
+
+                <circle
+                    cx="100"
+                    cy="100"
+                    r="70"
+                    fill="gold"
+                    stroke="black"
+                    stroke-width="5">
+                </circle>
+            </svg>
+
+            <h2>2. Understanding the Attributes</h2>
+
+            <ul>
+                <li><strong>cx:</strong> Circle center horizontal coordinate.</li>
+                <li><strong>cy:</strong> Circle center vertical coordinate.</li>
+                <li><strong>r:</strong> Circle radius.</li>
+                <li><strong>fill:</strong> Interior color.</li>
+                <li><strong>stroke:</strong> Outline color.</li>
+                <li><strong>stroke-width:</strong> Outline thickness.</li>
+            </ul>
+
+            <h2>3. ViewBox Demonstration</h2>
+
+            <svg
+                width="300"
+                height="150"
+                viewBox="0 0 200 100"
+                role="img"
+                aria-labelledby="viewbox-title">
+
+                <title id="viewbox-title">
+                    Rectangle drawn in a 200 by 100 coordinate system
+                </title>
+
+                <rect
+                    x="10"
+                    y="10"
+                    width="180"
+                    height="80"
+                    rx="12"
+                    fill="#2563eb">
+                </rect>
+
+            </svg>
+
+            <p>
+                The viewBox defines the internal coordinate system.
+                The displayed width and height can be different.
+            </p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="05-object-element.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="07-svg-shapes-and-colors.html">Next example →</a>
+    </nav>
+</body>
+</html>

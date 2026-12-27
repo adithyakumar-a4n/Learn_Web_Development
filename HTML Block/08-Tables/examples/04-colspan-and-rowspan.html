@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Colspan and Rowspan</title>
+
+  </head>
+
+  <body>
+    <header>
+      <h1>Colspan and Rowspan</h1>
+      <p>Combining table cells across rows and columns.</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Colspan</h2>
+
+        <p>A header cell spanning three columns.</p>
+
+        <table>
+          <caption>
+            Technology Classification
+          </caption>
+
+          <thead>
+            <tr>
+              <th colspan="3">Frontend Technologies</th>
+            </tr>
+
+            <tr>
+              <th scope="col">Technology</th>
+              <th scope="col">Category</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>HTML</td>
+              <td>Markup</td>
+              <td>Structure</td>
+            </tr>
+
+            <tr>
+              <td>CSS</td>
+              <td>Stylesheet</td>
+              <td>Presentation</td>
+            </tr>
+
+            <tr>
+              <td>JavaScript</td>
+              <td>Programming</td>
+              <td>Interactivity</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>2. Rowspan</h2>
+
+        <p>A category cell spanning multiple rows.</p>
+
+        <table>
+          <caption>
+            Technology Categories
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Technology</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="rowgroup" rowspan="3">Frontend</th>
+              <td>HTML</td>
+            </tr>
+
+            <tr>
+              <td>CSS</td>
+            </tr>
+
+            <tr>
+              <td>JavaScript</td>
+            </tr>
+
+            <tr>
+              <th scope="rowgroup" rowspan="2">Backend</th>
+              <td>Python</td>
+            </tr>
+
+            <tr>
+              <td>Java</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>3. Combined Example</h2>
+
+        <table>
+          <caption>
+            Weekly Learning Schedule
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Morning</th>
+              <th scope="col">Afternoon</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <th scope="row">Monday</th>
+              <td colspan="2">HTML Practice</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Tuesday</th>
+              <td>CSS Theory</td>
+              <td>CSS Practice</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Wednesday</th>
+              <td rowspan="2">JavaScript Fundamentals</td>
+              <td>Problem Solving</td>
+            </tr>
+
+            <tr>
+              <th scope="row">Thursday</th>
+              <td>Mini Project</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Cell Merging Example</p>
+    </footer>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="03-caption-and-scope.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="05-student-marksheet.html">Next example →</a>
+    </nav>
+</body>
+</html>

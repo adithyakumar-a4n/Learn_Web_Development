@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Links and Buttons</title>
+</head>
+<body>
+
+    <main>
+        <h1>Links and Buttons</h1>
+
+        <section>
+            <h2>Navigation Link</h2>
+
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">
+                Explore HTML documentation
+            </a>
+        </section>
+
+        <section>
+            <h2>Action Button</h2>
+
+            <button type="button" id="messageButton">
+                Show message
+            </button>
+
+            <p id="message" aria-live="polite">
+                No message displayed yet.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const messageButton = document.getElementById("messageButton");
+        const message = document.getElementById("message");
+
+        messageButton.addEventListener("click", () => {
+            message.textContent = "You activated the button successfully.";
+        });
+    </script>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="03-images-and-alt-text.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="05-keyboard-accessibility.html">Next example →</a>
+    </nav>
+</body>
+</html>

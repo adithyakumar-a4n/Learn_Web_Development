@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iframe Security and Sandbox</title>
+</head>
+<body>
+    <main>
+        <section>
+            <h1>Iframe Security and Sandbox</h1>
+
+            <h2>1. Sandbox Without Extra Permissions</h2>
+
+            <p>
+                An empty sandbox attribute applies
+                the available sandbox restrictions.
+            </p>
+
+            <iframe
+                src="https://example.com"
+                title="Sandboxed example website"
+                width="700"
+                height="350"
+                sandbox>
+            </iframe>
+
+            <h2>2. Allowing Scripts</h2>
+
+            <p>
+                The allow-scripts token permits scripts
+                in the embedded document to execute.
+            </p>
+
+            <iframe
+                src="https://example.com"
+                title="Sandboxed example allowing scripts"
+                width="700"
+                height="350"
+                sandbox="allow-scripts">
+            </iframe>
+
+            <h2>3. Understanding Sandbox Tokens</h2>
+
+            <ul>
+                <li><code>allow-scripts</code> — permits scripts.</li>
+                <li><code>allow-forms</code> — permits form submission.</li>
+                <li><code>allow-popups</code> — permits popups.</li>
+                <li><code>allow-downloads</code> — permits downloads.</li>
+                <li><code>allow-same-origin</code> — preserves the normal origin.</li>
+            </ul>
+
+            <p>
+                Do not grant permissions unnecessarily.
+                Combining allow-scripts and allow-same-origin
+                for same-origin embedded content can weaken
+                the security benefits of sandboxing.
+            </p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="02-iframe-attributes.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="04-embed-element.html">Next example →</a>
+    </nav>
+</body>
+</html>

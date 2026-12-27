@@ -1,0 +1,10 @@
+/* The SVG shape decides which part of each coloured background you can see. */
+.badge {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 16px;
+    mask: url("../assets/code-badge.svg") center / contain no-repeat;
+}
+
+.sunset { background: linear-gradient(to right, crimson, gold); }
+.forest { background: linear-gradient(to right, darkgreen, silver); }

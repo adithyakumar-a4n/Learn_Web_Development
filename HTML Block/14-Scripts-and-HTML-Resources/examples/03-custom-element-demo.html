@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Element and Shadow DOM Demo</title>
+  <script type="module">
+    class LearningNote extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+
+        const root = this.attachShadow({ mode: "open" });
+        const article = document.createElement("article");
+        const heading = document.createElement("h2");
+        const message = document.createElement("p");
+
+        heading.textContent = this.getAttribute("heading") || "Learning note";
+        message.textContent = this.textContent.trim();
+
+        article.append(heading, message);
+        root.append(article);
+      }
+    }
+
+    if (!customElements.get("learning-note")) {
+      customElements.define("learning-note", LearningNote);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Custom Element and Shadow DOM</h1>
+    <p>The custom element below uses native heading and paragraph elements inside its shadow tree.</p>
+    <learning-note heading="Component example">
+      A custom element packages reusable behaviour. Shadow DOM scopes its internal tree and styles; it does not automatically make custom controls accessible.
+    </learning-note>
+    <noscript><p>The custom element needs JavaScript to be defined. This explanation remains readable.</p></noscript>
+  </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="02-module-script-demo.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="04-loading-order-demo.html">Next example →</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Examination Results</title>
+</head>
+<body>
+    <main>
+        <h1>Student Examination Results</h1>
+
+        <table>
+            <caption>Results for each student, with each subject marked out of 100</caption>
+            <thead>
+                <tr>
+                    <th scope="col" rowspan="2">Student ID</th>
+                    <th scope="col" rowspan="2">Name</th>
+                    <th scope="colgroup" colspan="3">Scores</th>
+                    <th scope="col" rowspan="2">Total</th>
+                    <th scope="col" rowspan="2">Result</th>
+                </tr>
+                <tr>
+                    <th scope="col">HTML</th>
+                    <th scope="col">CSS</th>
+                    <th scope="col">JavaScript</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>S01</td>
+                    <th scope="row">Nani</th>
+                    <td>85</td>
+                    <td>90</td>
+                    <td>88</td>
+                    <td>263</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>S02</td>
+                    <th scope="row">Nithya</th>
+                    <td>92</td>
+                    <td>87</td>
+                    <td>91</td>
+                    <td>270</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>S03</td>
+                    <th scope="row">Gowri</th>
+                    <td>89</td>
+                    <td>94</td>
+                    <td>86</td>
+                    <td>269</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>S04</td>
+                    <th scope="row">Adithya</th>
+                    <td>95</td>
+                    <td>91</td>
+                    <td>96</td>
+                    <td>282</td>
+                    <td>Pass</td>
+                </tr>
+                <tr>
+                    <td>S05</td>
+                    <th scope="row">Yaswanth</th>
+                    <td>62</td>
+                    <td>35</td>
+                    <td>58</td>
+                    <td>155</td>
+                    <td>Retake</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th scope="row" colspan="2">Class average</th>
+                    <td>84.6</td>
+                    <td>79.4</td>
+                    <td>83.8</td>
+                    <td>247.8</td>
+                    <td>4 of 5 passed</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <table>
+            <caption>Highest and lowest scores</caption>
+            <tr>
+                <th scope="col">Subject</th>
+                <th scope="col">Highest</th>
+                <th scope="col">Lowest</th>
+            </tr>
+            <tr>
+                <th scope="row">HTML</th>
+                <td>95</td>
+                <td>62</td>
+            </tr>
+            <tr>
+                <th scope="row">CSS</th>
+                <td>94</td>
+                <td>35</td>
+            </tr>
+            <tr>
+                <th scope="row">JavaScript</th>
+                <td>96</td>
+                <td>58</td>
+            </tr>
+        </table>
+
+        <p>A student passes by scoring at least 40 in every subject. The totals were worked out by hand, because HTML does not calculate.</p>
+    </main>
+</body>
+</html>

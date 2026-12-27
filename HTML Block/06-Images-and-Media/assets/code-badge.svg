@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <title>Code badge</title>
+  <path fill="#1d4ed8" fill-rule="evenodd" d="M70 15h160a55 55 0 0 1 55 55v160a55 55 0 0 1-55 55H70a55 55 0 0 1-55-55V70a55 55 0 0 1 55-55zM108 88L48 150l60 62 14-14-46-48 46-48zM192 88l-14 14 46 48-46 48 14 14 60-62zM160 78l-38 142h20l38-142z"/>
+</svg>

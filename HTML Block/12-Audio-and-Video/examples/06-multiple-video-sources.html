@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Video Sources</title>
+</head>
+<body>
+    <main>
+        <h1>Multiple Video Sources</h1>
+        <p>Both files contain the same video. The browser uses the first one it can play.</p>
+        <video controls preload="metadata" width="640" height="360" poster="../media/video/poster.jpg">
+            <source src="../media/video/three-steps.mp4" type="video/mp4">
+            <source src="../media/video/three-steps.webm" type="video/webm">
+            Your browser does not support video. <a href="../media/video/three-steps.mp4">Download the video</a>.
+        </video>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="05-video-dimensions-and-poster.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="07-captions-and-subtitles.html">Next example →</a>
+    </nav>
+</body>
+</html>
