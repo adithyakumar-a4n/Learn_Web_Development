@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See what each of them is, and why they are not the same.">
+    <title>The Internet and the Web | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web" aria-current="page">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html" aria-current="page">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../walkthrough.html">Previous: Walkthrough</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../01-How-Data-Travels/index.html">Next: How Data Travels</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>The Internet and the Web</h1>
+            <p class="lead">See what each of them is, and why they are not the same.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What are they?</a></li>
+                <li><a href="#why">Why do we need both?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#words">Three words that people mix up</a></li>
+                <li><a href="#history">A very short history</a></li>
+                <li><a href="#sort">Sort them</a></li>
+                <li><a href="#build-it">Build it: a page without the internet</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What are they?</h2>
+                <p>The <strong>internet</strong> is a worldwide network of connected computers. The <strong>web</strong> is one service that uses this network: pages that are linked to each other and that you open in a <strong>browser</strong>.</p>
+                <p>Think of roads and the vans that use them. The internet is the road. The web is one kind of van. Email, calls and games use the same road.</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/road.webp" alt="Four vans on one road. They are labelled Web, Email, Calls and Games." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>The road</strong> <span>The internet</span></li>
+                        <li><strong>The vans</strong> <span>Services that use it. The web is one of them</span></li>
+                    </ul>
+                </figure>
+            </section>
+
+            <section>
+                <h2 id="why">Why do we need both?</h2>
+                <ul>
+                <li><strong>Without the internet,</strong> computers could not reach each other. Every computer would be an island.</li>
+                <li><strong>Without the web,</strong> you would need a special program and special commands for every place. The web gave everybody one simple way: click a link.</li>
+                <li><strong>Knowing the difference helps you repair things.</strong> If one website fails but your messages arrive, your internet works. The problem is on that site.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>One network carries very different services. Choose one, and follow it:</p>
+                <figure class="flow" id="services" data-question="What do you want to do?">
+                    <figcaption>The same road for three services</figcaption>
+                    <svg class="picture" viewBox="0 0 640 310" role="img" aria-label="Your laptop is connected to the internet. A web server, a mail server and a friend’s phone are connected to it too.">
+                        <path class="cloud" transform="translate(310 160) scale(1.05)" d="M-120 40c-45-8-45-70 0-76 4-50 70-70 100-32 32-32 92-16 92 28 50-6 74 56 34 78 0 40-50 52-76 28-26 28-74 24-88-4-24 10-52 2-62-22z"/>
+                        <path class="cable" d="M125 160H245M245 160L375 160M375 160L535 60M375 160L540 160M375 160L535 262"/>
+                        <g data-name="you" transform="translate(75 155) scale(0.95)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="r1" transform="translate(245 160)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="r2" transform="translate(375 160)"><circle class="glow" r="29"/><circle r="22" fill="#475569"/><path d="M-11-5H8m-5-5 5 5-5 5M11 6H-8m5-5-5 5 5 5" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+                        <g data-name="web" transform="translate(560 55) scale(0.72)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="mail" transform="translate(560 157) scale(0.72)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="friend" transform="translate(560 257) scale(0.62)"><rect class="glow" x="-31" y="-51" width="62" height="102" rx="12"/><rect x="-24" y="-44" width="48" height="88" rx="8" fill="#334155"/><path d="M-19-35h38v66h-38z" fill="#fff"/><path d="M-5 37H5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></g>
+                        <text x="75" y="235">You</text>
+                        <text x="310" y="262">The internet</text>
+                        <text x="478" y="38">Web</text>
+                        <text x="478" y="140">Mail</text>
+                        <text x="478" y="285">Friend</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- Open a web page -->
+                    <ol class="told" data-story="web" data-title="Open a web page">
+                        <li data-busy="you web">
+                            <p>Your browser asks a <strong>web server</strong> for a page.</p>
+                            <pre><code>Language of the web: HTTP
+Program:             a browser</code></pre>
+                        </li>
+                        <li data-busy="web">
+                            <p>The request crosses the internet and reaches the web server.</p>
+                        </li>
+                        <li data-busy="you">
+                            <p>The page comes back, and the browser shows it. <strong>This is the web.</strong></p>
+                        </li>
+                    </ol>
+                    <!-- Send an email -->
+                    <ol class="told" data-story="mail" data-title="Send an email">
+                        <li data-busy="you mail">
+                            <p>Your mail program contacts a <strong>mail server</strong>. No web page is needed.</p>
+                            <pre><code>Language of email:  SMTP
+Program:            a mail app</code></pre>
+                        </li>
+                        <li data-busy="mail">
+                            <p>The email crosses the same cables and routers.</p>
+                        </li>
+                        <li data-busy="mail">
+                            <p>The mail server keeps the email until the other person collects it. This is the internet, but <strong>not</strong> the web. If you read your email in a browser, you use the web to look at it.</p>
+                        </li>
+                    </ol>
+                    <!-- Call a friend -->
+                    <ol class="told" data-story="call" data-title="Call a friend">
+                        <li data-busy="you friend">
+                            <p>Your voice is cut into tiny pieces and sent at once.</p>
+                            <pre><code>Sound pieces: about 50 each second</code></pre>
+                        </li>
+                        <li data-busy="friend">
+                            <p>The pieces cross the same routers and reach your friend’s phone.</p>
+                        </li>
+                        <li data-busy="you friend">
+                            <p>The answer comes back at the same time. The internet carries your call, but there is no page and no link.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>The network has no idea what it carries. It only moves data from one address to another. That is why new services can appear without a new internet.</p>
+            </section>
+
+            <section>
+                <h2 id="words">Three words that people mix up</h2>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Word</th>
+                <th scope="col">What it is</th>
+                <th scope="col">Example</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>Browser</strong></td>
+                <td>A program on your device that opens web pages</td>
+                <td>Chrome, Firefox, Safari, Edge</td>
+                </tr>
+                <tr>
+                <td><strong>Website</strong></td>
+                <td>A group of pages that belong together</td>
+                <td>The page that you are reading, with its course</td>
+                </tr>
+                <tr>
+                <td><strong>Search engine</strong></td>
+                <td>A website that helps you find other websites</td>
+                <td>Google, Bing, DuckDuckGo</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="history">A very short history</h2>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Year</th>
+                <th scope="col">What happened</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>1969</td>
+                <td>Four research computers in the USA form the <strong>ARPANET</strong>, a forerunner of the internet</td>
+                </tr>
+                <tr>
+                <td>1983</td>
+                <td>The ARPANET changes to TCP/IP, the rules that the internet still uses</td>
+                </tr>
+                <tr>
+                <td>1989</td>
+                <td>Tim Berners-Lee proposes the web at CERN in Switzerland</td>
+                </tr>
+                <tr>
+                <td>1991</td>
+                <td>The web opens to people outside CERN</td>
+                </tr>
+                <tr>
+                <td>1993</td>
+                <td>CERN lets everybody use the web technology for free</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>So the internet is older than the web by many years. People sent email long before the first website.</p>
+            </section>
+
+            <section>
+                <h2 id="sort">Sort them</h2>
+                <p>Does it need the web, or only the internet?</p>
+                <ul class="sort" id="web-or-not" data-a="The web" data-b="Internet, not the web">
+                    <li data-answer="a">
+                        Reading a news site in Firefox
+                        <p class="why">It has pages, links and an address, and you use a browser.</p>
+                    </li>
+                    <li data-answer="b">
+                        A multiplayer game that you installed
+                        <p class="why">The game talks to its own server, without web pages.</p>
+                    </li>
+                    <li data-answer="a">
+                        A search with Google in your browser
+                        <p class="why">A search engine is a website.</p>
+                    </li>
+                    <li data-answer="b">
+                        A voice call in a phone app
+                        <p class="why">The internet carries the sound. No page is opened.</p>
+                    </li>
+                    <li data-answer="a">
+                        Watching a video on a video site in your browser
+                        <p class="why">The page and its player belong to the web.</p>
+                    </li>
+                    <li data-answer="b">
+                        Your phone sets its clock by itself
+                        <p class="why">It asks a time server. This service is called NTP.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: a page without the internet</h2>
+                <p>A browser can show a page that never crossed the internet. Try it:</p>
+                <ol>
+                <li>Open a text editor, such as Notepad. Write the two lines below.</li>
+                <li>Save the file as <code>hello.html</code> on your desktop. In Notepad, choose <strong>All files</strong> as the type.</li>
+                <li>Switch off your Wi-Fi. Then open the file with a double-click.</li>
+                </ol>
+                <pre><code>&lt;h1&gt;Hello from my own computer&lt;/h1&gt;
+&lt;p&gt;No internet was used for this page.&lt;/p&gt;</code></pre>
+                <p>The page appears. The address starts with <code>file://</code> because the browser read it from your disk. In <a href="../08-Putting-a-Site-Online/index.html">lesson 8</a>, you bring such a page to the web. Switch your Wi-Fi on again now.</p>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"The web and the internet are the same":</strong> the web is one service on the internet.</li>
+                <li><strong>"Google is the internet":</strong> it is one website, which helps you find others.</li>
+                <li><strong>"The Wi-Fi is the internet":</strong> Wi-Fi is only the wireless piece between your device and your router. You can have Wi-Fi without internet.</li>
+                <li><strong>"The cloud is somewhere in the sky":</strong> it means computers that belong to somebody else, in large buildings.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>What is the difference between the internet and the web?</summary>
+                    <p>The internet is the network. The web is a service of linked pages that uses it.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Your friend says: "The internet is down, because this website does not open." What do you check?</summary>
+                    <p>Another website, or a message app. If those work, only this website has a problem.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Which came first, email or the web?</summary>
+                    <p>Email, by about twenty years.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Can you open a web page without the internet?</summary>
+                    <p>Yes, if the file is on your own device.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> The internet is a network of computers, and the web is one service on it. <strong>Why?</strong> The network connects us, and the web makes it easy to use. <strong>How?</strong> Every service sends its data through the same cables and routers.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="who-runs-the-internet">Who runs the internet?</h3>
+                <p>Nobody owns it. It is a network of many thousands of networks that belong to companies, universities and states, and that agree to pass on each other's data. Some organisations look after the common rules:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Organisation</th>
+                <th scope="col">Looks after</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>IETF</strong></td>
+                <td>The rules of the network, such as TCP, HTTP and TLS. Its documents are called RFCs</td>
+                </tr>
+                <tr>
+                <td><strong>ICANN</strong></td>
+                <td>Domain names and the distribution of IP addresses</td>
+                </tr>
+                <tr>
+                <td><strong>WHATWG</strong></td>
+                <td>The HTML and DOM standards</td>
+                </tr>
+                <tr>
+                <td><strong>W3C</strong></td>
+                <td>CSS, accessibility and other web standards</td>
+                </tr>
+                <tr>
+                <td><strong>Ecma International</strong></td>
+                <td>JavaScript, under the name ECMAScript</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="the-three-inventions-of-the-web">The three inventions of the web</h3>
+                <p>Tim Berners-Lee combined three ideas, and we still use all of them: <strong>HTML</strong> to write pages, <strong>URLs</strong> to give each page an address, and <strong>HTTP</strong> to ask for them.</p>
+                <h3 id="how-the-data-crosses-the-sea">How the data crosses the sea</h3>
+                <p>Between continents, almost all data travels through glass fibre cables on the sea floor, not through satellites. A cable is about as thick as a garden hose, and light carries the data inside it.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../walkthrough.html"><span>Walkthrough</span> From address to page</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../01-How-Data-Travels/index.html"><span>Next lesson</span> How Data Travels</a>
+        </nav>
+    </footer>
+</body>
+</html>
