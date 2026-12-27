@@ -1,0 +1,8 @@
+.checks {
+    list-style-type: "✓ ";
+}
+
+.steps li::marker {
+    color: crimson;
+    font-weight: bold;
+}
