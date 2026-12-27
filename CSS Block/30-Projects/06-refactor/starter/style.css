@@ -1,0 +1,53 @@
+/* This stylesheet works, but nobody wants to change it.
+   Clean it up without changing how the page looks. */
+
+body { margin: 0px; padding: 0px; font-family: Arial, sans-serif; font-size: 16px; line-height: 24px; color: #22181a; background: #ffffff; }
+h1 { margin: 0px; }
+h2 { margin: 0px; }
+p { margin: 0px; }
+
+#header { background: #1b1114 !important; padding-top: 16px; padding-bottom: 16px; padding-left: 24px; padding-right: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+#header p { color: #fff; font-size: 20px; font-weight: bold; }
+#header nav ul { list-style: none; margin: 0px; padding: 0px; display: flex; }
+#header nav ul li { margin-left: 24px; }
+#header nav ul li:first-child { margin-left: 0px; }
+#header nav ul li a { color: #ffffff !important; text-decoration: none; }
+#header nav ul li a[aria-current="page"] { text-decoration: underline; }
+#header nav ul li a:hover { text-decoration: underline; }
+
+#main { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+#main h1 { font-size: 32px; line-height: 40px; margin-bottom: 16px; color: #8b1e2d; }
+
+/* films */
+#main .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+#main .films article.film { border: 1px solid #ddb5ba; padding: 24px; background: #fdf3f4; border-radius: 8px; }
+#main .films article.film h2 { font-size: 20px; line-height: 28px; color: #8b1e2d; }
+#main .films article.film p { margin-top: 8px; }
+#main .films article.film p.time { font-weight: bold; }
+#main .films article.film a.button { display: inline-block; margin-top: 16px; background: #8b1e2d; color: #fff; padding: 8px 16px; border-radius: 8px; text-decoration: none; }
+#main .films article.film a.button:hover { background: #1b1114; }
+
+/* late film */
+#main .films article.film-late { border: 1px solid #1b1114 !important; padding: 24px; background: #1b1114 !important; border-radius: 8px; }
+#main .films article.film-late h2 { color: #ffffff !important; }
+#main .films article.film-late p { color: #ffffff; }
+#main .films article.film-late a.button { background: #ffffff !important; color: #1b1114 !important; }
+#main .films article.film-late a.button:hover { background: #fdf3f4 !important; }
+
+/* sold out. TODO: ask why this needs important */
+#main .films article.film-sold-out { background: #ffffff !important; }
+#main .films article.film-sold-out p.note { color: #8b1e2d; font-weight: bold; margin-top: 16px; }
+
+/* old version, do we still need this? */
+.film-box { width: 300px; float: left; margin-right: 20px; }
+.film-box-last { margin-right: 0px; }
+.clearfix::after { content: ""; display: block; clear: both; }
+
+#main #tickets { margin-top: 32px; border-left: 4px solid #8b1e2d; padding-left: 16px; }
+#main #tickets h2 { font-size: 20px; line-height: 28px; color: #8b1e2d; }
+#main #visit { margin-top: 32px; border-left: 4px solid #8b1e2d; padding-left: 16px; }
+#main #visit h2 { font-size: 20px; line-height: 28px; color: #8b1e2d; }
+
+.site-footer { background: #1b1114; color: #ffffff; padding: 24px; text-align: center; }
+
+a:focus { outline: none; }

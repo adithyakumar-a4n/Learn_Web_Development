@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harbour Cinema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header" id="header">
+        <p class="site-name">Harbour Cinema</p>
+        <nav aria-label="Main">
+            <ul class="menu">
+                <li><a href="#tonight" aria-current="page">Tonight</a></li>
+                <li><a href="#tickets">Tickets</a></li>
+                <li><a href="#visit">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <h1>Tonight</h1>
+
+        <section class="films" id="tonight" aria-label="Films tonight">
+            <article class="film">
+                <h2>The Last Lighthouse</h2>
+                <p class="time">18:30</p>
+                <p>A keeper receives letters from a ship that sank long ago.</p>
+                <a class="button" href="#tickets">Book</a>
+            </article>
+            <article class="film film-late">
+                <h2>Paper Planets</h2>
+                <p class="time">21:00</p>
+                <p>Two children build a solar system, and it begins to move.</p>
+                <a class="button" href="#tickets">Book</a>
+            </article>
+            <article class="film film-sold-out">
+                <h2>Slow Train North</h2>
+                <p class="time">23:15</p>
+                <p>Six strangers share one carriage through a night of snow.</p>
+                <p class="note">Sold out</p>
+            </article>
+        </section>
+
+        <section class="notice" id="tickets">
+            <h2>Tickets</h2>
+            <p>Adults 9, students 6. Children under five are free.</p>
+        </section>
+
+        <section class="notice" id="visit">
+            <h2>Visit</h2>
+            <p>The cinema is beside the old harbour. The entrance has no steps.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Doors open 30 minutes before each film.</p>
+    </footer>
+</body>
+</html>
