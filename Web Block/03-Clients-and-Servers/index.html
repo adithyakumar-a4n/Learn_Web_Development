@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn who asks, who answers, and where the work happens.">
+    <title>Clients and Servers | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers" aria-current="page">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html" aria-current="page">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../02-Addresses-and-DNS/index.html">Previous: Addresses and DNS</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../04-Request-and-Response/index.html">Next: Request and Response</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>Clients and Servers</h1>
+            <p class="lead">Learn who asks, who answers, and where the work happens.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What are they?</a></li>
+                <li><a href="#why">Why divide the work?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#sort">Browser or server?</a></li>
+                <li><a href="#build-it">Build it: your computer as a server</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What are they?</h2>
+                <p>A <strong>client</strong> asks, and a <strong>server</strong> answers. Your browser is a client. A server is a program that waits for requests. We also use the word for the computer that runs it.</p>
+                <p>A website works like a restaurant. You see the dining room, but most of the work happens behind the door:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/restaurant.webp" alt="A model of a restaurant with three rooms: a guest at a table, a cook in the kitchen and a storeroom with full shelves." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Dining room</strong> <span>Front end: what you see</span></li>
+                        <li><strong>Kitchen</strong> <span>Back end: the work</span></li>
+                        <li><strong>Storeroom</strong> <span>Database: the supplies</span></li>
+                    </ul>
+                </figure>
+                <ul>
+                <li>The <strong>front end</strong> runs in the visitor's browser: HTML, CSS and JavaScript.</li>
+                <li>The <strong>back end</strong> runs on the server: programs that check, calculate and decide.</li>
+                <li>The <strong>database</strong> keeps the data: users, orders, prices.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="why">Why divide the work?</h2>
+                <ul>
+                <li><strong>One place for the truth.</strong> Everybody must see the same price and the same free tables. So the data lives in one place, not on every phone.</li>
+                <li><strong>Safety.</strong> Visitors can change everything in their own browser. A price or a password must be checked where they cannot reach it.</li>
+                <li><strong>Always open.</strong> Your laptop sleeps at night. A server does not.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Two sites can look the same and work differently. Compare them:</p>
+                <figure class="flow" id="sites" data-question="Which kind of site?">
+                    <figcaption>Who prepares the page?</figcaption>
+                    <svg class="picture" viewBox="0 0 640 280" role="img" aria-label="A browser on the left, a server in the middle and a database on the right.">
+                        <path class="cable" d="M130 135H290M375 135H500"/>
+                        <g data-name="you" transform="translate(70 130) scale(0.95)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="server" transform="translate(332 135)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="database" transform="translate(550 135)"><rect class="glow" x="-44" y="-44" width="88" height="88" rx="9"/><path d="M-34-22v46c0 13 68 13 68 0v-46" fill="#334155"/><ellipse cy="-22" rx="34" ry="10" fill="#64748b"/><path d="M-34-6c0 13 68 13 68 0M-34 9c0 13 68 13 68 0" fill="none" stroke="#94a3b8" stroke-width="2"/></g>
+                        <g data-name="file" data-on="static:2" transform="translate(332 135) scale(0.8)"><path d="M-22-28h30l14 14v42h-44z" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/><path d="M8-28v14h14" fill="none" stroke="#0f766e" stroke-width="2.5"/><path d="M-13-4h26M-13 6h26M-13 16h16" stroke="#0f766e" stroke-width="2.5"/></g>
+                        <text x="70" y="215">Browser</text>
+                        <text x="332" y="215">Server</text>
+                        <text x="550" y="215">Database</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- A finished page -->
+                    <ol class="told" data-story="static" data-title="A finished page">
+                        <li data-busy="you">
+                            <p>The browser asks for a page about opening hours.</p>
+                            <pre><code>GET /hours.html</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The server finds a finished file with this name. It does not have to think.</p>
+                            <pre><code>hours.html   → found on the disk</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>It sends the file. Every visitor gets exactly the same one. This is a <strong>static</strong> site. It is fast, cheap and hard to break.</p>
+                        </li>
+                    </ol>
+                    <!-- A page made for you -->
+                    <ol class="told" data-story="dynamic" data-title="A page made for you">
+                        <li data-busy="you">
+                            <p>You are logged in, and the browser asks for your orders.</p>
+                            <pre><code>GET /my-orders</code></pre>
+                        </li>
+                        <li data-busy="server database">
+                            <p>A program on the server checks who you are. Then it asks the database for <strong>your</strong> orders.</p>
+                            <pre><code>SELECT drink, price FROM orders WHERE customer = 27;</code></pre>
+                        </li>
+                        <li data-busy="database">
+                            <p>The database finds two rows.</p>
+                            <pre><code>latte      160
+espresso   120</code></pre>
+                        </li>
+                        <li data-busy="server">
+                            <p>The program puts them into an HTML page.</p>
+                            <pre><code>&lt;h1&gt;Your orders&lt;/h1&gt;
+&lt;p&gt;Latte, espresso. Together ₹280&lt;/p&gt;</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The browser shows a page that nobody else gets. This is a <strong>dynamic</strong> site.</p>
+                        </li>
+                    </ol>
+                    <!-- An app in the browser -->
+                    <ol class="told" data-story="app" data-title="An app in the browser">
+                        <li data-busy="you">
+                            <p>The page is already open. JavaScript asks only for the new data.</p>
+                            <pre><code>GET /api/orders</code></pre>
+                        </li>
+                        <li data-busy="server database">
+                            <p>The server gets the data and sends it without any HTML, usually as <strong>JSON</strong>. An address like this is called an <strong>API</strong>.</p>
+                            <pre><code>[{ "drink": "latte", "price": 160 }]</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>JavaScript changes a small part of the page. Nothing reloads. Mail, maps and chats work like this.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-9">the server prepares the answer</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="sort">Browser or server?</h2>
+                <p>Where should this work happen?</p>
+                <ul class="sort" id="where" data-a="In the browser" data-b="On the server">
+                    <li data-answer="a">
+                        Open and close a menu
+                        <p class="why">It only changes what you see. A trip to the server would be slow.</p>
+                    </li>
+                    <li data-answer="b">
+                        Check whether a password is right
+                        <p class="why">The browser belongs to the visitor, who could change the check.</p>
+                    </li>
+                    <li data-answer="a">
+                        Show a warning while somebody types an email address
+                        <p class="why">A quick hint is helpful. The server must check again, because the hint can be skipped.</p>
+                    </li>
+                    <li data-answer="b">
+                        Calculate the final price of an order
+                        <p class="why">The visitor could change a price that comes from the browser.</p>
+                    </li>
+                    <li data-answer="a">
+                        Change to dark colours
+                        <p class="why">This is only a matter of looks.</p>
+                    </li>
+                    <li data-answer="b">
+                        Keep the last free table for one guest
+                        <p class="why">All guests must share the same information.</p>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: your computer as a server</h2>
+                <p>Every computer can be a server. You need <a href="https://www.python.org/">Python</a> or VS Code.</p>
+                <ol>
+                <li>Make a folder with a file <code>index.html</code>. Write <code>&lt;h1&gt;Served by me&lt;/h1&gt;</code> in it.</li>
+                <li>Open a terminal <strong>in this folder</strong>, and run <code>python -m http.server 8000 --bind 127.0.0.1</code>. With VS Code, use the extension <strong>Live Server</strong> instead.</li>
+                <li>Open <code>http://localhost:8000</code> in your browser. With Live Server, the page opens by itself.</li>
+                <li>Look at the terminal. The server writes a line for every request.</li>
+                <li>Open <code>http://localhost:8000/nothing</code>. Which status do you see in the terminal?</li>
+                <li>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the server, and reload the page. Now nobody answers.</li>
+                </ol>
+                <p>You were client and server at the same time. The part <code>127.0.0.1</code> means that only your own computer can visit.</p>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"A server is a special machine":</strong> it is a normal computer with a program that waits for requests.</li>
+                <li><strong>"The front end can keep a secret":</strong> every visitor can read all HTML, CSS and JavaScript that you send.</li>
+                <li><strong>"Static means old-fashioned":</strong> many modern sites are static, because it is fast and safe. This course is one of them.</li>
+                <li><strong>"Checking a form in the browser is enough":</strong> check again on the server, always.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>Who starts the conversation, the client or the server?</summary>
+                    <p>The client. The server waits.</p>
+                </details>
+                <details class="quiz">
+                    <summary>A museum shows its opening hours and some photos. Static or dynamic?</summary>
+                    <p>Static is enough. Everybody sees the same.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why must the server check a price again?</summary>
+                    <p>The visitor can change everything in the browser, also the price that it sends.</p>
+                </details>
+                <details class="quiz">
+                    <summary>What is an API, in one sentence?</summary>
+                    <p>An address that gives data to programs instead of pages to people.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> A client asks and a server answers. <strong>Why?</strong> Shared data needs one safe place that is always open. <strong>How?</strong> The server sends a finished file, or a program builds the answer with data from a database.</p>
+                <p>To build the front end, start with <a href="../../HTML%20Block/index.html">HTML</a>. To build a back end, see <a href="../../JS%20Block/60-HTTP-Server/index.html">HTTP Server</a> in the JavaScript course.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="where-is-the-page-put-together">Where is the page put together?</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Name</th>
+                <th scope="col">The HTML is made</th>
+                <th scope="col">Good for</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>SSG</strong>, static site generation</td>
+                <td>Once, before anybody visits</td>
+                <td>Blogs, documentation</td>
+                </tr>
+                <tr>
+                <td><strong>SSR</strong>, server-side rendering</td>
+                <td>On the server, for each request</td>
+                <td>Shops, news</td>
+                </tr>
+                <tr>
+                <td><strong>CSR</strong>, client-side rendering</td>
+                <td>In the browser, with JavaScript</td>
+                <td>Tools behind a login</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Many sites mix them. A shop can send a finished product page and load the number of items in stock with JavaScript.</p>
+                <h3 id="one-server-is-not-enough">One server is not enough</h3>
+                <p>When many people visit, several servers share the work. A <strong>load balancer</strong> in front of them gives each request to one that is free. This works well when any server can answer any request, so data about visitors goes into a shared place. More in <a href="../../JS%20Block/79-Growing-Beyond-One-Server/index.html">Growing Beyond One Server</a>.</p>
+                <h3 id="where-servers-live">Where servers live</h3>
+                <p>Many servers stand in a <strong>data centre</strong>: a building full of computers in tall racks. It has more than one connection to the internet, batteries and generators for a power cut, and strong cooling, because computers turn electricity into heat. "The cloud" means that you rent a part of such computers.</p>
+                <h3 id="serverless">Serverless</h3>
+                <p>"Serverless" still uses servers, but you do not look after them. You upload a function, and the provider starts it when a request arrives. You pay for use, not for waiting.</p>
+                <h3 id="not-everything-is-client-and-server">Not everything is client and server</h3>
+                <p>In <strong>peer-to-peer</strong> networks, all computers are equal, and each one asks and answers. Some file sharing and many video calls work like this.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../02-Addresses-and-DNS/index.html"><span>Previous lesson</span> Addresses and DNS</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../04-Request-and-Response/index.html"><span>Next lesson</span> Request and Response</a>
+        </nav>
+    </footer>
+</body>
+</html>
