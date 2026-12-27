@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read any web address, and see how a name leads to the right computer.">
+    <title>Addresses and DNS | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS" aria-current="page">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html" aria-current="page">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../01-How-Data-Travels/index.html">Previous: How Data Travels</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../03-Clients-and-Servers/index.html">Next: Clients and Servers</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>Addresses and DNS</h1>
+            <p class="lead">Read any web address, and see how a name leads to the right computer.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What are they?</a></li>
+                <li><a href="#why">Why do we need them?</a></li>
+                <li><a href="#how">How does a name become a number?</a></li>
+                <li><a href="#reading-a-domain">Reading a domain name</a></li>
+                <li><a href="#build-it">Build it: an address explorer</a></li>
+                <li><a href="#see-it-yourself">See it yourself</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What are they?</h2>
+                <p>A <strong>URL</strong> is the full address of something on the web. <strong>DNS</strong> is the service that turns the name in this address into the number of a computer.</p>
+                <p>It works like a street. You remember the name on the sign, and the post needs the number on the house:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/address.webp" alt="A street sign with the name cafe.example points to a café. The café has the same name over its window and the number 203.0.113.10 over its door." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Name</strong> <span>cafe.example, for people</span></li>
+                        <li><strong>Number</strong> <span>203.0.113.10, for computers</span></li>
+                    </ul>
+                </figure>
+                <p>A URL has up to five parts that you will see often:</p>
+                <figure>
+                    <figcaption>One address, five parts</figcaption>
+                    <svg class="picture" viewBox="0 0 480 176" role="img" aria-label="The address https://cafe.example/menu?size=large#cold with a line to the name of each part: scheme, host, path, query and fragment.">
+                        <rect x="10" y="50" width="460" height="42" rx="21" fill="#fff" stroke="#64748b" stroke-width="2"/>
+                        <text x="66" y="76" style="font: 600 16px Consolas, Menlo, monospace; fill: #475569">https://</text>
+                        <text x="162" y="76" style="font: 600 16px Consolas, Menlo, monospace; fill: #00756b">cafe.example</text>
+                        <text x="243" y="76" style="font: 600 16px Consolas, Menlo, monospace; fill: #b4540a">/menu</text>
+                        <text x="325" y="76" style="font: 600 16px Consolas, Menlo, monospace; fill: #6d4c7d">?size=large</text>
+                        <text x="412" y="76" style="font: 600 16px Consolas, Menlo, monospace; fill: #334155">#cold</text>
+                        <path d="M66 92V118" stroke="#475569" stroke-width="2"/><text x="66" y="136" style="fill: #475569">Scheme</text>
+                        <path d="M162 50V32" stroke="#00756b" stroke-width="2"/><text x="162" y="24" style="fill: #00756b">Host</text>
+                        <path d="M243 92V118" stroke="#b4540a" stroke-width="2"/><text x="243" y="136" style="fill: #b4540a">Path</text>
+                        <path d="M325 50V32" stroke="#6d4c7d" stroke-width="2"/><text x="325" y="24" style="fill: #6d4c7d">Query</text>
+                        <path d="M412 92V118" stroke="#334155" stroke-width="2"/><text x="412" y="136" style="fill: #334155">Fragment</text>
+                        <text x="240" y="164" class="small">How to talk · whom to ask · what to ask for · extra wishes · where on the page</text>
+                    </svg>
+                </figure>
+            </section>
+
+            <section>
+                <h2 id="why">Why do we need them?</h2>
+                <ul>
+                <li><strong>Every page needs its own address.</strong> Only then can you link to it, save it and send it to a friend.</li>
+                <li><strong>People remember names, computers use numbers.</strong> You remember <code>cafe.example</code>. The network needs <code>203.0.113.10</code>.</li>
+                <li><strong>Numbers can change.</strong> A site can move to a new computer. The name stays, and only the entry in the DNS changes.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="how">How does a name become a number?</h2>
+                <p>DNS is like a phone book that is divided between many offices. No office knows everything, but each one knows whom to ask next.</p>
+                <figure class="flow" id="lookup" data-question="Have you been here before?">
+                    <figcaption>Where is cafe.example?</figcaption>
+                    <svg class="picture" viewBox="0 0 640 330" role="img" aria-label="A laptop, a DNS resolver and three name servers: the root, the server for .example and the server for cafe.example.">
+                        <path class="cable" d="M130 165H265M340 150L520 60M345 165H520M340 180L520 270"/>
+                        <g data-name="you" transform="translate(70 160) scale(0.95)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="resolver" transform="translate(300 165)"><rect class="glow" x="-46" y="-34" width="92" height="68" rx="9"/><path d="M-37-26H-5q5 0 5 5v44q0-4-5-4H-37zM37-26H5q-5 0-5 5v44q0-4 5-4h32z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M-30-14h20M-30-4h20M-30 6h20M10-14h20M10-4h20M10 6h20" stroke="#94a3b8" stroke-width="3"/></g>
+                        <g data-name="root" transform="translate(560 55) scale(0.68)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="tld" transform="translate(560 163) scale(0.68)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="own" transform="translate(560 270) scale(0.68)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <text x="70" y="242">Browser</text>
+                        <text x="300" y="240">Resolver</text>
+                        <text x="462" y="36">Root</text>
+                        <text x="462" y="140">.example</text>
+                        <text x="462" y="302">cafe.example</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <!-- First visit -->
+                    <ol class="told" data-story="first" data-title="First visit">
+                        <li data-busy="you resolver">
+                            <p>The browser asks a <strong>resolver</strong>. Your internet provider usually runs one for you.</p>
+                            <pre><code>Question: cafe.example ?</code></pre>
+                        </li>
+                        <li data-busy="root">
+                            <p>The resolver does not know the answer yet. It asks a <strong>root server</strong>, which knows who is responsible for each ending.</p>
+                            <pre><code>Root: for .example, ask 192.0.2.1</code></pre>
+                        </li>
+                        <li data-busy="tld">
+                            <p>It asks the server for <strong>.example</strong>, which knows who is responsible for each name with this ending.</p>
+                            <pre><code>Server for .example: for cafe.example, ask 192.0.2.53</code></pre>
+                        </li>
+                        <li data-busy="own">
+                            <p>It asks the server of <strong>cafe.example</strong>. This one has the real answer, written by the owner of the site.</p>
+                            <pre><code>cafe.example has the address 203.0.113.10</code></pre>
+                        </li>
+                        <li data-busy="you resolver">
+                            <p>The resolver gives the answer to your browser. Both remember it for a while.</p>
+                            <pre><code>203.0.113.10   (remember for 3600 seconds)</code></pre>
+                        </li>
+                    </ol>
+                    <!-- Second visit -->
+                    <ol class="told" data-story="again" data-title="Second visit">
+                        <li data-busy="you resolver">
+                            <p>The browser asks again. This time the resolver still remembers.</p>
+                            <pre><code>Question: cafe.example ?</code></pre>
+                        </li>
+                        <li data-busy="you">
+                            <p>The answer comes at once, without the other servers. Often your own computer remembers it too, and nobody is asked at all.</p>
+                            <pre><code>203.0.113.10   (from memory)</code></pre>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#step-3">the browser asks DNS</a>.</p>
+                <p>All of this usually takes a few hundredths of a second.</p>
+            </section>
+
+            <section>
+                <h2 id="reading-a-domain">Reading a domain name</h2>
+                <p>Read a domain from right to left. In <code>blog.cafe.example</code>:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Part</th>
+                <th scope="col">Name</th>
+                <th scope="col">Who decides</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>example</code></td>
+                <td>Top-level domain, such as <code>com</code>, <code>org</code> or <code>in</code></td>
+                <td>The organisation that runs this ending</td>
+                </tr>
+                <tr>
+                <td><code>cafe</code></td>
+                <td>The domain that somebody rents</td>
+                <td>The owner of the site</td>
+                </tr>
+                <tr>
+                <td><code>blog</code></td>
+                <td>A subdomain</td>
+                <td>The owner, free of charge</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p><strong>This protects you.</strong> The real owner is the part directly before the ending. <code>cafe.example.login.test</code> belongs to <code>login.test</code>, not to the café.</p>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: an address explorer</h2>
+                <p>Change the address and watch its parts:</p>
+                <div class="build" id="explorer">
+                    <label for="address">A web address</label>
+                    <input type="url" id="address" spellcheck="false" autocapitalize="off" value="https://cafe.example/menu?size=large&amp;milk=oat#cold">
+                    <ul class="address-parts"></ul>
+                </div>
+                <p>Build an address for each task:</p>
+                <ol>
+                <li>A page <code>/orders</code> on the subdomain <code>shop</code>.</li>
+                <li>The menu, with the extra information <code>drink=tea</code>.</li>
+                <li>Your own computer, port 3000, without encryption.</li>
+                </ol>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <ol>
+                    <li><code>https://shop.cafe.example/orders</code></li>
+                    <li><code>https://cafe.example/menu?drink=tea</code></li>
+                    <li><code>http://localhost:3000</code>. The name <code>localhost</code> always means your own computer.</li>
+                    </ol>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="see-it-yourself">See it yourself</h2>
+                <p>Ask the DNS yourself. Open a terminal on Windows, Mac or Linux and type:</p>
+                <pre><code>nslookup example.com</code></pre>
+                <p>The first lines name the resolver that answered. Below them you find the IP addresses. One name often has several, so that many servers can share the work.</p>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>"The domain is the website":</strong> the domain is only the name. The files are on a server, which can change.</li>
+                <li><strong>Writing <code>cafe.example/Menu</code> for <code>/menu</code>:</strong> the host ignores upper and lower case, but the path often does not.</li>
+                <li><strong>"I changed the DNS, and nothing happens":</strong> others still remember the old answer. Wait until its time is over.</li>
+                <li><strong>Trusting an address because it contains a known name:</strong> look at the part before the ending.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>Which part of <code>https://cafe.example/menu#tea</code> is not sent to the server?</summary>
+                    <p>The fragment, <code>#tea</code>. The browser uses it to jump to a part of the page.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why does one DNS server not simply know everything?</summary>
+                    <p>There are hundreds of millions of names, and they change all the time. The work and the responsibility are divided.</p>
+                </details>
+                <details class="quiz">
+                    <summary>You see "This site can't be reached: the name was not found". Which step failed?</summary>
+                    <p>DNS. Check the spelling first.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Who is the owner of <code>shop.cafe.example</code>?</summary>
+                    <p>The owner of <code>cafe.example</code>.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> A URL is an address with parts, and DNS turns its name into a number. <strong>Why?</strong> People like names, computers need numbers, and numbers can change. <strong>How?</strong> A resolver asks the root, the server of the ending and the server of the domain, and then remembers the answer.</p>
+                <p>To write addresses in links, see <a href="../../HTML%20Block/04-Links-and-Navigation/index.html">Links and Navigation</a> in the HTML course.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="dns-records">DNS records</h3>
+                <p>The owner of a domain writes several kinds of entries:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Says</th>
+                <th scope="col">Example</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><code>A</code></td>
+                <td>The IPv4 address</td>
+                <td><code>203.0.113.10</code></td>
+                </tr>
+                <tr>
+                <td><code>AAAA</code></td>
+                <td>The IPv6 address</td>
+                <td><code>2001:db8::10</code></td>
+                </tr>
+                <tr>
+                <td><code>CNAME</code></td>
+                <td>"Same as this other name"</td>
+                <td><code>www</code> → <code>cafe.example</code></td>
+                </tr>
+                <tr>
+                <td><code>MX</code></td>
+                <td>Where email goes</td>
+                <td><code>mail.cafe.example</code></td>
+                </tr>
+                <tr>
+                <td><code>TXT</code></td>
+                <td>Free text, often a proof of ownership</td>
+                <td><code>"verify=81b2"</code></td>
+                </tr>
+                <tr>
+                <td><code>NS</code></td>
+                <td>Which servers know this domain</td>
+                <td><code>ns1.host.example</code></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="ttl">TTL</h3>
+                <p>Each record has a <strong>TTL</strong>, its time to live in seconds. Before you move a site, lower the TTL. Then the old answer disappears quickly after the move.</p>
+                <h3 id="is-dns-private">Is DNS private?</h3>
+                <p>Classic DNS is not encrypted, so your provider can see which names you ask for. Browsers can use <strong>DNS over HTTPS</strong>, which hides the question from others on the way. The resolver itself still sees it.</p>
+                <h3 id="origin">Origin</h3>
+                <p>Scheme, host and port together form the <strong>origin</strong>. Browsers use it as a border: a page from one origin cannot simply read data from another. You meet this rule again in <a href="../../JS%20Block/32-Reliable-Requests/index.html#requests-to-other-websites">Reliable Requests</a>.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../01-How-Data-Travels/index.html"><span>Previous lesson</span> How Data Travels</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../03-Clients-and-Servers/index.html"><span>Next lesson</span> Clients and Servers</a>
+        </nav>
+    </footer>
+</body>
+</html>
