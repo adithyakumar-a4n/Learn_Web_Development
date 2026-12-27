@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bring your own page to the internet, and put the whole journey together.">
+    <title>Putting a Site Online | How the Web Works</title>
+    <link rel="icon" href="../../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="../course.js" defer></script>
+    <script src="../../assets/three/three.min.js" defer></script>
+    <script src="../model.js" defer></script>
+    <script src="diagram.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the lesson</a>
+
+    <header class="masthead">
+        <div class="bar">
+            <nav class="course" aria-label="Course">
+                <a class="home" href="../../index.html">Home</a>
+                <a class="here" href="../index.html">How the Web Works</a>
+                <a href="../walkthrough.html">Walkthrough</a>
+                <a href="../cheat-sheet.html">Cheat sheet</a>
+                <a href="../glossary.html">Glossary</a>
+                <a href="../revise.html">Revise</a>
+            </nav>
+            <nav aria-label="Lessons">
+                <ol class="line">
+                    <li><a href="../00-The-Internet-and-the-Web/index.html" title="The Internet and the Web">0<span class="visually-hidden">: The Internet and the Web</span></a></li>
+                    <li><a href="../01-How-Data-Travels/index.html" title="How Data Travels">1<span class="visually-hidden">: How Data Travels</span></a></li>
+                    <li><a href="../02-Addresses-and-DNS/index.html" title="Addresses and DNS">2<span class="visually-hidden">: Addresses and DNS</span></a></li>
+                    <li><a href="../03-Clients-and-Servers/index.html" title="Clients and Servers">3<span class="visually-hidden">: Clients and Servers</span></a></li>
+                    <li><a href="../04-Request-and-Response/index.html" title="Request and Response">4<span class="visually-hidden">: Request and Response</span></a></li>
+                    <li><a href="../05-HTTPS-and-Safety/index.html" title="HTTPS and Safety">5<span class="visually-hidden">: HTTPS and Safety</span></a></li>
+                    <li><a href="../06-Cookies-and-Caching/index.html" title="Cookies and Caching">6<span class="visually-hidden">: Cookies and Caching</span></a></li>
+                    <li><a href="../07-How-a-Browser-Shows-a-Page/index.html" title="How a Browser Shows a Page">7<span class="visually-hidden">: How a Browser Shows a Page</span></a></li>
+                    <li><a href="../08-Putting-a-Site-Online/index.html" title="Putting a Site Online" aria-current="page">8<span class="visually-hidden">: Putting a Site Online</span></a></li>
+                </ol>
+            </nav>
+        </div>
+        <div class="bar second">
+            <details class="menu">
+                <summary>Jump to a lesson</summary>
+                <ol>
+                    <li value="0"><a href="../00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="../01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="../02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="../03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="../04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="../05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="../06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="../07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="../08-Putting-a-Site-Online/index.html" aria-current="page">Putting a Site Online</a></li>
+                </ol>
+            </details>
+            <nav class="steps" aria-label="Previous and next lesson, top">
+                <a rel="prev" href="../07-How-a-Browser-Shows-a-Page/index.html">Previous: How a Browser Shows a Page</a>
+                <a href="../index.html#lessons">All lessons</a>
+                <a rel="next" href="../../HTML%20Block/index.html">Next course: HTML</a>
+            </nav>
+        </div>
+        <div class="title">
+            <h1>Putting a Site Online</h1>
+            <p class="lead">Bring your own page to the internet, and put the whole journey together.</p>
+        </div>
+    </header>
+
+    <div class="lesson">
+        <details class="toc">
+            <summary>In this lesson</summary>
+            <ul>
+                <li><a href="#what">What does a site need?</a></li>
+                <li><a href="#why">Why not use your own computer?</a></li>
+                <li><a href="#how">How does it work?</a></li>
+                <li><a href="#which-hosting">Which kind of hosting?</a></li>
+                <li><a href="#build-it">Build it: put a page online</a></li>
+                <li><a href="#order">Test yourself: the whole journey</a></li>
+                <li><a href="#when-it-fails">When a site does not open</a></li>
+                <li><a href="#common-mistakes">Common mistakes</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#recap">Recap</a></li>
+                <li><a href="#in-depth">In depth</a></li>
+            </ul>
+        </details>
+
+        <main id="content">
+            <section>
+                <h2 id="what">What does a site need?</h2>
+                <p>To put a site online, you need three things. Compare it with opening a shop:</p>
+                <figure class="photo">
+                    <img src="../assets/pictures/shop.webp" alt="A shop with the sign cafe.example. The files index.html, style.css and latte.jpg are in its window. Two people stand at the open door." width="1760" height="760">
+                    <ul class="key">
+                        <li><strong>Domain</strong> <span>The sign with the name</span></li>
+                        <li><strong>Hosting</strong> <span>The building</span></li>
+                        <li><strong>Files</strong> <span>The goods in the window</span></li>
+                        <li><strong>Deployment</strong> <span>The door is open</span></li>
+                    </ul>
+                </figure>
+                <ul>
+                <li><strong>Domain:</strong> the name that people type. You rent it for a yearly fee from a <strong>registrar</strong>.</li>
+                <li><strong>Hosting:</strong> space on a server that is always on.</li>
+                <li><strong>Deployment:</strong> bringing your files to this server, for the first time and after every change.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="why">Why not use your own computer?</h2>
+                <p>In <a href="../03-Clients-and-Servers/index.html#build-it">lesson 3</a>, your computer was a server. For a real site, that is a bad idea:</p>
+                <ul>
+                <li>It must run day and night, and never restart for an update.</li>
+                <li>Your home connection is slow at sending, and its address can change.</li>
+                <li>You would open a door to your home network.</li>
+                </ul>
+                <p>A host solves all three, and for small sites it is often free.</p>
+            </section>
+
+            <section>
+                <h2 id="how">How does it work?</h2>
+                <p>Follow a page from your folder to the phone of a visitor:</p>
+                <figure class="flow" id="publish" data-question="Choose a story">
+                    <figcaption>From your folder to the world</figcaption>
+                    <svg class="picture" viewBox="0 0 640 330" role="img" aria-label="Your laptop on the left, a host in the middle, a visitor’s phone on the right and the DNS below.">
+                        <path class="cable" d="M135 105H280M365 105H540" data-on="3-6"/>
+                        <path class="cable" d="M135 130L282 250M358 250L545 125" data-on="4-6"/>
+                        <g data-name="you" transform="translate(70 100) scale(0.95)"><rect class="glow" x="-66" y="-49" width="132" height="98" rx="10"/><rect x="-56" y="-42" width="112" height="74" rx="6" fill="#334155"/><path d="M-50-36H50v62H-50z" fill="#fff"/><path d="M-50-36H50v10H-50z" fill="#cbd5e1"/><path d="M-66 32H66l-8 9H-58z" fill="#64748b"/></g>
+                        <g data-name="host" transform="translate(322 100)"><rect class="glow" x="-46" y="-50" width="92" height="100" rx="9"/><rect x="-38" y="-42" width="76" height="84" rx="5" fill="#334155"/><path d="M-31 -35h62v20h-62z" fill="#475569"/><path d="M-24 -25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="-25" r="3.5" fill="#5eead4"/><path d="M-31 -10h62v20h-62z" fill="#475569"/><path d="M-24 0H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="0" r="3.5" fill="#5eead4"/><path d="M-31 15h62v20h-62z" fill="#475569"/><path d="M-24 25H2" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="25" r="3.5" fill="#5eead4"/></g>
+                        <g data-name="visitor" data-on="6" transform="translate(575 100) scale(0.95)"><rect class="glow" x="-31" y="-51" width="62" height="102" rx="12"/><rect x="-24" y="-44" width="48" height="88" rx="8" fill="#334155"/><path d="M-19-35h38v66h-38z" fill="#fff"/><path d="M-5 37H5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/></g>
+                        <g data-name="dns" data-on="2-6" transform="translate(320 262) scale(0.95)"><rect class="glow" x="-46" y="-34" width="92" height="68" rx="9"/><path d="M-37-26H-5q5 0 5 5v44q0-4-5-4H-37zM37-26H5q-5 0-5 5v44q0-4 5-4h32z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/><path d="M-30-14h20M-30-4h20M-30 6h20M10-14h20M10-4h20M10 6h20" stroke="#94a3b8" stroke-width="3"/></g>
+                        <g data-name="files" data-on="1-6" transform="translate(70 92) scale(0.6)"><path d="M-22-28h30l14 14v42h-44z" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/><path d="M8-28v14h14" fill="none" stroke="#0f766e" stroke-width="2.5"/><path d="M-13-4h26M-13 6h26M-13 16h16" stroke="#0f766e" stroke-width="2.5"/></g>
+                        <g data-name="copy" data-on="3-6" transform="translate(322 100) scale(0.75)"><path d="M-22-28h30l14 14v42h-44z" fill="#fff" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/><path d="M8-28v14h14" fill="none" stroke="#0f766e" stroke-width="2.5"/><path d="M-13-4h26M-13 6h26M-13 16h16" stroke="#0f766e" stroke-width="2.5"/></g>
+                        <g data-on="5-6" transform="translate(388 58)"><path d="M-9-3v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#0f766e" stroke-width="4"/><rect x="-14" y="-3" width="28" height="22" rx="3" fill="#0f766e"/><circle cy="7" r="3.5" fill="#fff"/></g>
+                        <text x="70" y="180">You</text>
+                        <text x="322" y="178">Host</text>
+                        <text x="575" y="178" data-on="6">Visitor</text>
+                        <text x="320" y="320" data-on="2-6">DNS</text>
+                        <g class="messages"></g>
+                    </svg>
+                    <ol class="told" data-story="site" data-title="Publish">
+                        <li data-busy="you">
+                            <p><strong>Build.</strong> Your site is a folder with files. The start page is called <code>index.html</code>, because servers look for this name.</p>
+                            <pre><code>my-site/
+  index.html
+  style.css
+  latte.jpg</code></pre>
+                        </li>
+                        <li data-busy="dns">
+                            <p><strong>Name.</strong> You rent a domain. Many hosts also give you a free name, so this step can wait.</p>
+                            <pre><code>cafe.example</code></pre>
+                        </li>
+                        <li data-busy="you host">
+                            <p><strong>Upload.</strong> You send the files to the host. Today, this usually happens with Git: each push publishes the new version.</p>
+                            <pre><code>git push</code></pre>
+                        </li>
+                        <li data-busy="dns host">
+                            <p><strong>Connect.</strong> You write the address of the host into the DNS of your domain.</p>
+                            <pre><code>cafe.example   A   203.0.113.10</code></pre>
+                        </li>
+                        <li data-busy="host">
+                            <p><strong>Protect.</strong> The host gets a certificate, usually free and by itself. Your site now uses HTTPS.</p>
+                            <pre><code>Certificate for cafe.example: valid</code></pre>
+                        </li>
+                        <li data-busy="visitor host dns">
+                            <p><strong>Visit.</strong> Somebody types your address. DNS leads the phone to the host, and the page appears.</p>
+                        </li>
+                    </ol>
+                </figure>
+                <p>See it in the walkthrough: <a href="../walkthrough.html#break">break a part and see what fails</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="which-hosting">Which kind of hosting?</h2>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Kind</th>
+                <th scope="col">You get</th>
+                <th scope="col">Good for</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td><strong>Static hosting</strong></td>
+                <td>A place for finished files</td>
+                <td>HTML, CSS and JavaScript pages. Often free</td>
+                </tr>
+                <tr>
+                <td><strong>Shared hosting</strong></td>
+                <td>A part of a server, often with PHP and a database</td>
+                <td>Small sites with WordPress</td>
+                </tr>
+                <tr>
+                <td><strong>Platform</strong></td>
+                <td>You send the code of your program, and it runs</td>
+                <td>Apps with your own back end</td>
+                </tr>
+                <tr>
+                <td><strong>Virtual server</strong></td>
+                <td>A whole system that you look after yourself</td>
+                <td>Full control, and full responsibility</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <p>Start with static hosting. It is enough for everything in the HTML and CSS courses, and for the first half of the JavaScript course.</p>
+            </section>
+
+            <section>
+                <h2 id="build-it">Build it: put a page online</h2>
+                <p>Publish a real page with <strong>GitHub Pages</strong>. It is free, but the page and its files are public. So do not write your phone number or home address in it.</p>
+                <ol>
+                <li>Create an account on <a href="https://github.com/">GitHub</a>. Your username becomes part of the address.</li>
+                <li>Choose <strong>New repository</strong>. Name it <code>your-username.github.io</code>, with your own username, and make it <strong>Public</strong>.</li>
+                <li>Choose <strong>Add file → Create new file</strong>, and name it <code>index.html</code>.</li>
+                <li>Paste the page below, and change the text. Then choose <strong>Commit changes</strong>.</li>
+                <li>Open <strong>Settings → Pages</strong>. The source should be the branch <code>main</code>.</li>
+                <li>Wait a minute or two, and open <code>https://your-username.github.io</code>.</li>
+                </ol>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My first page online&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, world!&lt;/h1&gt;
+    &lt;p&gt;This page is on the web, and I know how it got here.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p>Open the page on your phone, with the Wi-Fi switched off. It comes from GitHub's server now, not from your computer. Change the file, commit again, and reload after a minute.</p>
+            </section>
+
+            <section>
+                <h2 id="order">Test yourself: the whole journey</h2>
+                <p>Somebody opens your page. Bring the eight steps into the right order:</p>
+                <ol class="order" id="order-list">
+                    <li data-place="5">The server gets the data from its database and answers.</li>
+                    <li data-place="2">DNS turns the name into an IP address.</li>
+                    <li data-place="8">The browser paints the page.</li>
+                    <li data-place="1">You type an address.</li>
+                    <li data-place="4">The browser sends a request.</li>
+                    <li data-place="7">The browser builds the DOM and calculates the layout.</li>
+                    <li data-place="3">The browser and the server connect and agree on keys.</li>
+                    <li data-place="6">The browser asks for the CSS and the pictures.</li>
+                </ol>
+                <div class="controls" id="order-controls" hidden>
+                    <button type="button" class="main" id="order-check">Check the order</button>
+                </div>
+                <p class="now" id="order-result" role="status"></p>
+                <details class="answer">
+                    <summary>Show the answers</summary>
+                    <ol>
+                    <li>You type an address.</li>
+                    <li>DNS turns the name into an IP address.</li>
+                    <li>The browser and the server connect and agree on keys.</li>
+                    <li>The browser sends a request.</li>
+                    <li>The server gets the data from its database and answers.</li>
+                    <li>The browser asks for the CSS and the pictures.</li>
+                    <li>The browser builds the DOM and calculates the layout.</li>
+                    <li>The browser paints the page.</li>
+                    </ol>
+                </details>
+                <p>In reality, steps 6 and 7 overlap: the browser starts to build the page while files are still arriving. To see everything in motion again, open <a href="../walkthrough.html">From address to page</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="when-it-fails">When a site does not open</h2>
+                <p>Now you can find out where the problem is:</p>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">You see</th>
+                <th scope="col">Look at</th>
+                <th scope="col">Lesson</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Name not found</td>
+                <td>The spelling, then the DNS</td>
+                <td><a href="../02-Addresses-and-DNS/index.html">2</a></td>
+                </tr>
+                <tr>
+                <td>Connection timed out</td>
+                <td>The network, or the server is off</td>
+                <td><a href="../01-How-Data-Travels/index.html">1</a></td>
+                </tr>
+                <tr>
+                <td>Certificate warning</td>
+                <td>HTTPS: wrong name or out of date</td>
+                <td><a href="../05-HTTPS-and-Safety/index.html">5</a></td>
+                </tr>
+                <tr>
+                <td><code>404</code></td>
+                <td>The path. On many hosts, upper and lower case matter</td>
+                <td><a href="../04-Request-and-Response/index.html">4</a></td>
+                </tr>
+                <tr>
+                <td><code>500</code> or <code>503</code></td>
+                <td>The program on the server</td>
+                <td><a href="../04-Request-and-Response/index.html">4</a></td>
+                </tr>
+                <tr>
+                <td>The old version</td>
+                <td>A cache</td>
+                <td><a href="../06-Cookies-and-Caching/index.html">6</a></td>
+                </tr>
+                <tr>
+                <td>The page without its design</td>
+                <td>A CSS file that was not found</td>
+                <td><a href="../07-How-a-Browser-Shows-a-Page/index.html">7</a></td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 id="common-mistakes">Common mistakes</h2>
+                <ul>
+                <li><strong>The start page has another name:</strong> <code>Home.html</code> is not found by itself. Call it <code>index.html</code>.</li>
+                <li><strong><code>Photo.JPG</code> works at home but not online:</strong> many servers distinguish upper and lower case. Use lowercase names.</li>
+                <li><strong>Paths such as <code>C:\Users\me\photo.jpg</code>:</strong> this folder exists only on your computer. Use paths inside your site, such as <code>images/photo.jpg</code>.</li>
+                <li><strong>Uploading passwords or keys:</strong> everything in a public folder can be read, also in old versions.</li>
+                <li><strong>Forgetting to renew the domain:</strong> somebody else can then rent it.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="quiz">Quiz</h2>
+                <p>Answer each question yourself, then open it to check.</p>
+                <details class="quiz">
+                    <summary>What is the difference between a domain and hosting?</summary>
+                    <p>The domain is the name. Hosting is the place where the files are.</p>
+                </details>
+                <details class="quiz">
+                    <summary>You move your site to another host. What must change so that visitors find it?</summary>
+                    <p>The DNS entry of the domain. The name stays the same.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Why is the start page called <code>index.html</code>?</summary>
+                    <p>When an address names only a folder, the server looks for this file.</p>
+                </details>
+                <details class="quiz">
+                    <summary>Does your computer have to be on so that others see your GitHub page?</summary>
+                    <p>No. The files are on GitHub's server.</p>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="recap">Recap</h2>
+                <p><strong>What?</strong> A site needs a name, a place and its files. <strong>Why?</strong> A host is always on, fast and separate from your home. <strong>How?</strong> You upload the files, point the DNS to the host, and use HTTPS.</p>
+                <p><strong>You now know how the web works.</strong> Next, learn to write pages of your own in the <a href="../../HTML%20Block/00-Getting-Started/index.html">HTML course</a>.</p>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>More detail for revising, or for when a project needs it. You can skip this on your first read.</p>
+                <h3 id="domain-names-in-detail">Domain names in detail</h3>
+                <p>The <strong>registry</strong> runs an ending such as <code>.org</code>. The <strong>registrar</strong> sells you a name in it. You are the <strong>registrant</strong>. Your data is recorded, but many registrars hide it from the public. Choose a renewal by itself, because an expired domain takes your email with it.</p>
+                <h3 id="automatic-deployment">Automatic deployment</h3>
+                <p>In a team, nobody uploads files by hand. After each push, a service runs the tests, builds the site and publishes it. This is called <strong>CI/CD</strong>: continuous integration and continuous delivery. If a test fails, the old version stays online. See <a href="../../JS%20Block/78-Deployment/index.html">Deployment</a>.</p>
+                <h3 id="three-environments">Three environments</h3>
+                <div class="scroll">
+                <table>
+                <thead>
+                <tr>
+                <th scope="col">Name</th>
+                <th scope="col">For whom</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                <td>Development</td>
+                <td>You, on your own computer</td>
+                </tr>
+                <tr>
+                <td>Staging</td>
+                <td>The team, to test under real conditions</td>
+                </tr>
+                <tr>
+                <td>Production</td>
+                <td>The visitors</td>
+                </tr>
+                </tbody>
+                </table>
+                </div>
+                <h3 id="before-you-publish">Before you publish</h3>
+                <p>Use this list for every site:</p>
+                <ul>
+                <li>The page has a title, a description and a language.</li>
+                <li>It works on a phone and with the keyboard.</li>
+                <li>All links and pictures work, also in lowercase.</li>
+                <li><code>https://</code> works, and <code>http://</code> leads to it.</li>
+                <li>There are no secrets in the files.</li>
+                </ul>
+                <h3 id="being-found">Being found</h3>
+                <p>A new site is not in the search engines at once. They find it through links, or you can tell them about it, for example with Google Search Console. Clear headings, useful text and a fast page help more than any trick.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="foot">
+        <nav class="pager" aria-label="Previous and next lesson">
+            <a rel="prev" href="../07-How-a-Browser-Shows-a-Page/index.html"><span>Previous lesson</span> How a Browser Shows a Page</a>
+            <a class="all" href="../index.html#lessons">All lessons</a>
+            <a rel="next" href="../../HTML%20Block/index.html"><span>Next course</span> HTML</a>
+        </nav>
+    </footer>
+</body>
+</html>
