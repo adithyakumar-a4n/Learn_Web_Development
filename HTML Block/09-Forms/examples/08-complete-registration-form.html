@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Registration Form Structure</title>
+  </head>
+  <body>
+    <main>
+      <h1>Complete Registration Form Structure</h1>
+      <p>A combined demonstration of semantic HTML form elements.</p>
+      <p>This is not a real registration service. The example has no backend and does not store or process submissions. Do not enter sensitive information.</p>
+
+      <section aria-labelledby="registration-form-title">
+        <h2 id="registration-form-title">Course registration example</h2>
+        <form action="#" method="get">
+          <fieldset>
+            <legend>Personal information</legend>
+            <p>
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </p>
+            <p>
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </p>
+            <p>
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel">
+            </p>
+            <p>
+              <label for="age">Age</label>
+              <input type="number" id="age" name="age" min="16" max="100" required>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Learning preferences</legend>
+            <p>
+              <label for="course">Preferred course</label>
+              <select id="course" name="course" required>
+                <option value="">Select a course</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+              </select>
+            </p>
+            <p id="level-label">Learning level</p>
+            <div role="group" aria-labelledby="level-label">
+              <label><input type="radio" name="level" value="beginner" required> Beginner</label><br>
+              <label><input type="radio" name="level" value="intermediate"> Intermediate</label><br>
+              <label><input type="radio" name="level" value="advanced"> Advanced</label><br>
+            </div>
+            <p id="interests-label">Areas of interest</p>
+            <div role="group" aria-labelledby="interests-label">
+              <label><input type="checkbox" name="interests" value="frontend"> Frontend development</label><br>
+              <label><input type="checkbox" name="interests" value="backend"> Backend development</label><br>
+              <label><input type="checkbox" name="interests" value="database"> Databases</label><br>
+            </div>
+          </fieldset>
+
+          <p>
+            <label for="introduction">Learning goal (optional)</label>
+            <textarea id="introduction" name="introduction" rows="5" maxlength="500"></textarea>
+          </p>
+
+          <p>
+            <button type="submit">Try browser validation</button>
+            <button type="reset">Clear form</button>
+          </p>
+        </form>
+      </section>
+
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="07-fieldset-and-legend.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="09-what-the-browser-sends.html">Next example →</a>
+    </nav>
+</body>
+</html>

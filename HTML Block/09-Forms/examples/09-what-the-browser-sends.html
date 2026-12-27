@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What the Browser Sends</title>
+</head>
+<body>
+    <main>
+        <h1>What the Browser Sends</h1>
+        <p>Change the form and watch the list. Then press a button and compare the list with the address of the page. Nothing leaves your computer.</p>
+
+        <form method="get">
+            <p>
+                <label for="visitor-name">Name (<code>name="visitor"</code>)</label><br>
+                <input type="text" id="visitor-name" name="visitor" value="Mia Chen">
+            </p>
+            <p>
+                <label for="nickname">Nickname (no <code>name</code>)</label><br>
+                <input type="text" id="nickname" value="Mimi">
+            </p>
+            <p>
+                <label for="member">Member number (<code>readonly</code>)</label><br>
+                <input type="text" id="member" name="member" value="M-204" readonly>
+            </p>
+            <p>
+                <label for="coupon">Coupon (<code>disabled</code>)</label><br>
+                <input type="text" id="coupon" name="coupon" value="SPRING" disabled>
+            </p>
+            <fieldset>
+                <legend>Topics (all with <code>name="topic"</code>)</legend>
+                <label><input type="checkbox" name="topic" value="html" checked> HTML</label>
+                <label><input type="checkbox" name="topic" value="css" checked> CSS</label>
+                <label><input type="checkbox" name="topic" value="js"> JavaScript</label>
+            </fieldset>
+            <p>
+                <label><input type="checkbox" name="news"> Newsletter (no <code>value</code>)</label>
+            </p>
+            <p>
+                <button type="submit" name="action" value="save">Save</button>
+                <button type="submit" name="action" value="send">Send</button>
+            </p>
+        </form>
+
+        <h2>The list right now</h2>
+        <pre><output id="list">Press a button and read the address of the page.</output></pre>
+        <p>The pressed button adds one more pair, such as <code>action=save</code>, when you submit.</p>
+
+        <h2>Questions</h2>
+        <ol>
+            <li>Which fields are missing from the list, and why?</li>
+            <li>What does the newsletter box send when you tick it?</li>
+            <li>What changes in the address when you type <code>&amp;</code> in the name?</li>
+        </ol>
+    </main>
+
+    <!-- Optional JavaScript: it only shows the list. The form works without it. -->
+    <script>
+        const form = document.querySelector("form");
+        const list = document.querySelector("#list");
+
+        function show() {
+            list.textContent = [...new FormData(form)]
+                .map(([name, value]) => `${name} = ${value}`)
+                .join("\n");
+        }
+
+        form.addEventListener("input", show);
+        show();
+    </script>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="08-complete-registration-form.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="10-validation-limits.html">Next example →</a>
+    </nav>
+</body>
+</html>
