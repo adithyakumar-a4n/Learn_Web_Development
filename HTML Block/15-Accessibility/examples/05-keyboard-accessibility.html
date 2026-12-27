@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Accessibility</title>
+
+    <style>
+        .keyboard-demo a,
+        .keyboard-demo button {
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .keyboard-demo a:focus-visible,
+        .keyboard-demo button:focus-visible {
+            outline: 4px solid #dc2626;
+            outline-offset: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="keyboard-demo">
+        <h1>Keyboard Accessibility</h1>
+
+        <p>
+            Use Tab and Shift + Tab to move between the interactive
+            elements below.
+        </p>
+
+        <a href="#information">Go to information</a>
+
+        <button type="button">
+            First button
+        </button>
+
+        <button type="button">
+            Second button
+        </button>
+
+        <section id="information">
+            <h2>Keyboard Navigation</h2>
+            <p>
+                A visible focus indicator helps users identify
+                the currently focused element.
+            </p>
+        </section>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="04-links-and-button-accessibility.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="06-landmarks-and-navigation.html">Next example →</a>
+    </nav>
+</body>
+</html>
