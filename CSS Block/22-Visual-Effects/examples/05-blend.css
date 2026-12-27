@@ -1,0 +1,10 @@
+.duotone {
+    height: 190px;
+    padding: 16px;
+    box-sizing: border-box;
+    color: white;
+    background-color: #b3202e;
+    background-image: url("../../assets/city-800.jpg");
+    background-size: cover;
+    background-blend-mode: multiply;
+}

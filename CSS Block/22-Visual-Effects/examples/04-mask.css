@@ -1,0 +1,5 @@
+.fade {
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(black 50%, transparent);
+}

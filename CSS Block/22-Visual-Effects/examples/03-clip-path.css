@@ -1,0 +1,17 @@
+.shape {
+    height: 90px;
+    margin-bottom: 12px;
+    background: linear-gradient(to right, #1b1114, #c4162c);
+}
+
+.circle {
+    clip-path: circle(45px at 50% 50%);
+}
+
+.slant {
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%);
+}
+
+.arrow {
+    clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+}
