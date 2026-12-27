@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Images</title>
+</head>
+<body>
+    <main>
+        <h1>Responsive Images</h1>
+
+        <h2>1. Same picture, different sizes</h2>
+        <p>The browser picks the 600-pixel or the 1200-pixel file. Open DevTools, choose the Network tab, and reload at different window widths to see which one it downloads.</p>
+        <img
+            src="../assets/mountain-lake-600.jpg"
+            srcset="../assets/mountain-lake-600.jpg 600w, ../assets/mountain-lake-1200.jpg 1200w"
+            sizes="600px"
+            alt="Mountain lake at sunset"
+            width="600"
+            height="400"
+        >
+        <p>The image is always shown 600 pixels wide, so <code>sizes</code> is <code>600px</code>. A high-resolution screen may choose the larger file to look sharper.</p>
+
+        <h2>2. A different crop for small screens</h2>
+        <p>Make the window narrower than 650 pixels. The wide picture is replaced by a tall one.</p>
+        <picture>
+            <source media="(max-width: 650px)" srcset="../assets/mountain-lake-portrait.webp" type="image/webp" width="300" height="450">
+            <img src="../assets/mountain-lake-600.jpg" alt="Mountain lake at sunset" width="600" height="400" loading="lazy">
+        </picture>
+    </main>
+
+    <hr>
+    <nav aria-label="Examples">
+        <a href="01-image-formats.html">← Previous example</a> |
+        <a href="../index.html">Back to the lesson</a> |
+        <a href="03-loading-and-stability.html">Next example →</a>
+    </nav>
+</body>
+</html>
