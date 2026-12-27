@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live chat</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="chat.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Live chat</h1>
+
+        <form id="join">
+            <label for="name">Your name</label>
+            <div class="row">
+                <input id="name" maxlength="30" required autocomplete="nickname">
+                <button type="submit">Join</button>
+            </div>
+        </form>
+
+        <section id="room" aria-label="Chat" hidden>
+            <p id="online"></p>
+            <ul id="messages" role="log" aria-label="Messages" tabindex="0"></ul>
+            <p id="status" role="status"></p>
+            <form id="write">
+                <label for="text">Message</label>
+                <div class="row">
+                    <input id="text" maxlength="500" required autocomplete="off">
+                    <button type="submit">Send</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
