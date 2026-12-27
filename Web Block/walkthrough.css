@@ -1,0 +1,230 @@
+/* The model fills the window. The steps are in the bar above it, and the text is on a small card in the corner.
+   Without JavaScript, everything stands in one column and can be read like a book. */
+
+.walk { max-width: 48rem; margin: 0 auto; padding: 1rem; }
+.walk-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.walk-bar nav { display: flex; align-items: baseline; gap: 1.1rem; }
+.walk-bar a, .walk-bar summary { font-weight: 700; color: var(--ink); }
+.walk-bar li a { font-weight: 400; }
+.walk h1 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.3rem); }
+.story { padding: 0; list-style: none; }
+.story h2 { margin: 0.2rem 0 0; font-size: 1.85rem; }
+.story h3, .card h3 { margin: 1.1rem 0 0; font-size: 1.05rem; }
+.story p { margin: 0.3rem 0; }
+.story pre { margin: 0.5rem 0; padding: 0.8rem 0.9rem; font-size: 0.86rem; line-height: 1.55; }
+.story .choices { margin: 0.5rem 0; }
+.story .choices label { padding: 0.3rem 0.7rem; }
+.answer-ink { border-color: var(--response); }
+.read-on { padding-top: 0.6rem; }
+.spy-ink { border-color: #d9483b; }
+.walking .spy-ink { background: #1f0d10; }
+.walking .spy-ink code { color: #ffd9d4; }
+[class^="attack-"] { display: none; }
+li:has([value="http"]:checked) .attack-http, li:has([value="https"]:checked) .attack-https, li:has([value="fake"]:checked) .attack-fake { display: block; }
+.below { max-width: 48rem; margin: 0 auto; padding: 3rem 1rem 4rem; }
+
+/* The flat picture, for devices without 3D */
+.world { display: block; width: 100%; height: 100%; }
+.world text { font: 600 var(--label, 16px) var(--sans); fill: var(--ink); text-anchor: middle; }
+.world :is(.on-light, .fixed) { fill: #10262b; }
+.world .fixed { font-size: 9px; }
+.world .left { text-anchor: start; }
+.cable { fill: none; stroke: #7b9090; stroke-width: 4; stroke-dasharray: 1 10; stroke-linecap: round; }
+.tunnel { fill: none; stroke: #35c9b7; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.secure .tunnel { opacity: 0.45; }
+.lock { visibility: hidden; }
+.secure .lock { visibility: visible; }
+.thing { cursor: pointer; outline: none; }
+.thing .glow { fill: none; stroke: #f08a1c; stroke-width: 5; opacity: 0; }
+.thing.busy .glow { opacity: 1; }
+.thing.broken .glow { opacity: 1; stroke: #e5382a; }
+.thing:is(:hover, :focus-visible) .glow { opacity: 1; stroke: var(--request); }
+.screen-part, .world:not(.has-cookie) .kept-cookie, .world:not(.has-files) .kept-files { display: none; }
+[data-screen="tree"] .on-tree, [data-screen="plain"] .on-plain,
+[data-screen="warning"] .on-warning, [data-screen="problem"] .on-problem, [data-screen="styled"] .on-styled, [data-screen="photo"] .on-photo { display: inline; }
+
+/* The page itself does not scroll. The wheel zooms the picture. */
+html.walking { background: #0a1b24; }
+.walking body { background: none; }
+.loading :is(.panel, .route, .world, .tools, .below) { visibility: hidden; }
+.walking .stage canvas { animation: appear 0.5s; }
+@keyframes appear { from { opacity: 0; } }
+@media (min-height: 30rem) {
+    .walking body { height: 100dvh; overflow: hidden; }
+}
+.loading .below { display: none; }
+
+.walking .walk {
+    position: relative;
+    max-width: none;
+    height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+    color-scheme: dark;
+    /* The same colours as in the lessons, at night */
+    --ink: #eef8f7;
+    --soft: #a8c4c7;
+    --sheet: #0d212b;
+    --page: #143340;
+    --line: #234552;
+    --petrol: #8ff3e4;
+    --request: #4fe3cd;
+    --response: #ffac5a;
+    color: var(--ink);
+    background: radial-gradient(90rem 50rem at 50% 45%, #15394a, #0a1b24 62%, #07141b);
+}
+.walking .walk :is(a, code) { color: var(--ink); }
+.walking .walk :is(.panel .main, .choices label:has(:checked), .route [aria-current], .tabs [aria-pressed="true"]) { color: #06201f; }
+.walking .panel .main:hover { background: #86f2e0; border-color: #86f2e0; }
+.walking .model-name { color: #dff3f1; background: rgb(9 27 36 / 82%); box-shadow: none; }
+.walking .model-name.busy { color: #06201f; background: #8ff3e4; }
+.walking .model-name.broken { color: #fff; background: #c92a1e; }
+.walking button.model-name:hover { color: #06201f; background: #fff; }
+/* The line from a name to its thing, with a small dot at the end */
+.on-line::before, .on-line::after { content: ""; position: absolute; top: 100%; left: 50%; pointer-events: none; }
+.on-line::before { width: 2px; height: var(--line); margin-left: -1px; background: #8fd8d0; }
+.on-line::after { width: 6px; height: 6px; margin: calc(var(--line) - 3px) 0 0 -3px; background: #c9fff7; border-radius: 50%; }
+.on-line.under::before { top: auto; bottom: 100%; }
+.on-line.under::after { top: auto; bottom: 100%; margin: 0 0 calc(var(--line) - 3px) -3px; }
+/* The travel times on the cables, which the reader can change */
+.model-sign { padding: 0.28rem 0.5rem 0.18rem; color: #ffe9c9; background: #0a1b24; box-shadow: 0 0 0 1px #6b8b93; pointer-events: auto; cursor: pointer; }
+.model-sign:hover { color: #06201f; background: #fff; }
+.model-sign.busy { color: #221400; background: #ffac5a; box-shadow: none; }
+.model-sign.cut { color: #fff; background: #c92a1e; box-shadow: none; }
+.picks.cables { display: grid; grid-template-columns: repeat(4, 1fr); }
+.cables strong { grid-column: 1 / -1; }
+.cables button { padding: 0.3rem 0.1rem 0.2rem; font-size: 0.88rem; }
+.cables .busy { border-color: #ffac5a; }
+.cables .cut { border-color: #ff6a5c; }
+.walking .world .letter { fill: #fff; font-weight: 700; }
+.cross { display: none; fill: none; stroke: #e5382a; stroke-width: 6; }
+.cross.on { display: block; }
+.walking .model-message { font-size: 1.02rem; }
+.walking .stage { position: absolute; inset: 0; overflow: hidden; }
+.walking .stage:not(.live) .world { padding: 5rem 1rem 1rem 22rem; }
+
+/* The bar */
+.walking .walk-bar { position: absolute; z-index: 3; inset: 0 0 auto; height: 4.1rem; padding: 0 1.25rem; background: rgb(8 24 32 / 78%); border-bottom: 1px solid var(--line); }
+.walking .walk-bar nav { font-size: 0.95rem; }
+#play { padding: 0.4rem 1rem 0.3rem; font-size: 0.95rem; }
+.route { position: absolute; z-index: 3; top: 0.5rem; left: 21rem; right: 7rem; max-width: 54rem; margin: 0 auto; }
+.route ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.route > ol { gap: 1.1rem; }
+.route > ol > li { flex: 1; font-size: 0.8rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.route ol ol { position: relative; justify-content: space-between; margin-top: 0.25rem; }
+.route ol ol::before { content: ""; position: absolute; inset: calc(50% - 1px) 0.5rem auto; height: 2px; background: #2f5866; }
+.route button { position: relative; min-width: 1.65rem; height: 1.65rem; padding: 0.1rem 0 0; font: 700 0.8rem/1 var(--sans); color: var(--ink); background: var(--sheet); border: 2px solid #3b6675; border-radius: 50%; cursor: pointer; }
+.route button:hover { border-color: var(--request); }
+.route .past { color: var(--request); border-color: var(--request); }
+.route [aria-current] { background: var(--request); border-color: var(--request); }
+
+/* The card with the text */
+.walking .panel { position: absolute; z-index: 2; left: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; width: 20.5rem; max-height: calc(100% - 6.6rem); background: rgb(13 33 43 / 94%); border: 1px solid var(--line); border-radius: 6px; }
+.panel-text { position: relative; min-height: 0; padding: 0.9rem 1.1rem 0.3rem; font-size: 0.92rem; line-height: 1.5; overflow: auto; }
+.walking .panel h1 { font-size: 1.7rem; white-space: nowrap; }
+.walking .panel .lead { margin: 0.4rem 0; font-size: 1.05rem; }
+.walking .panel .place { margin: 0; font-size: 0.85rem; color: var(--soft); }
+#fold { position: absolute; top: 0.75rem; right: 1rem; padding: 0.1rem 0.3rem; font-size: 0.85rem; font-weight: 600; text-decoration: underline; background: none; border: 0; }
+.folded .story :is(.tabs, .part) { display: none; }
+.walking .story { margin: 0; }
+.walking .story h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; }
+.walking .story h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.walking .story pre { padding: 0.6rem 0.7rem; font-size: 0.76rem; }
+.tabs { display: flex; gap: 0.35rem; margin: 0.55rem 0 0.5rem; }
+.tabs button { flex: 1; padding: 0.3rem 0 0.2rem; font-size: 0.9rem; font-weight: 700; background: none; border: 1px solid #3b6675; }
+.tabs button:hover { border-color: var(--request); }
+.tabs [aria-pressed="true"] { background: var(--petrol); border-color: var(--petrol); }
+.walking .story .choices { gap: 0.35rem; }
+.walking .story .choices legend { margin-bottom: 0.3rem; font-weight: 700; }
+.walking .story .choices label { padding: 0.25rem 0.6rem 0.15rem; border-width: 1px; }
+.read-on { padding-top: 0.3rem; }
+.walking .panel .controls { flex-wrap: nowrap; margin: 0; padding: 0.6rem 1.1rem 1rem; }
+.walking .panel .controls button { padding-block: 0.6rem 0.5rem; }
+.walking .panel .main { flex: 1; }
+
+.tools { position: absolute; z-index: 2; top: 5rem; right: 1.25rem; display: grid; gap: 0.35rem; }
+.tools :is(button, a) { box-sizing: border-box; min-width: 2.6rem; height: 2.4rem; padding: 0.15rem 0.5rem 0; font: 700 1.3rem/1 var(--sans); color: var(--ink); background: rgb(13 33 43 / 90%); border: 1px solid #3b6675; border-radius: 4px; }
+.tools :is(button, a):hover { border-color: var(--request); }
+.tools :is(#reset, #more, a) { font-size: 0.9rem; }
+.tools a { display: grid; place-items: center; text-decoration: none; }
+.stage:not(.live) :is(#closer, #farther, #reset), .walk:has(.stage:not(.live)) .help { display: none; }
+
+.more { width: min(48rem, calc(100% - 2rem)); max-height: calc(100dvh - 3rem); padding: 1.25rem; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 6px; overscroll-behavior: contain; }
+.more::backdrop { background: rgb(4 14 19 / 70%); }
+.more > button { position: sticky; top: 0; float: right; z-index: 1; }
+.more .below { max-width: none; padding: 0; }
+.more .below h2:first-child { margin-top: 0; }
+
+/* The exercises */
+.practice h2 { margin: 0 0 0.35rem; font-size: 1.35rem; line-height: 1.25; outline: none; }
+.practice p { margin: 0.45rem 0; }
+.practice .place { margin: 0; }
+.practice ul { margin: 0.5rem 0; padding: 0; list-style: none; }
+.practice .menu-list a { display: block; padding: 0.5rem 0.7rem 0.45rem; text-decoration: none; border: 1px solid #3b6675; border-radius: 4px; }
+.practice .menu-list a:hover { border-color: var(--request); }
+.practice .menu-list li + li { margin-top: 0.4rem; }
+.practice .menu-list span { display: block; font-size: 0.88rem; color: var(--soft); }
+.picks { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0; }
+.practice button { padding: 0.35rem 0.7rem 0.25rem; font-size: 0.92rem; }
+.practice .cables button { padding: 0.3rem 0.1rem 0.2rem; font-size: 0.88rem; }
+.practice button:disabled { opacity: 0.45; }
+.practice button[aria-pressed="true"] { color: #06211f; background: var(--request); }
+.practice button.main { padding: 0.55rem 1rem 0.45rem; }
+.practice .result:not(:empty) { margin: 0.6rem 0; padding: 0.15rem 0.8rem; border-left: 3px solid var(--line); }
+.practice .result.right { border-color: var(--request); }
+.practice .result.wrong { border-color: #ff6a5c; }
+.practice .link { overflow-wrap: anywhere; font: 600 0.98rem/1.45 var(--mono); padding: 0.6rem 0.7rem; background: var(--page); border-radius: 3px; }
+.practice .practice-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.8rem 0 0.7rem; font-size: 0.9rem; }
+.practice table { width: 100%; margin: 0.5rem 0; font-size: 0.85rem; }
+.practice :is(th, td) { padding: 0.25rem 0.4rem 0.2rem 0; border: 0; border-bottom: 1px solid var(--line); }
+.practice td { color: #6d8a90; }
+.practice td.done { color: var(--ink); }
+.race { display: grid; gap: 0.35rem; margin: 0.6rem 0; }
+.race div { height: 0.8rem; background: var(--page); border-radius: 2px; overflow: hidden; }
+.race i { display: block; height: 100%; }
+.race .visit-one i { background: #ff9d3c; }
+.race .visit-two i { background: #2ff0cf; }
+
+/* What happens at this moment, on the picture */
+.caption { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.25rem; max-width: 21rem; margin: 0; padding: 0.7rem 1.1rem 0.6rem; font-size: 1.12rem; font-weight: 700; line-height: 1.4; text-wrap: balance; background: rgb(6 20 27 / 88%); border-left: 3px solid var(--request); pointer-events: none; }
+
+/* On smaller windows, the picture, the steps and the text stand below each other. */
+@media (max-width: 64rem) {
+    .walking .walk { display: grid; grid-template: "bar" auto "stage" 44dvh "route" auto "panel" 1fr / 1fr; overflow: visible; }
+    .walking :is(.walk-bar, .stage, .panel), .route { position: relative; inset: auto; }
+    .walking .walk-bar { grid-area: bar; z-index: 5; height: auto; gap: 0.6rem; padding: 0.6rem 1rem; }
+    .walk-bar nav { gap: 0.8rem; white-space: nowrap; }
+    .walk-bar .menu { position: static; }
+    .walk-bar .menu ol { left: 1rem; }
+    .walking .stage { grid-area: stage; min-height: 0; }
+    .walking .stage:not(.live) .world { padding: 0; }
+    .walking .panel { grid-area: panel; width: auto; max-height: none; min-height: 0; border-width: 1px 0 0; border-radius: 0; }
+    .panel-text { flex: 1; padding: 0.7rem 1rem; font-size: 1rem; }
+    .walking .panel .controls { padding: 0.7rem 1rem; }
+    #fold { display: none; }
+    .tools { top: 0.5rem; right: 0.5rem; grid-auto-flow: column; }
+    .route { grid-area: route; max-width: none; margin: 0; padding: 0.4rem 0.75rem; }
+    .caption { right: auto; bottom: 0.5rem; left: 50%; width: max-content; max-width: calc(100% - 1.5rem); text-align: center; background: #06141b; translate: -50%; }
+}
+
+/* Small windows: during a step, name only the things that take part in it. */
+@media (max-width: 36rem) {
+    .walking .walk { grid-template-rows: auto 40dvh auto 1fr; }
+    .route > ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 0; }
+    .route > ol > li { font-size: 0; }
+    .route ol ol { margin: 0; }
+    .route ol ol::before { inset-inline: 0; }
+    .route button { min-width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    .caption { bottom: 0.4rem; padding: 0.35rem 0.7rem 0.25rem; font-size: 0.92rem; background: #06141b; }
+    .walking .model-message { font-size: 0.85rem; }
+    .walking .model-sign { padding: 0.12rem 0.25rem 0.05rem; font-size: 0.7rem; }
+    .walk:has(.story > li:not([hidden]), .practice:not([hidden]) .race) .model-name:not(.busy, .short) { display: none; }
+}
+
+/* Very low windows, such as a phone on its side: let the page scroll. */
+@media (max-width: 64rem) and (max-height: 30rem) {
+    .walking .walk { height: auto; grid-template-rows: auto 80dvh auto auto; }
+}
+@media (min-width: 64.01rem) and (max-width: 82rem) {
+    .caption { max-width: 15rem; font-size: 1rem; }
+}

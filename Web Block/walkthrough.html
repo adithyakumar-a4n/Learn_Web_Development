@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow a web page from the address that you type to the picture on your screen, step by step.">
+    <title>From Address to Page | How the Web Works</title>
+    <script>
+        // Start with the layout of the walkthrough, so the text version does not appear first.
+        // If the walkthrough cannot start, show the text version after all.
+        document.documentElement.classList.add("walking", "loading");
+        addEventListener("load", () => {
+            if (document.documentElement.classList.contains("loading")) document.documentElement.classList.remove("walking", "loading");
+        });
+    </script>
+    <link rel="icon" href="../assets/icons/cup-96.png" sizes="96x96" type="image/png">
+    <link rel="icon" href="../assets/icons/cup.svg" sizes="any" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/icons/cup-180.png">
+    <!-- The preview when someone shares a link to this page. It needs complete addresses. -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://adithyakumar-a4n.github.io/Learn_Web_Development/Web%20Block/walkthrough.html">
+    <meta property="og:title" content="From Address to Page | How the Web Works">
+    <meta property="og:description" content="Follow a web page from the address that you type to the picture on your screen, step by step.">
+    <meta property="og:image" content="https://adithyakumar-a4n.github.io/Learn_Web_Development/assets/previews/walkthrough.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A 3D model of a desk, routers, servers and a hacker, joined by thin cables">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="lesson.css">
+    <link rel="stylesheet" href="walkthrough.css">
+    <script src="course.js" defer></script>
+    <script src="../assets/three/three.min.js" defer></script>
+    <script src="model.js" defer></script>
+    <script src="walkthrough.js" defer></script>
+    <script src="practice.js" defer></script>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the walkthrough</a>
+
+    <main id="content">
+        <div class="walk">
+            <header class="walk-bar">
+                <nav aria-label="Course">
+                    <a class="home" href="../index.html">Home</a>
+                    <a href="index.html">Web course</a>
+                    <details class="menu">
+                        <summary>Lessons</summary>
+                        <ol>
+                    <li value="0"><a href="00-The-Internet-and-the-Web/index.html">The Internet and the Web</a></li>
+                    <li value="1"><a href="01-How-Data-Travels/index.html">How Data Travels</a></li>
+                    <li value="2"><a href="02-Addresses-and-DNS/index.html">Addresses and DNS</a></li>
+                    <li value="3"><a href="03-Clients-and-Servers/index.html">Clients and Servers</a></li>
+                    <li value="4"><a href="04-Request-and-Response/index.html">Request and Response</a></li>
+                    <li value="5"><a href="05-HTTPS-and-Safety/index.html">HTTPS and Safety</a></li>
+                    <li value="6"><a href="06-Cookies-and-Caching/index.html">Cookies and Caching</a></li>
+                    <li value="7"><a href="07-How-a-Browser-Shows-a-Page/index.html">How a Browser Shows a Page</a></li>
+                    <li value="8"><a href="08-Putting-a-Site-Online/index.html">Putting a Site Online</a></li>
+                        </ol>
+                    </details>
+                </nav>
+                <button type="button" id="play" data-needs-script hidden>Play</button>
+            </header>
+
+            <div class="stage">
+                <svg class="world" viewBox="0 27 1000 525" role="group" aria-label="The way from your browser, through a Wi-Fi router and the routers of the internet, to a web server and its database. A DNS server stands beside the way. Seven routers offer several ways. A hacker listens at one of them. A cookie jar and a cache belong to your browser.">
+                    <path d="M390 168C365 145 398 25 455 48c40-42 115-25 118 15 62-22 118 25 105 72 65 0 92 75 48 118 25 62-28 142-98 128-45 42-125 40-155-5-62 12-112-38-98-92-42-30-28-105 15-116z" fill="#d5f3ec"/>
+                    <path class="tunnel" d="M262 290L345 330 432 255 500 340 610 340 682 255 800 235"/>
+                    <path class="cable" d="M262 290L345 330 432 255 500 340 610 340 682 255 800 235M432 255L455 120M432 255H682M432 255L500 178H612L682 255M500 178L556 255 610 340"/>
+                    <path class="cable" d="M852 280V350"/>
+                    <path class="cross" data-cable="a-b" d="M457 288l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="b-c" d="M546 331l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="c-d" d="M637 288l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="a-e" d="M485 246l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="e-d" d="M610 246l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="a-f" d="M457 207l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="f-g" d="M547 169l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="g-d" d="M638 207l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="e-f" d="M519 207l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="c-e" d="M574 288l18 18m0-18l-18 18"/>
+                    <path class="cross" data-cable="d-server" d="M732 236l18 18m0-18l-18 18"/>
+                    <path class="cable" d="M150 400L100 430M150 400L205 430"/>
+                    <path class="cable" d="M610 340L575 440" style="stroke: #ff6a5c"/>
+                    <text class="on-light" x="600" y="118">The internet</text>
+                    <g class="thing" data-name="jar" data-about="jar" aria-label="Cookies">
+                        <rect class="glow" x="67" y="422" width="66" height="70" rx="9"/>
+                        <rect x="76" y="440" width="48" height="46" rx="8" fill="#e8f3f3" stroke="#334155" stroke-width="3"/><rect x="80" y="430" width="40" height="9" rx="4" fill="#f3e3c8"/><circle cx="100" cy="427" r="4" fill="#c8703f"/>
+                        <g class="kept-cookie"><circle cx="93" cy="472" r="9" fill="#c08a4e"/><circle cx="108" cy="470" r="9" fill="#c08a4e"/><path d="M90 470h.1M96 475h.1M106 467h.1M111 473h.1" stroke="#5b3420" stroke-width="3" stroke-linecap="round"/></g>
+                        <text x="100" y="518">Cookies</text>
+                    </g>
+                    <g class="thing" data-name="store" data-about="store" aria-label="Cache">
+                        <rect class="glow" x="162" y="422" width="86" height="70" rx="9"/>
+                        <path d="M170 470h70v16h-70z" fill="#334155"/>
+                        <g class="kept-files"><path d="M176 432h26v36h-26z" fill="#b4540a"/><path d="M208 432h26v36h-26z" fill="#00756b"/></g>
+                        <text x="205" y="518">Cache</text>
+                    </g>
+                    <g class="thing" data-name="hacker" data-about="hacker" aria-label="Hacker">
+                        <rect class="glow" x="513" y="433" width="104" height="70" rx="9"/>
+                        <rect x="525" y="440" width="80" height="48" rx="4" fill="#16090c" stroke="#ff6a5c" stroke-width="2"/><path d="M533 452h34M533 462h50M533 472h26" stroke="#ff8a7d" stroke-width="3"/><path d="M516 490h98l-6 8h-86z" fill="#64748b"/>
+                        <text x="565" y="528">Hacker</text>
+                    </g>
+
+                    <g class="thing" data-name="laptop" data-about="laptop" aria-label="Your browser">
+                        <rect class="glow" x="38" y="212" width="224" height="152" rx="14"/>
+                        <rect x="48" y="220" width="204" height="126" rx="8" fill="#334155"/>
+                        <rect x="56" y="228" width="188" height="110" fill="#fff"/>
+                        <path d="M56 228h188v18H56z" fill="#cbd5e1"/>
+                        <rect x="78" y="231" width="158" height="12" rx="6" fill="#fff"/>
+                        <circle cx="64" cy="237" r="3" fill="#64748b"/><circle cx="72" cy="237" r="3" fill="#64748b"/>
+                        <g class="lock"><rect x="83" y="236" width="7" height="5.5" fill="#0f766e"/><path d="M84.5 236v-1.5a2 2 0 0 1 4 0v1.5" fill="none" stroke="#0f766e" stroke-width="1.3"/></g>
+                        <text class="fixed left" id="address" x="94" y="240.5">cafe.example/menu</text>
+                        <path d="M30 346h240l-12 14H42z" fill="#64748b"/>
+                        <g class="screen-part on-tree">
+                            <path d="M150 270v12M150 282H104v10M150 282v10M150 282h46v10" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                            <g fill="#ccfbf1" stroke="#0f766e"><rect x="130" y="254" width="40" height="16" rx="3"/><rect x="84" y="292" width="40" height="16" rx="3"/><rect x="130" y="292" width="40" height="16" rx="3"/><rect x="176" y="292" width="40" height="16" rx="3"/></g>
+                            <text class="fixed" x="150" y="265">body</text><text class="fixed" x="104" y="303">h1</text><text class="fixed" x="150" y="303">p</text><text class="fixed" x="196" y="303">img</text>
+                        </g>
+                        <g class="screen-part on-plain"><text class="fixed left" x="64" y="264" style="font-size: 13px">Menu</text><text class="fixed left" x="64" y="282" style="font-weight: 400">Latte: ₹160</text><text class="fixed left" x="64" y="300" style="font-weight: 400">A latte</text></g>
+                        <g class="screen-part on-styled on-photo"><path d="M56 246h188v92H56z" fill="#fdf3e4"/><path d="M56 246h188v24H56z" fill="#7a4d30"/><text class="fixed left" x="66" y="263" style="font-size: 13px; fill: #fff">Menu</text><rect x="66" y="280" width="88" height="46" rx="5" fill="#fff"/><text class="fixed left" x="74" y="299">Latte</text><text class="fixed left" x="74" y="315" style="fill: #b45309">₹160</text><rect x="166" y="280" width="68" height="46" rx="5" fill="#ecd9bd"/></g>
+                        <g class="screen-part on-photo"><path d="M183 292h28v13a10 10 0 0 1-10 10h-8a10 10 0 0 1-10-10z" fill="#fff" stroke="#7a4d30" stroke-width="1.5"/><path d="M211 295h3a4 4 0 0 1 0 9h-3" fill="none" stroke="#7a4d30" stroke-width="1.5"/><ellipse cx="197" cy="293" rx="12" ry="2.5" fill="#a8774a"/></g>
+                        <text class="screen-part on-problem fixed" id="problem" x="150" y="298" style="font-size: 19px"></text>
+                        <g class="screen-part on-warning"><path d="M56 246h188v92H56z" fill="#fdecea"/><path d="M80 256l15 26H65z" fill="#b42318"/><text class="fixed left" x="104" y="276" style="font-size: 16px; fill: #b42318">Not private</text><text class="fixed left" x="66" y="302">The certificate is not trusted.</text></g>
+                        <text x="150" y="395">Your browser</text>
+                    </g>
+
+                    <g class="thing" data-name="wifi" data-about="wifi" aria-label="Wi-Fi router">
+                        <rect class="glow" x="307" y="296" width="76" height="58" rx="10"/>
+                        <path d="M322 322v-20M368 322v-20" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="314" y="320" width="62" height="26" rx="5" fill="#334155"/>
+                        <path d="M326 333h.1M338 333h.1M350 333h.1" stroke="#5eead4" stroke-width="6" stroke-linecap="round"/>
+                        <text x="345" y="395">Wi-Fi</text>
+                    </g>
+                    <g class="thing" data-name="a" data-about="router" aria-label="Internet router A">
+                        <circle class="glow" cx="432" cy="255" r="24"/>
+                        <circle cx="432" cy="255" r="18" fill="#475569"/>
+                        <text class="letter" x="432" y="261">A</text>
+                    </g>
+                    <g class="thing" data-name="b" data-about="router" aria-label="Internet router B">
+                        <circle class="glow" cx="500" cy="340" r="24"/>
+                        <circle cx="500" cy="340" r="18" fill="#475569"/>
+                        <text class="letter" x="500" y="346">B</text>
+                    </g>
+                    <g class="thing" data-name="c" data-about="router" aria-label="Internet router C">
+                        <circle class="glow" cx="610" cy="340" r="24"/>
+                        <circle cx="610" cy="340" r="18" fill="#475569"/>
+                        <text class="letter" x="610" y="346">C</text>
+                    </g>
+                    <g class="thing" data-name="d" data-about="router" aria-label="Internet router D">
+                        <circle class="glow" cx="682" cy="255" r="24"/>
+                        <circle cx="682" cy="255" r="18" fill="#475569"/>
+                        <text class="letter" x="682" y="261">D</text>
+                    </g>
+                    <g class="thing" data-name="e" data-about="router" aria-label="Internet router E">
+                        <circle class="glow" cx="556" cy="255" r="24"/>
+                        <circle cx="556" cy="255" r="18" fill="#475569"/>
+                        <text class="letter" x="556" y="261">E</text>
+                    </g>
+                    <g class="thing" data-name="f" data-about="router" aria-label="Internet router F">
+                        <circle class="glow" cx="500" cy="178" r="24"/>
+                        <circle cx="500" cy="178" r="18" fill="#475569"/>
+                        <text class="letter" x="500" y="184">F</text>
+                    </g>
+                    <g class="thing" data-name="g" data-about="router" aria-label="Internet router G">
+                        <circle class="glow" cx="612" cy="178" r="24"/>
+                        <circle cx="612" cy="178" r="18" fill="#475569"/>
+                        <text class="letter" x="612" y="184">G</text>
+                    </g>
+                    <g class="thing" data-name="dns" data-about="dns" aria-label="DNS server">
+                        <rect class="glow" x="411" y="70" width="88" height="62" rx="9"/>
+                        <path d="M420 78h32q4 0 4 5v42q0-4-4-4h-32zM492 78h-32q-4 0-4 5v42q0-4 4-4h32z" fill="#fff" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M427 90h20M427 100h20M427 110h20M465 90h20M465 100h20M465 110h20" stroke="#94a3b8" stroke-width="3"/>
+                        <text class="on-light" x="505" y="62">DNS server</text>
+                    </g>
+
+                    <rect x="775" y="118" width="205" height="350" rx="8" fill="#e2e8f0"/>
+                    <g class="thing" data-name="server" data-about="server" aria-label="Web server">
+                        <rect class="glow" x="793" y="164" width="118" height="122" rx="9"/>
+                        <rect x="800" y="171" width="104" height="108" rx="5" fill="#334155"/><rect x="808" y="180" width="88" height="26" rx="2" fill="#475569"/><path d="M818 193h36" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="884" cy="193" r="4" fill="#5eead4"/><rect x="808" y="212" width="88" height="26" rx="2" fill="#475569"/><path d="M818 225h36" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="884" cy="225" r="4" fill="#5eead4"/><rect x="808" y="244" width="88" height="26" rx="2" fill="#475569"/><path d="M818 257h36" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="884" cy="257" r="4" fill="#5eead4"/>
+                        <text class="on-light" x="872" y="152">Web server</text>
+                    </g>
+                    <g class="thing" data-name="database" data-about="database" aria-label="Database">
+                        <rect class="glow" x="803" y="342" width="98" height="84" rx="9"/>
+                        <path d="M812 360v48c0 14 80 14 80 0v-48" fill="#334155"/><ellipse cx="852" cy="360" rx="40" ry="10" fill="#64748b"/>
+                        <path d="M812 376c0 14 80 14 80 0M812 392c0 14 80 14 80 0" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                        <text class="on-light" x="872" y="454">Database</text>
+                    </g>
+                    <g id="movers" pointer-events="none"></g>
+                </svg>
+                <p class="caption" data-needs-script hidden></p>
+                <div class="tools" role="group" aria-label="Picture" data-needs-script hidden>
+                    <button type="button" id="closer" aria-label="Zoom in" title="Zoom in (+)">+</button>
+                    <button type="button" id="farther" aria-label="Zoom out" title="Zoom out (-)">−</button>
+                    <button type="button" id="reset" title="Back to the normal view (0)">Reset</button>
+                    <a href="#practice">Practice</a>
+                    <button type="button" id="more">More</button>
+                </div>
+            </div>
+
+            <nav class="route" aria-label="Steps" data-needs-script hidden>
+                <ol>
+                    <li data-from="1" data-to="4">Find the café<ol></ol></li>
+                    <li data-from="5" data-to="8">Connect and ask<ol></ol></li>
+                    <li data-from="9" data-to="12">Get the answer<ol></ol></li>
+                    <li data-from="13" data-to="16">Show and remember<ol></ol></li>
+                </ol>
+            </nav>
+
+            <div class="panel">
+                <div class="panel-text">
+                    <div class="opening">
+                        <h1>From address to page</h1>
+                        <p class="lead">You type an address, and a page appears. Usually it takes less than a second.</p>
+                        <p>Here you take that second apart, step by step. You also meet a hacker, and see what they can read.</p>
+                    </div>
+                    <p class="place" role="status" data-needs-script hidden></p>
+                    <button type="button" id="fold" aria-expanded="true" hidden>Hide text</button>
+                    <ol class="story">
+                    <li id="step-1" data-next="Press Enter">
+                        <h2>You type an address</h2>
+                        <h3>What happens?</h3>
+                        <p>You type <code>cafe.example/menu</code> and press <kbd>Enter</kbd>. The browser adds <code>https://</code> and divides the address into parts.</p>
+                        <h3>Why?</h3>
+                        <p>Each part answers a different question: how to talk, whom to ask and what to ask for.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>https://        how: HTTP, encrypted
+cafe.example    whom: the domain
+/menu           what: the path</code></pre>
+                        <p class="read-on"><a href="02-Addresses-and-DNS/index.html">Lesson 2: Addresses and DNS</a></p>
+                    </li>
+                    <li id="step-2" data-next="Ask the internet">
+                        <h2>The browser looks at home first</h2>
+                        <h3>What happens?</h3>
+                        <p>Before it asks anybody, the browser checks what it saved on earlier visits. This store is called the <strong>cache</strong>.</p>
+                        <h3>Why?</h3>
+                        <p>A saved copy appears almost at once and uses no data. This is your first visit, so the browser finds nothing and has to ask.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>Page /menu saved?          no
+Address of cafe.example?   not known
+Ask the internet</code></pre>
+                        <p class="read-on"><a href="06-Cookies-and-Caching/index.html">Lesson 6: Cookies and Caching</a></p>
+                    </li>
+                    <li id="step-3" data-next="Get the answer">
+                        <h2>It asks where the café is</h2>
+                        <h3>What happens?</h3>
+                        <p>The browser needs the number of the computer behind <code>cafe.example</code>. It asks a <strong>DNS</strong> server, the phone book of the internet.</p>
+                        <h3>Why?</h3>
+                        <p>People remember names. Computers find each other by number, the <strong>IP address</strong>.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>Question
+  Name:  cafe.example
+  Type:  A (an IPv4 address)</code></pre><p>If this DNS server does not know the answer, it asks other DNS servers for you.</p>
+                        <p class="read-on"><a href="02-Addresses-and-DNS/index.html">Lesson 2: Addresses and DNS</a></p>
+                    </li>
+                    <li id="step-4" data-next="Open a connection">
+                        <h2>The answer is a number</h2>
+                        <h3>What happens?</h3>
+                        <p>The DNS server sends back the IP address. The browser and your computer remember it for a while.</p>
+                        <h3>Why?</h3>
+                        <p>Now your computer knows where to send its messages. Because it remembers the answer, it does not have to ask again on the next click.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre class="answer-ink"><code>Answer
+  cafe.example  →  203.0.113.10
+  Keep it for:     3600 seconds</code></pre>
+                        <p class="read-on"><a href="02-Addresses-and-DNS/index.html">Lesson 2: Addresses and DNS</a></p>
+                    </li>
+                    <li id="step-5" data-next="Make it secret">
+                        <h2>They open a connection</h2>
+                        <h3>What happens?</h3>
+                        <p>Your computer and the server exchange three short messages. This is the <strong>TCP handshake</strong>.</p>
+                        <h3>Why?</h3>
+                        <p>Both sides check that the other one is there and can hear them. After that, they count every piece, so nothing gets lost without being noticed.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>You     SYN      Can you hear me?
+Server  SYN-ACK  Yes. And you me?
+You     ACK      Yes. Let us start.</code></pre>
+                        <p class="read-on"><a href="01-How-Data-Travels/index.html">Lesson 1: How Data Travels</a></p>
+                    </li>
+                    <li id="step-6" data-next="Send the request">
+                        <h2>They make it secret</h2>
+                        <h3>What happens?</h3>
+                        <p>The server shows its <strong>certificate</strong>, which proves that it really controls <code>cafe.example</code>. Then both sides agree on secret keys. This is <strong>TLS</strong>, the S in HTTPS. The light around the cable shows that it works.</p>
+                        <h3>Why?</h3>
+                        <p>Your messages pass through many machines that belong to other people. None of them should read your messages or change them.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre class="answer-ink"><code>Certificate
+  For:        cafe.example
+  Signed by:  a trusted authority
+  Valid:      today
+→ Keys agreed. Now all is encrypted.</code></pre>
+                        <p class="read-on"><a href="05-HTTPS-and-Safety/index.html">Lesson 5: HTTPS and Safety</a></p>
+                    </li>
+                    <li id="step-7" data-next="Meet the hacker">
+                        <h2>Routers choose the way</h2>
+                        <h3>What happens?</h3>
+                        <p>The browser sends its request. Each <strong>router</strong> looks in its table and chooses the next step on the quickest way.</p>
+                        <div class="picks cables" id="cables" role="group" aria-label="Cables between the routers" data-needs-script hidden><strong>Change a cable (time in ms):</strong><button type="button" value="a-b">A-B</button><button type="button" value="b-c">B-C</button><button type="button" value="c-d">C-D</button><button type="button" value="a-e">A-E</button><button type="button" value="e-d">E-D</button><button type="button" value="a-f">A-F</button><button type="button" value="f-g">F-G</button><button type="button" value="g-d">G-D</button><button type="button" value="e-f">E-F</button><button type="button" value="c-e">C-E</button></div>
+                        <pre id="table" data-needs-script hidden></pre>
+                        <p class="try" data-needs-script hidden><a href="#paths">Exercise: cut the paths, with undo</a></p>
+                        <h3>Why?</h3>
+                        <p>There is no direct cable from you to the café, and cables get busy or break. With more than one way, the message still arrives.</p>
+                        <p>A router only needs the IP address on the outside, like a postal worker who reads the envelope but not the letter.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <p>Routers tell each other which ways work and update their tables without help. Here, the times are examples.</p>
+                        <pre><code>Outside, for the routers:
+To: 203.0.113.10
+
+Inside, only for the server:
+GET /menu HTTP/1.1
+Host: cafe.example</code></pre>
+                        <p class="read-on"><a href="01-How-Data-Travels/index.html">Lesson 1: How Data Travels</a></p>
+                    </li>
+                    <li id="step-8" data-next="Let the server work">
+                        <h2>A hacker is listening</h2>
+                        <h3>What happens?</h3>
+                        <p>Somebody has tapped router C and copies every message that passes. Choose what happens, and watch the hacker's screen.</p>
+                        <fieldset class="choices attack"><legend>What does the hacker try?</legend><label><input type="radio" name="attack" value="http" checked> Listen, without HTTPS</label><label><input type="radio" name="attack" value="https"> Listen, with HTTPS</label><label><input type="radio" name="attack" value="fake"> Pretend to be the café</label></fieldset>
+                        <p class="try" data-needs-script hidden><a href="#email">Exercise: spot the false email</a></p>
+                        <h3>Why?</h3>
+                        <p>You cannot see or choose the machines on the way. One of them, or an unknown Wi-Fi, can belong to the wrong person. HTTPS protects you even then.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <div class="attack-http"><p><strong>The hacker's screen</strong></p><pre class="spy-ink"><code>To: 203.0.113.10
+GET /menu
+Host: cafe.example
+
+POST /login
+name=me&amp;password=tea123</code></pre><p>Everything can be read. It can also be changed on the way, for example the price of your latte.</p></div>
+                        <div class="attack-https"><p><strong>The hacker's screen</strong></p><pre class="spy-ink"><code>To: 203.0.113.10
+
+8f 1c a9 04 7e d2 55 b0
+3a 91 c4 6f 18 e7 02 bd</code></pre><p>The page, your password and your cookies are hidden. The IP address, and usually the name of the site, can still be seen.</p></div>
+                        <div class="attack-fake"><p><strong>Your browser checks the certificate</strong></p><pre class="spy-ink"><code>For:        cafe.example
+Signed by:  nobody that I trust
+→ Stop, and warn the user</code></pre><p>Nobody trusted signs a certificate for a domain that the hacker does not control. When you see this warning, go back.</p></div>
+                        <p><strong>What HTTPS cannot do:</strong> it does not tell you if a site is honest. A false shop at another address can have HTTPS too, so read the address.</p>
+                        <p class="read-on"><a href="05-HTTPS-and-Safety/index.html">Lesson 5: HTTPS and Safety</a></p>
+                    </li>
+                    <li id="step-9" data-next="Send the page back">
+                        <h2>The server gets to work</h2>
+                        <h3>What happens?</h3>
+                        <p>A program on the server reads the request. It asks the <strong>database</strong> for the drinks and builds the page from the answer.</p>
+                        <h3>Why?</h3>
+                        <p>The prices can change every day. A page that is built from stored data is always up to date. A page that never changes can be a finished file, and then no database is needed.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>GET /menu
+→ SELECT name, price FROM drinks;
+← Latte, 160
+→ &lt;h1&gt;Menu&lt;/h1&gt; &lt;p&gt;Latte: ₹160&lt;/p&gt;</code></pre>
+                        <p class="read-on"><a href="03-Clients-and-Servers/index.html">Lesson 3: Clients and Servers</a></p>
+                    </li>
+                    <li id="step-10" data-next="Open the cookie">
+                        <h2>The answer comes in pieces</h2>
+                        <h3>What happens?</h3>
+                        <p>The response is cut into small numbered <strong>packets</strong>. They can take different routes. Here, packet 3 gets lost. Your computer notices the gap and asks for it again.</p>
+                        <button type="button" id="resend" data-needs-script hidden>Send packet 3 again</button>
+                        <h3>Why?</h3>
+                        <p>Small pieces share the cables fairly. When something goes wrong, only one piece has to be repeated, not the whole page.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre class="answer-ink"><code id="packets">Packet 1   arrived
+Packet 2   arrived
+Packet 3   lost, sent again, arrived
+Packet 4   arrived
+In the right order: HTTP/1.1 200 OK</code></pre>
+                        <p class="read-on"><a href="01-How-Data-Travels/index.html">Lesson 1: How Data Travels</a></p>
+                    </li>
+                    <li id="step-11" data-next="Read the HTML">
+                        <h2>The server gives you a cookie</h2>
+                        <h3>What happens?</h3>
+                        <p>The answer also carries a <strong>cookie</strong>: a small note with the text <code>session=k7x2</code>. Your browser keeps it in its cookie jar, only for this café.</p>
+                        <h3>Why?</h3>
+                        <p>HTTP has no memory. To the server, every request looks like it comes from a stranger. The cookie is like a numbered ticket: it lets the server recognise you.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre class="answer-ink"><code>HTTP/1.1 200 OK
+Set-Cookie: session=k7x2;
+            Secure; HttpOnly
+
+Secure    send it only through HTTPS
+HttpOnly  hidden from JavaScript</code></pre>
+                        <p>Whoever steals this cookie can act as you. That is why both words matter.</p>
+                        <p class="read-on"><a href="06-Cookies-and-Caching/index.html">Lesson 6: Cookies and Caching</a></p>
+                    </li>
+                    <li id="step-12" data-next="Build the page">
+                        <h2>The browser asks for more</h2>
+                        <h3>What happens?</h3>
+                        <p>The browser reads the HTML and finds the names of other files. It sends a request for each of them, through the same secure connection.</p>
+                        <h3>Why?</h3>
+                        <p>HTML contains the text, but only the <em>names</em> of stylesheets, pictures and scripts. That is why one page needs many requests.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+→ GET /style.css  200 OK
+
+&lt;img src="latte.jpg" alt="A latte"&gt;
+→ GET /latte.jpg  200 OK</code></pre>
+                        <p class="read-on"><a href="04-Request-and-Response/index.html">Lesson 4: Request and Response</a></p>
+                    </li>
+                    <li id="step-13" data-next="Save the files">
+                        <h2>The browser builds the page</h2>
+                        <h3>What happens?</h3>
+                        <p>From the HTML, the browser makes a tree of elements, the <strong>DOM</strong>. It adds the CSS, calculates where everything goes, and paints the pixels.</p>
+                        <fieldset class="choices" id="stages" data-needs-script hidden><legend>Choose a stage and look at the screen</legend><label><input type="radio" name="stage" value="tree" checked> 1. Tree</label><label><input type="radio" name="stage" value="plain"> 2. HTML only</label><label><input type="radio" name="stage" value="styled"> 3. With CSS</label><label><input type="radio" name="stage" value="photo"> 4. With the picture</label></fieldset>
+                        <h3>Why?</h3>
+                        <p>Files are only text and numbers. Somebody has to turn them into a picture that fits <em>your</em> screen.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <p>If there is JavaScript, it can now change the tree, and the browser paints again.</p>
+                        <p class="read-on"><a href="07-How-a-Browser-Shows-a-Page/index.html">Lesson 7: How a Browser Shows a Page</a></p>
+                    </li>
+                    <li id="step-14" data-next="Come back later">
+                        <h2>The browser saves copies</h2>
+                        <h3>What happens?</h3>
+                        <p>The browser puts the CSS and the picture into its <strong>cache</strong>, a store for files on your own computer.</p>
+                        <h3>Why?</h3>
+                        <p>These files rarely change. With a copy at home, your next visit needs fewer messages and less data.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre class="answer-ink"><code>GET /style.css    200 OK
+Cache-Control: max-age=86400
+
+86400 seconds = keep it for one day</code></pre>
+                        <p>The server decides how long. After that, the browser asks if its copy is still good. If it is, the server answers <code>304 Not Modified</code> and sends no file.</p>
+                        <p class="read-on"><a href="06-Cookies-and-Caching/index.html">Lesson 6: Cookies and Caching</a></p>
+                    </li>
+                    <li id="step-15" data-next="See the whole trip">
+                        <h2>You come back</h2>
+                        <h3>What happens?</h3>
+                        <p>Half an hour later, you open the menu again. The cookie travels with your request, so the server says “Welcome back!”. The CSS and the picture come from the cache.</p>
+                        <p class="try" data-needs-script hidden><a href="#compare">Exercise: compare both visits</a></p>
+                        <h3>Why?</h3>
+                        <p>This is why a second visit is usually faster: most of the work is already done.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>First visit         Second visit
+Ask DNS             address known
+GET /menu           GET /menu
+                    with cookie k7x2
+GET /style.css      from the cache
+GET /latte.jpg      from the cache</code></pre>
+                        <p>If you delete your cookies, you are a stranger again. If you empty the cache, the files are loaded again. Try both in your own browser.</p>
+                        <p class="read-on"><a href="06-Cookies-and-Caching/index.html">Lesson 6: Cookies and Caching</a></p>
+                    </li>
+                    <li id="step-16" data-next="Start again">
+                        <h2>The menu is on your screen</h2>
+                        <h3>What happens?</h3>
+                        <p>All of this often takes less than a second. On the next visit, your cookie and the saved files are ready.</p>
+                        <p class="try" data-needs-script hidden><a href="#practice">Now try it yourself: five exercises</a></p>
+                        <h3>Why?</h3>
+                        <p>Now you know where to look when a page does not load. Each step can fail in its own way. Under How?, you find the step for each problem.</p>
+                        <h3>How? Behind the scenes</h3>
+                        <pre><code>Name not found     3  DNS
+Timed out          5  connection
+Not private     6, 8  HTTPS
+404 or 500         9  server
+Logged out        11  cookie
+No colours        12  missing file
+Old version       14  cache</code></pre>
+                        <p class="read-on"><a href="08-Putting-a-Site-Online/index.html">Lesson 8: Putting a Site Online</a></p>
+                    </li>
+                    </ol>
+                    <div class="practice" hidden></div>
+                    <div class="card" role="group" aria-label="About this thing" hidden>
+                        <div></div>
+                        <button type="button">Back</button>
+                    </div>
+                </div>
+                <div class="controls" data-needs-script hidden>
+                    <button type="button" id="back">Back</button>
+                    <button type="button" class="main" id="next">Start</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="below">
+            <section class="help" data-needs-script hidden>
+                <h2 id="controls">Move the picture</h2>
+                <ul>
+                    <li><strong>Move:</strong> drag, or press <kbd>Shift</kbd> and an arrow key.</li>
+                    <li><strong>Zoom:</strong> scroll, pinch, or press <kbd>+</kbd> and <kbd>-</kbd>.</li>
+                    <li><strong>Turn:</strong> drag with the right mouse button, or twist two fingers.</li>
+                    <li><strong>Go back:</strong> choose Reset, or press <kbd>0</kbd>.</li>
+                    <li><strong>Change the step:</strong> press the left or right arrow key.</li>
+                </ul>
+            </section>
+            <section>
+                <h2 id="things">The things in the picture</h2>
+                <details>
+                    <summary>Your browser</summary>
+                    <div id="about-laptop">
+                        <p><strong>Your browser</strong></p>
+                        <p><strong>What?</strong> The program that asks for pages and draws them.</p>
+                        <p><strong>Why and how?</strong> It turns your click into messages, and the answers into something that you can read.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Cookie jar</summary>
+                    <div id="about-jar">
+                        <p><strong>Cookie jar</strong></p>
+                        <p><strong>What?</strong> The place where your browser keeps small notes from websites.</p>
+                        <p><strong>Why and how?</strong> Each site gets only its own cookies back. They keep you logged in, and some are used to follow what you do on other sites.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Cache</summary>
+                    <div id="about-store">
+                        <p><strong>Cache</strong></p>
+                        <p><strong>What?</strong> Copies of files that your browser saved on an earlier visit.</p>
+                        <p><strong>Why and how?</strong> Opening a copy is faster than loading it again. The server says how long a copy may be used.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Wi-Fi router</summary>
+                    <div id="about-wifi">
+                        <p><strong>Wi-Fi router</strong></p>
+                        <p><strong>What?</strong> The box that connects your home to your internet provider.</p>
+                        <p><strong>Why and how?</strong> All your devices share one connection, and it knows which answer belongs to which device.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Internet router</summary>
+                    <div id="about-router">
+                        <p><strong>Internet router</strong></p>
+                        <p><strong>What?</strong> A machine that chooses the next step for every packet.</p>
+                        <p><strong>Why and how?</strong> It reads the IP address and looks in its table. When a cable is cut or busy, it can use another way. A packet often passes ten or more routers.</p>
+                        <p><a href="#step-7">Change the way yourself</a></p>
+                    </div>
+                </details>
+                <details>
+                    <summary>DNS server</summary>
+                    <div id="about-dns">
+                        <p><strong>DNS server</strong></p>
+                        <p><strong>What?</strong> A computer that knows which IP address belongs to a name.</p>
+                        <p><strong>Why and how?</strong> You can type a name instead of a number. Your internet provider usually runs one for you.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Web server</summary>
+                    <div id="about-server">
+                        <p><strong>Web server</strong></p>
+                        <p><strong>What?</strong> A computer that waits for requests and answers them.</p>
+                        <p><strong>Why and how?</strong> It is always on, so the site is there whenever somebody visits. The word also means the program that does this.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Database</summary>
+                    <div id="about-database">
+                        <p><strong>Database</strong></p>
+                        <p><strong>What?</strong> A program that stores data in an orderly way and finds it quickly.</p>
+                        <p><strong>Why and how?</strong> Orders and prices must survive a restart, and many visitors use them at the same time.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Hacker</summary>
+                    <div id="about-hacker">
+                        <p><strong>Hacker</strong></p>
+                        <p><strong>What?</strong> Somebody who tries to read or change messages that are not theirs.</p>
+                        <p><strong>Why and how?</strong> They need a place on the way, such as a tapped router or a false Wi-Fi. With HTTPS, they only get noise. Many hackers do not listen at all: they send false emails and wait for you to type your password.</p>
+                    </div>
+                </details>
+            </section>
+
+            <section>
+                <h2 id="in-depth">In depth</h2>
+                <p>The walkthrough shows one common way. Real visits can differ:</p>
+                <ul>
+                <li><strong>HTTP/3</strong> combines steps 5 and 6. It uses QUIC, which runs on UDP instead of TCP.</li>
+                <li><strong>Large sites</strong> keep copies of their files on many servers around the world, a <strong>CDN</strong>. You then get the files from a server near you.</li>
+                <li><strong>Browsers do not wait</strong> for the last file. They ask for other files while the HTML is still arriving, and paint as soon as they can.</li>
+                <li><strong>Packets on different routes</strong> are possible, but the packets of one connection usually follow the same way.</li>
+                </ul>
+            </section>
+
+            <p>Every step has its own lesson. <a href="00-The-Internet-and-the-Web/index.html">Start with lesson 0</a>, or <a href="index.html#lessons">choose one</a>.</p>
+        </div>
+    </main>
+</body>
+</html>
